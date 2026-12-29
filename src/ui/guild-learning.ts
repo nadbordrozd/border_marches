@@ -141,7 +141,7 @@ function listWords(parts: readonly string[]): string {
 
 /** The school ranks' rule in one sentence. */
 export const RANK_RULE =
-  "School rank 1 teaches tiers 1 and 2, rank 2 tiers 1 to 4, rank 3 all five.";
+  "School rank 1 teaches levels 1 and 2, rank 2 levels 1 to 4, rank 3 all five.";
 
 /** Which spells need no school, in one short sentence (rule 5). */
 export const LEVEL_RULE =
@@ -257,6 +257,8 @@ export interface GuildLevelView {
 export interface GuildView {
   /** The hero the states are for, or null with nobody in the town. */
   readonly hero: { readonly id: string; readonly name: string } | null;
+  /** That hero, whose numbers the spells' cards show (null: nobody's). */
+  readonly reader: HeroState | null;
   /** The highest guild level built (0: none). */
   readonly built: number;
   readonly levels: readonly GuildLevelView[];
@@ -357,6 +359,7 @@ export function guildView(
   }
   return {
     hero: hero === undefined ? null : { id: hero.id, name: hero.name },
+    reader: hero ?? null,
     built,
     levels,
     summary,
@@ -516,7 +519,7 @@ export function siteLearningLine(
     if (skill?.family !== "school" || skill.school === undefined) return null;
     if (hero.skills.some((s) => s.id === skill.id)) return null;
     return {
-      text: `${skill.name} gives ${SCHOOL_NAMES[skill.school]} rank 1: your Magic Guilds then teach ${hero.name} its tier 1 and 2 spells.`,
+      text: `${skill.name} gives ${SCHOOL_NAMES[skill.school]} rank 1: your Magic Guilds then teach ${hero.name} its level 1 and 2 spells.`,
       tone: "good",
     };
   }

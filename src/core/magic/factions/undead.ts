@@ -26,6 +26,9 @@ import {
   raiseRoster,
   rosterCount,
   scaled as n,
+  fuelPart,
+  harmed,
+  percent,
 } from "../helpers.ts";
 import {
   adjacentStacks,
@@ -118,7 +121,7 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "stack",
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(20, 10, p)),
       scale: { base: 20, per: 10 },
       text: (p) => `Deals ${n(20, 10, p)} damage to one stack.`,
       resolve(fx, _a, t, c) {
@@ -132,7 +135,7 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "enemy",
-      fuel: "How much less damage it deals",
+      fuel: (m) => percent(m * 25, "less damage", "mollified"),
       text: () =>
         "One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.",
       more: () => "The stack is Slowed 2 and Mollified 25.",
@@ -150,7 +153,8 @@ export const UNDEAD_BOOK: FactionBook = {
       mana: 7,
       target: "anyRemains",
       summons: "skeleton",
-      fuel: "The summon budget",
+      fuel: (m, p) =>
+        fuelPart(rosterCount("skeleton", m * n(40, 20, p)), "Skeletons"),
       scale: { base: 40, per: 20 },
       text: (p) => {
         const k = rosterCount("skeleton", n(40, 20, p));
@@ -177,7 +181,7 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 2,
       mana: 7,
       target: "friendly",
-      fuel: "The share it heals",
+      fuel: (m) => percent(m * 50, "of the damage healed", "bloodthirsty"),
       text: () =>
         "For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.",
       more: () =>
@@ -208,7 +212,7 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "enemy",
-      fuel: "The HP lost each turn",
+      fuel: (m, p) => fuelPart(m * n(25, 11, p), "HP each turn"),
       scale: { base: 25, per: 11 },
       text: (p) =>
         `One enemy stack loses ${n(25, 11, p)} HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.`,
@@ -226,7 +230,7 @@ export const UNDEAD_BOOK: FactionBook = {
       mana: 14,
       target: "enemy",
       summons: "skeleton",
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(110, 45, p)),
       scale: { base: 110, per: 45 },
       text: (p) =>
         `Deals ${n(110, 45, p)} damage to one enemy stack; if it dies, it rises as Skeletons on your side.`,
@@ -247,7 +251,7 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 5,
       mana: 20,
       target: "allEnemies",
-      fuel: "The HP lost each round",
+      fuel: (m, p) => fuelPart(m * n(30, 13, p), "HP each round"),
       scale: { base: 30, per: 13 },
       text: (p) =>
         `For 3 rounds, every enemy stack loses ${n(30, 13, p)} HP at the end of each round and your most wounded stack heals half of all that.`,

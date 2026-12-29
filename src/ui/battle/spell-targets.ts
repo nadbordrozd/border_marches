@@ -443,6 +443,29 @@ export function castHasTarget(state: BattleState, entry: Entry): boolean {
   );
 }
 
+/**
+ * Whether some legal cast of the spell that starts with `chosen` satisfies
+ * `hit` (Echo and Fuel: a touched stack has an effect they can use). `hit`
+ * is asked first: it is far cheaper than the engine's check.
+ */
+export function castReaches(
+  state: BattleState,
+  entry: Entry,
+  chosen: readonly ActTarget[],
+  hit: (targets: readonly ActTarget[]) => boolean,
+): boolean {
+  const rule = ruleOf(entry);
+  if (rule === null || state.activeStackId === null) return false;
+  if (chosen.length >= targetSteps(rule).length)
+    return (
+      hit(chosen) &&
+      actionError(state, castAction(state, entry, chosen)) === null
+    );
+  return stepCandidates(state, rule, chosen).some((c) =>
+    castReaches(state, entry, [...chosen, c], hit),
+  );
+}
+
 /** "every enemy", "every one of your stacks", "every target". */
 function everyOf(rule: TargetRule): string {
   switch (rule) {

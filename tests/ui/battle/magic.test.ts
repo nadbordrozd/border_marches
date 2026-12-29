@@ -111,13 +111,13 @@ describe("Echo and Fuel options", () => {
     expect(echoOptions(s, "jolt", [S("d0")])).toMatchObject([
       {
         label: "Venomed on Pikeman",
-        effect: "Echo: Venomed lasts 2 → 3 rounds",
+        effect: "Echo: Venomed lasts 3 rounds instead of 2",
       },
     ]);
     expect(fuelOptions(s, "jolt", [S("d0")])).toMatchObject([
       {
         label: "Shielded on Pikeman",
-        effect: "Fuel: burn Shielded on Pikeman; the Harm is doubled",
+        effect: "Fuel: 40 damage becomes 80, ends Shielded",
       },
     ]);
     expect(fuelOptions(s, "hush-now", [S("d0")])).toEqual([]);

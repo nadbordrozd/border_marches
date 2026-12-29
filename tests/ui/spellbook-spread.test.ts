@@ -262,7 +262,7 @@ describe("the mastery frame", () => {
   it("explains the frame in words", () => {
     expect(masteryText("hush", 0)).toMatch(/^Plain Hush frame: no Hush rank/);
     expect(masteryText("storm", 3)).toBe(
-      "Gilded Storm frame: Storm rank 3 (learns tiers 1-5, +4 Power).",
+      "Gilded Storm frame: Storm rank 3 (learns levels 1-5, +4 Power).",
     );
   });
 

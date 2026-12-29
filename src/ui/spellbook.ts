@@ -44,8 +44,7 @@ import { spellTargetKind } from "./battle/spell-targets.ts";
 import { effectLine } from "./battle/spellbook.ts";
 import { adventureTargetKind, adventureUsable } from "./adventure-targets.ts";
 import type { AdventureAim, AdventureUsable } from "./adventure-targets.ts";
-import { rulesText } from "./keywords.ts";
-import { spellTip } from "./info-tips.ts";
+import { spellLines, spellMeta, spellTip, spellView } from "./spell-card.ts";
 import { SCHOOL_COLOURS, SCHOOL_NAMES } from "./battle/magic.ts";
 import { spellOwner } from "./spell-owner.ts";
 import { medallion, renderSpread } from "./spellbook-spread.ts";
@@ -357,16 +356,6 @@ export function openAdventureBook(
         ? adventurePower(hero, p.id, p.scroll)
         : battlePagePower(hero, p.id, p.scroll);
 
-    /** A page's details line under its sentence (bead bzc.235), or "". */
-    const moreLine = (text: string | undefined): HTMLElement | string =>
-      text
-        ? rulesText(text, {
-            tag: "div",
-            className: "gm-book-detail-more",
-            hover: true,
-          })
-        : "";
-
     /** The detail pane: the whole page, its target, why not, the cast. */
     const detail = el("div.gm-book-detail");
     const showDetail = (p: BookPage, art?: HTMLElement): void => {
@@ -375,15 +364,8 @@ export function openAdventureBook(
       detail.dataset["spell"] = p.id;
       const adventure = isAdventureSpell(p.id) && p.usable !== null;
       const s = adventure ? ADVENTURE_SPELLS.find((x) => x.id === p.id) : null;
-      const power = pagePower(p);
-      const move =
-        s?.moveCost === undefined
-          ? ""
-          : s.moveCost === "all"
-            ? " · all movement"
-            : s.moveCost > 0
-              ? ` · ${s.moveCost} movement`
-              : "";
+      const view = spellView(p.id, hero, p.scroll);
+      if (view === null) return;
       detail.append(
         el(
           "div.gm-book-detail-head",
@@ -394,36 +376,23 @@ export function openAdventureBook(
               "div.gm-book-detail-name",
               p.name + (p.scroll ? " (scroll)" : ""),
             ),
-            el(
-              "div.gm-dim",
-              `${NAMES[p.school]} ${p.tier} · ${p.cost}${move} · Power ${power}`,
-            ),
+            el("div.gm-dim", spellMeta(view)),
           ),
+        ),
+        ...spellLines(
+          view,
+          { text: "gm-book-detail-text", more: "gm-book-detail-more" },
+          true,
         ),
       );
       if (s) {
         detail.append(
-          rulesText(s.text(power), {
-            tag: "div",
-            className: "gm-book-detail-text",
-            hover: true,
-          }),
-          moreLine(s.more?.(power)),
           targetLine(adventureTargetKind(s.target), "gm-book-target"),
         );
         const reason = p.usable?.reason ?? null;
         if (reason) detail.append(el("div.gm-book-why", reason));
         detail.append(actions(s, p));
       } else {
-        const d = spellDef(p.id);
-        detail.append(
-          rulesText(d.text(power), {
-            tag: "div",
-            className: "gm-book-detail-text",
-            hover: true,
-          }),
-          moreLine(d.more?.(power)),
-        );
         const kind = spellTargetKind(p.id);
         if (kind) detail.append(targetLine(kind, "gm-book-target"));
         detail.append(
@@ -445,14 +414,7 @@ export function openAdventureBook(
       status: "",
       cards: bookCards(
         pages,
-        (p) => () =>
-          spellTip(
-            p.id,
-            pagePower(p),
-            isBattleSpell(p.id) && !p.scroll
-              ? battlePageMana(hero, p.id)
-              : undefined,
-          ),
+        (p) => () => spellTip(p.id, { hero, scroll: p.scroll }),
         (p) => {
           const s = ADVENTURE_SPELLS.find((x) => x.id === p.id);
           const power = pagePower(p);

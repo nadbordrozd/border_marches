@@ -14,6 +14,11 @@ import {
   rosterCount,
   scaled as n,
   summonRoster,
+  fuelPart,
+  harmed,
+  healed,
+  percent,
+  plus,
 } from "../helpers.ts";
 import { hexOf, stackOf } from "../targets.ts";
 import { ownSpells } from "./types.ts";
@@ -29,7 +34,10 @@ export const CANDY_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "friendly",
-      fuel: "The hexes and the Attack",
+      fuel: (m) => [
+        ...fuelPart(m * 3, "hexes further"),
+        ...plus(m * 2, "Attack"),
+      ],
       text: () =>
         "One of your stacks moves 3 hexes further, gets +2 Attack and acts first for 2 rounds.",
       more: () => "The stack is Quickened 3, Fired Up 2 and Hastened.",
@@ -62,12 +70,11 @@ export const CANDY_BOOK: FactionBook = {
       tier: 2,
       mana: 7,
       target: "friendly",
-      fuel: "The heal",
+      fuel: (m, p) => healed(m * n(40, 18, p)),
       scale: { base: 40, per: 18 },
       text: (p) =>
         `Heals one of your stacks for ${n(40, 18, p)} HP, brings back its dead and ends every harmful effect on it.`,
-      more: () =>
-        "It revives. Harmful effects are the banes, Holds among them.",
+      more: () => "Sleep and frost end too.",
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
         endBanes(fx, id);
@@ -82,7 +89,11 @@ export const CANDY_BOOK: FactionBook = {
       mana: 7,
       target: "freeHex",
       summons: "gingerbread-man",
-      fuel: "The summon budget",
+      fuel: (m, p) =>
+        fuelPart(
+          rosterCount("gingerbread-man", m * n(40, 20, p)),
+          "Gingerbread Men",
+        ),
       scale: { base: 40, per: 20 },
       text: (p) =>
         `Bakes ${rosterCount("gingerbread-man", n(40, 20, p))} Gingerbread Men on an empty hex to fight for you this battle.`,
@@ -115,7 +126,7 @@ export const CANDY_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "allEnemies",
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(20, 9, p)),
       scale: { base: 20, per: 9 },
       text: (p) => `Deals ${n(20, 9, p)} damage to every enemy stack.`,
       resolve(fx, _a, _t, c) {
@@ -130,7 +141,10 @@ export const CANDY_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allEnemies",
-      fuel: "The hexes and the damage they lose",
+      fuel: (m) => [
+        ...fuelPart(m * 2, "hexes less"),
+        ...percent(m * 25, "less damage", "mollified"),
+      ],
       text: () =>
         "For 2 rounds every enemy stack acts last, moves 2 hexes less and deals 25% less damage.",
       more: () => "Each stack is Delayed, Slowed 2 and Mollified 25.",

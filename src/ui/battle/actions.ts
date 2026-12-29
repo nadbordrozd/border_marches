@@ -356,7 +356,7 @@ function heroActions(
     icon: { icon: "stat", id: "power" },
     rule: "The hero casts one page or scroll a round, before this stack acts; a creature caster's own pages are in the book too.",
     usage: magic
-      ? `Mana ${magic.mana} · Fuel ${magic.fuelMax - magic.fuelUsed} left · ${castThisRound ? "the hero has cast this round" : "one cast this round"}`
+      ? `Mana ${magic.mana} · ${castThisRound ? "the hero has cast this round" : "one cast this round"}`
       : "Opens the spellbook",
     state: spellReason === null ? "ready" : "blocked",
     reason: spellReason,
@@ -470,7 +470,7 @@ function turnActions(
     waitReason = "An extra turn: its own turn is still to come";
   else if (s && bears(s, "cannotWait")) {
     const c = s.conditions.find((x) => conditionKind(x.kind).cannotWait);
-    waitReason = `${c ? conditionKind(c.kind).name : "A condition"} forbids waiting`;
+    waitReason = `${c ? conditionKind(c.kind).name : "An effect"} forbids waiting`;
   }
   return [
     {

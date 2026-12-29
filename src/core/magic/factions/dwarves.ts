@@ -15,6 +15,10 @@ import {
   rosterCount,
   scaled as n,
   summonRoster,
+  fuelPart,
+  harmed,
+  percent,
+  plus,
 } from "../helpers.ts";
 import {
   adjacentStacks,
@@ -69,7 +73,7 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "enemy",
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(25, 12, p)),
       scale: { base: 25, per: 12 },
       text: (p) =>
         `Deals ${n(25, 12, p)} damage to one enemy stack and ${Math.floor(n(25, 12, p) / 2)} to one enemy stack next to it.`,
@@ -96,7 +100,7 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "friendly",
-      fuel: "The Defense",
+      fuel: (m) => plus(m * 4, "Defense"),
       text: () => "One of your stacks gets +4 Defense for 3 rounds.",
       more: () => "The stack is Shielded 4.",
       resolve(fx, _a, t, c) {
@@ -111,7 +115,11 @@ export const DWARVES_BOOK: FactionBook = {
       mana: 7,
       target: "freeHex",
       summons: "rivet-gunner",
-      fuel: "The summon budget",
+      fuel: (m, p) =>
+        fuelPart(
+          rosterCount("rivet-gunner", m * n(40, 20, p)),
+          "Rivet Gunners",
+        ),
       scale: { base: 40, per: 20 },
       text: (p) =>
         `Calls ${rosterCount("rivet-gunner", n(40, 20, p))} Rivet Gunners to an empty hex to fight for you this battle.`,
@@ -129,7 +137,7 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 2,
       mana: 7,
       target: "friendly",
-      fuel: "The extra damage",
+      fuel: (m) => percent(m * 50, "more damage"),
       scale: { base: 6, per: 3 },
       text: (p) =>
         `One of your stacks deals 50% more damage for 2 rounds, but takes ${n(6, 3, p)} damage at each of its turns.`,
@@ -148,7 +156,7 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "row",
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(60, 22, p)),
       scale: { base: 60, per: 22 },
       hurtsOwn: true,
       text: (p) =>
@@ -195,7 +203,7 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allEnemies",
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(70, 30, p)),
       scale: { base: 70, per: 30 },
       text: (p) =>
         `Lightning deals ${n(70, 30, p)} damage to each of the four strongest enemy stacks.`,
@@ -217,7 +225,10 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 5,
       mana: 20,
       target: "allEnemies",
-      fuel: "The Harm",
+      fuel: (m, p) => [
+        ...harmed(m * n(120, 48, p)),
+        ...fuelPart(m * Math.floor(n(120, 48, p) / 4), "to each of your own"),
+      ],
       scale: { base: 120, per: 48 },
       hurtsOwn: true,
       text: (p) =>

@@ -14,8 +14,6 @@ import {
   priceOf,
   creatureCastPower,
   creaturePagesLeft,
-  echoError,
-  fuelError,
   getStack,
   heroCastPower,
   isAlive,
@@ -54,6 +52,9 @@ import { ICON_FRAMES } from "../../assets/icons.ts";
 import { isPassingWall } from "../../render/battle/grammar-view.ts";
 import { chainLines } from "./grammar.ts";
 import { creatureName } from "./preview.ts";
+import { fuelChange } from "../../core/magic/helpers.ts";
+import type { FuelWords } from "../../core/magic/helpers.ts";
+import { castPowerNow, fuelTimes, switchRefs } from "./switches.ts";
 
 export const SCHOOL_NAMES: Readonly<Record<School, string>> = {
   bloom: "Bloom",
@@ -108,8 +109,8 @@ export interface BookEntry {
   readonly status: EntryStatus;
   /** Why it cannot be cast now, or null. */
   readonly reason: string | null;
-  /** What Fuel doubles, or null. */
-  readonly fuel: string | null;
+  /** What the spell does at a multiple of its size; null: no Fuel. */
+  readonly fuel: FuelWords | null;
 }
 
 /** The side whose hero the player commands on this turn, or null. */
@@ -389,17 +390,17 @@ export function stepPrompt(
     case "area3":
       return "Choose the centre hex.";
     case "condition":
-      return "Choose a stack, then one of its conditions.";
+      return "Choose a stack, then one effect on it.";
     case "share":
-      return "Choose a linked stack, then the condition to copy.";
+      return "Choose a linked stack, then the effect to copy.";
     case "passOn":
       return i === 0
-        ? "Choose a bane (a stack, then the bane)."
-        : "Choose the stack beside its bearer.";
+        ? "Choose a stack, then the harmful effect to move."
+        : "Choose the stack next to it.";
     case "wind":
       return i === 0
-        ? "Choose a condition with a clock."
-        : "Wind it forward or back.";
+        ? "Choose a stack, then an effect that lasts some rounds."
+        : "Choose 2 rounds longer or 2 shorter.";
     case "remains":
       return "Choose remains of one of your stacks.";
     case "anyRemains":
@@ -465,22 +466,21 @@ function describe(
   };
 }
 
-function candidates(
+/** " on Skeletons" when the cast touches more than one stack. */
+function onWhom(
   state: BattleState,
   spellId: string,
-  actorId: StackId,
   targets: readonly ActTarget[],
-): ConditionRef[] {
-  const def = actDef(spellId);
-  const out: ConditionRef[] = [];
-  for (const id of touchedStacks(state, def, actorId, targets)) {
-    for (const c of getStack(state, id).conditions)
-      out.push({ stack: id, condition: c.uid });
-  }
-  return out;
+  who: string,
+): string {
+  const actor = state.activeStackId;
+  return actor !== null &&
+    touchedStacks(state, actDef(spellId), actor, targets).length > 1
+    ? ` on ${who}`
+    : "";
 }
 
-/** Conditions this cast could Echo (allied school, clocked, not a Hold). */
+/** The effects this cast could Echo, each with what that does. */
 export function echoOptions(
   state: BattleState,
   spellId: string,
@@ -488,42 +488,43 @@ export function echoOptions(
 ): ConditionOption[] {
   const actor = state.activeStackId;
   if (actor === null) return [];
-  const def = actDef(spellId);
   const rounds =
     state.sides[getStack(state, actor).side].magic?.echoRounds ?? 1;
-  return candidates(state, spellId, actor, targets)
-    .filter((ref) => echoError(state, def, actor, targets, ref) === null)
-    .map((ref) => {
-      const d = describe(state, ref);
-      return {
-        ref,
-        label: `${d.kind} on ${d.who}`,
-        effect: `Echo: ${d.kind} lasts ${d.clock ?? 0} → ${Math.min(9, (d.clock ?? 0) + rounds)} rounds`,
-      };
-    });
+  return switchRefs(state, "echo", spellId, targets).map((ref) => {
+    const d = describe(state, ref);
+    const now = d.clock ?? 0;
+    return {
+      ref,
+      label: `${d.kind} on ${d.who}`,
+      effect: `Echo: ${d.kind}${onWhom(state, spellId, targets, d.who)} lasts ${Math.min(9, now + rounds)} rounds instead of ${now}`,
+    };
+  });
 }
 
-/** Conditions this cast could burn as Fuel (opposed school, sized spell). */
+/** The effects this cast could use up as Fuel, each with what that does. */
 export function fuelOptions(
   state: BattleState,
   spellId: string,
   targets: readonly ActTarget[],
+  scroll = false,
 ): ConditionOption[] {
   const actor = state.activeStackId;
-  if (actor === null) return [];
+  const words = spellDef(spellId).fuel;
+  if (actor === null || words === null) return [];
   const side = getStack(state, actor).side;
-  const def = actDef(spellId);
-  const doubled = spellDef(spellId).fuel ?? "the size";
-  return candidates(state, spellId, actor, targets)
-    .filter((ref) => fuelError(state, side, def, actor, targets, ref) === null)
-    .map((ref) => {
-      const d = describe(state, ref);
-      return {
-        ref,
-        label: `${d.kind} on ${d.who}`,
-        effect: `Fuel: burn ${d.kind} on ${d.who}; ${doubled.charAt(0).toLowerCase()}${doubled.slice(1)} is doubled`,
-      };
-    });
+  const change = fuelChange(
+    words,
+    fuelTimes(state, side),
+    castPowerNow(state, side, spellId, scroll),
+  );
+  return switchRefs(state, "fuel", spellId, targets).map((ref) => {
+    const d = describe(state, ref);
+    return {
+      ref,
+      label: `${d.kind} on ${d.who}`,
+      effect: `Fuel: ${change}, ends ${d.kind}${onWhom(state, spellId, targets, d.who)}`,
+    };
+  });
 }
 
 export interface CastPreview {

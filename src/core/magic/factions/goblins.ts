@@ -11,7 +11,14 @@ import {
   type Effects,
   type Hex,
 } from "../../battle/index.ts";
-import { addSized, dbl, scaled as n } from "../helpers.ts";
+import {
+  addSized,
+  dbl,
+  scaled as n,
+  harmed,
+  percent,
+  plus,
+} from "../helpers.ts";
 import { discHexes, hexOf, sideStacks, stackOf, stacksOn } from "../targets.ts";
 import { ownSpells } from "./types.ts";
 import type { FactionBook } from "./types.ts";
@@ -44,7 +51,7 @@ export const GOBLINS_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "friendly",
-      fuel: "Ripening's size",
+      fuel: (m, p) => percent(m * n(10, 2, p), "more damage"),
       scale: { base: 10, per: 2 },
       text: (p) =>
         `Your stack deals ${n(10, 2, p)}% more damage for 3 rounds, growing by 10% each turn.`,
@@ -61,7 +68,7 @@ export const GOBLINS_BOOK: FactionBook = {
       mana: 4,
       target: "enemy",
       pushes: true,
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(25, 12, p)),
       scale: { base: 25, per: 12 },
       text: (p) =>
         `Deals ${n(25, 12, p)} damage to one enemy stack and knocks it back 1 hex.`,
@@ -106,7 +113,7 @@ export const GOBLINS_BOOK: FactionBook = {
       mana: 7,
       target: "area1",
       hurtsOwn: true,
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(20, 9, p)),
       scale: { base: 20, per: 9 },
       text: (p) =>
         `Every stack on a hex and the 6 around it, friend or foe, takes ${n(20, 9, p)} damage and cannot shoot for 2 rounds.`,
@@ -124,7 +131,7 @@ export const GOBLINS_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "allFriendly",
-      fuel: "The Attack",
+      fuel: (m) => plus(m, "Attack for each stack"),
       text: () =>
         "All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.",
       more: () =>
@@ -143,7 +150,7 @@ export const GOBLINS_BOOK: FactionBook = {
       mana: 10,
       target: "area1",
       hurtsOwn: true,
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(45, 20, p)),
       scale: { base: 45, per: 20 },
       text: (p) =>
         `Deals ${n(45, 20, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
@@ -158,7 +165,7 @@ export const GOBLINS_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allFriendly",
-      fuel: "The Attack",
+      fuel: (m) => plus(m * 4, "Attack"),
       text: () =>
         "All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.",
       more: () => "Each stack is Fired Up 4, Quickened 2 and Hastened.",

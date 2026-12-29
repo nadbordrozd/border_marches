@@ -21,11 +21,14 @@ import { iconElement } from "../icons.ts";
 import { targetLine } from "../target-icon.ts";
 import { spellTargetKind } from "./spell-targets.ts";
 import { rulesText } from "../keywords.ts";
-import { tipCard } from "../tooltip.ts";
+import { spellCard, spellLines, spellMeta } from "../spell-card.ts";
+import type { SpellView } from "../spell-card.ts";
+import { pinTipAt, setTip, tipCard } from "../tooltip.ts";
 import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps, isOwnLoss } from "./magic.ts";
 import type { BookEntry } from "./magic.ts";
+import type { SwitchKind } from "./switches.ts";
 import { spellOwner } from "../spell-owner.ts";
-import { renderSpread } from "../spellbook-spread.ts";
+import { cardMeta, renderSpread } from "../spellbook-spread.ts";
 import { isTouch, words } from "../touch.ts";
 import type { SchoolRanks, SpreadCard } from "../spellbook-spread.ts";
 
@@ -164,39 +167,39 @@ export function pageCaption(e: BookEntry): string {
   }
 }
 
-/** The line under a page's name: school, tier and Power, or the item's use. */
-function pageMeta(e: BookEntry): string {
-  if (e.source === "item")
-    return "Once per battle, before a friendly stack acts";
-  if (e.source === "creature")
-    return `${SCHOOL_NAMES[e.school]} ${e.tier} · Power ${e.power} · the stack's action`;
-  return `${SCHOOL_NAMES[e.school]} ${e.tier} · Power ${e.power}${e.fuel ? ` · Fuel doubles ${e.fuel.replace(/^The /, "the ")}` : ""}`;
+const ITEM_USE = "Once per battle, before a friendly stack acts";
+
+/** A page as the shared spell card shows it (bead bzc.313). */
+function entryView(e: BookEntry): SpellView {
+  return {
+    ...e,
+    cost:
+      e.source === "creature"
+        ? "the stack's action"
+        : e.source === "scroll" && e.mana === 0
+          ? "scroll, no mana"
+          : costText(e),
+  };
 }
 
+const nameOf = (e: BookEntry): string =>
+  e.name + (e.count > 1 ? ` ×${e.count}` : "");
+
 /**
- * A page's card, pinned by right-click (UI2-18): the strip's contents in
- * the shared tooltip layout, so its keywords get their boxes.
+ * A page's card, pinned by right-click (UI2-18): the spell card every
+ * screen shows, with its target and why it cannot be cast.
  */
 export function pageCard(e: BookEntry): HTMLElement {
-  const item = e.source === "item";
   const kind = spellTargetKind(e.id);
-  const reason = e.reason
-    ? el("div", "gm-tip-line gm-tip-bad", e.reason)
-    : null;
-  return tipCard(
-    e.name + (e.count > 1 ? ` ×${e.count}` : ""),
-    [
-      e.text,
-      e.more ? el("div", "gm-tip-line gm-tip-dim", e.more) : null,
-      kind ? targetLine(kind, "bm-spell-target") : null,
-      el("div", "gm-tip-line gm-tip-dim", costText(e)),
-      reason,
-    ],
-    {
-      icon: iconElement(item ? "artifact" : "spell", e.id),
-      subtitle: pageMeta(e),
-    },
-  );
+  const extra = [
+    kind ? targetLine(kind, "bm-spell-target") : null,
+    e.reason ? el("div", "gm-tip-line gm-tip-bad", e.reason) : null,
+  ];
+  if (e.source !== "item") return spellCard(entryView(e), extra, nameOf(e));
+  return tipCard(nameOf(e), [e.text, ...extra], {
+    icon: iconElement("artifact", e.id),
+    subtitle: ITEM_USE,
+  });
 }
 
 /**
@@ -217,6 +220,7 @@ function pageDetail(
   box: HTMLElement,
   t: BookTile,
   forecast: readonly string[] | null,
+  armed: readonly string[],
   tapped = false,
 ): void {
   const e = t.entry;
@@ -229,25 +233,24 @@ function pageDetail(
     iconElement(item ? "artifact" : "spell", e.id, {
       className: "bm-spell-icon",
     }),
-    el("span", "bm-spell-name", e.name + (e.count > 1 ? ` ×${e.count}` : "")),
-    el("span", "bm-spell-meta", pageMeta(e)),
-    el("span", "bm-spell-cost", costText(e)),
+    el("span", "bm-spell-name", nameOf(e)),
+    el("span", "bm-spell-meta", item ? ITEM_USE : spellMeta(entryView(e))),
   );
   box.append(
     head,
-    rulesText(e.text, { tag: "div", className: "bm-spell-text", hover: true }),
+    ...(item
+      ? [rulesText(e.text, { tag: "div", className: "bm-spell-text" })]
+      : spellLines(
+          entryView(e),
+          { text: "bm-spell-text", more: "bm-spell-more" },
+          true,
+        )),
   );
-  // Bead bzc.235: the details line under the sentence, smaller.
-  if (e.more)
-    box.append(
-      rulesText(e.more, {
-        tag: "div",
-        className: "bm-spell-more",
-        hover: true,
-      }),
-    );
   const kind = spellTargetKind(e.id);
   if (kind) box.append(targetLine(kind, "bm-spell-target"));
+  // What the lit Fuel or Echo does to this spell (bead bzc.313).
+  if (!e.reason)
+    for (const line of armed) box.append(el("div", "bm-cast-effect", line));
   if (e.reason) box.append(el("div", "bm-spell-why", e.reason));
   else if (forecast !== null) {
     const go = el(
@@ -349,6 +352,8 @@ export interface BookOptions {
    * summary), or null for a page that is aimed (bead bzc.234).
    */
   readonly forecast?: (e: BookEntry) => readonly string[] | null;
+  /** What the lit Echo and Fuel will do to a ready page. */
+  readonly armed?: (e: BookEntry) => readonly string[];
   /** Controls beside Close in the head (the Echo and Fuel switches). */
   readonly head?: readonly Node[];
 }
@@ -377,6 +382,8 @@ export function renderBook(
   let tapped: string | null = null;
   const forecastOf = (t: BookTile): readonly string[] | null =>
     t.entry.status === "ready" ? (options.forecast?.(t.entry) ?? null) : null;
+  const armedOf = (t: BookTile): readonly string[] =>
+    options.armed?.(t.entry) ?? [];
   const { cards, tiles } = battleCards(view);
   const host = el("div", "bm-book-spread");
   const detail = el("div", "bm-book-detail");
@@ -412,19 +419,14 @@ export function renderBook(
       tapped = null;
       if (t) {
         detail.hidden = false;
-        pageDetail(detail, t, forecastOf(t));
+        pageDetail(detail, t, forecastOf(t), armedOf(t));
       } else if (card !== null) {
         detail.hidden = false;
         const head = el("div", "bm-spell-head");
         head.append(
           iconElement("spell", card.id, { className: "bm-spell-icon" }),
           el("span", "bm-spell-name", card.name),
-          el(
-            "span",
-            "bm-spell-meta",
-            `${card.school ? SCHOOL_NAMES[card.school] : ""} ${card.tier ?? ""}`,
-          ),
-          el("span", "bm-spell-cost", card.cost),
+          el("span", "bm-spell-meta", cardMeta(card)),
         );
         detail.replaceChildren(
           head,
@@ -444,7 +446,7 @@ export function renderBook(
       const forecast = forecastOf(t) ?? [];
       if (isTouch() && tapped !== card.key && forecast.some(isOwnLoss)) {
         tapped = card.key;
-        pageDetail(detail, t, forecast, true);
+        pageDetail(detail, t, forecast, armedOf(t), true);
         return undefined;
       }
       onPick(t.entry);
@@ -454,7 +456,13 @@ export function renderBook(
   return {
     refresh: () => {
       if (shownTile !== null)
-        pageDetail(detail, shownTile, forecastOf(shownTile), tapped !== null);
+        pageDetail(
+          detail,
+          shownTile,
+          forecastOf(shownTile),
+          armedOf(shownTile),
+          tapped !== null,
+        );
     },
   };
 }
@@ -469,7 +477,9 @@ export interface StripOption {
 /** The Echo or Fuel switch of the strip, or null when the cast has none. */
 export interface StripSwitch {
   readonly on: boolean;
-  /** Why it cannot be used now ("used for this battle"), or null. */
+  /** What it does, in one sentence (its card). */
+  readonly rule: string;
+  /** Why it can do nothing for this cast, or null: greyed with it. */
   readonly off: string | null;
   /** What it does for the target under the pointer, when known. */
   readonly effect: string | null;
@@ -504,23 +514,33 @@ export interface CastStripHandlers {
   onCancel(): void;
 }
 
-function switchButton(
-  label: "Echo" | "Fuel",
-  s: StripSwitch,
+/**
+ * The Echo or Fuel button, of the strip and of the book's head: its card is
+ * its one sentence. Greyed, the card is the reason, and a press shows it
+ * (a finger has no hover; a disabled button would show nothing).
+ */
+export function switchButton(
+  kind: SwitchKind,
+  s: Pick<StripSwitch, "on" | "rule" | "off">,
   press: () => void,
 ): HTMLButtonElement {
-  const key = label === "Echo" ? "E" : "F";
-  const b = el("button", "bm-toggle bm-cast-switch", `${label} (${key})`);
+  const b = el(
+    "button",
+    "bm-toggle bm-cast-switch",
+    kind === "echo" ? "Echo (E)" : "Fuel (F)",
+  );
   b.type = "button";
-  b.dataset["switch"] = label.toLowerCase();
-  b.classList.toggle("bm-on", s.on);
-  b.disabled = s.off !== null;
-  b.title =
-    s.off ??
-    (label === "Echo"
-      ? "Echo (free): the cast also lengthens a condition of an allied school on a stack it touches. The forecast names which."
-      : "Fuel (once a battle): the cast burns a condition of an opposed school on a stack it touches to double its size. The forecast names which.");
-  b.addEventListener("click", press);
+  b.dataset["switch"] = kind;
+  const { off } = s;
+  b.classList.toggle("bm-on", s.on && off === null);
+  b.classList.toggle("bm-off", off !== null);
+  if (off !== null) b.setAttribute("aria-disabled", "true");
+  setTip(b, off ?? s.rule);
+  b.addEventListener("click", () => {
+    if (off === null) return press();
+    const r = b.getBoundingClientRect();
+    pinTipAt(r.left + 24, r.bottom - 6, off, b);
+  });
   return b;
 }
 
@@ -556,8 +576,8 @@ export function renderCastStrip(
     el("span", "bm-cast-prompt", m.prompt),
   );
   const buttons = el("span", "bm-strip-buttons");
-  if (m.echo) buttons.append(switchButton("Echo", m.echo, h.onEcho));
-  if (m.fuel) buttons.append(switchButton("Fuel", m.fuel, h.onFuel));
+  if (m.echo) buttons.append(switchButton("echo", m.echo, h.onEcho));
+  if (m.fuel) buttons.append(switchButton("fuel", m.fuel, h.onFuel));
   if (m.canBack) {
     const back = el("button", "bm-btn", "Back ⌫");
     back.type = "button";
@@ -595,6 +615,7 @@ export function renderCastStrip(
     more.append(el("span", "bm-cast-sum", m.forecast.join("; ")));
   if (m.notice) more.append(el("span", "bm-cast-refused", m.notice));
   for (const s of [m.echo, m.fuel])
-    if (s?.on && s.effect) more.append(el("span", "bm-cast-effect", s.effect));
+    if (s?.on && s.off === null && s.effect)
+      more.append(el("span", "bm-cast-effect", s.effect));
   if (more.childElementCount > 0) box.append(more);
 }

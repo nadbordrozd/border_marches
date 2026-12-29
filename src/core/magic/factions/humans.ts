@@ -13,6 +13,11 @@ import {
   rosterCount,
   scaled as n,
   summonRoster,
+  fuelPart,
+  harmed,
+  healed,
+  percent,
+  plus,
 } from "../helpers.ts";
 import { hexOf, sideStacks, stackOf } from "../targets.ts";
 import { ownSpells } from "./types.ts";
@@ -29,11 +34,10 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "stack",
-      fuel: "The heal",
+      fuel: (m, p) => healed(m * n(20, 10, p)),
       scale: { base: 20, per: 10 },
       text: (p) =>
         `Heals one stack for ${n(20, 10, p)} HP and brings back dead creatures.`,
-      more: () => "It revives: fallen creatures of the stack come back.",
       resolve(fx, _a, t, c) {
         fx.heal(stackOf(t[0]), dbl(n(20, 10, c.power), c), { revive: true });
       },
@@ -45,7 +49,7 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "allFriendly",
-      fuel: "The Defense",
+      fuel: (m) => plus(m * 3, "Defense"),
       text: () => "All your stacks get +3 Defense for 2 rounds.",
       more: () => "Each stack is Shielded 3.",
       resolve(fx, _a, _t, c) {
@@ -64,7 +68,7 @@ export const HUMANS_BOOK: FactionBook = {
       text: () =>
         "One of your stacks deals double damage with its next attack.",
       more: () =>
-        "A shot counts as an attack; striking back does not use it up. The stack bears Double Blow until then.",
+        "A shot counts as an attack; striking back does not use it up. The stack has Double Blow until then.",
       resolve(fx, _a, t) {
         fx.addCondition(stackOf(t[0]), { kind: "double-blow" });
       },
@@ -76,7 +80,7 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 2,
       mana: 7,
       target: "enemy",
-      fuel: "The Harm",
+      fuel: (m, p) => harmed(m * n(40, 18, p)),
       scale: { base: 40, per: 18 },
       text: (p) => `Arrows deal ${n(40, 18, p)} damage to one enemy stack.`,
       resolve(fx, _a, t, c) {
@@ -90,11 +94,11 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "allFriendly",
-      fuel: "The heal",
+      fuel: (m, p) => healed(m * n(20, 10, p)),
       scale: { base: 20, per: 10 },
       text: (p) =>
         `Heals all your stacks for ${n(20, 10, p)} HP, bringing back dead creatures, and ends every harmful effect on them.`,
-      more: () => "Harmful effects are the banes, Holds among them.",
+      more: () => "Sleep and frost end too.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side)) {
           endBanes(fx, id);
@@ -110,7 +114,8 @@ export const HUMANS_BOOK: FactionBook = {
       mana: 10,
       target: "freeHex",
       summons: "squire",
-      fuel: "The summon budget",
+      fuel: (m, p) =>
+        fuelPart(rosterCount("squire", m * n(60, 30, p)), "Squires"),
       scale: { base: 60, per: 30 },
       text: (p) => {
         const k = rosterCount("squire", n(60, 30, p));
@@ -130,7 +135,7 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allFriendly",
-      fuel: "How much less (to 75%)",
+      fuel: (m) => percent(m * 40, "less damage", "armoured"),
       text: () =>
         "All your stacks take 40% less damage from attacks for 2 rounds.",
       more: () =>
@@ -147,7 +152,7 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 5,
       mana: 20,
       target: "allFriendly",
-      fuel: "The heal",
+      fuel: (m, p) => healed(m * n(100, 40, p)),
       scale: { base: 100, per: 40 },
       text: (p) =>
         `All your stacks heal ${n(100, 40, p)} HP; dead creatures and even fallen stacks come back.`,

@@ -93,6 +93,14 @@ import { flipChildren } from "../anim.ts";
 import type { Speed } from "./animate.ts";
 import { badgeAt, intentMarkers, sizedName } from "./grammar.ts";
 import { conditionCard } from "./condition-card.ts";
+import {
+  bookSwitchOff,
+  spellSwitchOff,
+  switchIdle,
+  switchPlan,
+  switchRule,
+} from "./switches.ts";
+import type { SwitchKind } from "./switches.ts";
 import { roundLimitInfo, stackInfo } from "./info.ts";
 import { QUEUE_MAX, queueCount, queueSlots, turnQueue } from "./queue.ts";
 import type { QueueEntry } from "./queue.ts";
@@ -119,7 +127,7 @@ import {
   stepPrompt,
 } from "./magic.ts";
 import type { BookEntry, CastPreview, ConditionOption } from "./magic.ts";
-import { renderBook, renderCastStrip } from "./spellbook.ts";
+import { renderBook, renderCastStrip, switchButton } from "./spellbook.ts";
 import type { StripSwitch } from "./spellbook.ts";
 import {
   SWITCH_OFF,
@@ -290,6 +298,8 @@ interface Casting {
   choices: CastChoice[];
   /** The targets the choices were computed for. */
   choicesFor: string;
+  /** Why Echo and Fuel can do nothing from here on (null: they can). */
+  off: Record<SwitchKind, string | null>;
   /** Why the last click was refused (a target that would change nothing). */
   notice: string | null;
 }
@@ -457,11 +467,13 @@ class BattleScreen {
   };
   /** The open book's handle: redraws its detail when a switch changes. */
   private bookView: { refresh(): void } | null = null;
-  /** The book head's Echo and Fuel buttons. */
-  private readonly bookSwitchEls = new Map<
-    "echo" | "fuel",
-    HTMLButtonElement
-  >();
+  /** The places of Echo and Fuel in the book's head, redrawn on a press. */
+  private bookSwitches: HTMLElement[] = [];
+  /** Why Echo and Fuel can do nothing for the open book, or null. */
+  private bookOff: Record<SwitchKind, string | null> = {
+    echo: null,
+    fuel: null,
+  };
   /** The action bar as last computed, and what it was computed for. */
   private bar: BarAction[] = [];
   private barFor: { state: BattleState; ctx: string } | null = null;
@@ -1683,25 +1695,22 @@ class BattleScreen {
     const full = c.hover?.full ?? null;
     if (p !== null && p.legal && full !== null) {
       for (const s of this.switchLines(c.entry, full))
-        lines.push(el("div", "bm-tip-cond", s));
+        lines.push(el("div", "bm-tip-switch", s));
       const x = this.castExtras(c.entry, full);
-      const touch = isTouch();
-      const can = [
-        ...(x.echo.length > 0 && !this.switches.echo.on
-          ? [touch ? "Echo" : "E: Echo"]
-          : []),
-        ...(x.fuel.length > 0 && !this.switches.fuel.on
-          ? [touch ? "Fuel" : "F: Fuel"]
-          : []),
-      ];
-      if (can.length > 0)
+      for (const kind of ["echo", "fuel"] as const) {
+        const can = this.switches[kind].on ? undefined : x[kind][0];
+        if (can === undefined) continue;
+        const key = kind === "echo" ? "E" : "F";
         lines.push(
           el(
             "div",
             "bm-tip-none",
-            `${can.join(" · ")} possible${touch ? " (its switch above)" : ""}`,
+            isTouch()
+              ? `${can.effect} (its button above)`
+              : `${key} for ${can.effect}`,
           ),
         );
+      }
       lines.push(
         el(
           "div",
@@ -2896,7 +2905,7 @@ class BattleScreen {
         step === null
           ? null
           : step === "condition" && c.pickFor !== null
-            ? `Choose a condition of ${this.targetName(c.pickFor)}`
+            ? `Choose an effect on ${this.targetName(c.pickFor)}`
             : step === "choice"
               ? "Choose +2 or −2"
               : stepPrompt(c.entry.id, c.targets),
@@ -3039,31 +3048,20 @@ class BattleScreen {
     const magic = side ? this.state.sides[side].magic : undefined;
     const active = activeStack(this.state);
     const own = withTargetStatus(this.state, creatureBook(this.state));
-    this.bookSwitchEls.clear();
     const head: HTMLElement[] = [];
-    if (magic && this.anyCondition())
+    this.bookOff = { echo: null, fuel: null };
+    if (magic && side)
       for (const kind of ["echo", "fuel"] as const) {
-        const b = el(
-          "button",
-          "bm-toggle bm-cast-switch",
-          kind === "echo" ? "Echo (E)" : "Fuel (F)",
-        );
-        b.type = "button";
-        b.dataset["switch"] = kind;
-        b.title =
-          kind === "echo"
-            ? "Echo (free): the next cast also lengthens a condition of an allied school on a stack it touches."
-            : "Fuel (once a battle): the next cast burns a condition of an opposed school on a stack it touches to double its size.";
-        b.addEventListener("click", () => this.pressSwitch(kind, false));
-        this.bookSwitchEls.set(kind, b);
-        head.push(b);
+        this.bookOff[kind] = bookSwitchOff(this.state, side, kind, pages);
+        head.push(el("span", "bm-book-switch"));
       }
+    this.bookSwitches = head;
     this.bookView = renderBook(
       this.book,
       {
         title: `${(side && this.setup[side]?.hero?.name) || "Hero"}'s spellbook`,
         status: magic
-          ? `Mana ${magic.mana} · Fuel ${magic.fuelMax - magic.fuelUsed} left · ${
+          ? `Mana ${magic.mana} · ${
               this.state.sides[side as BattleSide].castRound ===
               this.state.round
                 ? "already cast this round"
@@ -3108,8 +3106,9 @@ class BattleScreen {
         // A page with no target casts on the click: say what it will do.
         forecast: (e) =>
           bookPick(castSteps(e.id)) === "cast"
-            ? [...this.castForecast(e, []), ...this.switchLines(e, [])]
+            ? this.castForecast(e, [])
             : null,
+        armed: (e) => this.armedLines(e),
         head,
       },
     );
@@ -3133,17 +3132,42 @@ class BattleScreen {
     this.switches = { echo: SWITCH_OFF, fuel: SWITCH_OFF };
   }
 
-  /** Any condition on the field: only then can Echo or Fuel do anything. */
-  private anyCondition(): boolean {
-    return this.state.stacks.some((s) => isAlive(s) && s.conditions.length > 0);
-  }
-
   /** The book's Echo and Fuel buttons show the switches. */
   private syncBookSwitches(): void {
-    for (const [kind, b] of this.bookSwitchEls) {
-      b.classList.toggle("bm-on", this.switches[kind].on);
-      b.disabled = kind === "fuel" && !this.fuelLeft();
-    }
+    const side = activeStack(this.state)?.side;
+    if (side === undefined) return;
+    (["echo", "fuel"] as const).forEach((kind, i) =>
+      this.bookSwitches[i]?.replaceChildren(
+        switchButton(
+          kind,
+          {
+            on: this.switches[kind].on,
+            off: this.bookOff[kind],
+            rule: switchRule(this.state, side, kind),
+          },
+          () => this.pressSwitch(kind, false),
+        ),
+      ),
+    );
+  }
+
+  /** What the lit Echo and Fuel will do to a page of the open book. */
+  private armedLines(e: BookEntry): string[] {
+    const side = activeStack(this.state)?.side;
+    if (side === undefined || !this.isHeroSpell(e)) return [];
+    // A page with no target: exactly what its click does.
+    if (bookPick(castSteps(e.id)) === "cast") return this.switchLines(e, []);
+    return (["echo", "fuel"] as const)
+      .filter((kind) => this.switches[kind].on)
+      .map(
+        (kind) =>
+          spellSwitchOff(this.state, side, kind, e) ??
+          switchPlan(this.state, side, kind, e),
+      );
+  }
+
+  private isHeroSpell(e: BookEntry): boolean {
+    return e.source === "page" || e.source === "scroll";
   }
 
   /** The hero may still Fuel a cast this battle. */
@@ -3158,14 +3182,18 @@ class BattleScreen {
     entry: BookEntry,
     targets: readonly ActTarget[],
   ): { echo: ConditionOption[]; fuel: ConditionOption[] } {
-    const spell = entry.source === "page" || entry.source === "scroll";
-    if (!spell || this.state.activeStackId === null)
+    if (!this.isHeroSpell(entry) || this.state.activeStackId === null)
       return { echo: [], fuel: [] };
     return {
       echo: echoOptions(this.state, entry.id, targets),
       fuel:
         entry.fuel !== null && this.fuelLeft()
-          ? fuelOptions(this.state, entry.id, targets)
+          ? fuelOptions(
+              this.state,
+              entry.id,
+              targets,
+              entry.source === "scroll",
+            )
           : [],
     };
   }
@@ -3201,10 +3229,8 @@ class BattleScreen {
     const out: string[] = [];
     for (const kind of ["echo", "fuel"] as const) {
       if (!this.switches[kind].on) continue;
-      const name = kind === "echo" ? "Echo" : "Fuel";
       out.push(
-        switchChoice(this.switches[kind], x[kind])?.effect ??
-          `${name}: nothing to ${name.toLowerCase()} on this cast`,
+        switchChoice(this.switches[kind], x[kind])?.effect ?? switchIdle(kind),
       );
     }
     return out;
@@ -3216,10 +3242,19 @@ class BattleScreen {
    * through them, then off.
    */
   private pressSwitch(kind: "echo" | "fuel", byKey: boolean): void {
-    if (kind === "fuel" && !this.fuelLeft()) return;
+    const c = this.casting;
+    if (c && !this.isHeroSpell(c.entry)) return;
+    const off = c ? c.off[kind] : this.bookOff[kind];
+    if (off !== null) {
+      // The greyed button's reason, for the key (bead bzc.313).
+      if (c) {
+        c.notice = off;
+        this.refreshCast();
+      }
+      return;
+    }
     const now = this.switches[kind];
     let count = 0;
-    const c = this.casting;
     const full = c ? this.pointedFull(c) : null;
     if (c && full !== null) count = this.castExtras(c.entry, full)[kind].length;
     const next = byKey ? cycleSwitch(now, count) : toggleSwitch(now);
@@ -3254,6 +3289,7 @@ class BattleScreen {
       hover: null,
       choices: [],
       choicesFor: "",
+      off: { echo: null, fuel: null },
       notice: null,
     };
     this.castBox.hidden = false;
@@ -3324,6 +3360,10 @@ class BattleScreen {
     if (key === c.choicesFor) return;
     c.choicesFor = key;
     c.choices = castChoices(this.state, c.entry, c.targets);
+    const side = activeStack(this.state)?.side;
+    if (side === undefined || !this.isHeroSpell(c.entry)) return;
+    for (const kind of ["echo", "fuel"] as const)
+      c.off[kind] = spellSwitchOff(this.state, side, kind, c.entry, c.targets);
   }
 
   /** The valid target a click or hover on `h` would add, or null. */
@@ -3605,7 +3645,7 @@ class BattleScreen {
   /** What to click now, in the strip's words. */
   private castPrompt(c: Casting, step: string | null): string {
     if (step === "condition" && c.pickFor !== null)
-      return `Click a condition of ${this.targetName(c.pickFor)}`;
+      return `Click an effect on ${this.targetName(c.pickFor)}`;
     if (step === "choice") return "Click +2 or −2";
     return stepPrompt(c.entry.id, c.targets)
       .replace(/^Choose\b/, "Click")
@@ -3632,23 +3672,20 @@ class BattleScreen {
       c.optionOn = null;
     const full = this.pointedFull(c);
     const extras = full === null ? null : this.castExtras(c.entry, full);
-    const spell = c.entry.source === "page" || c.entry.source === "scroll";
-    const sw = (kind: "echo" | "fuel"): StripSwitch => {
-      const name = kind === "echo" ? "Echo" : "Fuel";
-      return {
-        on: this.switches[kind].on,
-        off:
-          kind === "fuel" && !this.fuelLeft()
-            ? "Fuel: used for this battle"
-            : null,
-        effect:
-          extras === null
-            ? null
-            : (switchChoice(this.switches[kind], extras[kind])?.effect ??
-              `${name}: nothing to ${name.toLowerCase()} here`),
-      };
-    };
-    const switches = spell && this.anyCondition();
+    const side = activeStack(this.state)?.side;
+    const sw = (kind: SwitchKind): StripSwitch | null =>
+      side === undefined || !this.isHeroSpell(c.entry)
+        ? null
+        : {
+            on: this.switches[kind].on,
+            rule: switchRule(this.state, side, kind),
+            off: c.off[kind],
+            effect:
+              extras === null
+                ? switchPlan(this.state, side, kind, c.entry)
+                : (switchChoice(this.switches[kind], extras[kind])?.effect ??
+                  switchIdle(kind)),
+          };
     renderCastStrip(
       this.castBox,
       {
@@ -3667,9 +3704,8 @@ class BattleScreen {
           c.optionOn !== null && full !== null
             ? this.castForecast(c.entry, full)
             : null,
-        echo: switches ? sw("echo") : null,
-        // A spell with no size cannot be Fuelled: no switch for it.
-        fuel: switches && c.entry.fuel !== null ? sw("fuel") : null,
+        echo: sw("echo"),
+        fuel: sw("fuel"),
         canBack: c.targets.length > 0 || c.pickFor !== null,
       },
       {

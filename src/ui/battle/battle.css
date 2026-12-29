@@ -326,6 +326,11 @@
   font-weight: bold;
 }
 
+/* What a lit Echo or Fuel does on this cast. */
+.bm-tip-switch {
+  color: #f4e6c0;
+}
+
 .bm-tip-none {
   color: #9be07a;
   font-weight: bold;
@@ -962,12 +967,6 @@
     serif;
 }
 
-.bm-spell-cost {
-  margin-left: auto;
-  font-size: 11px;
-  color: #9cc8ff;
-}
-
 .bm-spell-meta,
 .bm-spell-why {
   font-size: 11px;
@@ -1097,7 +1096,8 @@
   width: auto;
 }
 
-.bm-toggle:disabled {
+.bm-toggle:disabled,
+.bm-toggle.bm-off {
   cursor: default;
   opacity: 0.5;
 }

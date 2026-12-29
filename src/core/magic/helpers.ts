@@ -45,6 +45,66 @@ export function dbl(x: number, c: CastContext): number {
 }
 
 // ---------------------------------------------------------------------------
+// What Fuel changes, in words ("40 damage becomes 80")
+
+/** One number Fuel multiplies, with the words it is read with. */
+export interface FuelPart {
+  /** "40", "+2", "25%", "up to 140". */
+  readonly value: string;
+  /** "damage", "Defense", "less damage". */
+  readonly what: string;
+}
+
+/** What a spell does at `m` times its size and Power `p` (m = 1: unfuelled). */
+export type FuelWords = (m: number, p: number) => readonly FuelPart[];
+
+export function fuelPart(value: number, what: string): FuelPart[] {
+  return [{ value: String(value), what }];
+}
+
+export function harmed(x: number): FuelPart[] {
+  return fuelPart(x, "damage");
+}
+
+export function healed(x: number): FuelPart[] {
+  return fuelPart(x, "HP healed");
+}
+
+export function plus(x: number, stat: string): FuelPart[] {
+  return [{ value: `+${x}`, what: stat }];
+}
+
+/** A percentage, held to the cap of the condition `kind` it is the size of. */
+export function percent(x: number, what: string, kind = ""): FuelPart[] {
+  return [{ value: `${capped(kind, x)}%`, what }];
+}
+
+/** The biggest stack a spell takes: its HP gate. */
+export function upTo(hp: number): FuelPart[] {
+  return [{ value: `up to ${hp}`, what: "HP" }];
+}
+
+/** A summon worth `budget` HP, counted. */
+export function called(budget: number, hp: number, who: string): FuelPart[] {
+  return fuelPart(summonBudget({ hp }, budget), who);
+}
+
+/** "40 damage becomes 80": Fuel's effect on a spell cast at Power `p`. */
+export function fuelChange(
+  words: FuelWords,
+  factor: number,
+  p: number,
+): string {
+  const before = words(1, p);
+  const after = words(factor, p);
+  const list = (xs: readonly string[]): string => xs.join(" and ");
+  // "10 Seedlings become 20"; two numbers are plural as well.
+  const many =
+    before.length > 1 || / [A-Z]\w*(?:s|en)$/.test(` ${before[0]?.what ?? ""}`);
+  return `${list(before.map((x) => `${x.value} ${x.what}`))} ${many ? "become" : "becomes"} ${list(after.map((x) => x.value.replace(/^up to /, "")))}`;
+}
+
+// ---------------------------------------------------------------------------
 // Conditions
 
 export function bears(fx: Effects, id: StackId, kind: string): boolean {

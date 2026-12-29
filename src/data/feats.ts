@@ -83,7 +83,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "long-echo",
     "Long Echo",
     ["covenant", "horology"],
-    "Your Echo makes a condition last 2 rounds longer instead of 1.",
+    "Your Echo makes an effect last 2 rounds longer instead of 1.",
     "echo-adds-2",
   ),
   rule(

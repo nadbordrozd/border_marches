@@ -454,7 +454,7 @@ function spellFilters(sections: readonly GallerySection[]): GalleryFilter[] {
       })),
       sections,
     ),
-    filterRow("tier", "Tier", tierOptions(tiers), sections),
+    filterRow("tier", "Level", tierOptions(tiers), sections),
     // Whose spell it is (MAGIC_V3.md): a faction's own, or a shared one.
     filterRow(
       "faction",

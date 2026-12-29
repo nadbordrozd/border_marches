@@ -257,7 +257,7 @@ export function pairName(a: School, b: School): string {
   return `${SCHOOL_NAMES[a]} and ${SCHOOL_NAMES[b]}`;
 }
 
-/** What a school rank gives, in words ("learns tiers 1-4, +2 Power"). */
+/** What a school rank gives, in words ("learns levels 1-4, +2 Power"). */
 export function rankWords(r: WheelRank): string {
-  return `learns tiers 1-${r.maxTier}${r.power > 0 ? `, +${r.power} Power` : ""}`;
+  return `learns levels 1-${r.maxTier}${r.power > 0 ? `, +${r.power} Power` : ""}`;
 }

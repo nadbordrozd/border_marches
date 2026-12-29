@@ -64,12 +64,11 @@ describe("Tidal Wave (NAVAL 7.2)", () => {
 
   it("is a tier 4 Storm row spell, drawn only on naval maps", () => {
     const s = spellDef("tidal-wave");
-    expect([s.school, s.tier, s.mana, s.target, s.fuel, s.naval]).toEqual([
+    expect([s.school, s.tier, s.mana, s.target, s.naval]).toEqual([
       "storm",
       4,
       14,
       "row",
-      "The Harm",
       true,
     ]);
   });

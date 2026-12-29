@@ -194,12 +194,12 @@ function schoolCard(
       el(
         "div.gm-tip-line",
         el("b.mw-tip-allied", "Allied "),
-        `with ${names(model, s.allied)}: neighbours on the wheel. Echo keeps their conditions a round longer.`,
+        `with ${names(model, s.allied)}: neighbours on the wheel. Echo makes one of their effects last a round longer.`,
       ),
       el(
         "div.gm-tip-line",
         el("b.mw-tip-opposed", "Opposed "),
-        `to ${names(model, s.opposed)}: across the wheel. Fuel burns their conditions to double a spell.`,
+        `to ${names(model, s.opposed)}: across the wheel. Fuel uses up one of their effects to double a spell.`,
       ),
       el(
         "div.gm-tip-line",
@@ -331,12 +331,12 @@ function caption(model: MagicWheelModel, ctx: WheelContext): HTMLElement {
     item(
       "allied",
       "Allied:",
-      "neighbours on the gold ring. Echo keeps an allied condition a round longer.",
+      "neighbours on the gold ring. Echo makes an allied effect last a round longer.",
     ),
     item(
       "opposed",
       "Opposed:",
-      "across, on the red star. Fuel burns an opposed condition to double a spell.",
+      "across, on the red star. Fuel uses up an opposed effect to double a spell.",
     ),
     item(
       "faction",

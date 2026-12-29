@@ -505,10 +505,13 @@ input rules are pure functions in `src/ui/battle/cast-flow.ts` (tested in
 - Echo and Fuel are switches armed before the last click: E and F, or the
   Echo / Fuel buttons in the strip and in the book's head. The cast uses
   the option for the target it lands on, which the tooltip and the strip
-  name ("Echo: Lucky lasts 3 → 4 rounds"); E again over a target with
-  several options takes the next, then off. The tooltip says "E: Echo
-  possible" when the target has one. Fuel shows only for a spell with a
-  size and greys when spent. They reset after each cast or cancel.
+  name ("Echo: Lucky lasts 4 rounds instead of 3", "Fuel: 40 damage
+  becomes 80, ends Slowed"); E again over a target with
+  several options takes the next, then off. The tooltip offers it when the
+  target has one ("F for Fuel: 40 damage becomes 80, ends Slowed"). Each
+  button's card is its one sentence, and a button that can do nothing for
+  this spell on any target is greyed with the reason (bead bzc.313,
+  `src/ui/battle/switches.ts`). They reset after each cast or cancel.
 - By finger (bzc.223's rule, kept only where a cast lands): the tap that
   would cast shows the forecast and the status line adds "tap again to do
   it"; a second tap on the same target or chip casts. Taps that only pick

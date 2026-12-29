@@ -97,8 +97,8 @@ function schoolSkill(id: SkillId, name: string, school: School): SkillDef {
   const rank = (r: number, tiers: string, power: number): SkillRank => ({
     text:
       power === 0
-        ? `The hero can learn ${label} spells of tiers ${tiers}.`
-        : `The hero can learn ${label} spells of tiers ${tiers} and casts ${label} pages at +${power} Power.`,
+        ? `The hero can learn ${label} spells of levels ${tiers}.`
+        : `The hero can learn ${label} spells of levels ${tiers} and casts ${label} pages at +${power} Power.`,
     effects: [{ kind: "school-rank", school, rank: r }],
   });
   return {

@@ -32,7 +32,7 @@ import {
   slotFits,
   statTipCard,
 } from "../../src/ui/hero-screen.ts";
-import { spellTip } from "../../src/ui/info-tips.ts";
+import { spellTip } from "../../src/ui/spell-card.ts";
 import { inspectCard, inspectKey } from "../../src/ui/inspect.ts";
 import {
   digResult,

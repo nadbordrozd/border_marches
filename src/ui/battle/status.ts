@@ -45,7 +45,10 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
     "B",
     "Spellbook: a click on a spell with no target casts it; otherwise its targets glow and the click on one casts",
   ],
-  ["E, F", "Echo or Fuel for the cast (again over a target: the next option)"],
+  [
+    "E, F",
+    "Echo or Fuel for the cast, as their buttons say (again over a target: the next effect on it)",
+  ],
   ["W", "Wait: act again later this round"],
   [
     "D",
@@ -90,7 +93,7 @@ export const BATTLE_TOUCH_BUTTONS: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     "Echo, Fuel",
-    "Arm it for the cast: Echo makes a condition last longer, Fuel burns one to double the spell",
+    "Before the target: Echo also makes one effect on it last longer; Fuel, once a battle, uses one up to double the spell",
   ],
   ["Wait", "Act again later this round"],
   [
@@ -345,7 +348,7 @@ function actLine(a: ActStatus): StatusLine {
   if (h.kind === "target") {
     if (h.thenCondition)
       return {
-        text: `Pick ${h.what}, then one of its conditions, for ${a.name}`,
+        text: `Pick ${h.what}, then one effect on it, for ${a.name}`,
         tone: "go",
       };
     if (h.preview === null)

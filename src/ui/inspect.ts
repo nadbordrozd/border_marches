@@ -12,7 +12,7 @@ import { iconFor } from "../assets/icons.ts";
 import { el } from "./dom.ts";
 import { artifactTipCard, skillTipCard, statTipCard } from "./hero-screen.ts";
 import { iconElement } from "./icons.ts";
-import { spellTip } from "./info-tips.ts";
+import { spellTip } from "./spell-card.ts";
 import { setInspect, type TipBody } from "./tooltip.ts";
 import type { VisitIcon } from "./visit-results.ts";
 

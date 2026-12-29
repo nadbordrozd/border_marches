@@ -247,7 +247,9 @@ the spellbooks, the wheel, the gallery and the AI read the file.
 1. **Add the spell to the book's `ownSpells` list**, in level order: `id` (the
    name in kebab case, no punctuation: `deaths-door`, `hurry-up`; the icon has
    the same key), `name`, `school`, `tier`, `mana` (4, 7, 10, 14, 20),
-   `target`, `fuel` (what Fuel doubles, in words, or null), `scale` when there
+   `target`, `fuel` (what the
+   spell does at m times its size, made with `harmed`, `healed`, `plus` and the
+   other word helpers of `helpers.ts`, or null when it has no number to double), `scale` when there
    is a number, `text(p)`, `more(p)` and `resolve`. `factions/humans.ts` has
    an example of each shape.
 2. **Pick the target rule** (`targets.ts`): `enemy`, `friendly`, `stack`,

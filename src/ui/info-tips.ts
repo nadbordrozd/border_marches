@@ -1,20 +1,10 @@
 /**
  * Hover cards shared by the game screens (bead bzc.25): creatures with
- * full stats and abilities, spells, and buildings with their requirements
- * and what they unlock. Built with tipCard (src/ui/tooltip.ts).
+ * full stats and abilities, and buildings with their requirements and what
+ * they unlock. Built with tipCard (src/ui/tooltip.ts). A spell's card is
+ * spell-card.ts's.
  */
-import {
-  ability as battleAbility,
-  alliedSchools,
-  opposedSchools,
-} from "../core/battle/index.ts";
-import {
-  adventureSpell,
-  isAdventureSpell,
-  isBattleSpell,
-  spellDef,
-} from "../core/magic/index.ts";
-import type { SpellDef } from "../core/magic/index.ts";
+import { ability as battleAbility } from "../core/battle/index.ts";
 import { ABILITIES } from "../data/abilities.ts";
 import {
   creatureAbilities,
@@ -23,7 +13,6 @@ import {
 } from "../data/creatures.ts";
 import { buildingDef, townTree } from "../data/factions.ts";
 import { FACTIONS } from "../data/factions.ts";
-import { spellName, findMapSpell } from "../data/map-spells.ts";
 import { SEA_ABILITY_TEXT } from "../data/sea.ts";
 import { STRAY_ABILITY_TEXT } from "../data/strays.ts";
 import type { BuildingId, FactionId } from "../data/types.ts";
@@ -31,8 +20,6 @@ import { growthText } from "../core/game/index.ts";
 import type { TownState } from "../core/game/index.ts";
 import { SCHOOL_COLOURS } from "./battle/magic.ts";
 import { costView, el, img } from "./dom.ts";
-import { iconElement } from "./icons.ts";
-import { spellOwner } from "./spell-owner.ts";
 import { tipCard } from "./tooltip.ts";
 
 export const SCHOOL_LABEL: Readonly<Record<string, string>> = {
@@ -193,105 +180,6 @@ export function creatureTip(
     {
       icon: img(`portrait-${def.sprite}`, "gm-tip-portrait"),
       subtitle: `Tier ${def.tier}${faction ? ` · ${faction}` : ""}`,
-    },
-  );
-}
-
-/**
- * A battle spell's Fuel and Echo lines: what Fuel doubles and which
- * schools it burns, and which schools Echo lengthens.
- */
-export function spellCastLines(d: SpellDef): string[] {
-  /** "a Bloom or Hush", "an Accord or Clock". */
-  const either = (ids: readonly string[]): string => {
-    const text = ids.map((s) => SCHOOL_LABEL[s] ?? s).join(" or ");
-    return `${/^[AEIOU]/.test(text) ? "an" : "a"} ${text}`;
-  };
-  const fuel =
-    d.fuel === null
-      ? "Fuel: none, as this spell has no size."
-      : `Fuel: burn ${either(opposedSchools(d.school))} condition to double ${d.fuel.replace(/^The /, "the ")}.`;
-  return [
-    fuel,
-    `Echo: ${either(alliedSchools(d.school))} condition lasts 1 round longer.`,
-  ];
-}
-
-/**
- * A spell's card: school, tier, mana and its effect at Power `power`;
- * `mana` is what a hero pays for the page, else its listed cost.
- */
-export function spellTip(
-  id: string,
-  power?: number,
-  mana?: number,
-): HTMLElement | string {
-  if (isBattleSpell(id)) {
-    const d = spellDef(id);
-    const owner = spellOwner(id);
-    return tipCard(
-      d.name,
-      [
-        d.text(power ?? 1),
-        d.more ? d.more(power ?? 1) : null,
-        ...spellCastLines(d).map((line) => el("div.gm-tip-dim", line)),
-        el(
-          "div.gm-tip-dim",
-          power === undefined
-            ? "Shown at Power 1; numbers grow with the hero's Power."
-            : `At Power ${power}.`,
-        ),
-      ],
-      {
-        icon: iconElement("spell", id),
-        subtitle: `${SCHOOL_LABEL[d.school] ?? d.school} ${d.tier} · ${mana ?? d.mana} mana · battle${owner === null ? "" : ` · ${owner} spell`}`,
-      },
-    );
-  }
-  if (isAdventureSpell(id)) {
-    const a = adventureSpell(id);
-    const move =
-      a.moveCost === undefined
-        ? ""
-        : a.moveCost === "all"
-          ? " · all movement"
-          : ` · ${a.moveCost} movement`;
-    return tipCard(
-      a.name,
-      [
-        a.text(power ?? 1),
-        a.more ? a.more(power ?? 1) : null,
-        el(
-          "div.gm-tip-dim",
-          "An adventure spell: cast it from the spellbook on the map (M).",
-        ),
-        a.scale === null
-          ? null
-          : el(
-              "div.gm-tip-dim",
-              power === undefined
-                ? "Shown at Power 1; numbers grow with the hero's Power."
-                : `At Power ${power}.`,
-            ),
-        a.deferred === undefined ? null : el("div.gm-tip-dim", a.deferred),
-      ],
-      {
-        icon: iconElement("spell", id),
-        subtitle: `${SCHOOL_LABEL[a.school] ?? a.school} ${a.tier} · ${a.mana} mana${move} · adventure`,
-      },
-    );
-  }
-  const m = findMapSpell(id);
-  return tipCard(
-    spellName(id),
-    [
-      m?.adventure
-        ? "An adventure spell: cast it from the spellbook on the map (M)."
-        : "",
-    ],
-    {
-      icon: iconElement("spell", id),
-      subtitle: m ? `${SCHOOL_LABEL[m.school] ?? m.school} ${m.tier}` : null,
     },
   );
 }

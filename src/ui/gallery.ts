@@ -57,13 +57,15 @@ import { itemTooltip } from "./hero-screen.ts";
 import { iconElement } from "./icons.ts";
 import { iconFor } from "../assets/icons.ts";
 import { explainKeywords, type KeywordDef } from "../data/keywords.ts";
-import { MAX_BOXES, highlightKeywords, keywordBox } from "./keywords.ts";
 import {
-  abilityText,
-  buildingTip,
-  creatureTip,
-  spellTip,
-} from "./info-tips.ts";
+  MAX_BOXES,
+  SPELL_CARD,
+  highlightKeywords,
+  keywordBox,
+  spellBoxes,
+} from "./keywords.ts";
+import { spellTip } from "./spell-card.ts";
+import { abilityText, buildingTip, creatureTip } from "./info-tips.ts";
 import { hideTip, tipCard, titleCard, type TipBody } from "./tooltip.ts";
 import "./gallery.css";
 
@@ -495,7 +497,7 @@ export function entryCard(entry: GalleryEntry): TipBody {
     case "hero":
       return heroCard(entry.id);
     case "spell":
-      return spellTip(entry.id);
+      return spellTip(entry.id, { hero: null });
     case "artifact":
       return titleCard(itemTooltip(entry.id));
     case "skill":
@@ -547,11 +549,16 @@ function entryNode(entry: GalleryEntry, sectionTitle: string): HTMLElement {
   const text = el("div.gx-text", main);
   // Keywords in the card's rules text explain themselves on hover, and
   // their boxes follow the card as they stand beside an in-game hover card.
-  const defs = entryKeywords(entry, highlightKeywords(text, true));
-  const boxes =
-    defs.length === 0
+  // A spell's card has its own one or two (bead bzc.313).
+  const spell =
+    main instanceof HTMLElement && main.classList.contains(SPELL_CARD);
+  const defs = spell ? [] : entryKeywords(entry, highlightKeywords(text, true));
+  const boxes = spell
+    ? spellBoxes(main)
+    : defs.length === 0
       ? null
-      : el("div.gm-kw-col.gx-kws", ...defs.map(keywordBox));
+      : el("div.gm-kw-col", ...defs.map((d) => keywordBox(d)));
+  boxes?.classList.add("gx-kws");
   const figures = entry.art.map(figure);
   const node = el(
     "article.gx-card.gm-inset",

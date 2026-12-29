@@ -7,19 +7,22 @@
  * are guild-learning.ts's.
  */
 import { heroPicture } from "../assets/unit-art.ts";
-import type { GameEvent, GameState } from "../core/game/index.ts";
+import type { GameEvent, GameState, HeroState } from "../core/game/index.ts";
 import { iconElement } from "./icons.ts";
 import { el } from "./dom.ts";
 import { dialog } from "./dialog.ts";
 import { learntDialog } from "./dialog-kinds.ts";
 import { learntModel } from "./guild-learning.ts";
 import type { GuildSpellView, GuildView } from "./guild-learning.ts";
-import { spellTip } from "./info-tips.ts";
+import { spellTip } from "./spell-card.ts";
 import { rulesText } from "./keywords.ts";
 import { setInspect } from "./tooltip.ts";
 
-/** One guild spell: icon, name and its state for the hero. */
-export function guildSpellRow(s: GuildSpellView): HTMLElement {
+/** One guild spell: icon, name and its state for the hero `reader`. */
+export function guildSpellRow(
+  s: GuildSpellView,
+  reader: HeroState | null = null,
+): HTMLElement {
   const icon = iconElement("spell", s.id);
   icon.removeAttribute("title");
   const row = el(
@@ -43,7 +46,7 @@ export function guildSpellRow(s: GuildSpellView): HTMLElement {
   if (s.owner !== null) row.classList.add("gm-guild-own");
   if (s.state.kind === "not-built") row.classList.add("gm-guild-unbuilt");
   // Offered spells open the spellbook's card on click too (bead bzc.108).
-  setInspect(icon, () => spellTip(s.id), `spell:${s.id}`);
+  setInspect(icon, () => spellTip(s.id, { hero: reader }), `spell:${s.id}`);
   return row;
 }
 
@@ -57,7 +60,10 @@ export function guildLevelPane(view: GuildView, level: number): HTMLElement {
       "div.gm-guild-pane-head",
       view.hero === null ? "Teaches" : `Teaches · for ${view.hero.name}`,
     ),
-    el("div.gm-guild-list", ...lv.spells.map(guildSpellRow)),
+    el(
+      "div.gm-guild-list",
+      ...lv.spells.map((s) => guildSpellRow(s, view.reader)),
+    ),
   );
   return box;
 }
@@ -78,7 +84,10 @@ export function guildLevelsView(view: GuildView): HTMLElement {
       el(
         `div.gm-guild-level${lv.built ? "" : ".gm-guild-level-unbuilt"}`,
         head,
-        el("div.gm-guild-list", ...lv.spells.map(guildSpellRow)),
+        el(
+          "div.gm-guild-list",
+          ...lv.spells.map((s) => guildSpellRow(s, view.reader)),
+        ),
       ),
     );
   }

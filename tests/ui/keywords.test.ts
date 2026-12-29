@@ -50,7 +50,7 @@ import {
   conditionTooltip,
   groundTooltip,
 } from "../../src/ui/battle/grammar.ts";
-import { SCHOOL_COLOUR, spellCastLines } from "../../src/ui/info-tips.ts";
+import { SCHOOL_COLOUR } from "../../src/ui/info-tips.ts";
 import { SCHOOL_COLOURS } from "../../src/ui/battle/magic.ts";
 import { ICON_FRAMES } from "../../src/assets/icons.ts";
 
@@ -98,12 +98,14 @@ function rulesTexts(): Array<{ from: string; text: string }> {
   for (const s of BATTLE_SPELLS) {
     add(`spell ${s.id}`, s.text(1));
     add(`spell ${s.id} more`, s.more?.(1));
-    for (const line of spellCastLines(s)) add(`spell ${s.id} cast`, line);
   }
   for (const s of ADVENTURE_SPELLS) {
     add(`adventure ${s.id}`, s.text(1));
     add(`adventure ${s.id} more`, s.more?.(1));
   }
+  // Fuel and Echo left the spell cards for their buttons (bead bzc.313);
+  // the magic wheel shows their full entries.
+  add("wheel", "Echo: allied schools. Fuel: opposed schools.");
   for (const id of conditionKindIds())
     add(`condition ${id}`, conditionTooltip(noStacks, sampleCondition(id)));
   for (const id of groundKindIds())

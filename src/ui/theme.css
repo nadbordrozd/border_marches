@@ -204,6 +204,11 @@ button:disabled .gm-kbd {
   color: var(--gm-dim, #a89a80);
 }
 
+/* A spell card's details line: the sentence above it leads. */
+.gm-tip-more {
+  color: #c9bd9f;
+}
+
 .gm-tip-res {
   display: grid;
   grid-template-columns: auto auto;

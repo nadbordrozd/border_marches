@@ -83,9 +83,9 @@ describe("magic wheel model: schools and links", () => {
 
   it("says what each rank gives (RULES_V2 2.2)", () => {
     expect(model.ranks.map(rankWords)).toEqual([
-      "learns tiers 1-2",
-      "learns tiers 1-4, +2 Power",
-      "learns tiers 1-5, +4 Power",
+      "learns levels 1-2",
+      "learns levels 1-4, +2 Power",
+      "learns levels 1-5, +4 Power",
     ]);
     expect(model.schools.map((s) => s.skill)).toEqual(
       expect.arrayContaining(["Greencraft", "Stormcalling", "Quietus"]),

@@ -123,9 +123,9 @@ export function mastered(ranks: SchoolRanks, school: School | null): boolean {
 /** What a school rank gives (RULES_V2 2.2). */
 const RANK_GIVES = [
   "",
-  "learns tiers 1-2",
-  "learns tiers 1-4, +2 Power",
-  "learns tiers 1-5, +4 Power",
+  "learns levels 1-2",
+  "learns levels 1-4, +2 Power",
+  "learns levels 1-5, +4 Power",
 ];
 
 /** The frame's sentence for a school at a rank (tooltips and the legend). */
@@ -248,9 +248,13 @@ export function medallion(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
   return m;
 }
 
-/** The line under the name: tier and cost. */
+/** The line under the name: level, school and cost, as on the spell card. */
 export function cardMeta(card: SpreadCard): string {
-  return card.tier === null ? card.cost : `Tier ${card.tier} · ${card.cost}`;
+  return [
+    ...(card.tier === null ? [] : [`Level ${card.tier}`]),
+    ...(card.school === null ? [] : [SCHOOL_NAMES[card.school]]),
+    card.cost,
+  ].join(" · ");
 }
 
 /**
@@ -276,10 +280,9 @@ export function cardTip(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
         : null,
     ],
     {
-      subtitle:
-        (school !== null ? `${SCHOOL_NAMES[school]} · ` : "") +
-        cardMeta(card) +
-        (card.note ? ` · ${card.note}` : ""),
+      subtitle: cardMeta(card) + (card.note ? ` · ${card.note}` : ""),
+      // The pane beside it explains the spell: no boxes over it (bzc.313).
+      className: "gm-tip-plain",
     },
   );
 }
@@ -449,7 +452,7 @@ export function renderSpread(
     legendFrame(true),
     el(
       "span",
-      "Gilded frame: the hero has rank (mastery) in it: more Power, higher tiers",
+      "Gilded frame: the hero has rank (mastery) in it: more Power, higher levels",
     ),
   );
 

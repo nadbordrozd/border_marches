@@ -30,7 +30,7 @@
  * a tap elsewhere closes it.
  */
 import { el } from "./dom.ts";
-import { keywordCard, withKeywordBoxes } from "./keywords.ts";
+import { keywordTip, withKeywordBoxes } from "./keywords.ts";
 import { fromLongPress, installTouch } from "./touch.ts";
 import "./theme.css";
 
@@ -498,9 +498,9 @@ function tipTarget(target: EventTarget | null): Element | null {
   }
   // A hoverable keyword in rules text: its glossary box.
   if (node instanceof HTMLElement && node.dataset["kwTip"] !== undefined) {
-    const id = node.dataset["kw"];
-    if (id !== undefined && !tips.has(node)) {
-      tips.set(node, () => keywordCard(id));
+    const span = node;
+    if (span.dataset["kw"] !== undefined && !tips.has(span)) {
+      tips.set(span, () => keywordTip(span));
       node.setAttribute("data-tip", "");
     }
     return node;

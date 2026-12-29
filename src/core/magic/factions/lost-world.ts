@@ -11,6 +11,9 @@ import {
   rosterCount,
   scaled as n,
   summonRoster,
+  fuelPart,
+  harmed,
+  percent,
 } from "../helpers.ts";
 import {
   casterSide,
@@ -46,7 +49,10 @@ export const LOST_WORLD_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "enemy",
-      fuel: "The damage",
+      fuel: (m, p) => [
+        ...harmed(m * n(18, 8, p)),
+        ...fuelPart(m * n(6, 3, p), "each turn"),
+      ],
       scale: { base: 18, per: 8 },
       text: (p) =>
         `Deals ${n(18, 8, p)} damage to one enemy stack, and ${n(6, 3, p)} more at each of its next 2 turns.`,
@@ -71,7 +77,7 @@ export const LOST_WORLD_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "friendly",
-      fuel: "How much less (to 75%)",
+      fuel: (m) => percent(m * 30, "less damage", "armoured"),
       text: () =>
         "One of your stacks takes 30% less damage from attacks for 3 rounds.",
       more: () =>
@@ -88,7 +94,8 @@ export const LOST_WORLD_BOOK: FactionBook = {
       mana: 7,
       target: "freeHex",
       summons: "raptor",
-      fuel: "The summon budget",
+      fuel: (m, p) =>
+        fuelPart(rosterCount("raptor", m * n(40, 20, p)), "Raptors"),
       scale: { base: 40, per: 20 },
       text: (p) =>
         `Calls ${rosterCount("raptor", n(40, 20, p))} Raptors to an empty hex to fight for you this battle.`,
@@ -128,7 +135,7 @@ export const LOST_WORLD_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "friendly",
-      fuel: "The extra damage",
+      fuel: (m) => percent(m * 50, "more damage"),
       text: () =>
         "One of your stacks deals 50% more damage and moves 2 hexes further for 3 rounds.",
       more: () => "The stack is Enraged 50 and Quickened 2.",
@@ -162,7 +169,7 @@ export const LOST_WORLD_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "row3",
-      fuel: "The damage",
+      fuel: (m, p) => harmed(m * n(60, 26, p)),
       scale: { base: 60, per: 26 },
       text: (p) =>
         `A herd runs down a row and the rows beside it: ${n(60, 26, p)} damage to every enemy stack there.`,
@@ -183,7 +190,7 @@ export const LOST_WORLD_BOOK: FactionBook = {
       mana: 20,
       target: "area2",
       hurtsOwn: true,
-      fuel: "The meteor's damage",
+      fuel: (m, p) => harmed(m * n(140, 56, p)),
       scale: { base: 140, per: 56 },
       text: (p) =>
         `A meteor deals ${n(140, 56, p)} damage to every stack within 2 hexes of a hex, friend or foe, and the ground there burns for 2 rounds.`,

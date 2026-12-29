@@ -83,11 +83,12 @@ import {
 import { MAX_SKILLS, findSkill } from "../data/skills.ts";
 import { iconFor, type IconKind } from "../assets/icons.ts";
 import { isSpell, spellInfo } from "../core/magic/catalog.ts";
+import { spellTip } from "./spell-card.ts";
 import { button, el, img, kbd, modal } from "./dom.ts";
 import { iconElement } from "./icons.ts";
 import { ArmyPick, PART_REFUSED } from "./army.ts";
 import { armyValue } from "./hints.ts";
-import { creatureTip, spellTip } from "./info-tips.ts";
+import { creatureTip } from "./info-tips.ts";
 import { magicWheelButton } from "./magic-wheel.ts";
 import { openAdventureBook, type BookChoice } from "./spellbook.ts";
 import {
@@ -1299,7 +1300,11 @@ export async function openHeroScreen(
       const cell = el("div.hs-cell");
       // A scroll's card is the spell's, as in the spellbook (bead bzc.108).
       if (spell !== undefined)
-        cell.append(setTip(scrollIcon(spell), () => spellTip(spell)));
+        cell.append(
+          setTip(scrollIcon(spell), () =>
+            spellTip(spell, { hero: h, scroll: true }),
+          ),
+        );
       scrolls.append(cell);
     }
     const scrollHead = iconHead(

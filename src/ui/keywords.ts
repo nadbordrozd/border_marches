@@ -15,7 +15,10 @@
  */
 import { iconFor } from "../assets/icons.ts";
 import {
+  cardEffects,
+  effectText,
   explainKeywords,
+  findEffects,
   findKeywords,
   keyword,
   type KeywordDef,
@@ -108,8 +111,11 @@ export function highlightKeywords(root: Node, hover = false): string[] {
   return [...new Set(found.filter((id) => id !== ""))];
 }
 
-/** One keyword's box: icon, term, tag line and definition. */
-export function keywordBox(def: KeywordDef): HTMLElement {
+/**
+ * One keyword's box: icon, term, tag line and definition; with `plain`,
+ * that sentence instead of the tag and the definition.
+ */
+export function keywordBox(def: KeywordDef, plain?: string): HTMLElement {
   const icon =
     def.icon !== undefined && !iconFor(def.icon.kind, def.icon.id).fallback
       ? iconElement(def.icon.kind, def.icon.id, { framed: false })
@@ -127,13 +133,90 @@ export function keywordBox(def: KeywordDef): HTMLElement {
       el(
         "div",
         term,
-        def.tag === undefined ? null : el("div.gm-kw-tag", def.tag),
+        def.tag === undefined || plain !== undefined
+          ? null
+          : el("div.gm-kw-tag", def.tag),
       ),
     ),
-    rulesText(def.text, { tag: "div", className: "gm-kw-text" }),
+    plain !== undefined
+      ? el("div.gm-kw-text", plain)
+      : rulesText(def.text, { tag: "div", className: "gm-kw-text" }),
   );
   box.dataset["kwBox"] = def.id;
   return box;
+}
+
+// ------------------------------------------------ spell cards (bzc.313)
+
+/** Marks a card whose words are explained as {@link spellText} marked them. */
+export const SPELL_CARD = "gm-spell-card";
+
+/**
+ * A spell's sentence or details line: only the effects it names are
+ * highlighted, each with its number, so its box can say "Moves 2 hexes less".
+ */
+export function spellText(
+  text: string,
+  options: { className?: string; hover?: boolean } = {},
+): HTMLElement {
+  const said = words(text);
+  const node = el("div");
+  let at = 0;
+  for (const m of findEffects(said)) {
+    node.append(said.slice(at, m.start));
+    const span = keywordSpan(
+      m.id,
+      said.slice(m.start, m.end),
+      options.hover ?? false,
+    );
+    span.dataset["kwEffect"] = m.size === null ? "" : String(m.size);
+    node.append(span);
+    at = m.end;
+  }
+  node.append(said.slice(at));
+  if (options.className) node.className = options.className;
+  return node;
+}
+
+function effectBox(id: string, size: string): HTMLElement {
+  return keywordBox(
+    keyword(id),
+    effectText(id, size === "" ? null : Number(size)),
+  );
+}
+
+/** What a hovered keyword span shows: an effect's one box, or the glossary's. */
+export function keywordTip(span: HTMLElement): HTMLElement {
+  const id = span.dataset["kw"] ?? "";
+  const size = span.dataset["kwEffect"];
+  return size === undefined
+    ? keywordCard(id)
+    : el("div.gm-kw-col", effectBox(id, size));
+}
+
+/** Makes `card` a spell's: its boxes are the effects its `lines` name. */
+export function markSpellCard(
+  card: HTMLElement,
+  lines: readonly string[],
+): HTMLElement {
+  card.classList.add(SPELL_CARD);
+  card.dataset["kwBoxes"] = cardEffects(lines.map(words))
+    .map((e) => `${e.id}:${e.size ?? ""}`)
+    .join(" ");
+  return card;
+}
+
+/** The one or two boxes beside a spell's card, or null. */
+export function spellBoxes(card: HTMLElement): HTMLElement | null {
+  const marks = (card.dataset["kwBoxes"] ?? "").split(" ").filter(Boolean);
+  if (marks.length === 0) return null;
+  return el(
+    "div.gm-kw-col",
+    ...marks.map((m) => {
+      const [id = "", size = ""] = m.split(":");
+      return effectBox(id, size);
+    }),
+  );
 }
 
 /** The column of boxes for keywords `ids` and, one level down, theirs. */
@@ -143,7 +226,7 @@ export function keywordColumn(
 ): HTMLElement | null {
   const defs = explainKeywords(ids, max);
   if (defs.length === 0) return null;
-  return el("div.gm-kw-col", ...defs.map(keywordBox));
+  return el("div.gm-kw-col", ...defs.map((d) => keywordBox(d)));
 }
 
 /** What a hovered keyword shows: its box, then those it uses. */
@@ -160,8 +243,9 @@ export function withKeywordBoxes(card: Node): Node {
   if (!(card instanceof HTMLElement)) return card;
   if (card.classList.contains("gm-kw-col")) return card;
   if (card.classList.contains("gm-tip-plain")) return card;
-  const ids = highlightKeywords(card);
-  const col = keywordColumn(ids);
+  const col = card.classList.contains(SPELL_CARD)
+    ? spellBoxes(card)
+    : keywordColumn(highlightKeywords(card));
   if (col === null) return card;
   return el("div.gm-kw-wrap", el("div.gm-kw-main", card), col);
 }

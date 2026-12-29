@@ -666,6 +666,106 @@ export const KEYWORDS: readonly KeywordDef[] = [
   ),
 ];
 
+/**
+ * What an effect does in words a new player knows, for the boxes beside a
+ * spell's card (bead bzc.313): no size, no Harm, no school. `{n}` is the
+ * effect's number on that card ("Slowed 2"); a part in brackets is left out
+ * where the card gives none. The glossary's full entries stay as they are.
+ */
+const PLAIN_EFFECTS: Readonly<Record<string, string>> = {
+  venomed: "Has [{n} ]less Defense.",
+  burning: "Loses [{n} ]HP at the start of each of its turns.",
+  frozen:
+    "Cannot act or strike back. The first attack on it deals double damage and ends this.",
+  asleep: "Cannot act or strike back. Any damage wakes it.",
+  turned: "Fights for the other side.",
+  delayed: "Acts after the other stacks and cannot wait.",
+  hastened: "Acts before the other stacks.",
+  heartened: "After one of its turns you may give it an extra turn.",
+  shaken: "Acts after the other stacks and cannot wait.",
+  jinxed: "Takes [{n}% ]more damage from attacks and cannot strike back.",
+  mending:
+    "Heals [{n} ]HP at the start of each of its turns, bringing back its dead.",
+  thorned: "A stack that hits it in melee takes [{n} ]damage back.",
+  ripening: "Deals [{n}% ]more damage, growing by 10% each turn.",
+  scapegoat: "Damage to it hits the stack it is linked to instead.",
+  shielded: "Has [{n} ]more Defense.",
+  warded: "Takes [{n}% ]less damage from spells and fire.",
+  mollified: "Its attacks deal [{n}% ]less damage.",
+  quickened: "Moves [{n} hexes ]further.",
+  slowed: "Moves [{n} hexes ]less, but always at least 1.",
+  reckoning: "Takes [{n} ]damage when its rounds run out.",
+  hushed: "Cannot shoot.",
+  leeched:
+    "Loses [{n} ]HP at the start of each of its turns; the stack it is linked to heals that much.",
+  drenched: "Takes [{n}% ]more damage from spells and fire.",
+  "fired-up": "Has [{n} ]more Attack.",
+  stuck:
+    "Cannot walk. It still shoots, casts and attacks what stands next to it.",
+  "double-blow": "Its next attack or shot deals double damage.",
+  armoured: "Takes [{n}% ]less damage from attacks.",
+  enraged: "Its attacks deal [{n}% ]more damage.",
+  bloodthirsty:
+    "Heals [{n}% of ]the damage its attacks deal, bringing back its dead.",
+  terrified: "Cannot strike back.",
+  dazed: "Misses its next turn, but still strikes back.",
+};
+
+/**
+ * What a spell's card explains beside it: the effects it puts on stacks,
+ * the creatures it makes and the two map terms no sentence can avoid.
+ */
+const SPELL_CARD_WORDS: ReadonlySet<string> = new Set([
+  ...KEYWORDS.filter((k) => k.icon?.kind === "condition").map((k) => k.id),
+  "seedling",
+  "shade",
+  "fight-value",
+  "zone-of-control",
+]);
+
+/** An effect's plain sentence with its number, else its glossary text. */
+export function effectText(id: string, size: number | null = null): string {
+  const plain = PLAIN_EFFECTS[id];
+  if (plain === undefined) return keyword(id).text;
+  return plain
+    .replace(/\[([^\]]*)\]/g, size === null ? "" : "$1")
+    .replaceAll("{n}", String(size))
+    .replace(/\b1 hexes\b/, "1 hex");
+}
+
+/** An effect a spell's card names, and the number it gives it. */
+export interface EffectMatch extends KeywordMatch {
+  readonly size: number | null;
+}
+
+/** The words of a spell's text that its card explains (bead bzc.313). */
+export function findEffects(text: string): EffectMatch[] {
+  return findKeywords(text)
+    .filter((m) => SPELL_CARD_WORDS.has(m.id))
+    .map((m) => {
+      const size = /^ (\d+)\b/.exec(text.slice(m.end));
+      return { ...m, size: size === null ? null : Number(size[1]) };
+    });
+}
+
+/** The effects a spell card's boxes explain, at most. */
+export const MAX_SPELL_BOXES = 2;
+
+/**
+ * The effects a spell's lines name, each once, in reading order, with its
+ * number where some mention gives one: the boxes beside its card.
+ */
+export function cardEffects(
+  lines: readonly string[],
+): { readonly id: string; readonly size: number | null }[] {
+  const sizes = new Map<string, number | null>();
+  for (const m of lines.flatMap(findEffects))
+    sizes.set(m.id, sizes.get(m.id) ?? m.size);
+  return [...sizes]
+    .slice(0, MAX_SPELL_BOXES)
+    .map(([id, size]) => ({ id, size }));
+}
+
 const BY_ID: ReadonlyMap<string, KeywordDef> = new Map(
   KEYWORDS.map((k) => [k.id, k]),
 );

@@ -283,7 +283,7 @@ describe("Bloom", () => {
     expect(stack(s1, "d0").conditions[0]?.size).toBe(8);
     expect(
       actionError(s0, castAction(s0, "feed", [C(s0, "d1", "frozen")])),
-    ).toBe("a Hold cannot be fed");
+    ).toBe("this effect cannot grow");
   });
 
   it("Regrow heals 40 + 18 P, reviving, never above the initial count", () => {
