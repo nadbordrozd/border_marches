@@ -691,6 +691,12 @@ export const FEAT_ICON_ALIASES: Readonly<
     name: "Room for One More",
     from: ["artifact", "sextons-spade"],
   },
+  "pass-it-on": { name: "Pass It On", from: ["artifact", "lucky-penny"] },
+  incoming: { name: "Incoming!", from: ["spell", "big-rock"] },
+  "one-thing-led-to-another": {
+    name: "One Thing Led to Another",
+    from: ["spell", "boom-barrel"],
+  },
 };
 
 export interface IconRef {

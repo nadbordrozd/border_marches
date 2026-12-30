@@ -72,11 +72,20 @@ export function fight(
   place: Readonly<Record<string, Hex>> = {},
   counts: Readonly<Record<string, number>> = {},
   edit?: (h: HeroState) => void,
+  /** Special buildings of the hero's towns (SPECIALS). */
+  specials: readonly string[] = [],
 ): BattleState {
   const s0 = game(cls, army, skills, feats, edit);
   const path = findPath(s0, "hero-0", 4, 1, { ignoreFog: true })!;
   const s = ok(moveHeroAlong(s0, "hero-0", path.steps)).state;
-  const setup = engineSetupFromGame(battleSetup(s)!);
+  const met = battleSetup(s)!;
+  const setup = engineSetupFromGame({
+    ...met,
+    attacker: {
+      ...met.attacker,
+      specials: [...(met.attacker.specials ?? []), ...specials],
+    },
+  });
   const state = createBattle({ ...setup, obstacles: [] }).state;
   return {
     ...state,

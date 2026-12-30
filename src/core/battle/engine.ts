@@ -26,14 +26,15 @@ import {
   bears,
   blockingHexesFor,
   blocksCreature,
+  compareTurnOrder,
   effectiveSpeed,
   enemySide,
   groundAt,
   isRangedCreature,
+  orderOf,
   readsRun,
   shootsPointBlank,
   strikesAndReturns,
-  timelineClass,
   walkAfterSteps,
 } from "./resolve.ts";
 import {
@@ -102,22 +103,6 @@ export function activeStack(state: BattleState): BattleStack | null {
   return state.activeStackId === null
     ? null
     : getStack(state, state.activeStackId);
-}
-
-/**
- * Turn-order comparator (1.6): timeline class (Hastened, normal, Delayed),
- * effective Speed descending, attacker's owner first, then field order.
- */
-export function compareTurnOrder(a: BattleStack, b: BattleStack): number {
-  const ca = timelineClass(a);
-  const cb = timelineClass(b);
-  if (ca !== cb) return ca - cb;
-  const sa = effectiveSpeed(a);
-  const sb = effectiveSpeed(b);
-  if (sa !== sb) return sb - sa;
-  if (a.owner !== b.owner) return a.owner === "attacker" ? -1 : 1;
-  if (a.summoned !== b.summoned) return a.summoned ? 1 : -1;
-  return a.slot - b.slot;
 }
 
 /** Waiting stacks: slowest first, then attacker's owner first, then field order. */
@@ -854,20 +839,6 @@ function startRound(d: Draft, fx: Resolver, round: number): void {
  */
 function pickNext(d: Draft): StackId | null {
   return orderOf(d.queue, d.waiting, (id) => d.get(id))[0] ?? null;
-}
-
-function orderOf(
-  queue: readonly StackId[],
-  waiting: readonly StackId[],
-  get: (id: StackId) => BattleStack,
-): StackId[] {
-  const out: StackId[] = [];
-  for (const cls of [0, 1, 2] as const) {
-    for (const id of [...queue, ...waiting]) {
-      if (timelineClass(get(id)) === cls && !out.includes(id)) out.push(id);
-    }
-  }
-  return out;
 }
 
 /**

@@ -253,6 +253,11 @@ export interface Effects {
   delay(stackId: StackId, clock?: number): LandResult;
   hasten(stackId: StackId, clock?: number): LandResult;
   extraTurn(stackId: StackId): boolean;
+  /**
+   * Pass It On: the luck `stackId` has just used goes to its side's next
+   * stack to act that is not Lucky yet. Nothing without the feat.
+   */
+  passLuck(stackId: StackId): void;
   /** The stack misses its next turn (Winter's Pocket Watch). */
   missTurn(stackId: StackId): boolean;
   schedule(event: {

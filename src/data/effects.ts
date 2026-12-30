@@ -67,15 +67,20 @@ export interface BattleStartRule {
   linkTo?: { side: "own" | "enemy"; selector: StackSelector };
 }
 
+/** The round Lucky Streak makes stacks Lucky again. */
+export const LUCK_RETURNS = 3;
+
 /**
  * What an artifact does at the start of every battle round (bead bzc.307):
  * `heal` heals the side's most wounded stack, bringing back its dead;
  * `strike` deals damage to the strongest enemy stack. `perLevel` adds that
  * much for each level of the hero. `hearten` makes every stack of the side
  * Heartened, once, at the start of round `amount` (the feat Three Cheers).
+ * `luck` makes the side's `amount` strongest stacks that are not Lucky so
+ * again, once, at the start of round {@link LUCK_RETURNS} (Lucky Streak).
  */
 export interface RoundStartRule {
-  act: "heal" | "strike" | "hearten";
+  act: "heal" | "strike" | "hearten" | "luck";
   amount: number;
   perLevel?: number;
 }
@@ -135,6 +140,9 @@ export const RULE_SWITCH_IDS = [
   "as-i-was-saying", // a risen stack strikes round itself (resolve.ts)
   "seconds-please", // stacks that drain attack twice (resolve.ts attacksTwice)
   "joint-and-several", // a debt's neighbours pay too (core/magic/kinds.ts)
+  "pass-it-on", // Luck used goes to the next stack (resolve.ts passLuck)
+  "incoming", // natives strike where they are thrown (resolver.ts)
+  "one-thing-led-to-another", // the dead blow up (resolve.ts kill)
   // Gates, shooting, timeline, the Command
   "gates-double-hp", // Vow of Bare Hands
   "soaked-powder",

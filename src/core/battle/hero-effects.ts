@@ -20,6 +20,7 @@
  * at setup ({@link heroSpeedBonus}): the grammar has no Speed hook for
  * abilities.
  */
+import { LUCK_RETURNS } from "../../data/effects.ts";
 import type {
   BattleStartRule,
   RoundStartRule,
@@ -499,6 +500,15 @@ registerEffect(HERO_ROUND_EFFECT, (fx, args, owner) => {
     if (fx.state.round !== rule.amount) return;
     for (const s of selectStacks(fx.state.stacks, owner.side, "all"))
       fx.addCondition(s.id, { kind: "heartened" });
+    return;
+  }
+  if (rule.act === "luck") {
+    if (fx.state.round !== LUCK_RETURNS) return;
+    const without = fx.state.stacks.filter(
+      (s) => !s.conditions.some((c) => c.kind === "lucky"),
+    );
+    for (const s of selectStacks(without, owner.side, "strongest", rule.amount))
+      fx.addCondition(s.id, { kind: "lucky" });
     return;
   }
   if (rule.act === "heal") {

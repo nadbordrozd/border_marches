@@ -370,7 +370,7 @@ describe("mighty feats are earned", () => {
   const cls = (id: string) => getFeat(id).classes?.[0] ?? "knight-errant";
 
   it("each is out of reach one rank short of what it needs", () => {
-    expect(mighty).toHaveLength(10);
+    expect(mighty).toHaveLength(13);
     for (const f of mighty) {
       const open = (skills: Skills) =>
         eligibleFeats(hero(cls(f.id), skills)).some((x) => x.id === f.id);

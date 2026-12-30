@@ -19,7 +19,8 @@
 
 import { COMMANDS } from "../../../data/classes.ts";
 import { withinReach } from "../abilities.ts";
-import { hexDistance, isAdjacent } from "../hex.ts";
+import { knockBack } from "../creature-abilities.ts";
+import { hexDistance } from "../hex.ts";
 import { hasConditionKind, registerAbility, registerAct } from "../registry.ts";
 import { stackTotalHp } from "../resolve.ts";
 import { stackValue } from "../rules.ts";
@@ -181,18 +182,7 @@ export function registerLostWorld(): void {
     name: "Gore",
     description:
       "The Triceratops' melee attack pushes the stack struck 1 hex directly away before it retaliates. No longer next to them, it does not retaliate.",
-    aiAttackPush: 1,
-    onStrike(ctx, owner) {
-      // The attack only: not a retaliation, a Command's or a rule's Strike.
-      if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
-      if (ctx.run === undefined) return null;
-      if (!isAdjacent(ctx.attacker.hex, ctx.defender.hex)) return null;
-      const target = ctx.defender.id;
-      return (fx) => {
-        if (!fx.isAlive(target) || !fx.isAlive(owner.id)) return;
-        fx.push(target, fx.stack(owner.id).hex, 1);
-      };
-    },
+    ...knockBack(1),
   });
 
   registerAbility({

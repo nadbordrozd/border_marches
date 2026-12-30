@@ -22,18 +22,21 @@ skill. A hero holds six skills of three ranks.
 before they are there, and is then in every draft until taken. The earliest
 is level 6, the usual one level 9.
 
-| Mighty feat         | Needs                                  | What changes                                                        |
-| ------------------- | -------------------------------------- | ------------------------------------------------------------------- |
-| Who's Next?         | Onslaught 3, Vanguard 1                | A stack that destroys another in melee takes an extra turn          |
-| Two at a Time       | Marksmanship 3, Lookout 1              | The strongest shooter shoots twice each turn                        |
-| Ask Questions Later | Riposte 3, Bulwark 2                   | Your stacks strike back before the blow lands                       |
-| Three Cheers        | Banner 3, Drill Sergeant 1             | In round 3 every stack may take an extra turn                       |
-| And Again!          | Drill Sergeant 3, Vanguard 1           | The Command works twice a battle                                    |
-| One for All         | Covenant 2, Greencraft 2 (Enchanter)   | A Sworn stack's partner strikes the same enemy too, for half damage |
-| As I Was Saying     | Drill Sergeant 2, Riposte 2 (Restless) | A stack that gets up strikes every enemy next to it as if whole     |
-| Seconds, Please     | Onslaught 3, Riposte 2 (Restless)      | Stacks that heal from the damage they deal attack twice             |
-| Joint and Several   | Quietus 2, Horology 2                  | A debt falling due hits the enemies next to the debtor as hard      |
-| Room for One More   | Quietus 3, Deep Wells 2 (Restless)     | Skeletons worth 15% of all the dead join after a battle won         |
+| Mighty feat              | Needs                                  | What changes                                                         |
+| ------------------------ | -------------------------------------- | -------------------------------------------------------------------- |
+| Who's Next?              | Onslaught 3, Vanguard 1                | A stack that destroys another in melee takes an extra turn           |
+| Two at a Time            | Marksmanship 3, Lookout 1              | The strongest shooter shoots twice each turn                         |
+| Ask Questions Later      | Riposte 3, Bulwark 2                   | Your stacks strike back before the blow lands                        |
+| Three Cheers             | Banner 3, Drill Sergeant 1             | In round 3 every stack may take an extra turn                        |
+| And Again!               | Drill Sergeant 3, Vanguard 1           | The Command works twice a battle                                     |
+| One for All              | Covenant 2, Greencraft 2 (Enchanter)   | A Sworn stack's partner strikes the same enemy too, for half damage  |
+| As I Was Saying          | Drill Sergeant 2, Riposte 2 (Restless) | A stack that gets up strikes every enemy next to it as if whole      |
+| Seconds, Please          | Onslaught 3, Riposte 2 (Restless)      | Stacks that heal from the damage they deal attack twice              |
+| Joint and Several        | Quietus 2, Horology 2                  | A debt falling due hits the enemies next to the debtor as hard       |
+| Room for One More        | Quietus 3, Deep Wells 2 (Restless)     | Skeletons worth 15% of all the dead join after a battle won          |
+| Pass It On               | Lucky Streak 3, Onslaught 1            | Luck used goes to your next stack to act                             |
+| Incoming!                | Drill Sergeant 2, Vanguard 1 (Horde)   | Goblins strike what they are thrown at, harder the farther they flew |
+| One Thing Led to Another | Stormcalling 3, Marksmanship 1         | Every stack that dies blows up, and hurts your enemies next to it    |
 
 The first five need no magic and serve every faction. A class that rarely
 sees a skill rarely gets there.
@@ -76,20 +79,39 @@ hands it to its neighbours.
 **The way out:** burn or use up the bones; step away from them; keep the
 stacks apart when a bill is due; kill the Vampires in one blow.
 
-## The other four
+## The Goblin Horde
+
+| Build (class)                            | Fantasy                      | Pieces                                                                                                              | Together   | Mighty moment                                                                                     | State |
+| ---------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------- | ----- |
+| **All Pile On** (Warlord, no magic)      | Everybody on the big one     | Gang Up, Dirty Fighting, Savage Bite, Smash; Heave-Ho; Onslaught, Vanguard; Ogres last                              | L9, week 4 | Three stacks are thrown at the big one and down it, and the Ogres jump on the next (Who's Next?)  | now   |
+| **Big Luck** (Warlord, no magic)         | It can't go wrong forever    | Many stacks; Lucky Streak, Lucky Penny, Four-Leaf Buttonhole; Double or Nothing                                     | L9, week 4 | Every blow of the battle is a lucky one (Pass It On), and at double damage with Double or Nothing | now   |
+| **Goblin Artillery** (Warlord, no magic) | We are the ammunition        | Heave-Ho; Drill Sergeant, Vanguard; And Again!; Launch Ramp; the Great Flinger                                      | L6, week 3 | Three stacks land on one enemy at double strength before anyone has had a turn (Incoming!)        | now   |
+| **Fireworks** (Weatherwitch)             | We set ourselves on fire too | Boom Barrel, Kaboom, Stink Bomb, Wildfire; Bomb Chuckers, Boomshamans; Firewalkers, Vow of the Pyre, Blaze of Glory | L6 to 9    | One stack dies and the whole enemy line goes up with it (One Thing Led to Another)                | now   |
+
+Before bead bzc.323.4 luck was one good blow a stack, a thrown goblin only
+landed, and a Weatherwitch blew up her own mob.
+
+**Luck is no dice.** A Lucky stack shows its mark, the forecast shows the
+number, and the order of turns shows who gets the luck next. Waiting changes
+who that is.
+
+**Tricks to find:** with the Launch Ramp, your own barrel makes goblins Lucky
+and throws them at the enemy, where Incoming! makes them strike; with One Thing Led to
+Another a dying stack of cheap Goblins is a bomb, so send the small ones in
+first; Drill Sergeant fires up everyone Heave-Ho throws, and Blaze of Glory
+sets fire to what stands next to them when it runs out; a stack that hands on
+its luck with Double or Nothing keeps the jinx.
+
+**The way out:** strike the jinxed; stand apart, so that one bang is only one;
+keep out of a straight line of 4 hexes from the mob; shoot the small stacks
+before they arrive.
+
+## The other three
 
 When they come together: the first pieces work in week 1 or 2; a build without
 magic is whole with its tier 5 creatures and mighty feat, around level 9 in
 week 4; a spell build when its level 4 and 5 spells are learnt (hero levels 6
 and 9, guild levels 4 and 5), in weeks 3 to 5.
-
-### Goblin Horde
-
-| Build                               | Fantasy                      | Pieces                                                              | Mighty moment                                | State                                               |
-| ----------------------------------- | ---------------------------- | ------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------- |
-| **All Pile On** (Warlord, no magic) | Everybody on the big one     | Gang Up, Dirty Fighting, Heave-Ho, Onslaught, Vanguard, Who's Next? | The mob downs a dragon and jumps on the next | Now                                                 |
-| **Big Luck** (Warlord, no magic)    | It can't go wrong forever    | Lucky Streak, Double or Nothing, many stacks                        | One lucky blow after another down the line   | Planned: Luck that is used passes to the next stack |
-| **Fireworks** (Weatherwitch)        | We set ourselves on fire too | Kaboom, Boom Barrel, Bomb Chuckers, Vow of the Pyre, Blaze of Glory | The whole middle of the field goes up        | Now; planned: Firewalkers covers your own spells    |
 
 ### Candy Kingdom
 
@@ -143,12 +165,22 @@ and 9, guild levels 4 and 5), in weeks 3 to 5.
 | Gravecaller: one cast, then a plain fighter                     | Final Demand: half of each blow falls due again a round later               |
 | Long Shadow: nothing in a Restless army used it                 | As I Was Saying does; the Mortician is no longer offered it                 |
 
+**Fixed for the Goblin Horde (bead bzc.323.4)**
+
+| Was                                                                   | Now                                                                    |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Lucky Streak: one good hit a stack, against Banner's whole extra turn | The strongest stacks are Lucky again in round 3                        |
+| Firewalkers: only Fired Up stacks, only fire                          | Every stack, fire and your own blasts                                  |
+| Vow of the Pyre: would now do less than Firewalkers                   | Own stacks caught in your Storm gain 5 Attack for 2 rounds             |
+| Blaze of Glory: Burning of twice an Attack bonus, nothing by week 3   | Ten times                                                              |
+| Double or Nothing: a text of percentages                              | One plain sentence; the rule is unchanged                              |
+| Boomshaman: one cast, then a plain fighter                            | Boom Stick: what it attacks is blown back, too far away to strike back |
+| Stink Bomb silenced goblins the Launch Ramp had thrown clear          | It does nothing to a stack it does not hurt                            |
+
 **Still open**
 
 | What                                    | Why nobody picks it                                                             | For                |
 | --------------------------------------- | ------------------------------------------------------------------------------- | ------------------ |
-| Lucky Streak                            | One good hit a stack, against Banner's whole extra turn                         | Goblin Horde       |
-| Firewalkers                             | Own fire is rare outside one spell                                              | Goblin Horde       |
 | Soaked Powder, Chain Lightning          | Only see Drenched, one guest spell                                              | Deepforge          |
 | Burr, Green Thumb                       | Only see Thorned and Mending: guest spells, the Thornmail Vest, the Hot Springs | Lost World         |
 | Long Echo, Mirror Ward                  | True but tiny                                                                   | Candy; Realm later |

@@ -73,6 +73,8 @@ function mighty(
 
 /** The classes of a mighty feat only the Restless can use. */
 const RESTLESS = ["revenant", "mortician"] as const;
+/** The same for the Goblin Horde. */
+const HORDE = ["warlord", "weatherwitch"] as const;
 
 /** A vow: a restriction and its rule. */
 function vow(
@@ -131,7 +133,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "double-or-nothing",
     "Double or Nothing",
     ["lucky-streak"],
-    "Lucky on your stacks doubles the damage instead of +50%, but when Lucky ends the stack gains Jinxed 25 for 2 rounds.",
+    "Your Lucky stacks deal double damage, but each is Jinxed for 2 rounds afterwards.",
   ),
   rule(
     "seed-bombs",
@@ -262,13 +264,13 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "firewalkers",
     "Firewalkers",
     ["stormcalling", "bulwark"],
-    "Your Fired Up stacks take no Harm from Burning or from fire.",
+    "Fire and your own blasts do not hurt your stacks.",
   ),
   rule(
     "blaze-of-glory",
     "Blaze of Glory",
     ["stormcalling", "onslaught"],
-    "When Fired Up runs out on your stack, every enemy stack next to it gains Burning of twice its size for 2 rounds.",
+    "When Fired Up runs out on your stack, every enemy stack next to it gains Burning of ten times its size for 2 rounds.",
   ),
   // FACTION_DWARVES 5.2: a user of Steam, which only the Deepforge makes.
   {
@@ -358,6 +360,28 @@ export const FEAT_LIST: readonly FeatDef[] = [
     ),
     classes: RESTLESS,
   },
+  mighty(
+    "pass-it-on",
+    "Pass It On",
+    { "lucky-streak": 3, onslaught: 1 },
+    "Luck is never used up: after a Lucky attack it goes to your next stack to act.",
+  ),
+  // Thrown: by Heave-Ho, or by their own blasts with the Launch Ramp.
+  {
+    ...mighty(
+      "incoming",
+      "Incoming!",
+      { "drill-sergeant": 2, vanguard: 1 },
+      "Your goblin stacks strike what they are thrown at, harder the farther they flew.",
+    ),
+    classes: HORDE,
+  },
+  mighty(
+    "one-thing-led-to-another",
+    "One Thing Led to Another",
+    { stormcalling: 3, marksmanship: 1 },
+    "Every stack that dies, yours or theirs, blows up: enemies next to it take a quarter of the health it started with.",
+  ),
   // Vows (12).
   vow(
     "vow-of-the-grave",
@@ -383,7 +407,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     ["stormcalling"],
     { kind: "never-cast", school: "accord" },
     "You can never cast Accord.",
-    "Your Storm pages deal no Harm to stacks on your side.",
+    "Your Storm spells do not hurt your own stacks: each one they hit gains 5 Attack for 2 rounds instead.",
     [{ kind: "switch", id: "storm-spares-own" }],
   ),
   vow(

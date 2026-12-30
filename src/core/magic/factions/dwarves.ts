@@ -162,8 +162,12 @@ export const DWARVES_BOOK: FactionBook = {
       text: (p) =>
         `Deals ${n(60, 22, p)} damage to every stack in one row, friend or foe.`,
       resolve(fx, _a, t, c) {
-        for (const id of stacksOn(fx.state, rowHexes(hexOf(t[0]).row)))
-          fx.harm(id, n(60, 22, c.power), { fuelled: c.fuelled });
+        const centre = hexOf(t[0]);
+        for (const id of stacksOn(fx.state, rowHexes(centre.row)))
+          fx.harm(id, n(60, 22, c.power), {
+            fuelled: c.fuelled,
+            area: { centre, side: c.side },
+          });
       },
     },
     {
@@ -244,7 +248,10 @@ export const DWARVES_BOOK: FactionBook = {
         for (const id of foesOf(fx.state, c.side))
           fx.harm(id, x, { fuelled: c.fuelled });
         for (const id of own)
-          fx.harm(id, Math.floor(x / 4), { fuelled: c.fuelled });
+          fx.harm(id, Math.floor(x / 4), {
+            fuelled: c.fuelled,
+            area: { centre: fx.stack(id).hex, side: c.side },
+          });
       },
     },
   ]),

@@ -163,6 +163,7 @@ export const STANDARD_CONDITION_KINDS: readonly ConditionKindDef[] = [
       if (ctx.kind !== "melee" && ctx.kind !== "shot") return null;
       return (fx) => {
         fx.endCondition(holder.id, c.uid);
+        fx.passLuck(holder.id);
       };
     },
   },

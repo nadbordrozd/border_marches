@@ -25,7 +25,7 @@ import type { FactionBook } from "./types.ts";
 
 /**
  * `x` damage to every stack on a hex and the 6 around it, friend or foe,
- * then `after` for each that lived.
+ * then `after` for each it hurt that lived.
  */
 function blast(
   fx: Effects,
@@ -35,8 +35,11 @@ function blast(
   after?: (id: string) => void,
 ): void {
   for (const id of stacksOn(fx.state, discHexes(centre, 1))) {
-    fx.harm(id, x, { fuelled: c.fuelled, area: { centre, side: c.side } });
-    if (fx.isAlive(id)) after?.(id);
+    const hurt = fx.harm(id, x, {
+      fuelled: c.fuelled,
+      area: { centre, side: c.side },
+    });
+    if (hurt > 0 && fx.isAlive(id)) after?.(id);
   }
 }
 

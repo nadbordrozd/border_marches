@@ -311,9 +311,17 @@ const ROWS: SkillDef[] = [
     id: "lucky-streak",
     name: "Lucky Streak",
     family: "army",
-    ranks: steps(["+1 Luck.", "+2 Luck.", "+3 Luck."], (r) => [
-      { kind: "luck", amount: r },
-    ]),
+    ranks: steps(
+      [
+        "+1 Luck, and your strongest stack is Lucky again in round 3.",
+        "+2 Luck, and your 2 strongest stacks are Lucky again in round 3.",
+        "+3 Luck, and your 3 strongest stacks are Lucky again in round 3.",
+      ],
+      (r) => [
+        { kind: "luck", amount: r },
+        { kind: "round-start", rule: { act: "luck", amount: r } },
+      ],
+    ),
   },
   {
     id: "ambush",

@@ -215,6 +215,71 @@ export function effectiveSpeed(stack: BattleStack): number {
   return Math.max(MIN_SPEED, Math.min(MAX_SPEED, speed));
 }
 
+/**
+ * Turn-order comparator (1.6): timeline class (Hastened, normal, Delayed),
+ * effective Speed descending, attacker's owner first, then field order.
+ */
+export function compareTurnOrder(a: BattleStack, b: BattleStack): number {
+  const ca = timelineClass(a);
+  const cb = timelineClass(b);
+  if (ca !== cb) return ca - cb;
+  const sa = effectiveSpeed(a);
+  const sb = effectiveSpeed(b);
+  if (sa !== sb) return sb - sa;
+  if (a.owner !== b.owner) return a.owner === "attacker" ? -1 : 1;
+  if (a.summoned !== b.summoned) return a.summoned ? 1 : -1;
+  return a.slot - b.slot;
+}
+
+/** The stacks still to act this round, by timeline class read live. */
+export function orderOf(
+  queue: readonly StackId[],
+  waiting: readonly StackId[],
+  get: (id: StackId) => BattleStack,
+): StackId[] {
+  const out: StackId[] = [];
+  for (const cls of [0, 1, 2] as const) {
+    for (const id of [...queue, ...waiting]) {
+      if (timelineClass(get(id)) === cls && !out.includes(id)) out.push(id);
+    }
+  }
+  return out;
+}
+
+/**
+ * The living stacks of `side` in the order they will act: those still to
+ * act this round, then all of them as in the next.
+ */
+function nextToAct(
+  d: Pick<BattleState, "stacks" | "queue" | "waiting" | "extraTurns">,
+  side: BattleSide,
+): BattleStack[] {
+  const get = (id: StackId): BattleStack =>
+    d.stacks.find((s) => s.id === id) as BattleStack;
+  return [
+    ...[...d.extraTurns, ...orderOf(d.queue, d.waiting, get)].map(get),
+    ...[...d.stacks].sort(compareTurnOrder),
+  ].filter((s) => isAlive(s) && s.side === side);
+}
+
+/** One Thing Led to Another: the damage a dead stack does as it blows up. */
+export function blowUpDamage(dead: BattleStack): number {
+  return Math.floor((dead.initialCount * dead.creature.hp) / 4);
+}
+
+/** The stacks that `side`'s One Thing Led to Another hits when `dead` dies. */
+export function blownUpBy(
+  stacks: readonly BattleStack[],
+  dead: Pick<BattleStack, "id" | "hex">,
+  side: BattleSide,
+): BattleStack[] {
+  return adjacentStacks(
+    stacks,
+    dead.hex,
+    (s) => s.side !== side && s.id !== dead.id,
+  );
+}
+
 export function stackTotalHp(stack: BattleStack): number {
   return totalHp({
     count: stack.count,
@@ -536,10 +601,14 @@ export function ruleBarsRetaliation(
 
 /**
  * Hero rules that make a stack take no Harm from the rule now resolving:
- * Mirror Ward (Warded, from ground), Firewalkers (Fired Up, from Burning
- * or fire) and Vow of the Pyre (the side's own Storm pages).
+ * Mirror Ward (Warded, from ground), Firewalkers (from fire, and from the
+ * side's own area effects) and Vow of the Pyre (its own Storm pages).
  */
-function harmSpared(d: Draft, target: BattleStack): boolean {
+function harmSpared(
+  d: Draft,
+  target: BattleStack,
+  area: AreaRef | undefined,
+): boolean {
   const side = target.side;
   const bearsKind = (kind: string): boolean =>
     target.conditions.some((c) => c.kind === kind);
@@ -551,11 +620,17 @@ function harmSpared(d: Draft, target: BattleStack): boolean {
   )
     return true;
   if (
-    (rule === "condition:burning" || rule === "ground:fire") &&
-    bearsKind("fired-up") &&
+    (rule === "condition:burning" ||
+      rule === "ground:fire" ||
+      area?.side === side) &&
     hasRule(d, side, "firewalkers")
   )
     return true;
+  return pyreSpares(d, side);
+}
+
+/** Vow of the Pyre: a Storm page of the stack's own side is resolving. */
+function pyreSpares(d: Draft, side: BattleSide): boolean {
   const a = d.acting;
   return (
     a !== null &&
@@ -1444,7 +1519,13 @@ export class Resolver implements Effects {
     if (!this.isAlive(targetId)) return 0;
     if (options.area && this.intercepted(targetId, options.area)) return 0;
     const factor = options.fuelFactor ?? this.d.acting?.fuelFactor ?? 2;
-    return this.harmInner(targetId, x, options.fuelled ? factor : 1, false);
+    return this.harmInner(
+      targetId,
+      x,
+      options.fuelled ? factor : 1,
+      false,
+      options.area,
+    );
   }
 
   private harmInner(
@@ -1453,11 +1534,19 @@ export class Resolver implements Effects {
     /** 1 without Fuel, 2, or 3 with Bonfire. */
     fuel: number,
     viaLink: boolean,
+    area?: AreaRef,
   ): number {
     const d = this.d;
     if (!this.isAlive(targetId)) return 0;
     const target = d.get(targetId);
-    if (!viaLink && harmSpared(d, target)) x = 0;
+    if (!viaLink && x > 0 && harmSpared(d, target, area)) {
+      x = 0;
+      // Vow of the Pyre: the blast puts heart into it instead.
+      if (pyreSpares(d, target.side))
+        d.within(null, "vow-of-the-pyre", () =>
+          this.addCondition(targetId, { kind: "fired-up", size: 5, clock: 2 }),
+        );
+    }
     const percents: number[] = [];
     if (!viaLink) {
       for (const c of target.conditions) {
@@ -1634,6 +1723,7 @@ export class Resolver implements Effects {
         order: -1,
       });
     }
+    this.blowUp(dead, idx);
     // On-death reactions: every living stack's, and the dead stack's own.
     for (const s of d.stacks) {
       if (!isAlive(s) && s.id !== id) continue;
@@ -1645,6 +1735,26 @@ export class Resolver implements Effects {
             onDeath: s.id === id,
           });
       });
+    }
+  }
+
+  /**
+   * One Thing Led to Another: whoever dies, the enemies of the feat's side
+   * next to it are blown up. A stack that this kills blows up in its turn.
+   */
+  private blowUp(dead: BattleStack, idx: number): void {
+    for (const side of ["attacker", "defender"] as const) {
+      if (!hasRule(this.d, side, "one-thing-led-to-another")) continue;
+      this.d.trigger(
+        dead.id,
+        "one-thing-led-to-another",
+        idx,
+        (fx) => {
+          for (const s of blownUpBy(this.d.stacks, dead, side))
+            fx.harm(s.id, blowUpDamage(dead));
+        },
+        { onDeath: true, sub: 1 },
+      );
     }
   }
 
@@ -2529,6 +2639,22 @@ export class Resolver implements Effects {
       kind: "hastened",
       ...(clock !== undefined ? { clock } : {}),
     });
+  }
+
+  passLuck(stackId: StackId): void {
+    const d = this.d;
+    const side = d.get(stackId).side;
+    if (!hasRule(d, side, "pass-it-on")) return;
+    const next = nextToAct(d, side).find(
+      (s) =>
+        s.id !== stackId &&
+        !bears(s, "cannotAct") &&
+        !s.conditions.some((c) => c.kind === "lucky"),
+    );
+    if (next === undefined) return;
+    d.within(null, "pass-it-on", () =>
+      this.addCondition(next.id, { kind: "lucky" }),
+    );
   }
 
   extraTurn(stackId: StackId): boolean {

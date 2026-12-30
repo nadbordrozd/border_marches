@@ -18,9 +18,14 @@ import {
 import type { Hex } from "../hex.ts";
 import { COMMANDS } from "../../../data/classes.ts";
 import { isAlive, withinReach } from "../abilities.ts";
-import { adjacentBonus, pierce, splash } from "../creature-abilities.ts";
+import {
+  adjacentBonus,
+  knockBack,
+  pierce,
+  splash,
+} from "../creature-abilities.ts";
 import { registerAbility, registerAct } from "../registry.ts";
-import type { AreaRef } from "../registry.ts";
+import type { AbilityDef, AreaRef } from "../registry.ts";
 import { stackTotalHp } from "../resolve.ts";
 import type { ActTarget, BattleSide, BattleStack, StackId } from "../types.ts";
 import {
@@ -68,6 +73,38 @@ export function lineDirection(from: Hex, to: Hex): number | null {
     if (sameHex(cur, to)) return dir;
   }
   return null;
+}
+
+/**
+ * A stack pushed or pulled up to an enemy strikes it (the one that stopped
+ * it, else the first beside it), 25% harder for each hex it flew, at most
+ * 150%. Nobody strikes back.
+ */
+function cannonball(label: string): Pick<AbilityDef, "onMoved"> {
+  return {
+    onMoved(info, owner) {
+      const me = owner.id;
+      return (fx) => {
+        if (!fx.isAlive(me)) return;
+        const side = fx.sideOf(me);
+        const at = fx.stack(me).hex;
+        const enemies = living(fx.state).filter(
+          (s) => fx.sideOf(s.id) !== side && isAdjacent(s.hex, at),
+        );
+        if (enemies.length === 0) return;
+        const stopper =
+          info.stoppedBy !== null
+            ? enemies.find((s) => s.id === info.stoppedBy)
+            : undefined;
+        const target = (stopper ?? enemies[0]) as BattleStack;
+        fx.strike(me, target.id, {
+          kind: "special",
+          percent: 100 + Math.min(150, 25 * info.hexes),
+          label,
+        });
+      };
+    },
+  };
 }
 
 export function registerGoblins(): void {
@@ -138,6 +175,14 @@ export function registerGoblins(): void {
   });
 
   registerAbility({
+    id: "boom-stick",
+    name: "Boom Stick",
+    description:
+      "What it attacks is blown back 2 hexes, too far away to strike back.",
+    ...knockBack(2),
+  });
+
+  registerAbility({
     id: "smash",
     name: "Smash",
     description: "+50% damage to a stack that has already retaliated.",
@@ -161,28 +206,16 @@ export function registerGoblins(): void {
     name: "Cannonball",
     description:
       "When this stack is pushed or pulled and stops next to an enemy, it Strikes the stack that stopped it (or another enemy next to it) for 25% more damage per hex moved, at most 150% more. No retaliation.",
-    onMoved(info, owner) {
-      const me = owner.id;
-      return (fx) => {
-        if (!fx.isAlive(me)) return;
-        const side = fx.sideOf(me);
-        const at = fx.stack(me).hex;
-        const enemies = living(fx.state).filter(
-          (s) => fx.sideOf(s.id) !== side && isAdjacent(s.hex, at),
-        );
-        if (enemies.length === 0) return;
-        const stopper =
-          info.stoppedBy !== null
-            ? enemies.find((s) => s.id === info.stoppedBy)
-            : undefined;
-        const target = (stopper ?? enemies[0]) as BattleStack;
-        fx.strike(me, target.id, {
-          kind: "special",
-          percent: 100 + Math.min(150, 25 * info.hexes),
-          label: "Cannonball",
-        });
-      };
-    },
+    ...cannonball("Cannonball"),
+  });
+
+  // The feat Incoming! gives it to every native (resolver.ts).
+  registerAbility({
+    id: "incoming",
+    name: "Incoming!",
+    description:
+      "Strikes the enemy it is thrown at, harder the farther it flew.",
+    ...cannonball("Incoming!"),
   });
 
   registerAbility({

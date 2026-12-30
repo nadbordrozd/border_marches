@@ -120,7 +120,6 @@ export {
   swapPartners,
   teleportsToWalk,
   canWait,
-  compareTurnOrder,
   computeBreakdown,
   enemySide,
   findPath,
@@ -139,6 +138,7 @@ export {
   reachableHexes,
   turnOrder,
 } from "./engine.ts";
+export { compareTurnOrder } from "./resolve.ts";
 export {
   ATTACKER_COLUMN,
   DEFENDER_COLUMN,

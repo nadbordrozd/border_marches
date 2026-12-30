@@ -148,6 +148,8 @@ import {
   attacksTwice,
   bears,
   blockingHexesFor,
+  blowUpDamage,
+  blownUpBy,
   computeBreakdown,
   effectiveSpeed,
   enemySide,
@@ -2334,6 +2336,39 @@ function deckGunsOn(
 }
 
 /**
+ * How much more than usual a Lucky is worth: twice when it doubles the
+ * damage (Double or Nothing), and twice when it is never used up (Pass It
+ * On). 1 for every other condition.
+ */
+function luckFactor(state: BattleState, s: BattleStack, c: Condition): number {
+  if (c.kind !== "lucky") return 1;
+  return (
+    (hasRule(state, s.side, "double-or-nothing") ? 2 : 1) *
+    (hasRule(state, s.side, "pass-it-on") ? 2 : 1)
+  );
+}
+
+/**
+ * One Thing Led to Another: what `b` blowing up costs its neighbours, if a
+ * strike worth `dmg` destroys it (the fast mode's ranking of targets).
+ */
+function blowUpWorth(
+  state: BattleState,
+  self: BattleStack,
+  b: BattleStack,
+  dmg: number,
+): number {
+  if (!hasRule(state, self.side, "one-thing-led-to-another")) return 0;
+  const hpOf = (s: BattleStack): number =>
+    totalHp({ count: s.count, hp: s.creature.hp, topHp: s.topHp });
+  if (dmg < hpOf(b)) return 0;
+  return blownUpBy(state.stacks, b, self.side).reduce(
+    (v, s) => v + Math.min(blowUpDamage(b), hpOf(s)) * aiValuePerHp(s.creature),
+    0,
+  );
+}
+
+/**
  * The board's value without the threat terms: material, conditions,
  * pending get-ups and the deck guns still to fire (nothing here depends on
  * where a stack stands).
@@ -2368,6 +2403,9 @@ function staticValue(
         v -= sign * debtCost(state, s, alive, c);
         continue;
       }
+      // Firewalkers: fire does nothing to it.
+      if (c.kind === "burning" && hasRule(state, s.side, "firewalkers"))
+        continue;
       const kind = conditionKind(c.kind);
       // A condition that takes retaliations away (Blinding Spit's Jinxed)
       // is worth those it denies, besides its own worth below.
@@ -2381,7 +2419,10 @@ function staticValue(
       const pinned =
         kind.cannotWalk === true &&
         alive.some((e) => e.side !== s.side && isAdjacent(e.hex, s.hex));
-      v += sign * conditionWorth(c, s, value, ctx.w, far, acted, pinned);
+      v +=
+        sign *
+        luckFactor(state, s, c) *
+        conditionWorth(c, s, value, ctx.w, far, acted, pinned);
     }
     if (s.getsUp === true)
       v +=
@@ -2913,6 +2954,12 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
       return (
         strikeValue(ctx, state, s, b, b.hex, 0) +
         areaValue(ctx, state, s, b, shot) +
+        blowUpWorth(
+          state,
+          self,
+          b,
+          ctx.rate(state, self, b, shot) * self.count,
+        ) +
         (shot
           ? shotMakesWorth(ctx, state, self, b)
           : pushSpares(ctx, state, self, b, from))

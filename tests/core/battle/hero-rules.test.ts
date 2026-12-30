@@ -12,6 +12,7 @@ import {
   conditionKind,
   deployColumns,
   deployZone,
+  hasAbility,
   heroActError,
   neighbors,
   registerAct,
@@ -28,6 +29,7 @@ import {
   Draft,
   Resolver,
   attacksTwice,
+  blowUpDamage,
   risingTargets,
 } from "../../../src/core/battle/resolve.ts";
 import {
@@ -303,7 +305,10 @@ describe("casting rules", () => {
       0,
     );
     const v = withRules(s0, "attacker", ["storm-spares-own"]);
-    expect(hpLost(v, cast(v, "jolt", [S("a1")]).state, "a1")).toBe(0);
+    const s1 = cast(v, "jolt", [S("a1")]).state;
+    expect(hpLost(v, s1, "a1")).toBe(0);
+    // The blast puts heart into it.
+    expect(cond(s1, "a1", "fired-up")).toMatchObject({ size: 5, clock: 2 });
   });
 
   rule("chain-lightning", "a page's Harm to a Drenched enemy jumps", () => {
@@ -463,8 +468,8 @@ describe("ground and remains rules", () => {
     expect(harm(withRules(s, "attacker", ["mirror-ward"]))).toBe(0);
   });
 
-  rule("firewalkers", "Fired Up stacks ignore Burning and fire", () => {
-    const s = withConditions(board(), "a1", [{ kind: "fired-up", size: 2 }]);
+  rule("firewalkers", "no harm from fire or from its own blasts", () => {
+    const s = board();
     const harm = (st: BattleState, rule0: string): number => {
       const { d, fx: r } = fx(st);
       return d.within(null, rule0, () => r.harm("a1", 10));
@@ -474,6 +479,10 @@ describe("ground and remains rules", () => {
     expect(harm(fw, "condition:burning")).toBe(0);
     expect(harm(fw, "ground:fire")).toBe(0);
     expect(harm(fw, "nettle")).toBe(10);
+    const blast = (side: "attacker" | "defender"): number =>
+      fx(fw).fx.harm("a1", 10, { area: { centre: CENTRE, side } });
+    expect(blast("attacker")).toBe(0);
+    expect(blast("defender")).toBe(10);
   });
 
   rule("seed-bombs", "a shooter's first shot leaves brambles", () => {
@@ -1042,7 +1051,7 @@ describe("condition-kind rules", () => {
       r.expire("a1", cond(s, "a1", "fired-up")!.uid);
       expect(
         d.get("d0").conditions.find((c) => c.kind === "burning")?.size,
-      ).toBe(6);
+      ).toBe(30);
       expect(d.get("a2").conditions.map((c) => c.kind)).not.toContain(
         "burning",
       );
@@ -1115,6 +1124,43 @@ describe("mighty feats", () => {
     };
     expect(order([])).toEqual(["a0", "d0"]);
     expect(order(["ask-questions-later"])).toEqual(["d0", "a0"]);
+  });
+
+  rule("pass-it-on", "used luck goes to the next stack, once", () => {
+    const pass = (rules: string[]) => {
+      const { d, fx: r } = fx(withRules(board(), "attacker", rules));
+      r.passLuck("a0");
+      return d.stacks.filter((x) =>
+        x.conditions.some((c) => c.kind === "lucky"),
+      ).length;
+    };
+    expect(pass([])).toBe(0);
+    expect(pass(["pass-it-on"])).toBe(1);
+  });
+
+  // Given to the natives by the resolver adapter: builds-goblins.test.ts.
+  rule("incoming", "is an ability of its own", () => {
+    expect(hasAbility("incoming")).toBe(true);
+  });
+
+  rule("one-thing-led-to-another", "the dead hurt their neighbours", () => {
+    const s0 = board({
+      mine: [{ hex: at(2) }],
+      theirs: [
+        { hex: CENTRE, count: 8 },
+        { hex: at(1), count: 60 },
+      ],
+    });
+    const hit = (side: "attacker" | "defender") => {
+      const s = withRules(s0, side, ["one-thing-led-to-another"]);
+      const { d, fx: r } = fx(s);
+      r.harm("d0", 9999);
+      r.resolveReactions();
+      return ["a0", "d1"].map((id) => hpLost(s, d.toState(), id));
+    };
+    const x = blowUpDamage(stack(s0, "d0"));
+    expect(hit("attacker")).toEqual([0, x]);
+    expect(hit("defender")[1]).toBe(0);
   });
 
   rule("and-again", "one more Command, and the enemy's is its own", () => {

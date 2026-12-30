@@ -15,6 +15,7 @@ import {
   hasConditionKind,
   hasGroundKind,
 } from "../../core/battle/index.ts";
+import { findFeat } from "../../data/feats.ts";
 import type { BattleEvent, BattleState } from "../../core/battle/index.ts";
 import { conjugate, creatureName } from "./preview.ts";
 
@@ -28,7 +29,8 @@ export function ruleName(rule: string): string | null {
     return hasGroundKind(id) ? groundKind(id).name : null;
   if (hasConditionKind(id)) return conditionKind(id).name;
   if (hasAct(id)) return act(id).name;
-  return hasAbility(id) ? ability(id).name : null;
+  if (hasAbility(id)) return ability(id).name;
+  return findFeat(id)?.name ?? null;
 }
 
 /** The line of a heal, a harm or a missed turn; null for other events. */

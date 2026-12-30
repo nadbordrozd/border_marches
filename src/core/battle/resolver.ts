@@ -154,6 +154,7 @@ function armyFromGame(
   const nativeExtras = [
     ...(specials.includes(SPECIALS.launchRamp) ? ["launched"] : []),
     ...(flinger ? ["cannonball"] : []),
+    ...(profile?.switches.includes("incoming") === true ? ["incoming"] : []),
     ...(specials.includes(SPECIALS.larder) ? ["larder"] : []),
     ...(specials.includes(SPECIALS.fourOClock) ? ["the-four-oclock"] : []),
     ...(specials.includes(SPECIALS.greatBoiler) ? ["the-great-boiler"] : []),

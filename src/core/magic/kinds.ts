@@ -275,8 +275,8 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
       if (holder.id !== ctx.attacker.id || c.size === 0) return null;
       return { source: "fired-up", label: "Fired Up", amount: c.size };
     },
-    // Blaze of Glory: on expiry, adjacent enemies gain Burning of twice
-    // its size for 2 rounds.
+    // Blaze of Glory: on expiry, adjacent enemies gain Burning of ten
+    // times its size for 2 rounds.
     onExpire(fx, holder, c) {
       const side = fx.sideOf(holder);
       if (!fx.hasRule(side, "blaze-of-glory")) return;
@@ -287,7 +287,7 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
       ))
         fx.addCondition(foe.id, {
           kind: "burning",
-          size: 2 * c.size,
+          size: 10 * c.size,
           clock: 2,
         });
     },

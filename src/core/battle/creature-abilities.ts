@@ -18,6 +18,7 @@ import {
   directionToward,
   hexDistance,
   inBounds,
+  isAdjacent,
   neighbors,
   sameHex,
   stepHex,
@@ -135,6 +136,29 @@ export function breath(o: BreathOptions): AreaParts {
     o.percent ?? 100,
     (from, target) => [stepHex(target, directionToward(from, target))],
   );
+}
+
+/**
+ * Knock back: the owner's attack pushes the stack struck `n` hexes directly
+ * away before it can strike back (Gore, Boom Stick). Its attack only: not a
+ * retaliation, a Command's or a rule's Strike.
+ */
+export function knockBack(
+  n: number,
+): Pick<AbilityDef, "aiAttackPush" | "onStrike"> {
+  return {
+    aiAttackPush: n,
+    onStrike(ctx, owner) {
+      if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
+      if (ctx.run === undefined) return null;
+      if (!isAdjacent(ctx.attacker.hex, ctx.defender.hex)) return null;
+      const target = ctx.defender.id;
+      return (fx) => {
+        if (!fx.isAlive(target) || !fx.isAlive(owner.id)) return;
+        fx.push(target, fx.stack(owner.id).hex, n);
+      };
+    },
+  };
 }
 
 /**

@@ -49,7 +49,8 @@ a faction; strays and caretakers take over guard duty (concept section 7).
   was Clock 1, Storm 3).
 - **What the wheel gives the Horde.** Storm owns area Harm. A goblin army
   surrounds what it fights, so its area pages hit its own stacks unless its
-  town has the Launch Ramp (section 9). Storm is opposed to Accord and Clock: a Challenged or a Delayed on the
+  town has the Launch Ramp (section 9) or its hero the feat Firewalkers or
+  the Vow of the Pyre. Storm is opposed to Accord and Clock: a Challenged or a Delayed on the
   target is Fuel for a doubled blast (a Sworn link is not, since balance
   round 4). Bloom is allied, so a
   Storm page can Echo the Wolf Riders' Venomed.
@@ -90,14 +91,14 @@ does not stretch it.
 
 ## 4. Roster
 
-| Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost              |   FV | Abilities           |
-| ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------- | ---: | ------------------- |
-|    1 | Goblin       |   8 |   6 |   4 |   2 |     5 |     - |          20 | 30 gold           |   60 | Dirty Fighting      |
-|    2 | Bomb Chucker |  15 |   7 |   4 |   3 |     4 |     8 |          10 | 100 gold          |  130 | Splash Bomb         |
-|    3 | Wolf Rider   |  16 |   8 |   4 |   5 |     8 |     - |           8 | 200 gold          |  143 | Savage Bite         |
-|    4 | Boomshaman   |  37 |  10 |   8 |   8 |     5 |     - |           4 | 470 gold          |  327 | Caster: Thunderclap |
-|    5 | Ogre         |  85 |  12 |  10 |  22 |     5 |     - |           2 | 1300 gold         |  908 | Smash               |
-|    6 | Orc Warboss  | 200 |  16 |  12 |  38 |     6 |     - |           1 | 3000 gold + 2 ore | 2092 | Cleave              |
+| Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost              |   FV | Abilities                       |
+| ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------- | ---: | ------------------------------- |
+|    1 | Goblin       |   8 |   6 |   4 |   2 |     5 |     - |          20 | 30 gold           |   60 | Dirty Fighting                  |
+|    2 | Bomb Chucker |  15 |   7 |   4 |   3 |     4 |     8 |          10 | 100 gold          |  130 | Splash Bomb                     |
+|    3 | Wolf Rider   |  16 |   8 |   4 |   5 |     8 |     - |           8 | 200 gold          |  143 | Savage Bite                     |
+|    4 | Boomshaman   |  37 |  10 |   8 |   8 |     5 |     - |           4 | 470 gold          |  327 | Caster: Thunderclap; Boom Stick |
+|    5 | Ogre         |  85 |  12 |  10 |  22 |     5 |     - |           2 | 1300 gold         |  908 | Smash                           |
+|    6 | Orc Warboss  | 200 |  16 |  12 |  38 |     6 |     - |           1 | 3000 gold + 2 ore | 2092 | Cleave                          |
 
 **Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
 section 17).** Tiers 4-6 are stronger and dearer. The Orc Warboss is the
@@ -123,6 +124,7 @@ each, so the neutral stacks of them on the map have these numbers too.
 | Bomb Chucker | **Splash Bomb**    | The shot also makes a shot Strike at x 50% on every enemy stack adjacent to the target. No hex targeting, no friendly fire.                                                                     |
 | Wolf Rider   | **Savage Bite**    | A stack struck by the Wolf Riders in melee (attack or retaliation) gains Venomed, size 3, clock 2 (the MVP Venom): -3 Defense until the end of the next round.                                  |
 | Boomshaman   | **Caster**         | One page: **Thunderclap**, cast once. `castPower` 1, `castDivisor` 2, `castCap` 8.                                                                                                              |
+|              | **Boom Stick**     | The stack the Boomshamans attack is pushed 2 hexes directly away before it retaliates; no longer next to them, it does not. With something behind it, it stays and strikes back.                |
 | Ogre         | **Smash**          | The Ogres' melee attack deals x 150% to a stack that has already retaliated this round.                                                                                                         |
 | Orc Warboss  | **Cleave**         | After the Warbosses' melee attack, a special Strike at x 50% on every other enemy stack adjacent to them. No friendly fire. Only the target retaliates. Bends GAME_DESIGN 9.3 (one stack only). |
 
@@ -138,6 +140,9 @@ each, so the neutral stacks of them on the map have these numbers too.
   retaliation.
 - Cut by CREATURES_V3: Cannonball (stays with the Great Flinger, section 9),
   the hex-targeted Bomb, Set off, Hurl and Stomp.
+
+- **Boom Stick** (bead bzc.323.4) uses Gore's push (`knockBack`). Before it a
+  Boomshaman whose page was spent was a plain fighter.
 
 ### 5.1 Drills
 
@@ -192,6 +197,14 @@ Two Warbosses stand between three stacks of 20 Brutes and attack one.
 | Cleave on the other two      | x 50%, no Gang Up there | 56 on each: 2 kills each           |
 | Retaliation: the target only |                         | 71 to the Warbosses, neither falls |
 
+### 6.4 The builds
+
+[BUILDS.md](BUILDS.md#the-goblin-horde) lists the ways to play the Horde and
+its mighty feats (bead bzc.323.4): All Pile On (Who's Next?), Big Luck (Pass
+It On), Goblin Artillery (Incoming!) and Fireworks (One Thing Led to
+Another). Each is played on a hand-built battle in
+`tests/core/battle/builds-goblins.test.ts`.
+
 ## 7. Hero classes
 
 Skill names are the kinds of [CONTENT_TAXONOMY.md](CONTENT_TAXONOMY.md)
@@ -214,11 +227,13 @@ Thunderclap as her starting page (the magic Horde won 72% early).
 **Heave-Ho** (Warlord). Up to C + 1 times: choose a friendly stack and a
 hex in a straight hex line from it; the stack is pushed 4 hexes toward that
 hex. It is the fastest way to gang up. With the Great Flinger, natives that
-stop beside an enemy also make their Cannonball (+100% after 4 hexes).
+stop beside an enemy also make their Cannonball (+100% after 4 hexes); the
+feat Incoming! does the same without the town, and both strike together.
 
 **Kaboom** (Weatherwitch). Choose a hex. Every stack on it or adjacent to
 it takes Harm 30 x C. This is an area effect centred on that hex: it hits
-the caster's own stacks too, unless the Launch Ramp makes natives Launched.
+the caster's own stacks too, unless the Launch Ramp makes natives Launched or
+the hero has Firewalkers.
 
 | Skill      | Warlord | Weatherwitch |     | Skill       | Warlord | Weatherwitch |
 | ---------- | ------: | -----------: | --- | ----------- | ------: | -----------: |

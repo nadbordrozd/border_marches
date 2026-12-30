@@ -48,14 +48,14 @@ is the only creature upgrade the game has.
 
 **Horde**
 
-| Tier | Creature     | Ability                                                                  | Drill adds                                       |
-| ---: | ------------ | ------------------------------------------------------------------------ | ------------------------------------------------ |
-|    1 | Goblin       | Dirty Fighting: no retaliation if another goblin stack is by the target. | Mosh Pit, Sharp Sticks: ignore half the Defense. |
-|    2 | Bomb Chucker | Splash Bomb: also hits enemies next to the target for half.              | Pitch Vats, Fire Pots: Burning 1 per Chucker.    |
-|    3 | Wolf Rider   | Savage Bite: what it bites has -3 Defense for a round (as today).        | Racing Track, Hit and Run (as today).            |
-|    4 | Boomshaman   | Thunderclap (cast once): blasts an area.                                 | -                                                |
-|    5 | Ogre         | Smash: +50% damage to a stack that has already retaliated this round.    | -                                                |
-|    6 | Orc Warboss  | Cleave: also hits every other enemy next to him for half.                | -                                                |
+| Tier | Creature     | Ability                                                                                                                                   | Drill adds                                       |
+| ---: | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+|    1 | Goblin       | Dirty Fighting: no retaliation if another goblin stack is by the target.                                                                  | Mosh Pit, Sharp Sticks: ignore half the Defense. |
+|    2 | Bomb Chucker | Splash Bomb: also hits enemies next to the target for half.                                                                               | Pitch Vats, Fire Pots: Burning 1 per Chucker.    |
+|    3 | Wolf Rider   | Savage Bite: what it bites has -3 Defense for a round (as today).                                                                         | Racing Track, Hit and Run (as today).            |
+|    4 | Boomshaman   | Thunderclap (cast once): blasts an area. Boom Stick: what it attacks is blown back 2 hexes, too far away to strike back (bead bzc.323.4). | -                                                |
+|    5 | Ogre         | Smash: +50% damage to a stack that has already retaliated this round.                                                                     | -                                                |
+|    6 | Orc Warboss  | Cleave: also hits every other enemy next to him for half.                                                                                 | -                                                |
 
 **Candy**
 

@@ -362,7 +362,7 @@ export const GOBLIN_CREATURES: readonly CreatureDef[] = [
     speed: 5,
     shots: 0,
     ability: null,
-    abilities: [],
+    abilities: ["boom-stick"],
     tags: LIVING_TAGS,
     caster: caster("thunderclap"),
     casterCard: {

@@ -36,7 +36,7 @@ school skills.
 | **Long Shadow**    | Aura reach                 | Abilities of your strongest stack that work on what is next to it reach 2 hexes (not splash damage or extra blows). | The same for your two strongest stacks.                | The same for all your stacks.                          | 4     | 4     |
 | **Vanguard**       | Tactics                    | Before round 1 you may rearrange your stacks within your deployment column.                                         | Within your first 2 columns.                           | Within your first 3 columns.                           | 6     | 3     |
 | **Banner**         | Leadership                 | +1 Morale.                                                                                                          | +2 Morale.                                             | +3 Morale.                                             | 7     | 3     |
-| **Lucky Streak**   | Luck                       | +1 Luck.                                                                                                            | +2 Luck.                                               | +3 Luck.                                               | 5     | 4     |
+| **Lucky Streak**   | Luck                       | +1 Luck, and the strongest stack without it becomes Lucky again in round 3.                                         | +2 Luck, and two stacks in round 3.                    | +3 Luck, and three stacks in round 3.                  | 5     | 4     |
 | **Drill Sergeant** | Command strength           | Each of your own stacks your Command chooses, moves or makes Strike gains Fired Up 2, clock 2.                      | Also: your Command counts C one higher.                | Also: each such stack gains Shielded 3, clock 2.       | 6     | 2     |
 | **Ambush**         | Start-of-battle conditions | Your fastest stack starts each battle Hastened, clock 1.                                                            | Also: your strongest stack starts Shielded 3, clock 3. | Also: the fastest enemy stack starts Delayed, clock 1. | 5     | 4     |
 
@@ -98,26 +98,29 @@ acts.
 | **Thicker than Water** | Quietus, Onslaught                     | Each time your stack heals by such a drain it gains Fired Up 3, clock 3; if it is Fired Up already it grows by 3, up to 9. | makes Fired Up; uses Leeched, Bloodthirsty |
 | **Soaked Powder**      | Stormcalling, Marksmanship             | Drenched enemy stacks cannot shoot.                                                                                        | uses Drenched                              |
 | **Chain Lightning**    | Stormcalling                           | When your page deals Harm to a Drenched stack, each other enemy stack adjacent to it takes Harm 15.                        | uses Drenched                              |
-| **Firewalkers**        | Stormcalling, Bulwark                  | Your Fired Up stacks take no Harm from Burning or from fire.                                                               | uses Fired Up, Burning, fire               |
-| **Blaze of Glory**     | Stormcalling, Onslaught                | When Fired Up expires on your stack, each enemy stack adjacent to it gains Burning of twice that size, clock 2.            | makes Burning; uses Fired Up               |
+| **Firewalkers**        | Stormcalling, Bulwark                  | Your stacks take no Harm from Burning, from fire or from an area effect of your own side (page, Command or creature).      | uses Burning, fire                         |
+| **Blaze of Glory**     | Stormcalling, Onslaught                | When Fired Up expires on your stack, each enemy stack adjacent to it gains Burning of ten times that size, clock 2.        | makes Burning; uses Fired Up               |
 | **Scalding**           | Stormcalling, Bulwark (Deepforge only) | When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2.           | makes Burning; uses Steam                  |
 
 **Mighty feats** (bead bzc.323.1) are the late pieces of the builds in
 [BUILDS.md](BUILDS.md). They are offered only to a hero with the skills they
 need, and then lead every draft until one is taken; their weight has 10 more.
 
-| Mighty feat         | Needs                                          | Rule                                                                                                            |
-| ------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Who's Next?         | Onslaught 3, Vanguard 1                        | When your stack destroys an enemy stack in melee, it takes an extra turn (one a round, as every extra turn).    |
-| Two at a Time       | Marksmanship 3, Lookout 1                      | Your strongest shooter shoots twice each turn; each shot is spent.                                              |
-| Ask Questions Later | Riposte 3, Bulwark 2                           | Your stacks strike back before the attacker's blow lands.                                                       |
-| Three Cheers        | Banner 3, Drill Sergeant 1                     | At the start of round 3 your stacks become Heartened.                                                           |
-| And Again!          | Drill Sergeant 3, Vanguard 1                   | You may use your Command twice a battle.                                                                        |
-| One for All         | Covenant 2, Greencraft 2, the Enchanter only   | When a Sworn stack attacks, its partner strikes the same enemy at half damage, from anywhere, unanswered.       |
-| As I Was Saying     | Drill Sergeant 2, Riposte 2, the Restless only | When one of your stacks gets up, it strikes every enemy next to it as if none of it had fallen.                 |
-| Seconds, Please     | Onslaught 3, Riposte 2, the Restless only      | Your stacks that heal from the damage they deal attack twice.                                                   |
-| Joint and Several   | Quietus 2, Horology 2                          | When a Reckoning or an Appointment falls due on an enemy stack, every enemy stack next to it pays as much too.  |
-| Room for One More   | Quietus 3, Deep Wells 2, the Restless only     | After a battle you win, Skeletons worth 15% of the health of everything that died on both sides join your army. |
+| Mighty feat              | Needs                                          | Rule                                                                                                                                                                                             |
+| ------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Who's Next?              | Onslaught 3, Vanguard 1                        | When your stack destroys an enemy stack in melee, it takes an extra turn (one a round, as every extra turn).                                                                                     |
+| Two at a Time            | Marksmanship 3, Lookout 1                      | Your strongest shooter shoots twice each turn; each shot is spent.                                                                                                                               |
+| Ask Questions Later      | Riposte 3, Bulwark 2                           | Your stacks strike back before the attacker's blow lands.                                                                                                                                        |
+| Three Cheers             | Banner 3, Drill Sergeant 1                     | At the start of round 3 your stacks become Heartened.                                                                                                                                            |
+| And Again!               | Drill Sergeant 3, Vanguard 1                   | You may use your Command twice a battle.                                                                                                                                                         |
+| One for All              | Covenant 2, Greencraft 2, the Enchanter only   | When a Sworn stack attacks, its partner strikes the same enemy at half damage, from anywhere, unanswered.                                                                                        |
+| As I Was Saying          | Drill Sergeant 2, Riposte 2, the Restless only | When one of your stacks gets up, it strikes every enemy next to it as if none of it had fallen.                                                                                                  |
+| Seconds, Please          | Onslaught 3, Riposte 2, the Restless only      | Your stacks that heal from the damage they deal attack twice.                                                                                                                                    |
+| Joint and Several        | Quietus 2, Horology 2                          | When a Reckoning or an Appointment falls due on an enemy stack, every enemy stack next to it pays as much too.                                                                                   |
+| Room for One More        | Quietus 3, Deep Wells 2, the Restless only     | After a battle you win, Skeletons worth 15% of the health of everything that died on both sides join your army.                                                                                  |
+| Pass It On               | Lucky Streak 3, Onslaught 1                    | When Lucky is used up by an attack, your next stack to act that is not Lucky, and can act, becomes Lucky: first those still to act this round, then the order of the next. Never the same stack. |
+| Incoming!                | Drill Sergeant 2, Vanguard 1, the Horde only   | A native stack that is pushed and stops next to an enemy strikes it, x 125% for one hex and 25% more for each other (x 250% at most), unanswered. It adds to the Great Flinger's Cannonball.     |
+| One Thing Led to Another | Stormcalling 3, Marksmanship 1                 | When any stack dies, each stack next to it that is your enemy takes Harm of a quarter of the HP the dead one began with.                                                                         |
 
 Until they have pictures of their own they borrow others
 (`FEAT_ICON_ALIASES` in `src/assets/icons.ts`).
@@ -135,20 +138,20 @@ A vow is a feat with a restriction from the fixed list of RULES_V2 3.5.
 It is offered only to a hero that already satisfies the restriction, and
 at least one of the three feats in a draft is not a vow.
 
-| Vow                             | Tags (offer weight)        | Restriction                                       | Rule                                                                                               |
-| ------------------------------- | -------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Vow of the Grave**            | Quietus                    | You can never cast Bloom.                         | Your Hush pages are not spent when cast on your own stacks or on remains.                          |
-| **Vow of the Still Air**        | Covenant                   | You can never cast Storm.                         | Links your side makes are clockless.                                                               |
-| **Vow of the Pyre**             | Stormcalling               | You can never cast Accord.                        | Your Storm pages deal no Harm to stacks fighting for your side.                                    |
-| **Vow of the Opening**          | Horology, Ambush           | You cannot cast after round 3.                    | You may cast twice in round 1.                                                                     |
-| **Vow of the Patient**          | Deep Wells, Bulwark        | You cannot cast in rounds 1 and 2.                | Your pages have +3 Power.                                                                          |
-| **Vow of Silence**              | Deep Wells, Wayfinder      | You cannot cast in even-numbered rounds.          | Your pages cost half their mana, rounded up.                                                       |
-| **Vow of the Borrowed Book**    | Packrat                    | You hold no school skill above rank 1.            | Your scrolls are not used up; each costs its page's mana and is spent once per battle like a page. |
-| **Vow of the Unlettered**       | Onslaught, Bulwark, Banner | You hold no school skill at all.                  | Your stacks have +1 Speed, their Strikes are x 120%, and spells deal them half damage (Warded 50). |
-| **Vow of Empty Pockets**        | Stormcalling, Quietus      | Both Pocket slots must stay empty.                | You may Fuel twice per battle.                                                                     |
-| **Vow of the Barefoot Pilgrim** | Wayfaring, Trailcraft      | The Feet slot must stay empty.                    | All passable terrain costs this hero 100 per straight step, and it has +200 movement points.       |
-| **Vow of Bare Hands**           | Bulwark, Covenant          | Both Ring slots must stay empty.                  | A gated condition treats your stacks as having twice their HP.                                     |
-| **Vow of Flesh and Blood**      | Banner, Lucky Streak       | Your army may contain no creature tagged `wreck`. | Heartened on each of your stacks survives that stack's first use of it each battle.                |
+| Vow                             | Tags (offer weight)        | Restriction                                       | Rule                                                                                                                    |
+| ------------------------------- | -------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Vow of the Grave**            | Quietus                    | You can never cast Bloom.                         | Your Hush pages are not spent when cast on your own stacks or on remains.                                               |
+| **Vow of the Still Air**        | Covenant                   | You can never cast Storm.                         | Links your side makes are clockless.                                                                                    |
+| **Vow of the Pyre**             | Stormcalling               | You can never cast Accord.                        | Your Storm pages deal no Harm to stacks fighting for your side; each one they would have hit gains Fired Up 5, clock 2. |
+| **Vow of the Opening**          | Horology, Ambush           | You cannot cast after round 3.                    | You may cast twice in round 1.                                                                                          |
+| **Vow of the Patient**          | Deep Wells, Bulwark        | You cannot cast in rounds 1 and 2.                | Your pages have +3 Power.                                                                                               |
+| **Vow of Silence**              | Deep Wells, Wayfinder      | You cannot cast in even-numbered rounds.          | Your pages cost half their mana, rounded up.                                                                            |
+| **Vow of the Borrowed Book**    | Packrat                    | You hold no school skill above rank 1.            | Your scrolls are not used up; each costs its page's mana and is spent once per battle like a page.                      |
+| **Vow of the Unlettered**       | Onslaught, Bulwark, Banner | You hold no school skill at all.                  | Your stacks have +1 Speed, their Strikes are x 120%, and spells deal them half damage (Warded 50).                      |
+| **Vow of Empty Pockets**        | Stormcalling, Quietus      | Both Pocket slots must stay empty.                | You may Fuel twice per battle.                                                                                          |
+| **Vow of the Barefoot Pilgrim** | Wayfaring, Trailcraft      | The Feet slot must stay empty.                    | All passable terrain costs this hero 100 per straight step, and it has +200 movement points.                            |
+| **Vow of Bare Hands**           | Bulwark, Covenant          | Both Ring slots must stay empty.                  | A gated condition treats your stacks as having twice their HP.                                                          |
+| **Vow of Flesh and Blood**      | Banner, Lucky Streak       | Your army may contain no creature tagged `wreck`. | Heartened on each of your stacks survives that stack's first use of it each battle.                                     |
 
 Restriction kinds used: a school never cast (3), rounds without casting
 (3), a maximum school rank (2), an empty artifact slot kind (3), a barred
