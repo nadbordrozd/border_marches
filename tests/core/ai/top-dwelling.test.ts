@@ -67,7 +67,9 @@ describe("the tier 6 dwelling in the AI's build order (bead bzc.243)", () => {
   });
 
   it("saves for the Slayers' Lodge instead of building a Drill or the Keep", () => {
-    const s = beforeLodge({ gold: 20000, wood: 50, ore: 50, essence: 30 });
+    // Two days short: nothing else is built (a longer wait may put up what
+    // it spares, bead bzc.324.2, adventure-ai-iteration6.test.ts).
+    const s = beforeLodge({ gold: 23000, wood: 50, ore: 50, essence: 30 });
     const choice = chooseBuild(s, s.towns["t0"]!);
     expect(choice.build).toBeNull();
     expect(choice.saving?.id).toBe("slayers-lodge");

@@ -17,7 +17,9 @@ defence, consolidation, waystones, the difficulty levels) follows, and
 value, routes beside pointless stops, errands, Easy and Hard measured)
 after it, and [Iteration 5](#iteration-5-bead-bzc3241) (the day log, no
 one-way trips, threats by the walk, one army, the limit on a turn's work)
-comes last and supersedes all of them where they differ.
+and [Iteration 6](#iteration-6-bead-bzc3242) (coming back after a lost army,
+holding towns, spending gold) come last and supersede all of them where they
+differ.
 
 ## Design
 
@@ -1860,10 +1862,10 @@ The games: S 2 players seed 11 (humans, goblins, 56 days), M 3 players seed
 | 1   | A hero steps on a waystone and never comes home: its army is lost to the game, its troops wait at the town    | XL 31: goblins' first hero stood at 80,55 from day 7 to day 84. M 21: undead's Mortimer idle d30-55. S 11: goblins' Zizzik idle with 5,700 d13-28              | fixed                    |
 | 2   | Cheap fights put off for weeks for want of thinking time                                                      | put off 504 times on S, 2,687 on M, 7,963 on XL; S 11 humans' main idle d12-18 beside stacks half its strength                                                 | fixed                    |
 | 3   | Fear as the crow flies, and an army split between hero and garrison that is beaten one half after the other   | S 11: goblins' main at home d26-38 while an artifact lay half a day away; humans d41-50 12,300 in the hero, 49,000 in garrisons, against 30,000, town lost d50 | fixed                    |
-| 4   | A weak or beaten player gives up: no new hero is hired after the main hero falls, the last scout stands still | S 11 (after) goblins d19-22: 5,700 gold, a garrison of 2,400, a hero with one Bomb Chucker standing still, capital lost d22                                    | next                     |
-| 5   | Towns left almost empty while the main hero is a week away                                                    | S 11 (first try) both players walked into the other's capital (1,500 fight value inside) d19-20; M 21 (after) undead out d51                                   | next                     |
-| 6   | Gold lies unused: saving for one building stops the rest, and a missing resource is bought only above 12,000  | S 11 goblins 11,240 gold d27; M 21 (first try) candy 10,800 gold, nothing built d22-25, no essence; XL 31 goblins 407,000 gold on d84                          | next                     |
-| 7   | Trips home for troops the town then keeps its gold from (it is saving)                                        | M 21 undead d6-12 and d15-17, home every other day, nothing recruited                                                                                          | open                     |
+| 4   | A weak or beaten player gives up: no new hero is hired after the main hero falls, the last scout stands still | S 11 (after) goblins d19-22: 5,700 gold, a garrison of 2,400, a hero with one Bomb Chucker standing still, capital lost d22                                    | bzc.324.2, partly        |
+| 5   | Towns left almost empty while the main hero is a week away                                                    | S 11 (first try) both players walked into the other's capital (1,500 fight value inside) d19-20; M 21 (after) undead out d51                                   | bzc.324.2, partly        |
+| 6   | Gold lies unused: saving for one building stops the rest, and a missing resource is bought only above 12,000  | S 11 goblins 11,240 gold d27; M 21 (first try) candy 10,800 gold, nothing built d22-25, no essence; XL 31 goblins 407,000 gold on d84                          | fixed (bzc.324.2)        |
+| 7   | Trips home for troops the town then keeps its gold from (it is saving)                                        | M 21 undead d6-12 and d15-17, home every other day, nothing recruited                                                                                          | fixed (bzc.324.2)        |
 | 8   | Second heroes with one creature idle for weeks                                                                | S 11 humans' Rosamund 19 days of 47; M 21 candy's Brittle                                                                                                      | partly (fewer, not gone) |
 | 9   | Little of a big map is ever seen                                                                              | XL 31: 9-18% a player on day 56 before, 8-21% after; nobody meets anybody before day 34                                                                        | open                     |
 | 10  | The magic guild stops at level 2 until day 40-50; a scout's artifacts are not passed to the main hero         | guild 3 on d37-52 (XL), d47-64 (M), d48 (S)                                                                                                                    | open                     |
@@ -1963,3 +1965,117 @@ in play. The allowed running time (an hour) was then used up.
    they are near (habit 5).
 3. Spend: buy the missing resource when nothing else can use the gold, and
    build something cheap while saving (habit 6).
+
+## Iteration 6 (bead bzc.324.2)
+
+Habits 4 to 7 of iteration 5: the beaten player gives up, towns stand empty,
+gold lies unused, trips home for troops the town keeps its gold from.
+
+### What changed
+
+**After a lost army**
+
+- A hero is hired at once in the town with the most troops, to the last coin
+  and beyond the usual number, when no hero leads an army half as strong and
+  none can be there within a day (`comeback`).
+- The hero at home takes the bigger half along even with a rival near, unless
+  the two together have less than 0.4 of the rival's power (`mayTake`).
+- A player without a town takes back one it can reach today, whoever stands
+  near.
+
+**Holding towns**
+
+- A hero whose presence holds a town goes out for good only against the rival
+  it holds it against; after a scout only when it is back in the evening. It
+  stays two days after that rival went into the fog.
+- In the capital or the last town a hero holds the walls when it and the
+  garrison have 0.7 of the rival's power, instead of slipping away
+  (`stands`). From day 5 of the week it waits in its last town for the new
+  troops while a stronger rival is about (`waitsForWeek`).
+- A town's guard counts rivals seen in the last fortnight (was a week), 2%
+  stronger a day, up to a third of the main hero's power (was a quarter;
+  `guardWant`).
+- A scout beside a stronger rival hero is no longer bait.
+
+**Spending**
+
+- While it saves for one building a town puts up whatever does not delay it,
+  and every third day of a wait of five days or more something that costs no
+  more than a day's income (`chooseBuild`, `sparesFor`). Nothing is kept back
+  for a building that can never be paid (no mine, no Marketplace); the
+  Marketplace comes first then.
+- Missing resources are bought as soon as the gold pays for both, and wood,
+  ore and essence no building will ask for are sold (`sellSurplus`). Mines
+  and piles of what the next building lacks are worth more (x2.5, x1.5).
+- Without an army, or with a stronger rival about, a building of 1,500 gold
+  or more waits for the troops on offer, and from day 5 of the week for next
+  week's (`troopsFirst`). This came from the games: the first version spent
+  the gold on a City Hall on day 14 and could not pay the troops on day 15.
+- A hero at home gets the recruits unless a hall is at most two days away, and
+  does not walk home for troops the town will not pay for.
+
+**Less waiting**: from week three, a main hero that found nothing to do for
+two whole days takes fights 5, then 10 points dearer (`boredom`).
+
+`tests/core/ai/adventure-ai-iteration6.test.ts` holds these on small states;
+all but one control fail on the AI of iteration 5. Without a test: the worth
+of scarce piles, and that a hero that flees makes no errand back the same day
+(one stepped on and off a Seer Hut six times).
+
+### Before and after
+
+The three games of iteration 5's last check, and seven more seeds played with
+both AIs. "Town-days idle": days on which a town built nothing.
+
+| Game           | Town-days idle | First town lost | Players out (day) | Buildings d28 |
+| -------------- | -------------- | --------------- | ----------------- | ------------- |
+| S 11, 56 days  | 68% → 52%      | d22 → d52       | d49 → none        | 30 → 39       |
+| M 22, 56 days  | 74% → 58%      | d27 → d41       | none → d47        | 50 → 58       |
+| XL 31 Hard, 28 | 56% → 40%      | none → none     | none → none       | 87 → 116      |
+| S 41           | 74% → 54%      | d23 → d17       | d44 → d18         | 35 → 31       |
+| S 42           | 76% → 48%      | d30 → d27       | d40 → d40         | 34 → 40       |
+| S 43           | 72% → 43%      | d22 → d32       | d23 → d32         | 22 → 28       |
+| S 44           | 73% → 57%      | d36 → none      | none → none       | 24 → 42       |
+| S 45           | 74% → 51%      | d41 → d45       | none → none       | 31 → 40       |
+| M 51, 42 days  | 63% → 56%      | none → d28      | none → d36        | 48 → 52       |
+| M 52, 42 days  | 69% → 55%      | d26 → none      | none → none       | 63 → 69       |
+
+S 11 and S 43 were played with the final code. The others ran just before the
+last change, which moved `boredom` from day 8 to day 15.
+
+The AI after against the AI before, ten S games of 42 days, each seed with
+the seats swapped: ahead in army on day 42 in 6 of 10; out 3 times, the old
+one twice. On day 14 its armies were 18% smaller (7,700 against 9,300), on
+day 28 7% larger; it had 18 buildings against 13. These also ran before the
+last change.
+
+**Better**: gold is spent, in every game. **Not shown**: that it wins more;
+6 to 4 is a coin toss. **Mixed**: towns fall later in most games, but the
+weakest player still goes out, on M 22, S 41 and M 51 sooner than before. An
+opponent with the same new habits attacks better too. **Worse**: the armies
+of week two, because gold goes into buildings and into the guards of ore
+mines first.
+
+### Thinking time
+
+CPU milliseconds per turn, mean / 95% / max, at a load of 35 to 50:
+
+| Game      | Before            | After               |
+| --------- | ----------------- | ------------------- |
+| S, Normal | 192 / 503 / 845   | 265 / 747 / 943     |
+| M, Normal | 274 / 632 / 1,045 | 348 / 801 / 1,285   |
+| XL, Hard  | 402 / 780 / 1,311 | 539 / 1,031 / 1,515 |
+
+The limits are those of iteration 5; the most work counted in a turn was
+1,155 of the 1,400 ms. CPU time rises with the load: the slowest turn of the
+XL game was 1,440 to 1,855 ms over four runs.
+
+### Next
+
+1. Guess fights better: guards of 41 Groundskeepers cost 47% where 27% was
+   predicted (S 41, twice), and an army of 8,000 was lost to 70 Wolf Riders
+   on a prediction of 8% (M 51, day 18).
+2. Week two: weigh a building against the troops it costs, and leave dear
+   guards of an ore mine until the new week's troops are in.
+3. Saving 10,000 to 25,000 gold for the dearest dwelling while thousands of
+   recruits wait and the main hero stays away from home (M 22, days 36-48).

@@ -40,7 +40,10 @@
  * consolidation (town guards), waystones and the difficulty levels
  * (difficulty.ts). Iteration 4 added the war plan (one rival at a time),
  * the home guard by value, routes beside pointless stops, round trips
- * from guarded towns, errands and per-player fog memory.
+ * from guarded towns, errands and per-player fog memory. Iteration 6
+ * added the comeback after a lost army, holding the walls of a capital, a
+ * guard against rivals seen a fortnight ago and gold that does not wait
+ * for one building.
  *
  * Determinism: no randomness; ties break by map order. The goal and
  * futility memories live in the controller instance (a reloaded game
@@ -50,8 +53,11 @@
 import { findArtifact, isCursed, wornDef } from "../../data/artifacts.ts";
 import { getHeroClass } from "../../data/classes.ts";
 import { getCreature } from "../../data/creatures.ts";
+import { townTree } from "../../data/factions.ts";
 import { KEYSTONE_ITEM } from "../../data/factionTowns.ts";
+import { HIRE_COST } from "../../data/players.ts";
 import { findSkill } from "../../data/skills.ts";
+import type { BuildingDef } from "../../data/types.ts";
 import type { MapObject } from "../map/types.ts";
 import { DIRECTIONS_8, inBounds, isPassable } from "../map/types.ts";
 import {
@@ -86,6 +92,7 @@ import {
   assemblable,
   bellTown,
   calendar,
+  dailyIncome,
   heroBattle,
   heroesOf,
   heroInTownOf,
@@ -151,9 +158,12 @@ import {
   chooseRecruit,
   dayOfWeek,
   keystoneBuild,
+  holdFor,
   keystoneHallReady,
-  reserveFor,
+  scarceFor,
+  sellSurplus,
   tradeFor,
+  waitFor,
 } from "./economy.ts";
 import {
   armyFv,
@@ -165,7 +175,7 @@ import {
   statFactor,
   type FightEstimate,
 } from "./strength.ts";
-import { BAR_RATIO, walkField, walkFrom } from "./threat.ts";
+import { BAR_RATIO, THREAT_REACH, walkField, walkFrom } from "./threat.ts";
 import {
   DIFFICULTY,
   difficultyOf,
@@ -273,6 +283,25 @@ const SCOUT_FV = 1000;
 const CLEAR_VALUE = 350;
 /** Days a rival hero gone into the fog still puts a town on watch. */
 const WATCH_DAYS = 6;
+/**
+ * Days after a rival was last seen near a town only our hero's presence
+ * holds in which that hero does not leave it for good (bead bzc.324.2).
+ */
+const LEAN_DAYS = 2;
+/** Gold price from which a building may have to wait for troops. */
+const TROOPS_FIRST_PRICE = 1500;
+/** Days from a hall at which even a visiting hero gets no recruits. */
+const HALL_WAIT = 2;
+/** Fight value below which troops at home are not worth a hero's price. */
+const COMEBACK_FV = 1500;
+/**
+ * What a mine or a pile of a resource our next building waits for is worth
+ * more (bead bzc.324.2, economy.ts scarceFor).
+ */
+const SCARCE_MINE = 2.5;
+const SCARCE_PILE = 1.5;
+/** Extra loss share taken after two days with nothing to do, and a third. */
+const BORED_LOSS = 0.05;
 /** Bonus factor for a hero's previous target (goal memory). */
 const GOAL_BONUS = 1.25;
 /**
@@ -300,6 +329,8 @@ const DEFEND_EDGE = 1.15;
  * no help and the garrison stays apart.
  */
 const JOIN_SHARE = 0.7;
+/** Below this share of the rival's power not even one army is any use. */
+const HOPELESS_SHARE = 0.4;
 /** Extra days added to every target (prefers fewer, bigger trips). */
 const DAY_OFFSET = 0.35;
 /**
@@ -432,6 +463,8 @@ interface Turn {
   leads?: Map<string, number>;
   /** What the heroes ask of the build order (magic guild early). */
   plan: BuildPlan;
+  /** Resources the next buildings wait for (economy.ts scarceFor). */
+  scarce: ReadonlySet<string>;
   /**
    * Enemy player -> our strength over theirs (heroes as last seen and
    * explored garrisons; iteration 2): who is winning.
@@ -697,6 +730,19 @@ export class AdventureAi implements PlayerController {
    * pay (bead bzc.156, see shipPays); today's only.
    */
   private readonly shipVerdicts = new Map<string, boolean>();
+
+  /** "<day>:<player>" and the resources it lacked as that turn began. */
+  private scarceKey = "";
+  private scarce: ReadonlySet<string> = new Set();
+  /** Town -> what it saved for before it built today (townActions). */
+  private readonly savedFor = new Map<
+    string,
+    { day: number; def: BuildingDef }
+  >();
+  /** Main hero -> days on end it found nothing to do, and the last one. */
+  private readonly idle = new Map<string, { day: number; days: number }>();
+  /** Hero -> the day it last fled: no errands back the same day. */
+  private readonly fled = new Map<string, number>();
 
   /** Cells every path search reached since construction (planning work). */
   cellsSearched = 0;
@@ -1036,7 +1082,7 @@ export class AdventureAi implements PlayerController {
     const lossCost =
       LOSS_COST / Math.min(3, 1 + reserves / Math.max(1, mainFv));
     const strategy = this.strategy(state, player, all, towns, enemies);
-    const watch = this.watchList(state, player, towns, enemies);
+    const watch = this.watchList(state, player, towns, enemies, held);
     this.noteTrail(state, all);
     const turn: Turn = {
       state,
@@ -1061,9 +1107,16 @@ export class AdventureAi implements PlayerController {
         opening: this.openings,
         ...harbourPlan(state, player, towns),
       },
+      scarce: this.scarce,
       ...strategy,
       gather: false,
     };
+    const day = `${state.day}:${player}`;
+    if (day !== this.scarceKey) {
+      this.scarceKey = day;
+      this.scarce = scarceFor(state, player, towns, turn.plan);
+      turn.scarce = this.scarce;
+    }
     turn.gather = this.wantsReserves(turn);
     return turn;
   }
@@ -1393,13 +1446,17 @@ export class AdventureAi implements PlayerController {
    * with its power then, weighted down by the days since (a rival coming
    * out of unexplored ground was not seen until it struck). Kept only when
    * stronger than the town's defence (garrison with the fort, a hero in
-   * it).
+   * it). In the first days (LEAN_DAYS, bead bzc.324.2) a town that falls
+   * without the hero in it and may stand with it counts as `held` by it,
+   * as if the rival were still in sight: a main hero went out after a
+   * scout and lost its capital, with 144 left inside, the day after.
    */
   private watchList(
     state: GameState,
     player: number,
     towns: readonly TownState[],
     enemies: readonly HeroState[],
+    held: Map<string, number>,
   ): Map<string, number> {
     const watch = new Map<string, number>();
     const visible = new Set(enemies.map((h) => h.id));
@@ -1423,10 +1480,19 @@ export class AdventureAi implements PlayerController {
           continue;
         }
         const p = seen.power * Math.max(0.3, 1 - since / (WATCH_DAYS + 2));
-        if (p <= defence) continue;
+        const leans =
+          defenders !== undefined &&
+          since <= LEAN_DAYS &&
+          seen.power > armyFv(town.garrison) * 1.1 &&
+          seen.power * JOIN_SHARE <= defence;
+        if (p <= defence && !leans) continue;
         if (this.rivalWalk(state, player, obj, seen, seen.power) > walk) {
           continue;
         }
+        if (leans) {
+          held.set(town.id, Math.max(held.get(town.id) ?? 0, seen.power));
+        }
+        if (p <= defence) continue;
         watch.set(town.id, Math.max(watch.get(town.id) ?? 0, p));
       }
     }
@@ -1768,6 +1834,10 @@ export class AdventureAi implements PlayerController {
 
   private townActions(turn: Turn): GameAction | null {
     const { state, player } = turn;
+    const sale = sellSurplus(state, player);
+    if (sale !== null) return sale;
+    const back = this.comeback(turn);
+    if (back !== null) return back;
     // Iteration 4: no hire into a town a stronger rival hero can reach
     // (fresh hires there were killed with the town, again and again).
     const hireTowns =
@@ -1788,29 +1858,16 @@ export class AdventureAi implements PlayerController {
       // unless the main hero is here and, with it, clearly the stronger
       // (it takes the troops to meet the enemy).
       const foe = turn.alert.get(town.id);
-      // One army (bead bzc.324.1): a hero in a town and its garrison fight
-      // one after the other, never together, so a main hero in reach of a
-      // rival takes the garrison into its own army whenever that army can
-      // stand up to it: it then goes out to beat the rival, or holds the
-      // town behind the walls. (It sat for weeks with 12,000 beside a
-      // garrison of 24,000, and lost both in turn to a hero of 31,000.)
-      const joined = isMain ? this.joinedPower(hero, town) : 0;
-      const mainHolds =
-        isMain && foe !== undefined && joined >= foe * JOIN_SHARE;
-      // A rival last seen nearby may come out of the fog (iteration 3):
-      // the garrison stays unless the main hero with it is the stronger.
       const watched = turn.watch.get(town.id);
-      const watchHolds = isMain && watched !== undefined && joined >= watched;
+      const takes = isMain && this.mayTake(turn, town, hero);
       const keep =
-        (threat && !mainHolds) ||
-        (foe !== undefined && !mainHolds) ||
-        (watched !== undefined && !watchHolds);
+        !takes && (threat || foe !== undefined || watched !== undefined);
       // A town rivals roam near keeps a guard (iteration 3): the main
       // hero leaves it behind and secondaries do not ferry it away.
       // A town only the main hero's presence holds (iteration 4) wants
       // a garrison that holds it alone.
       const holdOff = isMain ? turn.held.get(town.id) : undefined;
-      const rally = mainHolds && (threat || holdOff !== undefined);
+      const rally = takes && (threat || holdOff !== undefined);
       const guard = keep || rally ? 0 : this.guardOf(turn, town);
       // A town only the main hero's presence holds (iteration 4): when
       // part of its army makes the garrison hold alone, it leaves that
@@ -1848,35 +1905,49 @@ export class AdventureAi implements PlayerController {
         state.day % this.params.buildEvery === 0
           ? chooseBuild(state, town, turn.plan)
           : { build: null, saving: null };
-      if (choice.build !== null) {
-        return { type: "build", townId: town.id, building: choice.build };
-      }
       if (choice.saving !== null) {
-        const trade = tradeFor(state, player, choice.saving);
+        this.savedFor.set(town.id, { day: state.day, def: choice.saving });
+        const waiting = Object.values(town.dwellings).some(
+          (d) => (d?.available ?? 0) > 0,
+        );
+        const trade = tradeFor(
+          state,
+          player,
+          choice.saving,
+          waiting ? 1000 : 0,
+        );
         if (trade !== null) return trade;
+      }
+      if (
+        choice.build !== null &&
+        !this.troopsFirst(turn, town, choice.build)
+      ) {
+        return { type: "build", townId: town.id, building: choice.build };
       }
       // Rich (iteration 2): buy what any blocked building lacks, keeping
       // a week's recruiting in the treasury.
       if (choice.blocked !== undefined && !threat) {
-        const trade = tradeFor(state, player, choice.blocked, 12000);
+        const trade = tradeFor(state, player, choice.blocked, 5000);
         if (trade !== null) return trade;
       }
       // Recruit everything when a hero is here, at the week's end or under
       // threat; otherwise keep back what a key building needs. A hall
       // (income) is kept back for even with a hero in town.
-      const hall = choice.saving?.hallIncome !== undefined;
-      // Without an army worth the name (the main hero lost it), troops
-      // come before any building (iteration 1: a player sat on its gold
-      // saving for a hall while its heroes idled with one creature).
-      const broke =
-        turn.main === undefined ||
-        heroPower(turn.main) < 1500 + 150 * state.day;
+      // What was saved for this morning still is after a small building.
+      const saved = this.savedFor.get(town.id);
+      const saving =
+        choice.saving ??
+        (saved?.day === state.day && !town.buildings.includes(saved.def.id)
+          ? saved.def
+          : null);
+      const hall = this.hallSoon(turn, town, saving);
       const all =
         keep ||
         foe !== undefined ||
         watched !== undefined ||
-        ((hero !== undefined || dow >= 6) && (!hall || broke));
-      const reserve = all ? {} : reserveFor(choice.saving);
+        ((hero !== undefined || dow >= 6) && !hall);
+      const reserve =
+        all || saving === null ? {} : holdFor(state, player, saving);
       // The cheapest recruits fill the garrison up to its guard (by value,
       // iteration 4); the rest go to the main hero.
       const lowest = Math.min(
@@ -1924,6 +1995,161 @@ export class AdventureAi implements PlayerController {
   }
 
   /**
+   * Whether the main hero, in the town, takes the garrison along. No rival
+   * near: yes. One army (bead bzc.324.1): a hero in a town and its garrison
+   * fight one after the other, never together, so against a rival in reach
+   * it takes them whenever the army they make can stand up to it: it then
+   * goes out to beat the rival, or holds the town behind the walls. (It sat
+   * for weeks with 12,000 beside a garrison of 24,000, and lost both in
+   * turn to a hero of 31,000.) So too against one last seen nearby, that may
+   * come out of the fog (iteration 3; bead bzc.324.2). And when
+   * the garrison is the bigger half (bead bzc.324.2), unless even the two
+   * together are hopeless: a hero hired after a lost army walked about with
+   * 3,500 beside 9,500 at home.
+   */
+  private mayTake(turn: Turn, town: TownState, hero: HeroState): boolean {
+    const foe = turn.alert.get(town.id);
+    const watched = turn.watch.get(town.id);
+    if (foe === undefined && watched === undefined) return true;
+    const joined = this.joinedPower(hero, town);
+    if (
+      armyFv(hero.army) < armyFv(town.garrison) &&
+      joined >= Math.max(foe ?? 0, watched ?? 0) * HOPELESS_SHARE
+    ) {
+      return true;
+    }
+    return joined >= Math.max(foe ?? 0, watched ?? 0) * JOIN_SHARE;
+  }
+
+  /**
+   * Whether a town saves for a hall (income) even with a hero in it: when
+   * the hall is at most HALL_WAIT days away (bead bzc.324.2: troops went
+   * unhired for the whole of week two), and there is an army.
+   */
+  private hallSoon(
+    turn: Turn,
+    town: TownState,
+    def: BuildingDef | null,
+  ): boolean {
+    return (
+      def?.hallIncome !== undefined &&
+      town.owner !== null &&
+      !this.broke(turn) &&
+      waitFor(turn.state, town.owner, def).days <= HALL_WAIT
+    );
+  }
+
+  /**
+   * Without an army worth the name (the main hero lost it), troops come
+   * before any building (iteration 1: a player sat on its gold saving for
+   * a hall while its heroes idled with one creature).
+   */
+  private broke(turn: Turn): boolean {
+    return (
+      turn.main === undefined ||
+      heroPower(turn.main) < 1500 + 150 * turn.state.day
+    );
+  }
+
+  /**
+   * The power of the strongest rival hero seen in the last week near the
+   * town (as far as threat.ts looks, as the crow flies).
+   */
+  private rivalAbout(turn: Turn, town: TownState): number {
+    const { state } = turn;
+    const o = townObject(state, town.id);
+    if (o === undefined) return 0;
+    let p = 0;
+    for (const [id, seen] of this.seenBy(turn.player)) {
+      if (seen.owner === turn.player || state.day - seen.day > 7) continue;
+      const foe = state.heroes.find((h) => h.id === id);
+      if (foe === undefined || !foe.alive || foe.owner !== seen.owner) continue;
+      const far = chebyshev(seen.x, seen.y, o.x, o.y) * ROAD_MOVE_COST;
+      if (far <= THREAT_REACH) p = Math.max(p, seen.power);
+    }
+    return p;
+  }
+
+  /**
+   * Whether a building waits for troops (bead bzc.324.2): without an army,
+   * or with a rival about that is stronger than the town, the troops on
+   * offer come first, and from day 5 of the week next week's. (A City Hall
+   * on day 14 and an Ogre pit on day 21 left three players with an empty
+   * purse, thousands of recruits unhired and the rival at the door.)
+   */
+  private troopsFirst(
+    turn: Turn,
+    town: TownState,
+    building: BuildingDef["id"],
+  ): boolean {
+    const { state, player } = turn;
+    const def = townTree(town.faction)?.buildings[building];
+    const price = def?.cost.gold ?? 0;
+    if (state.day <= 7 || price < TROOPS_FIRST_PRICE) return false;
+    const weak =
+      this.broke(turn) ||
+      this.rivalAbout(turn, town) > this.townDefence(state, town);
+    if (!weak) return false;
+    const left = 8 - dayOfWeek(state.day);
+    let troops = 0;
+    for (const [c, d] of Object.entries(town.dwellings)) {
+      const creature = getCreature(c);
+      const next = left <= 3 ? creature.growth : 0;
+      troops += ((d?.available ?? 0) + next) * (creature.cost.gold ?? 0);
+    }
+    const gold =
+      state.players.find((p) => p.id === player)?.resources.gold ?? 0;
+    const comes = left <= 3 ? dailyIncome(state, player).gold * left : 0;
+    return gold - price + comes < troops;
+  }
+
+  /**
+   * The rival a hero in its player's last town waits for the new week
+   * against, from day 5 on: one seen in the last week, stronger than hero
+   * and garrison together; 0 for none (bead bzc.324.2: a hero took the
+   * whole garrison out for a Sphinx on the last day of the week).
+   */
+  private waitsForWeek(turn: Turn, hero: HeroState, town: TownState): number {
+    if (turn.towns.length > 1 || hero !== turn.main) return 0;
+    if (turn.state.day <= 7 || dayOfWeek(turn.state.day) < 5) return 0;
+    const p = this.rivalAbout(turn, town);
+    return p > this.joinedPower(hero, town) ? p : 0;
+  }
+
+  /**
+   * After a lost main hero (bead bzc.324.2): when no hero has an army worth
+   * the name and troops wait in a town no hero can walk to within a day, a
+   * hero is hired there to lead them, beyond the usual number and to the
+   * last coin. Not into a town that would fall with them all the same.
+   */
+  private comeback(turn: Turn): GameAction | null {
+    const { state, player } = turn;
+    let best: { town: TownState; troops: number } | null = null;
+    for (const town of turn.towns) {
+      const troops = this.troopsAt(state, town, HIRE_COST);
+      if (troops < Math.max(COMEBACK_FV, best?.troops ?? 0)) continue;
+      if ((turn.threatened.get(town.id) ?? 0) * JOIN_SHARE > troops * 1.1) {
+        continue;
+      }
+      best = { town, troops };
+    }
+    if (best === null) return null;
+    const { town, troops } = best;
+    if (turn.main !== undefined && heroPower(turn.main) >= troops * 0.5) {
+      return null;
+    }
+    const o = townObject(state, town.id);
+    if (o === undefined) return null;
+    const near = turn.heroes.some(
+      (h) =>
+        chebyshev(h.x, h.y, o.x, o.y) * 100 <=
+        landPointsNow(state, h) + h.maxMp,
+    );
+    if (near) return null;
+    return chooseHire(state, player, [town], true, undefined, true);
+  }
+
+  /**
    * Whether the map still has work for a third or fourth hero (iteration
    * 4): ground left to explore, or neutral stacks left in sight.
    */
@@ -1952,7 +2178,10 @@ export class AdventureAi implements PlayerController {
   /**
    * The guard a town keeps (iteration 3, bead bzc.23): a rival hero seen
    * in the last week within three days' walk makes it want 60% of that
-   * hero's power, at most a quarter of the main hero's.
+   * hero's power, at most a quarter of the main hero's. Since bead
+   * bzc.324.2 a rival is remembered for a fortnight and taken to have
+   * grown since, one a little further off (as far as threat.ts looks)
+   * counts 40%, and the share of the main hero's goes up to a third.
    */
   private guardWant(turn: Turn, town: TownState): number {
     const { state } = turn;
@@ -1961,18 +2190,21 @@ export class AdventureAi implements PlayerController {
     if (main === undefined || obj === undefined) return 0;
     let p = 0;
     for (const [id, seen] of this.seenBy(turn.player)) {
-      if (seen.owner === turn.player || state.day - seen.day > 7) continue;
+      const since = state.day - seen.day;
+      if (seen.owner === turn.player || since > 14) continue;
       const foe = state.heroes.find((h) => h.id === id);
       if (foe === undefined || !foe.alive || foe.owner !== seen.owner) continue;
-      if (seen.power <= p) continue;
-      const walk = seen.maxMp * 3 + 200;
-      if (chebyshev(seen.x, seen.y, obj.x, obj.y) * ROAD_MOVE_COST > walk) {
+      const grown = seen.power * (1 + 0.02 * since);
+      if (grown * 0.6 <= p) continue;
+      if (
+        chebyshev(seen.x, seen.y, obj.x, obj.y) * ROAD_MOVE_COST >
+        THREAT_REACH
+      ) {
         continue;
       }
-      if (this.rivalWalk(state, turn.player, obj, seen, seen.power) > walk) {
-        continue;
-      }
-      p = seen.power;
+      const d = this.rivalWalk(state, turn.player, obj, seen, seen.power);
+      if (d > THREAT_REACH) continue;
+      p = Math.max(p, grown * (d <= seen.maxMp * 3 + 200 ? 0.6 : 0.4));
     }
     // A town other than the capital with a rival's town within three
     // days is on the front: it keeps some guard even when no rival hero
@@ -1991,7 +2223,7 @@ export class AdventureAi implements PlayerController {
         }
       }
     }
-    return Math.max(front, Math.min(heroPower(main) * 0.25, p * 0.6));
+    return Math.max(front, Math.min(heroPower(main) / 3, p));
   }
 
   /**
@@ -2393,7 +2625,9 @@ export class AdventureAi implements PlayerController {
       // during our turn): such heroes idled for weeks.
       const town = turn.towns.find((t) => heroInTownOf(turn.state, t) === hero);
       const threatened = town !== undefined && turn.threatened.has(town.id);
-      const held = town !== undefined && turn.held.has(town.id);
+      const siege =
+        town === undefined ? 0 : this.waitsForWeek(turn, hero, town);
+      const held = siege > 0 || (town !== undefined && turn.held.has(town.id));
       let targets = this.targets(turn, hero, claimed);
       const mpNow = landPointsNow(turn.state, hero);
       const roundTrip = (t: Target): boolean =>
@@ -2401,12 +2635,21 @@ export class AdventureAi implements PlayerController {
         !t.key.startsWith("home:") &&
         !t.key.startsWith("meet:") &&
         (t.battle === undefined || t.battle.kind !== "town");
+      // The rival the town is held against, not its scouts (bead
+      // bzc.324.2): only for that fight does the hero go for good.
+      const against =
+        town === undefined
+          ? 0
+          : (turn.threatened.get(town.id) ?? turn.held.get(town.id) ?? siege);
+      const comes = (t: Target): boolean => {
+        if (!t.key.startsWith("hero:")) return false;
+        const foe = turn.enemies.find((h) => t.key === `hero:${h.id}`);
+        return foe !== undefined && heroPower(foe) >= against * 0.5;
+      };
       if (threatened) {
         targets = targets.filter((t) => roundTrip(t));
       } else if (held) {
-        targets = targets.filter(
-          (t) => t.key.startsWith("hero:") || roundTrip(t),
-        );
+        targets = targets.filter((t) => comes(t) || roundTrip(t));
       }
       const anchored = threatened || held;
       const bell = this.ringHome(turn, hero, targets[0]);
@@ -2417,6 +2660,14 @@ export class AdventureAi implements PlayerController {
         this.greenRoad(turn, hero, claimed, targets[0]) ??
         this.lilyRoad(turn, hero, claimed, targets[0]);
       if (road !== null) return road;
+      // Without a town the player is out in a week: one it can take is
+      // taken, whoever stands near (bead bzc.324.2: an army beside its own
+      // lost capital, 1,500 inside, went off after a scout).
+      const lastHope = (t: Target): boolean =>
+        turn.towns.length === 0 &&
+        t.cost <= mpNow &&
+        t.key.slice(4) in turn.state.towns;
+      const fled = this.fled.get(hero.id) === turn.state.day;
       let resting = false;
       let goal: string | undefined;
       let partial: GameAction | null = null;
@@ -2444,11 +2695,18 @@ export class AdventureAi implements PlayerController {
           end === undefined
             ? hero.y * turn.state.map.width + hero.x
             : end.y * turn.state.map.width + end.x;
-        const trip = anchored && !t.key.startsWith("hero:");
+        const trip = anchored && !comes(t);
         if (trip && (first.day > 0 || today.length < steps.length)) continue;
+        // (Bead bzc.324.2: unless that enemy is the danger there. A main
+        // hero of 6,900 struck down a scout beside a rival of 11,900.)
+        const foe = turn.enemies.find((h) => t.key === `hero:${h.id}`);
         if (
-          !t.key.startsWith("hero:") &&
+          !(
+            foe !== undefined &&
+            heroPower(foe) >= (turn.danger.get(endCell) ?? 0) * 0.99
+          ) &&
           !trip &&
+          !lastHope(t) &&
           !this.safe(turn, hero, endCell)
         ) {
           // Iteration 3: walk as far as is safe toward it instead of
@@ -2545,20 +2803,32 @@ export class AdventureAi implements PlayerController {
       }
       // Standing where a stronger enemy can strike: go somewhere safe.
       const here = hero.y * turn.state.map.width + hero.x;
-      if (!resting && !this.safe(turn, hero, here)) {
+      if (
+        !resting &&
+        !this.stands(turn, hero, town) &&
+        !this.safe(turn, hero, here)
+      ) {
         const flee = this.retreat(turn, hero);
-        if (flee !== null) return flee;
+        if (flee !== null) {
+          this.fled.set(hero.id, turn.state.day);
+          return flee;
+        }
       }
-      if (!resting && partial !== null) return partial;
+      // Not back at once to where it fled from (bead bzc.324.2: a hero
+      // stepped onto a Seer Hut and off it six times in a day).
+      if (!resting && !fled && partial !== null) return partial;
       // Nothing at all to do on an island without a ship (bead bzc.156).
       if (!resting && targets.length === 0) {
         const shore = this.toShore(turn, hero);
         if (shore !== null) return shore;
       }
       // Iteration 4: nothing to do, not holding a town: a safe errand.
-      if (!resting && (town === undefined || !turn.held.has(town.id))) {
+      if (!resting && !fled && !held) {
         const job = this.errand(turn, hero, town);
         if (job !== null) return job;
+      }
+      if (hero === turn.main) {
+        this.noteIdle(hero, turn.state.day, !resting && targets.length === 0);
       }
       this.settled.set(hero.id, {
         at: still,
@@ -2579,6 +2849,54 @@ export class AdventureAi implements PlayerController {
       });
     }
     return null;
+  }
+
+  /**
+   * Whether the hero holds the walls against a rival at the door rather
+   * than slip away (bead bzc.324.2): in the capital or the last town, while
+   * it has JOIN_SHARE of the rival's power with the garrison in its army.
+   * (Undead on S seed 11 fled with 7,100 from a hero of 10,000, a day
+   * before the new week's troops, and were out of the game.)
+   */
+  private stands(
+    turn: Turn,
+    hero: HeroState,
+    town: TownState | undefined,
+  ): boolean {
+    if (town === undefined) return false;
+    const threat = turn.threatened.get(town.id);
+    if (threat === undefined) return false;
+    const capital = turn.owned.values().next().value === town.id;
+    if (!capital && turn.towns.length > 1) return false;
+    return this.joinedPower(hero, town) >= threat * JOIN_SHARE;
+  }
+
+  /**
+   * Counts the days on end the main hero found nothing to do from morning
+   * to evening; not in the first two weeks, when an army is too small to
+   * spare a third (S seed 43: a dear fight on day 13, out on day 16).
+   */
+  private noteIdle(hero: HeroState, day: number, nothing: boolean): void {
+    const last = this.idle.get(hero.id);
+    const idle = nothing && day > 14 && hero.mp >= hero.maxMp;
+    if (!idle) this.idle.delete(hero.id);
+    else if (last?.day !== day) {
+      const days = last?.day === day - 1 ? last.days + 1 : 1;
+      this.idle.set(hero.id, { day, days });
+    }
+  }
+
+  /**
+   * The loss share the main hero takes on top (bead bzc.324.2): with
+   * nothing to do for two days it stops waiting for the perfect fight
+   * (undead on S seed 11 stood still for a week beside a gold mine whose
+   * guard would have cost it 31%, not 30%).
+   */
+  private boredom(hero: HeroState, day: number): number {
+    const last = this.idle.get(hero.id);
+    if (last === undefined || last.day < day - 1) return 0;
+    const days = last.day === day ? last.days - 1 : last.days;
+    return BORED_LOSS * Math.min(2, Math.max(0, days - 1));
   }
 
   /** Tells the day log what the hero sets out for. */
@@ -3116,6 +3434,8 @@ export class AdventureAi implements PlayerController {
     const reach = this.reachOf(turn, hero);
     const { cost: dist, ctx } = reach;
     const isMain = hero === turn.main;
+    // What a fight with neutrals may cost.
+    const share = isMain ? 0.3 + this.boredom(hero, state.day) : 0.1;
     const maxMp = Math.max(1, hero.maxMp);
     const out: Target[] = [];
     const goal = this.goals.get(hero.id);
@@ -3229,7 +3549,7 @@ export class AdventureAi implements PlayerController {
             ...(siteGuard(state, obj)
               ? {
                   battle: { kind: "site", objectId: obj.id, heroId: hero.id },
-                  maxLoss: isMain ? 0.3 : 0.12,
+                  maxLoss: isMain ? share : 0.12,
                 }
               : {}),
           });
@@ -3362,7 +3682,7 @@ export class AdventureAi implements PlayerController {
         ...(siteGuarded
           ? {
               battle: { kind: "site", objectId: obj.id, heroId: hero.id },
-              maxLoss: isMain ? 0.3 : 0.12,
+              maxLoss: isMain ? share : 0.12,
             }
           : {}),
       });
@@ -3408,7 +3728,7 @@ export class AdventureAi implements PlayerController {
         value,
         ...(near.others.length > 0 ? { chained: near.others } : {}),
         battle: { kind: "monster", objectId: m.id, heroId: hero.id },
-        maxLoss: isMain ? 0.3 : 0.1,
+        maxLoss: share,
       });
       // Parley (iteration 2): a small stack in front of something worth
       // having is talked past instead of fought (no losses, no clearing);
@@ -3545,14 +3865,19 @@ export class AdventureAi implements PlayerController {
         // not back and forth (iteration 1): within a few days of the last
         // pick-up there, or with a ferry hero to bring the troops, the
         // share must be larger.
-        const troops = this.troopsAt(state, town);
+        const troops = this.troopsAt(state, town, this.keptBack(turn, town));
         const since =
           state.day - (this.lastPickup.get(`${turn.player}:${town.id}`) ?? -99);
         const ferry = turn.heroes.some(
           (h) => h !== hero && armyFv(h.army) < armyFv(hero.army) * 0.5,
         );
         const share = since < 5 ? 0.45 : ferry ? 0.3 : 0.15;
-        if (troops >= armyFv(hero.army) * share) {
+        // Only troops it may take (bead bzc.324.2: a hired hero walked
+        // home for a garrison it then left there, day after day).
+        if (
+          troops >= armyFv(hero.army) * share &&
+          this.mayTake(turn, town, hero)
+        ) {
           value += troops * 0.9 * turn.need;
         }
         const threat = turn.threatened.get(town.id) ?? turn.alert.get(town.id);
@@ -3832,12 +4157,26 @@ export class AdventureAi implements PlayerController {
     return Math.min(4000, CLEAR_VALUE + 35 * state.day);
   }
 
-  /** Gold value of troops the main hero could take in a town now. */
-  private troopsAt(state: GameState, town: TownState): number {
+  /**
+   * Gold the town keeps back even with a hero in it, for a hall
+   * (townActions): no troops to walk home for (bead bzc.324.2; undead on S
+   * and M went home every other day of week two for recruits the town,
+   * saving for its City Hall, did not hire).
+   */
+  private keptBack(turn: Turn, town: TownState): number {
+    const { state } = turn;
+    const saved = this.savedFor.get(town.id);
+    if (saved?.day !== state.day || town.owner === null) return 0;
+    if (!this.hallSoon(turn, town, saved.def)) return 0;
+    return holdFor(state, town.owner, saved.def).gold ?? 0;
+  }
+
+  /** Troops a hero could take in a town now, `spent` gold being gone. */
+  private troopsAt(state: GameState, town: TownState, spent = 0): number {
     let fv = armyFv(town.garrison);
     const p = state.players.find((x) => x.id === town.owner);
     if (p === undefined) return fv;
-    let gold = p.resources.gold;
+    let gold = Math.max(0, p.resources.gold - spent);
     for (const [c, d] of Object.entries(town.dwellings)) {
       if (d === undefined || d.available <= 0) continue;
       const def = getCreature(c);
@@ -4038,7 +4377,10 @@ export class AdventureAi implements PlayerController {
       v = fallbackValue(state, player, obj);
     }
     if (v <= 0) return 0;
+    const res = String(obj.data["resource"] ?? "");
+    if (obj.kind === "pickup" && turn.scarce.has(res)) v *= SCARCE_PILE;
     if (obj.kind === "mine") {
+      if (turn.scarce.has(res)) v *= SCARCE_MINE;
       const owner = state.mines[obj.id]?.owner;
       if (owner !== null && owner !== undefined && owner !== player) v *= 1.3;
     }

@@ -7,22 +7,29 @@
  * marketplace and first guild level, the City Hall, the big dwellings,
  * the silo, upgrades of fort and guild, drills and specials. A key
  * building (rank <= KEY_RANK, or the tier 6 dwelling) the player cannot
- * afford yet is saved for: cheaper buildings after it wait and recruiting
- * keeps its gold back on quiet days.
+ * afford yet is saved for: buildings after it wait unless they put it off
+ * by next to nothing (bead bzc.324.2, sparesFor), and recruiting keeps its
+ * gold back on quiet days.
  */
 import { getCreature } from "../../data/creatures.ts";
-import { MARKET_BUY_PRICE, RESOURCE_IDS } from "../../data/economy.ts";
+import {
+  MARKET_BUY_PRICE,
+  MARKET_SELL_PRICE,
+  RESOURCE_IDS,
+} from "../../data/economy.ts";
 import { townTree } from "../../data/factions.ts";
 import { findHeroDef, HIRE_COST, MAX_HEROES } from "../../data/players.ts";
 import type {
   BuildingDef,
   BuildingId,
   CreatureId,
+  ResourceId,
   Resources,
 } from "../../data/types.ts";
 import {
   buildStatus,
   calendar,
+  dailyIncome,
   hasMarketplace,
   heroAt,
   heroesOf,
@@ -283,13 +290,113 @@ export function keystoneHallReady(town: TownState): boolean {
 export interface BuildChoice {
   /** Build this now. */
   build: BuildingId | null;
-  /** A key building the player is saving for (not affordable yet). */
+  /**
+   * A key building the player is saving for (not affordable yet). With
+   * `build` set too, that one is put up while saving.
+   */
   saving: BuildingDef | null;
   /**
    * The first building of any rank that only lacks resources (iteration
    * 2): a rich player buys them at the market instead of sitting on gold.
    */
   blocked?: BuildingDef;
+}
+
+/** How long the player waits for a building, and the gold it then takes. */
+export interface Wait {
+  /** Days of income until it can be paid; Infinity: never at this rate. */
+  days: number;
+  /** Its gold, with what the missing resources cost at the market. */
+  gold: number;
+  /** The player's income a day. */
+  income: Resources;
+}
+
+/**
+ * How long `def` is out of reach (bead bzc.324.2). A missing resource is
+ * bought when the player has a Marketplace; without one it waits for the
+ * player's own mines, for ever when there are none (undead on S seed 11
+ * waited two weeks for ore no mine brought, with 9,000 gold in hand).
+ */
+export function waitFor(
+  state: GameState,
+  player: number,
+  def: BuildingDef,
+): Wait {
+  const income = dailyIncome(state, player);
+  const have = state.players.find((p) => p.id === player)?.resources;
+  const market = hasMarketplace(state, player);
+  let days = 0;
+  let gold = def.cost.gold ?? 0;
+  const until = (missing: number, a: number): number =>
+    missing <= 0 ? 0 : a <= 0 ? Infinity : Math.ceil(missing / a);
+  for (const r of RESOURCE_IDS) {
+    if (r === "gold") continue;
+    const missing = (def.cost[r] ?? 0) - (have?.[r] ?? 0);
+    if (missing <= 0) continue;
+    if (market) gold += missing * MARKET_BUY_PRICE[r];
+    else days = Math.max(days, until(missing, income[r]));
+  }
+  days = Math.max(days, until(gold - (have?.gold ?? 0), income.gold));
+  return { days, gold, income };
+}
+
+/** A wait of at most this many days is simply waited out. */
+const SHORT_WAIT = 2;
+/** From this many days on, a small building may put the big one off a day. */
+const LONG_WAIT = 5;
+
+/**
+ * Whether paying `cost` now leaves the building waited for on time: what is
+ * left and what comes in until then still pays for it. While a long wait
+ * for gold goes on, every third day a building of up to a day's income is
+ * put up all the same (a guild, a drill, a silo): a town that builds
+ * nothing for a fortnight is worth more than the day it costs.
+ */
+function sparesFor(
+  state: GameState,
+  have: Resources,
+  cost: Partial<Resources>,
+  target: BuildingDef,
+  wait: Wait,
+): boolean {
+  if (wait.days === Infinity) return true;
+  for (const r of RESOURCE_IDS) {
+    const need = r === "gold" ? wait.gold : (target.cost[r] ?? 0);
+    const spend = cost[r] ?? 0;
+    if (spend === 0 || need === 0) continue;
+    if (have[r] - spend + wait.income[r] * wait.days >= need) continue;
+    const small =
+      r === "gold" &&
+      wait.days >= LONG_WAIT &&
+      state.day % 3 === 0 &&
+      spend <= wait.income.gold;
+    if (!small) return false;
+  }
+  return true;
+}
+
+/**
+ * What to keep back for a building being saved for: all of its price, but
+ * of the gold only what income will not bring by the time the rest is
+ * there; nothing when it cannot be paid at this rate at all.
+ */
+export function holdFor(
+  state: GameState,
+  player: number,
+  def: BuildingDef,
+): Partial<Resources> {
+  const wait = waitFor(state, player, def);
+  if (wait.days === Infinity) return {};
+  const have = state.players.find((p) => p.id === player)?.resources.gold ?? 0;
+  const goldDays = Math.ceil(
+    Math.max(0, wait.gold - have) / Math.max(1, wait.income.gold),
+  );
+  const early = Math.max(0, wait.days - goldDays);
+  return {
+    ...def.cost,
+    gold: Math.max(0, wait.gold - early * wait.income.gold),
+  };
 }
 
 /** What to build in a town today. */
@@ -322,17 +429,113 @@ export function chooseBuild(
   if (keystone !== null) return { build: keystone, saving: null };
   const opening = plan.opening === false ? null : openingBuild(state, town);
   if (opening !== null) return { build: opening, saving: null };
+  const owner = town.owner;
+  const have = state.players.find((p) => p.id === owner)?.resources;
+  const queue = buildQueue(town, plan);
   let blocked: BuildingDef | undefined;
-  for (const top of buildQueue(town, plan)) {
+  let saving: BuildingDef | null = null;
+  let wait: Wait | null = null;
+  for (const top of queue) {
     const key = isKeyBuilding(top, plan);
     for (const def of withRequirements(top)) {
       const status = buildStatus(state, town.id, def.id);
+      if (saving !== null && wait !== null) {
+        // Meanwhile (bead bzc.324.2): what the wait can spare.
+        if (
+          status === "ok" &&
+          have !== undefined &&
+          sparesFor(state, have, def.cost, saving, wait)
+        ) {
+          return { build: def.id, saving };
+        }
+        continue;
+      }
       if (status === "ok") return { build: def.id, saving: null };
-      if (status === "resources" && key) return { build: null, saving: def };
-      if (status === "resources") blocked ??= def;
+      if (status !== "resources") continue;
+      if (!key) {
+        blocked ??= def;
+        continue;
+      }
+      saving = def;
+      wait = waitFor(state, owner, def);
+      if (wait.days <= SHORT_WAIT) return { build: null, saving };
+      // No Marketplace to buy what is missing: that one first.
+      const lacks = RESOURCE_IDS.some(
+        (r) => r !== "gold" && (def.cost[r] ?? 0) > (have?.[r] ?? 0),
+      );
+      const market = queue.find((d) => d.marketplace === true);
+      if (
+        lacks &&
+        market !== undefined &&
+        !hasMarketplace(state, owner) &&
+        buildStatus(state, town.id, market.id) === "ok"
+      ) {
+        return { build: market.id, saving };
+      }
     }
   }
-  return { build: null, saving: null, ...(blocked ? { blocked } : {}) };
+  return { build: null, saving, ...(blocked ? { blocked } : {}) };
+}
+
+/**
+ * The resources the player's next buildings lack and its own mines do not
+ * bring within a week (bead bzc.324.2): their mines and piles are worth
+ * more to it than to anyone else.
+ */
+export function scarceFor(
+  state: GameState,
+  player: number,
+  towns: readonly TownState[],
+  plan: BuildPlan = {},
+): Set<ResourceId> {
+  const out = new Set<ResourceId>();
+  const have = state.players.find((p) => p.id === player)?.resources;
+  if (have === undefined) return out;
+  const income = dailyIncome(state, player);
+  for (const town of towns) {
+    const choice = chooseBuild(state, town, plan);
+    const def = choice.saving ?? choice.blocked;
+    if (def === undefined) continue;
+    for (const r of RESOURCE_IDS) {
+      if (r === "gold") continue;
+      if ((def.cost[r] ?? 0) - have[r] > income[r] * 7) out.add(r);
+    }
+  }
+  return out;
+}
+
+/**
+ * Stock kept of each resource: what the dearest building asks and a little
+ * more. The rest is sold (sellSurplus).
+ */
+export const STOCK: Readonly<Record<ResourceId, number>> = {
+  gold: 0,
+  wood: 40,
+  ore: 40,
+  essence: 25,
+};
+/** Gold from which nothing need be sold. */
+const RICH = 25000;
+
+/**
+ * Wood, ore or essence beyond any building's price sold for gold (bead
+ * bzc.324.2: goblins on M seed 22 ended with 430 wood, a fortnight of
+ * recruits), at least ten at a time; null without a Marketplace.
+ */
+export function sellSurplus(
+  state: GameState,
+  player: number,
+): GameAction | null {
+  const have = state.players.find((p) => p.id === player)?.resources;
+  if (have === undefined || have.gold >= RICH) return null;
+  const extra = RESOURCE_IDS.filter((r) => r !== "gold")
+    .map((r) => ({ r, n: Math.floor(have[r] - STOCK[r]) }))
+    .filter((x) => x.n >= 10)
+    .sort(
+      (a, b) => b.n * MARKET_SELL_PRICE[b.r] - a.n * MARKET_SELL_PRICE[a.r],
+    )[0];
+  if (extra === undefined || !hasMarketplace(state, player)) return null;
+  return { type: "trade", give: extra.r, amount: extra.n, get: "gold" };
 }
 
 /**
@@ -430,12 +633,6 @@ export function chooseRecruit(
   return null;
 }
 
-/** Gold to keep back for a building being saved for. */
-export function reserveFor(def: BuildingDef | null): Partial<Resources> {
-  if (def === null) return {};
-  return { ...def.cost };
-}
-
 /** The resources left after paying `cost` (may go negative). */
 export function after(res: Resources, cost: Partial<Resources>): Resources {
   return subtractResources(res, cost);
@@ -486,15 +683,23 @@ export function chooseHire(
   towns: readonly TownState[],
   work = true,
   plan: HeroPlan = DEFAULT_HERO_PLAN,
+  /** A garrison waits for a hero to lead it: hire past the plan. */
+  urgent = false,
 ): GameAction | null {
   const p = state.players.find((x) => x.id === player);
   if (p === undefined) return null;
   const heroes = heroesOf(state, player);
   if (heroes.length >= MAX_HEROES) return null;
   const want = wantedHeroes(state, player, work, plan);
-  if (heroes.length >= want) return null;
+  if (heroes.length >= want && !urgent) return null;
   // The first hire may leave little; later ones keep a cushion.
-  const cushion = heroes.length === 0 ? 0 : heroes.length === 1 ? 500 : 4000;
+  const cushion = urgent
+    ? 0
+    : heroes.length === 0
+      ? 0
+      : heroes.length === 1
+        ? 500
+        : 4000;
   if (p.resources.gold < HIRE_COST + cushion) return null;
   const town = towns.find((t) => {
     const obj = state.map.objects.find((o) => o.id === t.id);
