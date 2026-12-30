@@ -81,7 +81,9 @@ the most urgent action, in this order:
    threatened town stays to defend it, and the main hero comes home
    when a stronger enemy nears a town it can still defend.
 9. **Level-ups** by class skill weights (upgrades preferred), feats by
-   their skill tags; chests are gold, or experience for a main hero under
+   their skill tags, times the share of the faction's own spells the hero
+   could still learn with the feat (a vow that bars them all counts 0,
+   bead bzc.317); chests are gold, or experience for a main hero under
    level 10 when gold is plentiful; Borrowed Day when it brings the target
    within reach today.
 
@@ -605,6 +607,12 @@ balance runs (`npm run sim:battles`, policy `v2`). `runAutoBattle` and
   auto-played battle a side searches its hero acts at its first decision
   of a round and at its last (the cheaper last-turn threshold), not at
   every stack's turn between.
+- **Heals wait for wounds** (bead bzc.317). A hero act that heals pays for
+  the HP it could have healed and found no wound for (`AiWeights.healRoom`,
+  `healWaste`: the same act with every own stack down to its last creature
+  shows its full size), so Miracle at Dawn is no longer cast on scratches
+  in round 1. Its worth rose from 9 to 34 points of army
+  ([BALANCE.md](BALANCE.md) section 22).
 - **Reuse within a battle.** An auto-played battle keeps one memo
   (`createAiMemo`): strike rates (damage per creature of one stack on
   another) by both stacks' identity, side and conditions, recomputed every

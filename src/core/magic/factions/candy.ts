@@ -36,16 +36,16 @@ export const CANDY_BOOK: FactionBook = {
       target: "friendly",
       fuel: (m) => [
         ...fuelPart(m * 3, "hexes further"),
-        ...plus(m * 2, "Attack"),
+        ...plus(m * 4, "Attack"),
       ],
       text: () =>
-        "One of your stacks moves 3 hexes further, gets +2 Attack and acts first for 2 rounds.",
-      more: () => "The stack is Quickened 3, Fired Up 2 and Hastened.",
+        "One of your stacks moves 3 hexes further, gets +4 Attack and acts first for 3 rounds.",
+      more: () => "The stack is Quickened 3, Fired Up 4 and Hastened.",
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
-        addSized(fx, id, "quickened", dbl(3, c), 2);
-        addSized(fx, id, "fired-up", dbl(2, c), 2);
-        fx.hasten(id, 2);
+        addSized(fx, id, "quickened", dbl(3, c), 3);
+        addSized(fx, id, "fired-up", dbl(4, c), 3);
+        fx.hasten(id, 3);
       },
     },
     {
@@ -56,11 +56,11 @@ export const CANDY_BOOK: FactionBook = {
       mana: 4,
       target: "enemy",
       fuel: null,
-      text: () => "One enemy stack cannot walk for 2 rounds.",
+      text: () => "One enemy stack cannot walk for 3 rounds.",
       more: () =>
         "It can still shoot, and still attack a stack next to it. The stack is Stuck.",
       resolve(fx, _a, t) {
-        fx.addCondition(stackOf(t[0]), { kind: "stuck", clock: 2 });
+        fx.addCondition(stackOf(t[0]), { kind: "stuck", clock: 3 });
       },
     },
     {
@@ -70,15 +70,15 @@ export const CANDY_BOOK: FactionBook = {
       tier: 2,
       mana: 7,
       target: "friendly",
-      fuel: (m, p) => healed(m * n(40, 18, p)),
-      scale: { base: 40, per: 18 },
+      fuel: (m, p) => healed(m * n(50, 25, p)),
+      scale: { base: 50, per: 25 },
       text: (p) =>
-        `Heals one of your stacks for ${n(40, 18, p)} HP, brings back its dead and ends every harmful effect on it.`,
+        `Heals one of your stacks for ${n(50, 25, p)} HP, brings back its dead and ends every harmful effect on it.`,
       more: () => "Sleep and frost end too.",
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
         endBanes(fx, id);
-        fx.heal(id, dbl(n(40, 18, c.power), c), { revive: true });
+        fx.heal(id, dbl(n(50, 25, c.power), c), { revive: true });
       },
     },
     {
@@ -91,16 +91,16 @@ export const CANDY_BOOK: FactionBook = {
       summons: "gingerbread-man",
       fuel: (m, p) =>
         fuelPart(
-          rosterCount("gingerbread-man", m * n(40, 20, p)),
+          rosterCount("gingerbread-man", m * n(60, 40, p)),
           "Gingerbread Men",
         ),
-      scale: { base: 40, per: 20 },
+      scale: { base: 60, per: 40 },
       text: (p) =>
-        `Bakes ${rosterCount("gingerbread-man", n(40, 20, p))} Gingerbread Men on an empty hex to fight for you this battle.`,
+        `Bakes ${rosterCount("gingerbread-man", n(60, 40, p))} Gingerbread Men on an empty hex to fight for you this battle.`,
       more: (p) =>
-        `Gingerbread Men worth ${n(40, 20, p)} HP; they leave when the battle ends.`,
+        `Gingerbread Men worth ${n(60, 40, p)} HP; they leave when the battle ends.`,
       resolve(fx, _a, t, c) {
-        const budget = dbl(n(40, 20, c.power), c);
+        const budget = dbl(n(60, 40, c.power), c);
         summonRoster(fx, "gingerbread-man", budget, hexOf(t[0]), c.side);
       },
     },
@@ -126,12 +126,12 @@ export const CANDY_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "allEnemies",
-      fuel: (m, p) => harmed(m * n(20, 9, p)),
-      scale: { base: 20, per: 9 },
-      text: (p) => `Deals ${n(20, 9, p)} damage to every enemy stack.`,
+      fuel: (m, p) => harmed(m * n(6, 6, p)),
+      scale: { base: 6, per: 6 },
+      text: (p) => `Deals ${n(6, 6, p)} damage to every enemy stack.`,
       resolve(fx, _a, _t, c) {
         for (const id of foesOf(fx.state, c.side))
-          fx.harm(id, n(20, 9, c.power), { fuelled: c.fuelled });
+          fx.harm(id, n(6, 6, c.power), { fuelled: c.fuelled });
       },
     },
     {
@@ -143,16 +143,16 @@ export const CANDY_BOOK: FactionBook = {
       target: "allEnemies",
       fuel: (m) => [
         ...fuelPart(m * 2, "hexes less"),
-        ...percent(m * 25, "less damage", "mollified"),
+        ...percent(m * 40, "less damage", "mollified"),
       ],
       text: () =>
-        "For 2 rounds every enemy stack acts last, moves 2 hexes less and deals 25% less damage.",
-      more: () => "Each stack is Delayed, Slowed 2 and Mollified 25.",
+        "For 3 rounds every enemy stack acts last, moves 2 hexes less and deals 40% less damage.",
+      more: () => "Each stack is Delayed, Slowed 2 and Mollified 40.",
       resolve(fx, _a, _t, c) {
         for (const id of foesOf(fx.state, c.side)) {
-          fx.delay(id, 2);
-          addSized(fx, id, "slowed", dbl(2, c), 2);
-          addSized(fx, id, "mollified", dbl(25, c), 2);
+          fx.delay(id, 3);
+          addSized(fx, id, "slowed", dbl(2, c), 3);
+          addSized(fx, id, "mollified", dbl(40, c), 3);
         }
       },
     },

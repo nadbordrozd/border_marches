@@ -7,10 +7,12 @@ section 10), 2026-11-26, `border_marches-bzc.218` (round 5, the Lost
 World, section 11), 2026-11-30, and `border_marches-bzc.220` (round 6, all
 six factions, section 12), 2026-12-01, and `border_marches-bzc.221` (round
 7, deeper tiers and sieges, section 20), 2026-12-06, and
-`border_marches-bzc.261` (guards stronger, section 21). Section 7 lists what
+`border_marches-bzc.261` (guards stronger, section 21), and
+`border_marches-bzc.317` (round 9, the new magic, section 22), 2026-12-29.
+Section 7 lists what
 round 1 left, 8.6 what round 2 left, 9.5 what round 3 left, 10.6 what round
-4 left, 11.8 what round 5 left, 12.9 what round 6 left, 20.7 what is left
-now. Simulations are a design
+4 left, 11.8 what round 5 left, 12.9 what round 6 left, 20.7 what round
+7 left, 22.6 what is left now. Simulations are a design
 tool, not unit tests: nothing here runs in `npx vitest run`. Every table is
 reproduced by the runner commands next to it.
 
@@ -2745,3 +2747,260 @@ node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes rich --
 
 Before also ran once at three seeds (seeds 1000; 540 battles), as did
 the first pass (both ranges; 1080).
+
+## 22. Round 9: the new magic in simulated battles (bzc.317)
+
+The user: "Run balance", in answer to "Run simulated battles to balance the
+new spells?". Battles only: no whole adventure map was played. The question
+was what bzc.303-313 (own spellbooks, five guild levels, the shared spells
+of bzc.306, tomes and wonders) did to the factions, and what each spell is
+worth. All errors are one standard error.
+
+### 22.1 Two faults found first
+
+- **Wait in an extra turn.** `legalActions` offered Wait to a stack whose own
+  turn is still owed (Hurry Up!, A Pinch of Sand), and the engine then
+  refused it. The battle AI picked it now and then. Fixed in `engine.ts`.
+- **A vow against the whole book.** Computer might heroes liked the Vow of
+  the Unlettered ("never have a school skill"), which bars every own spell:
+  half of them had no spells at all. A feat now scores times the share of
+  the own book it leaves (`bookKept`, `adventure-ai.ts`). Own and guest pages
+  of a simulated might hero: 2.0 / 6.0 / 8.1 (early / mid / late), were 1.7 /
+  3.5 / 2.1. The simulator teaches heroes as the game does otherwise: levels
+  1-2 from the start, 3 at hero level 4, 4 at 6, 5 at 9, within the guild
+  (1 / 3 / 5 levels by stage).
+
+### 22.2 The factions
+
+Win rate over all opponents, both sides of the field. "Before magic" is
+f9161565, "found" is 64b29c23, 200 battles a cell (±3.5). "After" is 400
+battles (±2.5): seeds 1000-1019, on which the numbers were tuned, and the
+fresh seeds 2000-2019, given alone in brackets (±3.5).
+
+| Full heroes         | Realm   | Restless | Horde   | Kingdom | Deepforge | Lost World | magic v might |
+| ------------------- | ------- | -------- | ------- | ------- | --------- | ---------- | ------------- |
+| early, before magic | 54      | 50       | 53      | 41      | 58        | 45         | 25 ± 2.5      |
+| early, found        | 44      | 53       | 60      | 33      | 63        | 48         | 32 ± 2.7      |
+| early, after        | 48 (50) | 55 (55)  | 61 (61) | 32 (33) | 56 (56)   | 48 (47)    | 33 ± 1.9      |
+| mid, before magic   | 48      | 51       | 51      | 51      | 50        | 51         | 13 ± 2.0      |
+| mid, found          | 37      | 45       | 56      | 67      | 43        | 52         | 34 ± 2.7      |
+| mid, after          | 57 (63) | 41 (33)  | 48 (51) | 58 (57) | 47 (49)   | 50 (48)    | 33 ± 1.9      |
+| late, before magic  | 60      | 48       | 50      | 48      | 46        | 49         | 5 ± 1.2       |
+| late, found         | 49      | 71       | 35      | 25      | 73        | 48         | 56 ± 2.9      |
+| late, after         | 66 (69) | 40 (40)  | 56 (61) | 35 (30) | 54 (50)   | 49 (51)    | 43 ± 2.0      |
+
+Without spells (`--hero nobook`, 200 battles a cell, found on the first seeds
+and after on the fresh ones) no faction moved by more than twice the error of
+the difference (±5). Only the Friars' larger Mend (22.4) plays there:
+
+| No spellbook         | Realm   | Restless | Horde   | Kingdom | Deepforge | Lost World |
+| -------------------- | ------- | -------- | ------- | ------- | --------- | ---------- |
+| early, found / after | 59 / 56 | 49 / 54  | 44 / 46 | 44 / 37 | 52 / 62   | 54 / 47    |
+| mid, found / after   | 53 / 55 | 47 / 38  | 46 / 44 | 53 / 59 | 41 / 46   | 62 / 59    |
+| late, found / after  | 57 / 57 | 54 / 53  | 50 / 53 | 48 / 46 | 41 / 43   | 52 / 48    |
+
+Pairings outside 30-70% on the fresh seeds (40 battles each, ±5 to 7), the
+first faction's win rate:
+
+- early: Kingdom v Deepforge 10 (20 without spells; 25 before the magic),
+  Kingdom v Horde 28;
+- mid: Realm v Restless 73, Horde v Restless 73, Kingdom v Restless 73
+  (75 without spells);
+- late: Realm v Restless 85, Kingdom v Realm 10, Kingdom v Deepforge 20,
+  Kingdom v Lost World 28.
+
+As found it was 3, 3 and 7 of 15 pairings; late, the Kingdom won 10% against
+the Deepforge and 13% against the Restless, and the Deepforge 85% against
+the Horde.
+
+### 22.3 What a spell is worth
+
+A hero with exactly one own spell against the same battle without it: same
+armies, same seeds, both sides, five opponents. The measure is **field**: the
+rise in (own share of the army left − the enemy's), in points, the mean of the
+stage where a hero learns the spell and the next (levels 1-3 early and mid,
+4-5 mid and late). It is finer than the win rate, given beside it
+(whose error is 2 to 4). "Before" is the found numbers with the vow fixed
+(seeds 1000-1015, 320 battles), "after" the fresh
+seeds 2000-2015, as many battles. High and low mark more than twice or less
+than half the level's median. Every spell was cast once a
+battle (Iron Wall 0.9; Blood Thirst, Up Again and Plate Up up to 1.2, by
+heroes whose Vow of the Grave keeps Hush pages).
+
+| Level | Spell              | Faction    | Changed                             |     Before |             After | Win before | Win after |
+| ----: | ------------------ | ---------- | ----------------------------------- | ---------: | ----------------: | ---------: | --------: |
+|     1 | Mend               | Realm      | 20 + 10 P → 30 + 15 P               |  2.0 ± 0.9 |         7.7 ± 1.2 |         −1 |         5 |
+|     1 | Hold the Line      | Realm      | +3 Defense, 2 rounds → +5, 3 rounds |  1.5 ± 1.0 |         6.4 ± 1.3 |          0 |         4 |
+|     1 | Last Breath        | Restless   | -                                   | 12.8 ± 1.5 |        12.2 ± 1.4 |          8 |         9 |
+|     1 | Grave Chill        | Restless   | -                                   | 12.0 ± 1.6 |        10.3 ± 1.5 |          8 |         8 |
+|     1 | War Paint          | Horde      | -                                   |  6.4 ± 1.4 |         6.2 ± 1.4 |          3 |         4 |
+|     1 | Big Rock           | Horde      | -                                   | 16.5 ± 1.7 |        18.5 ± 1.9 |         10 |        13 |
+|     1 | Sugar Rush         | Kingdom    | +2 Attack, 2 rounds → +4, 3 rounds  |  8.7 ± 1.8 |        12.6 ± 1.6 |          7 |         8 |
+|     1 | Sticky Toffee      | Kingdom    | 2 rounds → 3                        |  8.6 ± 1.6 |        12.0 ± 1.6 |          5 |         8 |
+|     1 | Chain Spark        | Deepforge  | 25 + 12 P → 10 + 10 P               | 18.7 ± 1.4 |         9.3 ± 1.1 |         14 |         4 |
+|     1 | Plate Up           | Deepforge  | -                                   |  3.1 ± 1.0 |   0.6 ± 0.8 (low) |          3 |        −1 |
+|     1 | Hot Rock           | Lost World | -                                   |  6.4 ± 1.7 |        10.5 ± 1.8 |          3 |         9 |
+|     1 | Thick Hide         | Lost World | -                                   |  9.4 ± 1.7 |         9.5 ± 1.7 |          7 |         6 |
+|     1 | median             |            |                                     |        8.7 |               9.9 |            |           |
+|     2 | Charge!            | Realm      | -                                   |  8.1 ± 1.5 |         9.4 ± 1.6 |          2 |         6 |
+|     2 | Royal Volley       | Realm      | -                                   | 13.3 ± 1.4 |        13.9 ± 1.4 |          7 |         9 |
+|     2 | Up Again           | Restless   | 40 + 20 P → 100 + 60 P              |  3.1 ± 0.9 |        10.8 ± 1.3 |          2 |         9 |
+|     2 | Blood Thirst       | Restless   | -                                   |  5.0 ± 0.8 |   3.5 ± 0.9 (low) |          4 |         3 |
+|     2 | Hurry Up!          | Horde      | -                                   |  3.6 ± 1.7 |         5.5 ± 1.4 |          1 |         4 |
+|     2 | Stink Bomb         | Horde      | 20 + 9 P → 8 + 5 P                  | 26.0 ± 2.1 |        18.2 ± 2.0 |         18 |        13 |
+|     2 | Slice of Cake      | Kingdom    | 40 + 18 P → 50 + 25 P               |  8.4 ± 1.2 |        11.6 ± 1.2 |          6 |         7 |
+|     2 | Gingerbread Guard  | Kingdom    | 40 + 20 P → 60 + 40 P               |  8.3 ± 1.6 |        13.6 ± 1.7 |          4 |        11 |
+|     2 | Clockwork Gunners  | Deepforge  | -                                   | 10.7 ± 1.2 |         7.8 ± 1.1 |          9 |         3 |
+|     2 | Overheat           | Deepforge  | 2 rounds → 3                        |  2.6 ± 1.0 |  −0.6 ± 1.1 (low) |          2 |        −2 |
+|     2 | Call the Pack      | Lost World | -                                   |  8.1 ± 1.9 |        12.7 ± 2.1 |          5 |         9 |
+|     2 | Roar               | Lost World | -                                   | −1.9 ± 1.6 |  −2.0 ± 1.5 (low) |         −1 |        −1 |
+|     2 | median             |            |                                     |        8.1 |              10.1 |            |           |
+|     3 | Royal Pardon       | Realm      | -                                   |  6.5 ± 1.1 |        13.4 ± 1.2 |          3 |         8 |
+|     3 | Reinforcements     | Realm      | 60 + 30 P → 80 + 50 P               |  4.0 ± 1.5 |        11.9 ± 1.6 |          0 |         8 |
+|     3 | Terror             | Restless   | 2 rounds → 3                        |  5.7 ± 1.5 |   5.2 ± 1.4 (low) |          5 |         3 |
+|     3 | Plague             | Restless   | 25 + 11 P → 10 + 6 P                | 38.6 ± 2.2 |        20.2 ± 1.7 |         28 |        13 |
+|     3 | Mob Rule           | Horde      | -                                   | 11.6 ± 1.7 |        11.8 ± 1.8 |          7 |        10 |
+|     3 | Boom Barrel        | Horde      | 45 + 20 P → 20 + 11 P               | 41.9 ± 2.5 | 27.2 ± 2.0 (high) |         28 |        20 |
+|     3 | Brain Freeze       | Kingdom    | -                                   |  3.9 ± 1.4 |   3.5 ± 1.3 (low) |          3 |         1 |
+|     3 | Gumball Hail       | Kingdom    | 20 + 9 P → 6 + 6 P                  | 33.5 ± 2.0 |        23.5 ± 1.9 |         22 |        17 |
+|     3 | Cannon Shot        | Deepforge  | -                                   | 23.0 ± 1.6 |        18.2 ± 1.6 |         17 |        11 |
+|     3 | Iron Wall          | Deepforge  | -                                   |  3.3 ± 1.1 |   2.8 ± 0.8 (low) |          3 |         1 |
+|     3 | Blood Frenzy       | Lost World | 50% → 30%                           | 30.7 ± 2.5 | 28.0 ± 2.4 (high) |         18 |        17 |
+|     3 | Tar Pit            | Lost World | -                                   |  9.6 ± 2.2 |        11.0 ± 2.2 |          6 |         6 |
+|     3 | median             |            |                                     |       10.6 |              12.7 |            |           |
+|     4 | Shining Armour     | Realm      | 40%, 2 rounds → 30%, 3 rounds       | 13.7 ± 1.4 |        16.9 ± 1.3 |          8 |        13 |
+|     4 | Death's Door       | Restless   | 110 + 45 P → 80 + 35 P              | 35.8 ± 1.8 |        28.8 ± 1.8 |         24 |        19 |
+|     4 | Big Loud Horn      | Horde      | +4 Attack → +6                      | 21.2 ± 1.7 |        28.3 ± 2.2 |         15 |        19 |
+|     4 | Sugar Crash        | Kingdom    | 25%, 2 rounds → 40%, 3 rounds       | 24.2 ± 1.9 |        38.6 ± 2.2 |         19 |        26 |
+|     4 | Thunderhead        | Deepforge  | 70 + 30 P → 15 + 8 P                | 78.9 ± 3.1 |        30.8 ± 1.8 |         53 |        21 |
+|     4 | Trample            | Lost World | 60 + 26 P → 40 + 24 P               | 30.6 ± 2.1 |        28.7 ± 2.0 |         18 |        19 |
+|     4 | median             |            |                                     |       27.4 |              28.7 |            |           |
+|     5 | Miracle at Dawn    | Realm      | 100 + 40 P → 80 + 30 P              |  9.2 ± 1.2 |        27.9 ± 1.6 |          5 |        17 |
+|     5 | The Long Night     | Restless   | 30 + 13 P → 6 + 4 P                 | 83.5 ± 2.9 |        50.5 ± 2.3 |         46 |        36 |
+|     5 | Smash Everything!  | Horde      | 2 rounds → 3                        | 21.0 ± 1.7 |        28.2 ± 1.9 |         14 |        19 |
+|     5 | Nap Time           | Kingdom    | -                                   | 15.4 ± 1.4 |  11.3 ± 1.4 (low) |         11 |         7 |
+|     5 | The Big Red Button | Deepforge  | 120 + 48 P → 20 + 14 P              | 72.4 ± 2.9 |        55.4 ± 2.6 |         55 |        41 |
+|     5 | The Big One        | Lost World | 140 + 56 P → 90 + 42 P              | 52.3 ± 2.5 |        48.9 ± 2.5 |         29 |        31 |
+|     5 | median             |            |                                     |       36.6 |              38.5 |            |           |
+
+The medians rise by level: 9.9, 10.1, 12.7, 28.7 and 38.5 for levels 1 to 5 (8.7, 8.1, 10.6, 27.4 and 36.6 as found).
+
+**Against twice the army** (level 5, 80 battles each, ±2 to 4): a hero with
+the one spell wins 4-14% at the mid stage (0-5% without it) and 4-18% late
+(4-9%). None turns such a battle.
+
+**Shared spells** (one spell, mid stage, 240 battles, ±1 to 2):
+The Sky Falls 66, Whiteout 44 (both area damage), Change of Heart 28, Second
+Spring 24, Leech Line 23, Deadline 22, The Long Table 20, Broadside 19,
+Orchard Day 17, Curtain Call 12, Wildfire 10; level 1 and 2 spells mostly 3 to 9.
+Worth nothing in the AI's hands (within two errors of 0): First Bell, Late
+Bell, Forced March, Sanctuary Oath, Scapegoat; Pea Soup 1.4 ± 0.4. The Sky
+Falls equals the best own level 5 spells at that stage (The Big Red Button and
+The Long Night). None was changed.
+
+### 22.4 The changes
+
+P is Power. Three rounds of tuning on seeds 1000-1015 and 1000-1019. The rule
+was a change of at least twice its error, else the old number stayed (tried
+and put back: Royal Volley 20 + 22 P, Cannon Shot 40 + 22 P, Big Rock
+10 + 12 P, Hot Rock 20 + 10 P, Plate Up +7, Blood Thirst at three quarters,
+Roar for 3 rounds).
+
+- **Damage that hits many stacks falls**, because it was worth two to four
+  times its level: Plague, Boom Barrel, Stink Bomb, Gumball Hail,
+  Thunderhead, The Big Red Button, The Long Night, Trample, The Big One; and
+  the single blows Chain Spark and Death's Door.
+- **Heals and summons rise**, worth nothing before: Mend, Slice of Cake,
+  Reinforcements, Up Again, Gingerbread Guard. Miracle at Dawn falls: the AI
+  fix below alone took it from 9 to 34.
+- **Whole-army effects last longer or are larger:** Hold the Line, Terror,
+  Smash Everything!, Big Loud Horn, Sugar Crash; Shining Armour is 30% for 3
+  rounds (40% for 3 was worth 22 and made the late Realm stronger still).
+- **The Kingdom's level 1** (Sugar Rush, Sticky Toffee) lasts 3 rounds, for
+  its weak early game.
+- **Blood Frenzy** 50% to 30%: the giant it lands on already hits hardest.
+
+No mana, target, creature or price changed. The card text is made from the
+same numbers. The Friar's Mend follows the spell (30 + 15 P at the Friars' own
+Power); the Shaman's War Paint did not change. The tomes lend levels 1-3, so
+they moved with them (22.5).
+
+**The battle AI.** A hero's heal now pays for the HP it finds no wound for
+(`healRoom`, [AI.md](AI.md)). On the same battles and the found numbers:
+Miracle at Dawn +24.8 ± 1.8 points, Royal Pardon +6.6 ± 1.6, Mend
++1.9 ± 0.9, Slice of Cake +0.9 ± 0.5.
+
+Tried and dropped: waiting with the spells that take a turn or a strike back
+away until the armies meet (+1.2 ± 0.5 over four spells, 2560 fresh battles:
+too little for its hundred lines); waiting with every timed boon (worse, 188
+against 214 points summed over 18 spells); a charging stack's extra turn
+rated lower for Hurry Up! (+2.0 ± 1.9).
+
+### 22.5 Might and magic, tomes and wonders
+
+- **Magic heroes win 33, 33 and 43% against might heroes** (early / mid / late). Without spells it is 11 / 5 / 1%, so
+  the book is worth 22 to 42 points to them, but it stays off the 46-54%
+  target. Making the spells strong enough would break the level bands above;
+  what the might hero has besides (Attack, Defense, Armour, Offence) is the
+  next place to look.
+- **Wonders and tomes**, one against none, mid stage, full heroes, field
+  ± 1.1 to 2.2:
+  Lightning Rod 25.6, Hedge Clipper Shears 12.3, Drum Major's Baton 10.7,
+  The Quill 10.6, The Bellhop's Cap 9.4, Cider Flask 7.8, Whetstone Pendant
+  7.2, Umbrella of State 7.0, Watering Can 6.9, Thornmail Vest 6.1, Notary's
+  Seal 5.5, Leaky Bucket 3.4, Pressed Olive Branch 3.0, Tinderbox 1.9,
+  Winter's Pocket Watch 1.5, The Glove's Thumb 0.7.
+  The tomes: Royal Hymnal 8.6, Grandmother's Cookbook 7.3, Loud Noises 6.6,
+  Owner's Manual 4.7, Cave Paintings −0.5, Book of the Dead Tired −1.6
+  (240 battles for the wonders, 480 for the tomes). The new wonders that act
+  only on the map (Town Bell, Money Tree and so on) have no battle to measure;
+  the other older wonders were not played. The Lightning Rod stands out at
+  twice the next one; artifacts were not in this round's levers.
+
+### 22.6 What is left
+
+Off target after three rounds, not chased further:
+
+- **The Kingdom, early 32% and late 35%** (±2.4), above all against the
+  Deepforge (10-20%). Early it was 41% before the magic and 37-45% in round 7
+  (20.7): an army matter first. Late, its level 5 spell is the weak one.
+- **The Realm late 66%** (±2.4; 60% before the magic): Shining Armour, Royal
+  Pardon and Miracle at Dawn add up. 25% for the first is the next step.
+- **The Horde early 61%, the Restless late 40%** (±2.5): within two errors of
+  the band. **The Restless mid 41%**, but 33% on the fresh seeds, where they
+  also win only 38% without spells.
+- **Magic heroes** 33-43% against might heroes (22.5).
+- **Too much for their level:** Boom Barrel and Blood Frenzy, 2.1 and 2.2
+  times the level 3 median.
+- **Too little, in the battle AI's hands:** Plate Up, Overheat, Terror, Blood
+  Thirst, Roar and Iron Wall. In the battles watched it casts the first five
+  at its first turn of round 1, before the armies meet, so a round or two
+  runs out: Plate Up on Tinkers who stand and Defend, Overheat with Fuel on a
+  lone Ironclad (early it even loses 4.6 ± 1.8 points by the burn), Roar on a
+  stack that is still on its own side. Yet making the AI wait gained too
+  little (22.4), so the choice of the stack counts too. Except for the third
+  round of Terror and Overheat they keep their numbers, rather than grow
+  stronger for a human player.
+- **Too little, by what they are:** Nap Time, Brain Freeze and Hurry Up! are
+  one turn each and have no number to raise. Nap Time (11 at level 5) is the
+  one to look at: another effect, or a longer sleep, needs a design call.
+- **Tomes of the Restless and the Lost World** are worth nothing to a
+  computer hero.
+
+### 22.7 How the runs were made
+
+About 150,000 battles, illegal actions 0. The runner is `tests/sim/magic.ts`,
+`pool.mjs` plays it in parts (at most five processes, resumable) and
+`magic-table.mjs` prints the tables:
+
+```text
+node tests/sim/pool.mjs m0 factions --stage early,mid,late --hero full,nobook --blocks 5        # seeds 1000-1019
+node tests/sim/pool.mjs m0 factions ... --root <checkout of f9161565>                           # before the magic
+node tests/sim/pool.mjs m0 spells --stage early,mid --of humans --v -,mend,charge --blocks 4    # a book; - is no spell
+node tests/sim/pool.mjs r3 spells ... --from 2000                                               # fresh seeds
+node tests/sim/pool.mjs r3 spells --stage mid,late --of humans --v -,miracle-at-dawn --foe 2    # twice the army
+node tests/sim/pool.mjs r3 spells --stage mid --blocks 1 --v -,jolt,poultice                    # shared spells
+node tests/sim/pool.mjs r3 wonders --stage mid --blocks 2 --v -,watering-can                    # wonders and tomes
+node tests/sim/magic-table.mjs factions r3 --pairs
+node tests/sim/magic-table.mjs worth r3 --from 2000
+```

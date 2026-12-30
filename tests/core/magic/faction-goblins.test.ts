@@ -12,6 +12,7 @@ import {
   chooseAiAction,
   conditionName,
   isLegalAction,
+  legalActions,
   previewAttack,
 } from "../../../src/core/battle/index.ts";
 import type {
@@ -101,11 +102,11 @@ describe("the Horde's book", () => {
       "Your stack deals 16% more damage for 3 rounds, growing by 10% each turn.",
       "Deals 61 damage to one enemy stack and knocks it back 1 hex.",
       "One of your stacks takes an extra turn this round.",
-      "Every stack on a hex and the 6 around it, friend or foe, takes 47 damage and cannot shoot for 2 rounds.",
+      "Every stack on a hex and the 6 around it, friend or foe, takes 23 damage and cannot shoot for 2 rounds.",
       "All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.",
-      "Deals 105 damage to every stack on a hex and the 6 around it, friend or foe.",
-      "All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.",
-      "For 2 rounds all your stacks deal double damage, but have 4 less Defense.",
+      "Deals 53 damage to every stack on a hex and the 6 around it, friend or foe.",
+      "All your stacks get +6 Attack and +2 Speed for 2 rounds and act first.",
+      "For 3 rounds all your stacks deal double damage, but have 4 less Defense.",
     ]);
   });
 });
@@ -185,6 +186,8 @@ describe("each spell", () => {
     }).state;
     expect(mid.activeStackId).toBe("a1");
     expect(isLegalAction(mid, { type: "wait", stackId: "a1" })).toBe(false);
+    // Nor is it offered: the battle AI picks from this list (bead bzc.317).
+    expect(legalActions(mid).map((a) => a.type)).not.toContain("wait");
     // The stack acting now, and one that has already acted.
     expect(turns(cast(s0, "hurry-up", [S("a0")]).state)).toEqual([
       "a0",
@@ -240,7 +243,7 @@ describe("each spell", () => {
     );
     const s1 = cast(s0, "stink-bomb", [H(8, 5)]).state;
     for (const id of ["a1", "d0", "d1"]) {
-      expect(hpLost(s0, s1, id)).toBe(38);
+      expect(hpLost(s0, s1, id)).toBe(18);
       expect(stack(s1, id).conditions).toMatchObject([
         { kind: "hushed", clock: 2 },
       ]);
@@ -261,14 +264,14 @@ describe("each spell", () => {
     expect(kinds(s1, "d0")).toEqual([]);
   });
 
-  it("Boom Barrel: 45 + 20 P to all beside it, yours too", () => {
+  it("Boom Barrel: 20 + 11 P to all beside it, yours too", () => {
     const s0 = field([MINE[0]!, { hex: { col: 7, row: 5 }, count: 40 }]);
     const s1 = cast(s0, "boom-barrel", [H(8, 5)]).state;
-    for (const id of ["a1", "d0", "d1"]) expect(hpLost(s0, s1, id)).toBe(85);
+    for (const id of ["a1", "d0", "d1"]) expect(hpLost(s0, s1, id)).toBe(42);
     expect(hpLost(s0, s1, "a0")).toBe(0);
   });
 
-  it("Big Loud Horn: +4 Attack, +2 Speed, and they act first", () => {
+  it("Big Loud Horn: +6 Attack, +2 Speed, and they act first", () => {
     const s0 = field([
       MINE[0]!,
       { creature: OGRE, count: 5, hex: { col: 1, row: 6 } },
@@ -276,7 +279,7 @@ describe("each spell", () => {
     expect(turns(s0)).toEqual(["a0", "d0", "d1", "a1"]);
     const s1 = cast(s0, "big-loud-horn", []).state;
     expect(stack(s1, "a1").conditions).toMatchObject([
-      { kind: "fired-up", size: 4, clock: 2 },
+      { kind: "fired-up", size: 6, clock: 2 },
       { kind: "quickened", size: 2, clock: 2 },
       { kind: "hastened", clock: 2 },
     ]);
@@ -301,13 +304,13 @@ describe("each spell", () => {
     );
     const s1 = cast(s0, "smash-everything", []).state;
     const c = stack(s1, "a0").conditions.find((x) => x.kind === "venomed")!;
-    expect(c).toMatchObject({ size: 4, clock: 2 });
+    expect(c).toMatchObject({ size: 4, clock: 3 });
     expect(conditionName(c)).toBe("−4 Defense");
     expect(sizedName(c)).toBe("−4 Defense");
     expect(conditionParts(s1, c)).toEqual({
       name: "−4 Defense",
-      meta: "the price of Smash Everything!, 2 rounds left",
-      text: "-4 Defense (never below 0) for 2 rounds.",
+      meta: "the price of Smash Everything!, 3 rounds left",
+      text: "-4 Defense (never below 0) for 3 rounds.",
     });
     const p = castPreview(s0, castAction(s0, "smash-everything", []));
     expect(p.summary).toEqual(["Ogres: +Enraged, −4 Defense"]);

@@ -34,12 +34,12 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "stack",
-      fuel: (m, p) => healed(m * n(20, 10, p)),
-      scale: { base: 20, per: 10 },
+      fuel: (m, p) => healed(m * n(30, 15, p)),
+      scale: { base: 30, per: 15 },
       text: (p) =>
-        `Heals one stack for ${n(20, 10, p)} HP and brings back dead creatures.`,
+        `Heals one stack for ${n(30, 15, p)} HP and brings back dead creatures.`,
       resolve(fx, _a, t, c) {
-        fx.heal(stackOf(t[0]), dbl(n(20, 10, c.power), c), { revive: true });
+        fx.heal(stackOf(t[0]), dbl(n(30, 15, c.power), c), { revive: true });
       },
     },
     {
@@ -49,12 +49,12 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "allFriendly",
-      fuel: (m) => plus(m * 3, "Defense"),
-      text: () => "All your stacks get +3 Defense for 2 rounds.",
-      more: () => "Each stack is Shielded 3.",
+      fuel: (m) => plus(m * 5, "Defense"),
+      text: () => "All your stacks get +5 Defense for 3 rounds.",
+      more: () => "Each stack is Shielded 5.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side))
-          addSized(fx, id, "shielded", dbl(3, c), 2);
+          addSized(fx, id, "shielded", dbl(5, c), 3);
       },
     },
     {
@@ -115,16 +115,16 @@ export const HUMANS_BOOK: FactionBook = {
       target: "freeHex",
       summons: "squire",
       fuel: (m, p) =>
-        fuelPart(rosterCount("squire", m * n(60, 30, p)), "Squires"),
-      scale: { base: 60, per: 30 },
+        fuelPart(rosterCount("squire", m * n(80, 50, p)), "Squires"),
+      scale: { base: 80, per: 50 },
       text: (p) => {
-        const k = rosterCount("squire", n(60, 30, p));
+        const k = rosterCount("squire", n(80, 50, p));
         return `Calls ${k} Squires to an empty hex to fight for you this battle.`;
       },
       more: (p) =>
-        `Squires worth ${n(60, 30, p)} HP; they leave when the battle ends.`,
+        `Squires worth ${n(80, 50, p)} HP; they leave when the battle ends.`,
       resolve(fx, _a, t, c) {
-        const budget = dbl(n(60, 30, c.power), c);
+        const budget = dbl(n(80, 50, c.power), c);
         summonRoster(fx, "squire", budget, hexOf(t[0]), c.side);
       },
     },
@@ -135,14 +135,14 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allFriendly",
-      fuel: (m) => percent(m * 40, "less damage", "armoured"),
+      fuel: (m) => percent(m * 30, "less damage", "armoured"),
       text: () =>
-        "All your stacks take 40% less damage from attacks for 2 rounds.",
+        "All your stacks take 30% less damage from attacks for 3 rounds.",
       more: () =>
-        "Each stack is Armoured 40. Damage from spells and fire is not reduced.",
+        "Each stack is Armoured 30. Damage from spells and fire is not reduced.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side))
-          addSized(fx, id, "armoured", dbl(40, c), 2);
+          addSized(fx, id, "armoured", dbl(30, c), 3);
       },
     },
     {
@@ -152,14 +152,14 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 5,
       mana: 20,
       target: "allFriendly",
-      fuel: (m, p) => healed(m * n(100, 40, p)),
-      scale: { base: 100, per: 40 },
+      fuel: (m, p) => healed(m * n(80, 30, p)),
+      scale: { base: 80, per: 30 },
       text: (p) =>
-        `All your stacks heal ${n(100, 40, p)} HP; dead creatures and even fallen stacks come back.`,
+        `All your stacks heal ${n(80, 30, p)} HP; dead creatures and even fallen stacks come back.`,
       more: () =>
         "A fallen stack stands up where it fell with that much HP. No stack grows past the size it started with.",
       resolve(fx, _a, _t, c) {
-        const x = dbl(n(100, 40, c.power), c);
+        const x = dbl(n(80, 30, c.power), c);
         for (const id of sideStacks(fx.state, c.side))
           fx.heal(id, x, { revive: true });
         for (const id of fallenOf(fx.state, c.side)) bringBack(fx, id, x);

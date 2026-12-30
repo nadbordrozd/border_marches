@@ -270,6 +270,12 @@ export interface AiWeights {
   readonly lastCastFraction: number;
   /** Command and item-act threshold as a fraction of this side's value. */
   readonly commandFraction: number;
+  /**
+   * A hero's heal is kept for wounds that fill it (bead bzc.317): the HP it
+   * could heal but finds no wound for count this much against casting it
+   * now ({@link healWaste}; 0: any wound will do).
+   */
+  readonly healRoom: number;
   /** Value of one mana point (it stays spent after the battle). */
   readonly manaValue: number;
   /** Value of the battle's Fuel use. */
@@ -357,6 +363,7 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   castFraction: 0.03,
   lastCastFraction: 0.01,
   commandFraction: 0.04,
+  healRoom: 1,
   manaValue: 8,
   fuelValue: 60,
   scrollFraction: 0.3,
@@ -2891,8 +2898,10 @@ function bestOf(options: readonly Scored[]): Scored | null {
 // Hero acts
 
 interface HeroOption extends Scored {
-  /** Mana, scroll, Fuel or once-per-battle cost in value. */
+  /** Mana, scroll, Fuel or once-per-battle cost, and what it wastes now. */
   readonly cost: number;
+  /** The cost without that waste, which Echo and Fuel change. */
+  readonly price: number;
   readonly kind: "cast" | "command" | "item";
   /** What the board after it is judged with ({@link contextAfter}). */
   readonly ctx: Context;
@@ -2927,10 +2936,15 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
     if (actionError(state, action) !== null) return null;
     const s = rehearsed(ctx, state, action);
     const own = contextAfter(ctx, state, s.after);
+    const waste =
+      ctx.w.healRoom > 0 && s.after.winner === null
+        ? ctx.w.healRoom * healWaste(ctx, state, action, s.after)
+        : 0;
     const o: HeroOption = {
       ...s,
       ...(own === ctx ? {} : { value: evaluate(own, s.after) }),
-      cost,
+      cost: cost + waste,
+      price: cost,
       kind,
       ctx: own,
     };
@@ -2996,13 +3010,13 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
         const refs = conditionRefs(state, touched);
         for (const ref of refs) {
           if (echoError(state, def, self.id, base.targets, ref) === null)
-            tryAct({ ...base, echo: ref }, o.cost, "cast");
+            tryAct({ ...base, echo: ref }, o.price, "cast");
           if (
             fuelLeft &&
             fuelError(state, self.side, def, self.id, base.targets, ref) ===
               null
           )
-            tryAct({ ...base, fuel: ref }, o.cost + ctx.w.fuelValue, "cast");
+            tryAct({ ...base, fuel: ref }, o.price + ctx.w.fuelValue, "cast");
         }
       }
     }
@@ -3043,7 +3057,7 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
         if (actionError(state, action) !== null) continue;
         const s = rehearsed(ctx, state, action);
         if (next === null || s.value > next.value)
-          next = { ...s, cost: 0, kind, ctx };
+          next = { ...s, cost: 0, price: 0, kind, ctx };
       }
       if (next === null || next.value <= best.value) break;
       out.push(next);
@@ -3051,6 +3065,46 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
     }
   }
   return out;
+}
+
+/** What each stack of `me` is worth, the dead 0; summoned ones left out. */
+function hpValues(state: BattleState, me: BattleSide): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const s of state.stacks)
+    if (s.owner === me && !s.summoned)
+      out.set(s.id, isAlive(s) ? stackValue(s) : 0);
+  return out;
+}
+
+/**
+ * The value of the HP a hero act that heals could have healed besides what
+ * it did: the same act on a board where every own stack is down to its last
+ * creature shows its full size. 0 for an act that heals nothing.
+ */
+function healWaste(
+  ctx: Context,
+  state: BattleState,
+  action: BattleAction,
+  after: BattleState,
+): number {
+  const { me } = ctx;
+  const healed = (from: BattleState, to: BattleState): number => {
+    const old = hpValues(from, me);
+    let v = 0;
+    for (const [id, x] of hpValues(to, me))
+      v += Math.max(0, x - (old.get(id) ?? 0));
+    return v;
+  };
+  const did = healed(state, after);
+  if (did <= 0) return 0;
+  const worn: BattleState = {
+    ...state,
+    stacks: state.stacks.map((s) =>
+      s.owner === me && isAlive(s) ? { ...s, count: 1, topHp: 1 } : s,
+    ),
+  };
+  rehearsals++;
+  return Math.max(0, healed(worn, applyAction(worn, action).state) - did);
 }
 
 /**

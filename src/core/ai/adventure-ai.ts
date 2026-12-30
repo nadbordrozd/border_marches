@@ -70,8 +70,10 @@ import {
 import { SHIP_PRICE } from "../../data/naval.ts";
 import {
   SCROLL_VALUE,
+  factionSpells,
   guildLevelOf,
   heroMagic,
+  learnBlock,
   learnableFromGuild,
   registerSpells,
   spellInfo,
@@ -509,6 +511,24 @@ function siteGuard(state: GameState, obj: MapObject): boolean {
 }
 
 /**
+ * The share of its faction's own spells (MAGIC_V3.md rule 5) a hero can
+ * still learn once it holds the feat: a vow that bars them is not worth its
+ * price to a might hero either, now that every hero learns them by level
+ * (bead bzc.317; the Vow of the Unlettered bars all eight).
+ */
+function bookKept(hero: HeroState, feat: string): number {
+  const book = factionSpells(getHeroClass(hero.heroClass).faction);
+  if (book.length === 0) return 1;
+  const open = (h: HeroState): number => {
+    const magic = { ...heroMagic(h), level: Infinity };
+    return book.filter((s) => learnBlock(magic, s.id) === null).length;
+  };
+  const now = open(hero);
+  if (now === 0) return 1;
+  return open({ ...hero, feats: [...hero.feats, feat] }) / now;
+}
+
+/**
  * Whether the hero has room for what a pickup gives (bead bzc.49): an
  * artifact in the backpack, a scroll in the case. A full hero would stand
  * beside it for nothing.
@@ -725,7 +745,8 @@ export class AdventureAi implements PlayerController {
     } else {
       offer.offers.forEach((id, i) => {
         const def = featInfo(id);
-        const s = def === undefined ? 0 : featWeight(hero, def);
+        const s =
+          def === undefined ? 0 : featWeight(hero, def) * bookKept(hero, id);
         if (s > bestScore) {
           bestScore = s;
           best = i;

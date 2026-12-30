@@ -135,13 +135,13 @@ export const LOST_WORLD_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "friendly",
-      fuel: (m) => percent(m * 50, "more damage"),
+      fuel: (m) => percent(m * 30, "more damage"),
       text: () =>
-        "One of your stacks deals 50% more damage and moves 2 hexes further for 3 rounds.",
-      more: () => "The stack is Enraged 50 and Quickened 2.",
+        "One of your stacks deals 30% more damage and moves 2 hexes further for 3 rounds.",
+      more: () => "The stack is Enraged 30 and Quickened 2.",
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
-        addSized(fx, id, "enraged", dbl(50, c), 3);
+        addSized(fx, id, "enraged", dbl(30, c), 3);
         addSized(fx, id, "quickened", 2, 3);
       },
     },
@@ -169,17 +169,17 @@ export const LOST_WORLD_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "row3",
-      fuel: (m, p) => harmed(m * n(60, 26, p)),
-      scale: { base: 60, per: 26 },
+      fuel: (m, p) => harmed(m * n(40, 24, p)),
+      scale: { base: 40, per: 24 },
       text: (p) =>
-        `A herd runs down a row and the rows beside it: ${n(60, 26, p)} damage to every enemy stack there.`,
+        `A herd runs down a row and the rows beside it: ${n(40, 24, p)} damage to every enemy stack there.`,
       more: () => "Your own stacks are spared.",
       touches: (state, actorId, t) =>
         foesOn(state, casterSide(state, actorId), row3Hexes(hexOf(t[0]).row)),
       resolve(fx, _a, t, c) {
         const hexes = row3Hexes(hexOf(t[0]).row);
         for (const id of foesOn(fx.state, c.side, hexes))
-          fx.harm(id, n(60, 26, c.power), { fuelled: c.fuelled });
+          fx.harm(id, n(40, 24, c.power), { fuelled: c.fuelled });
       },
     },
     {
@@ -190,17 +190,17 @@ export const LOST_WORLD_BOOK: FactionBook = {
       mana: 20,
       target: "area2",
       hurtsOwn: true,
-      fuel: (m, p) => harmed(m * n(140, 56, p)),
-      scale: { base: 140, per: 56 },
+      fuel: (m, p) => harmed(m * n(90, 42, p)),
+      scale: { base: 90, per: 42 },
       text: (p) =>
-        `A meteor deals ${n(140, 56, p)} damage to every stack within 2 hexes of a hex, friend or foe, and the ground there burns for 2 rounds.`,
+        `A meteor deals ${n(90, 42, p)} damage to every stack within 2 hexes of a hex, friend or foe, and the ground there burns for 2 rounds.`,
       more: (p) =>
         `The fire deals ${n(15, 6, p)} damage to any stack that enters it or starts its turn in it. Remains there burn away.`,
       resolve(fx, _a, t, c) {
         const centre = hexOf(t[0]);
         const hexes = discHexes(centre, 2);
         for (const id of stacksOn(fx.state, hexes))
-          fx.harm(id, n(140, 56, c.power), {
+          fx.harm(id, n(90, 42, c.power), {
             fuelled: c.fuelled,
             area: { centre, side: c.side },
           });

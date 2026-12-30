@@ -118,24 +118,24 @@ describe("the Realm's book", () => {
 
   it("levels 1 and 2 say it plainly, with real numbers", () => {
     expect(factionSpells("humans").map((s) => s.text(3))).toEqual([
-      "Heals one stack for 50 HP and brings back dead creatures.",
-      "All your stacks get +3 Defense for 2 rounds.",
+      "Heals one stack for 75 HP and brings back dead creatures.",
+      "All your stacks get +5 Defense for 3 rounds.",
       "One of your stacks deals double damage with its next attack.",
       "Arrows deal 94 damage to one enemy stack.",
       "Heals all your stacks for 50 HP, bringing back dead creatures, and ends every harmful effect on them.",
-      "Calls 13 Squires to an empty hex to fight for you this battle.",
-      "All your stacks take 40% less damage from attacks for 2 rounds.",
-      "All your stacks heal 220 HP; dead creatures and even fallen stacks come back.",
+      "Calls 20 Squires to an empty hex to fight for you this battle.",
+      "All your stacks take 30% less damage from attacks for 3 rounds.",
+      "All your stacks heal 170 HP; dead creatures and even fallen stacks come back.",
     ]);
   });
 });
 
 describe("each spell", () => {
-  it("Hold the Line: +3 Defense for every own stack, 2 rounds", () => {
+  it("Hold the Line: +5 Defense for every own stack, 3 rounds", () => {
     const s1 = cast(field(), "hold-the-line", []).state;
     for (const id of ["a0", "a1"])
       expect(stack(s1, id).conditions).toMatchObject([
-        { kind: "shielded", size: 3, clock: 2 },
+        { kind: "shielded", size: 5, clock: 3 },
       ]);
     expect(kinds(s1, "d0")).toEqual([]);
   });
@@ -184,35 +184,35 @@ describe("each spell", () => {
     expect(kinds(s1, "d0")).toEqual(["burning"]);
   });
 
-  it("Reinforcements: Squires worth 60 + 30 P HP, gone after the battle", () => {
+  it("Reinforcements: Squires worth 80 + 50 P HP, gone after the battle", () => {
     const s0 = field();
     const s1 = cast(s0, "reinforcements", [H(4, 4)]).state;
     const squires = s1.stacks.filter((s) => s.creature.id === "squire");
-    // 120 HP at 11 a head.
+    // 180 HP at 11 a head.
     expect(squires).toMatchObject([
-      { count: 10, summoned: true, side: "attacker", hex: { col: 4, row: 4 } },
+      { count: 16, summoned: true, side: "attacker", hex: { col: 4, row: 4 } },
     ]);
     expect(battleResult(s1, "eliminated").stacks).toHaveLength(4);
     expect(() => cast(s0, "reinforcements", [H(8, 5)])).toThrow();
   });
 
-  it("Shining Armour: attacks deal 40% less, spells as much as ever", () => {
+  it("Shining Armour: attacks deal 30% less, spells as much as ever", () => {
     const s0 = field(
       [{ hex: { col: 1, row: 5 } }, { hex: { col: 7, row: 5 }, count: 40 }],
       [{ hex: { col: 8, row: 5 }, count: 40 }],
     );
     const plain = strike(s0, "d0", "a1").hp;
     const s1 = cast(s0, "shining-armour", []).state;
-    expect(strike(s1, "d0", "a1").hp).toBe(Math.round(plain * 0.6));
+    expect(strike(s1, "d0", "a1").hp).toBe(Math.round(plain * 0.7));
     expect(stack(s1, "a0").conditions).toMatchObject([
-      { kind: "armoured", size: 40, clock: 2 },
+      { kind: "armoured", size: 30, clock: 3 },
     ]);
   });
 
   it("Miracle at Dawn: the living heal, the fallen stand up again", () => {
     const s0 = patch(fallen(), "a0", { count: 3, topHp: 2 });
     const s1 = cast(s0, "miracle-at-dawn", []).state;
-    // 180 HP, and no stack past the ten it started with.
+    // 140 HP, and no stack past the ten it started with.
     expect(stack(s1, "a0")).toMatchObject({ count: 10, topHp: 10 });
     const back = stack(s1, "a1");
     expect(back).toMatchObject({
@@ -290,9 +290,12 @@ describe("the battle AI casts each when it is good", () => {
       expect(casts(wounded(clash(spell)), spell)).toBe(true);
     });
 
-  it("Miracle at Dawn for a fallen stack alone", () => {
+  it("Miracle at Dawn for a fallen stack among wounded ones, not alone", () => {
+    // Two stacks at full strength would waste two thirds of it (bzc.317).
     const s0 = patch(clash("miracle-at-dawn"), "a1", { count: 0 });
-    expect(casts(s0, "miracle-at-dawn")).toBe(true);
+    expect(casts(s0, "miracle-at-dawn")).toBe(false);
+    const s1 = patch(patch(s0, "a0", { count: 6 }), "a2", { count: 15 });
+    expect(casts(s1, "miracle-at-dawn")).toBe(true);
   });
 
   it("does not heal an army with nothing to heal", () => {

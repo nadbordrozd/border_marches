@@ -154,14 +154,14 @@ export const UNDEAD_BOOK: FactionBook = {
       target: "anyRemains",
       summons: "skeleton",
       fuel: (m, p) =>
-        fuelPart(rosterCount("skeleton", m * n(40, 20, p)), "Skeletons"),
-      scale: { base: 40, per: 20 },
+        fuelPart(rosterCount("skeleton", m * n(100, 60, p)), "Skeletons"),
+      scale: { base: 100, per: 60 },
       text: (p) => {
-        const k = rosterCount("skeleton", n(40, 20, p));
+        const k = rosterCount("skeleton", n(100, 60, p));
         return `Raises ${k} Skeletons from any fallen stack, friend or foe, to fight for you this battle.`;
       },
       more: (p) =>
-        `Skeletons worth ${n(40, 20, p)} HP. The remains are used up, and the Skeletons leave when the battle ends.`,
+        `Skeletons worth ${n(100, 60, p)} HP. The remains are used up, and the Skeletons leave when the battle ends.`,
       check(state, actorId, t) {
         if (!isFreeHex(state, hexOf(t[0]))) return "a stack stands on it";
         const side = casterSide(state, actorId);
@@ -171,7 +171,7 @@ export const UNDEAD_BOOK: FactionBook = {
         return living < MOST_STACKS ? null : "you already have ten stacks";
       },
       resolve(fx, _a, t, c) {
-        skeletons(fx, dbl(n(40, 20, c.power), c), hexOf(t[0]), c.side);
+        skeletons(fx, dbl(n(100, 60, c.power), c), hexOf(t[0]), c.side);
       },
     },
     {
@@ -198,11 +198,11 @@ export const UNDEAD_BOOK: FactionBook = {
       mana: 10,
       target: "allEnemies",
       fuel: null,
-      text: () => "No enemy stack can strike back for 2 rounds.",
+      text: () => "No enemy stack can strike back for 3 rounds.",
       more: () => "Each enemy stack is Terrified.",
       resolve(fx, _a, _t, c) {
         for (const id of foesOf(fx.state, c.side))
-          fx.addCondition(id, { kind: "terrified", clock: 2 });
+          fx.addCondition(id, { kind: "terrified", clock: 3 });
       },
     },
     {
@@ -212,14 +212,14 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "enemy",
-      fuel: (m, p) => fuelPart(m * n(25, 11, p), "HP each turn"),
-      scale: { base: 25, per: 11 },
+      fuel: (m, p) => fuelPart(m * n(10, 6, p), "HP each turn"),
+      scale: { base: 10, per: 6 },
       text: (p) =>
-        `One enemy stack loses ${n(25, 11, p)} HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.`,
+        `One enemy stack loses ${n(10, 6, p)} HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.`,
       more: () =>
         "It spreads as a sick stack's turn starts, to every stack of its side beside it, and ends for all of them at the same time.",
       resolve(fx, _a, t, c) {
-        addSized(fx, stackOf(t[0]), "plague", dbl(n(25, 11, c.power), c), 3);
+        addSized(fx, stackOf(t[0]), "plague", dbl(n(10, 6, c.power), c), 3);
       },
     },
     {
@@ -230,16 +230,16 @@ export const UNDEAD_BOOK: FactionBook = {
       mana: 14,
       target: "enemy",
       summons: "skeleton",
-      fuel: (m, p) => harmed(m * n(110, 45, p)),
-      scale: { base: 110, per: 45 },
+      fuel: (m, p) => harmed(m * n(80, 35, p)),
+      scale: { base: 80, per: 35 },
       text: (p) =>
-        `Deals ${n(110, 45, p)} damage to one enemy stack; if it dies, it rises as Skeletons on your side.`,
+        `Deals ${n(80, 35, p)} damage to one enemy stack; if it dies, it rises as Skeletons on your side.`,
       more: () =>
         "Skeletons worth the HP it had left when the spell struck. They leave when the battle ends. Summoned stacks do not rise.",
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
         const left = hpOf(fx.stack(id));
-        fx.harm(id, n(110, 45, c.power), { fuelled: c.fuelled });
+        fx.harm(id, n(80, 35, c.power), { fuelled: c.fuelled });
         const s = fx.stack(id);
         if (!isAlive(s) && !s.summoned) skeletons(fx, left, s.hex, c.side);
       },
@@ -251,14 +251,14 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 5,
       mana: 20,
       target: "allEnemies",
-      fuel: (m, p) => fuelPart(m * n(30, 13, p), "HP each round"),
-      scale: { base: 30, per: 13 },
+      fuel: (m, p) => fuelPart(m * n(6, 4, p), "HP each round"),
+      scale: { base: 6, per: 4 },
       text: (p) =>
-        `For 3 rounds, every enemy stack loses ${n(30, 13, p)} HP at the end of each round and your most wounded stack heals half of all that.`,
+        `For 3 rounds, every enemy stack loses ${n(6, 4, p)} HP at the end of each round and your most wounded stack heals half of all that.`,
       more: () =>
         "This round counts. The healing brings back dead creatures. Enemy stacks that join later are spared.",
       resolve(fx, _a, _t, c) {
-        const x = dbl(n(30, 13, c.power), c);
+        const x = dbl(n(6, 4, c.power), c);
         for (const id of foesOf(fx.state, c.side))
           addSized(fx, id, "long-night", x, 3);
       },

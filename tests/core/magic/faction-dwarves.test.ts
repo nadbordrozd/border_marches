@@ -61,14 +61,14 @@ describe("the Deepforge's book", () => {
 
   it("says it plainly, with real numbers, its own cost included", () => {
     expect(factionSpells("dwarves").map((s) => s.text(3))).toEqual([
-      "Deals 61 damage to one enemy stack and 30 to one enemy stack next to it.",
+      "Deals 40 damage to one enemy stack and 20 to one enemy stack next to it.",
       "One of your stacks gets +4 Defense for 3 rounds.",
       "Calls 6 Rivet Gunners to an empty hex to fight for you this battle.",
-      "One of your stacks deals 50% more damage for 2 rounds, but takes 15 damage at each of its turns.",
+      "One of your stacks deals 50% more damage for 3 rounds, but takes 15 damage at each of its turns.",
       "Deals 126 damage to every stack in one row, friend or foe.",
       "Puts up a wall on 3 empty hexes in a line for 3 rounds; nobody can walk through it.",
-      "Lightning deals 160 damage to each of the four strongest enemy stacks.",
-      "Deals 264 damage to every enemy stack and 66 to each of your own.",
+      "Lightning deals 39 damage to each of the four strongest enemy stacks.",
+      "Deals 62 damage to every enemy stack and 15 to each of your own.",
     ]);
   });
 });
@@ -86,7 +86,7 @@ describe("each spell", () => {
     );
     const s1 = cast(s0, "chain-spark", [S("d0")]).state;
     const lost = ["d0", "d1", "d2", "d3", "a1"].map((id) => hpLost(s0, s1, id));
-    expect(lost).toEqual([49, 0, 24, 0, 0]);
+    expect(lost).toEqual([30, 0, 15, 0, 0]);
     // Echo and Fuel count both stacks.
     expect(touchedStacks(s0, act("chain-spark"), "a0", [S("d0")])).toEqual([
       "d0",
@@ -98,10 +98,10 @@ describe("each spell", () => {
     const s0 = patch(field(), "d0", { count: 1 });
     const s1 = cast(s0, "chain-spark", [S("d0")]).state;
     expect(isAlive(stack(s1, "d0"))).toBe(false);
-    expect(hpLost(s0, s1, "d1")).toBe(24);
+    expect(hpLost(s0, s1, "d1")).toBe(15);
     const one = field(undefined, [THEIRS[0]!]);
     expect(hpLost(one, cast(one, "chain-spark", [S("d0")]).state, "d0")).toBe(
-      49,
+      30,
     );
   });
 
@@ -130,12 +130,13 @@ describe("each spell", () => {
     const s1 = cast(s0, "overheat", [S("a1")]).state;
     expect(strike(s1, "a1", "d0").hp).toBe(Math.round(plain * 1.5));
     expect(stack(s1, "a1").conditions).toMatchObject([
-      { kind: "enraged", size: 50, clock: 2 },
-      { kind: "burning", size: 12, clock: 2 },
+      { kind: "enraged", size: 50, clock: 3 },
+      { kind: "burning", size: 12, clock: 3 },
     ]);
-    const { state, events } = defendRounds(s1, 4);
+    const { state, events } = defendRounds(s1, 5);
     const burns = events.filter((e) => e.type === "harm");
     expect(burns).toMatchObject([
+      { targetId: "a1", harm: 12 },
       { targetId: "a1", harm: 12 },
       { targetId: "a1", harm: 12 },
     ]);
@@ -167,7 +168,7 @@ describe("each spell", () => {
     );
     const s1 = cast(s0, "thunderhead", []).state;
     expect(counts.map((_, i) => hpLost(s0, s1, `d${i}`))).toEqual([
-      130, 0, 130, 130, 0, 130,
+      31, 0, 31, 31, 0, 31,
     ]);
   });
 
@@ -177,7 +178,7 @@ describe("each spell", () => {
     const s0 = field(big(1), big(8));
     const s1 = cast(s0, "the-big-red-button", []).state;
     expect(["a0", "a1", "d0", "d1"].map((id) => hpLost(s0, s1, id))).toEqual([
-      54, 54, 216, 216,
+      12, 12, 48, 48,
     ]);
     expect(touchedStacks(s0, act("the-big-red-button"), "a0", [])).toHaveLength(
       4,

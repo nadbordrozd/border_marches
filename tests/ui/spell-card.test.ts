@@ -147,7 +147,7 @@ describe("Fuel in numbers", () => {
     expect(at("sprout")).toBe("13 Seedlings become 26");
     expect(at("the-long-table")).toBe("+5 Attack and Defense becomes +10");
     expect(at("the-big-red-button")).toBe(
-      "216 damage and 54 to each of your own become 432 and 108",
+      "48 damage and 12 to each of your own become 96 and 24",
     );
     expect(at("appointment", 3)).toBe("58 damage becomes 174");
   });

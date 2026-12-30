@@ -213,10 +213,10 @@ describe("the cast preview", () => {
   it("says first what a spell does to the caster's own, then the fire", () => {
     const { s, action } = bigOne();
     expect(castPreview(s, action).summary).toEqual([
-      "Your Pikeman: −252 HP, 25 killed",
+      "Your Pikeman: −174 HP, 17 killed",
       "The ground burns for 2 rounds: 27 damage a turn",
-      "Pikeman: −252 HP, 25 killed",
-      "Pikeman: −252 HP, 25 killed",
+      "Pikeman: −174 HP, 17 killed",
+      "Pikeman: −174 HP, 17 killed",
     ]);
   });
 
@@ -306,7 +306,9 @@ describe("the forecast says what a cast costs you (bzc.309)", () => {
     expect(own[0]).toMatch(/^Your .+: −\d+ HP, \d+ killed$/);
     const small: BattleState = {
       ...s,
-      stacks: s.stacks.map((x) => (x.id === "a1" ? { ...x, count: 2 } : x)),
+      stacks: s.stacks.map((x) =>
+        x.id === "a1" ? { ...x, count: 2, topHp: 1 } : x,
+      ),
     };
     expect(cost(small, "the-big-red-button").join("; ")).toContain(
       "all 2 killed",

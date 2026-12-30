@@ -113,13 +113,13 @@ export const GOBLINS_BOOK: FactionBook = {
       mana: 7,
       target: "area1",
       hurtsOwn: true,
-      fuel: (m, p) => harmed(m * n(20, 9, p)),
-      scale: { base: 20, per: 9 },
+      fuel: (m, p) => harmed(m * n(8, 5, p)),
+      scale: { base: 8, per: 5 },
       text: (p) =>
-        `Every stack on a hex and the 6 around it, friend or foe, takes ${n(20, 9, p)} damage and cannot shoot for 2 rounds.`,
+        `Every stack on a hex and the 6 around it, friend or foe, takes ${n(8, 5, p)} damage and cannot shoot for 2 rounds.`,
       more: () => "Each stack is Hushed.",
       resolve(fx, _a, t, c) {
-        blast(fx, hexOf(t[0]), n(20, 9, c.power), c, (id) => {
+        blast(fx, hexOf(t[0]), n(8, 5, c.power), c, (id) => {
           fx.addCondition(id, { kind: "hushed", clock: 2 });
         });
       },
@@ -150,12 +150,12 @@ export const GOBLINS_BOOK: FactionBook = {
       mana: 10,
       target: "area1",
       hurtsOwn: true,
-      fuel: (m, p) => harmed(m * n(45, 20, p)),
-      scale: { base: 45, per: 20 },
+      fuel: (m, p) => harmed(m * n(20, 11, p)),
+      scale: { base: 20, per: 11 },
       text: (p) =>
-        `Deals ${n(45, 20, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
+        `Deals ${n(20, 11, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
       resolve(fx, _a, t, c) {
-        blast(fx, hexOf(t[0]), n(45, 20, c.power), c);
+        blast(fx, hexOf(t[0]), n(20, 11, c.power), c);
       },
     },
     {
@@ -165,13 +165,13 @@ export const GOBLINS_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allFriendly",
-      fuel: (m) => plus(m * 4, "Attack"),
+      fuel: (m) => plus(m * 6, "Attack"),
       text: () =>
-        "All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.",
-      more: () => "Each stack is Fired Up 4, Quickened 2 and Hastened.",
+        "All your stacks get +6 Attack and +2 Speed for 2 rounds and act first.",
+      more: () => "Each stack is Fired Up 6, Quickened 2 and Hastened.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side)) {
-          addSized(fx, id, "fired-up", dbl(4, c), 2);
+          addSized(fx, id, "fired-up", dbl(6, c), 2);
           addSized(fx, id, "quickened", 2, 2);
           fx.hasten(id, 2);
         }
@@ -186,15 +186,15 @@ export const GOBLINS_BOOK: FactionBook = {
       target: "allFriendly",
       fuel: null,
       text: () =>
-        "For 2 rounds all your stacks deal double damage, but have 4 less Defense.",
+        "For 3 rounds all your stacks deal double damage, but have 4 less Defense.",
       more: () => "Shots and strikes back too. Each stack is Enraged 100.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side)) {
-          addSized(fx, id, "enraged", 100, 2);
+          addSized(fx, id, "enraged", 100, 3);
           fx.addCondition(id, {
             kind: "venomed",
             size: 4,
-            clock: 2,
+            clock: 3,
             source: `${PRICE}Smash Everything!`,
           });
         }

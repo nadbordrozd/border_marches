@@ -111,7 +111,7 @@ abilities, not for the trait).
 | Dragonslayer | **Stand Fast**    | Retaliates against every melee attack, not once per round. Bends GAME_DESIGN 9.3.                                                                                                                                                                                                                                                       |
 
 - **Mend** is the Bloom tier 1 single-stack heal at the RULES_V2 2.4 budget
-  (heals 20 + 10 P, revives).
+  (heals 30 + 15 P since bead bzc.317, revives).
 
 ### 5.1 Drills
 

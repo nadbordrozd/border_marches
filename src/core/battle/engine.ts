@@ -435,7 +435,9 @@ export function legalActions(state: BattleState): BattleAction[] {
     }
   }
   out.push({ type: "defend", stackId: s.id });
-  if (canWait(s)) out.push({ type: "wait", stackId: s.id });
+  // An extra turn before its own cannot Wait (actionError says why).
+  if (canWait(s) && s.owedTurnRound !== state.round)
+    out.push({ type: "wait", stackId: s.id });
   return out;
 }
 

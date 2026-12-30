@@ -73,10 +73,10 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 1,
       mana: 4,
       target: "enemy",
-      fuel: (m, p) => harmed(m * n(25, 12, p)),
-      scale: { base: 25, per: 12 },
+      fuel: (m, p) => harmed(m * n(10, 10, p)),
+      scale: { base: 10, per: 10 },
       text: (p) =>
-        `Deals ${n(25, 12, p)} damage to one enemy stack and ${Math.floor(n(25, 12, p) / 2)} to one enemy stack next to it.`,
+        `Deals ${n(10, 10, p)} damage to one enemy stack and ${Math.floor(n(10, 10, p) / 2)} to one enemy stack next to it.`,
       more: () => "It leaps to the strongest stack next to the first.",
       touches: (state, _a, t) => {
         const id = stackOf(t[0]);
@@ -85,7 +85,7 @@ export const DWARVES_BOOK: FactionBook = {
       },
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
-        const x = n(25, 12, c.power);
+        const x = n(10, 10, c.power);
         // Chosen before the first blow: a stack it kills still passes it on.
         const next = sparkNext(fx.state, id);
         fx.harm(id, x, { fuelled: c.fuelled });
@@ -140,13 +140,13 @@ export const DWARVES_BOOK: FactionBook = {
       fuel: (m) => percent(m * 50, "more damage"),
       scale: { base: 6, per: 3 },
       text: (p) =>
-        `One of your stacks deals 50% more damage for 2 rounds, but takes ${n(6, 3, p)} damage at each of its turns.`,
+        `One of your stacks deals 50% more damage for 3 rounds, but takes ${n(6, 3, p)} damage at each of its turns.`,
       more: (p) =>
         `The stack is Enraged 50 and Burning ${n(6, 3, p)}. A stack whose turn it is now burns from its next turn on.`,
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
-        addSized(fx, id, "enraged", dbl(50, c), 2);
-        addSized(fx, id, "burning", n(6, 3, c.power), 2);
+        addSized(fx, id, "enraged", dbl(50, c), 3);
+        addSized(fx, id, "burning", n(6, 3, c.power), 3);
       },
     },
     {
@@ -203,10 +203,10 @@ export const DWARVES_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allEnemies",
-      fuel: (m, p) => harmed(m * n(70, 30, p)),
-      scale: { base: 70, per: 30 },
+      fuel: (m, p) => harmed(m * n(15, 8, p)),
+      scale: { base: 15, per: 8 },
       text: (p) =>
-        `Lightning deals ${n(70, 30, p)} damage to each of the four strongest enemy stacks.`,
+        `Lightning deals ${n(15, 8, p)} damage to each of the four strongest enemy stacks.`,
       more: () => "Strongest by the fight value of the whole stack.",
       touches: (state, a) =>
         strongestOf(state.stacks, otherSide(casterSide(state, a)), BOLTS).map(
@@ -215,7 +215,7 @@ export const DWARVES_BOOK: FactionBook = {
       resolve(fx, _a, _t, c) {
         const { stacks } = fx.state;
         for (const s of strongestOf(stacks, otherSide(c.side), BOLTS))
-          fx.harm(s.id, n(70, 30, c.power), { fuelled: c.fuelled });
+          fx.harm(s.id, n(15, 8, c.power), { fuelled: c.fuelled });
       },
     },
     {
@@ -226,20 +226,20 @@ export const DWARVES_BOOK: FactionBook = {
       mana: 20,
       target: "allEnemies",
       fuel: (m, p) => [
-        ...harmed(m * n(120, 48, p)),
-        ...fuelPart(m * Math.floor(n(120, 48, p) / 4), "to each of your own"),
+        ...harmed(m * n(20, 14, p)),
+        ...fuelPart(m * Math.floor(n(20, 14, p) / 4), "to each of your own"),
       ],
-      scale: { base: 120, per: 48 },
+      scale: { base: 20, per: 14 },
       hurtsOwn: true,
       text: (p) =>
-        `Deals ${n(120, 48, p)} damage to every enemy stack and ${Math.floor(n(120, 48, p) / 4)} to each of your own.`,
+        `Deals ${n(20, 14, p)} damage to every enemy stack and ${Math.floor(n(20, 14, p) / 4)} to each of your own.`,
       touches: (state) =>
         inTimelineOrder(
           state,
           state.stacks.filter(isAlive).map((s) => s.id),
         ),
       resolve(fx, _a, _t, c) {
-        const x = n(120, 48, c.power);
+        const x = n(20, 14, c.power);
         const own = sideStacks(fx.state, c.side);
         for (const id of foesOf(fx.state, c.side))
           fx.harm(id, x, { fuelled: c.fuelled });

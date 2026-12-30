@@ -14,6 +14,7 @@ import { playMatch } from "../../../src/core/ai/match.ts";
 import { pathIn, reachFor } from "../../../src/core/ai/reach.ts";
 import {
   aiStep,
+  featWeight,
   newGame,
   runAiTurn,
   type BattleResolver,
@@ -25,6 +26,7 @@ import {
 import type { MapObject } from "../../../src/core/map/types.ts";
 import { createBattleResolver } from "../../../src/core/battle/resolver.ts";
 import { ARTIFACT_LIST } from "../../../src/data/artifacts.ts";
+import { FEAT_LIST } from "../../../src/data/feats.ts";
 import {
   buildMap,
   field,
@@ -88,6 +90,23 @@ function turnActions(
 const fast = (): AdventureAi => new AdventureAi({ resolver: null });
 
 describe("AdventureAi decisions", () => {
+  it("takes no vow that bars its faction's own spells (bzc.317)", () => {
+    const s = game([]);
+    const hero = s.heroes[0]!;
+    const pick = (...offers: string[]): string =>
+      offers[
+        fast().levelUp(s, hero.id, {
+          step: "feat",
+          heroId: hero.id,
+          level: hero.level,
+          offers,
+        })
+      ]!;
+    for (const def of FEAT_LIST.filter((f) => featWeight(hero, f) > 0))
+      if (!def.id.startsWith("vow-"))
+        expect(pick("vow-of-the-unlettered", def.id)).toBe(def.id);
+  });
+
   it("takes a free resource", () => {
     const s = game([pickup("gold", 6, 2, { resource: "gold", amount: 500 })]);
     const after = runAiTurn(s, () => fast(), winAll).state;

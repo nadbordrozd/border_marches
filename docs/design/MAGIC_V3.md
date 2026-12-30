@@ -72,6 +72,12 @@ ok if they get more complicated later on."
    |           4 | 110 + 45 P | 45 + 20 P                  | -             |
    |           5 | -          | 80 + 34 P                  | -             |
 
+   This was the first draft. Since bead bzc.317 the numbers come from
+   simulated battles ([BALANCE.md](BALANCE.md) section 22) and the table
+   holds only roughly for one enemy. Damage to every enemy or a big area is
+   far smaller (level 3: 6 + 6 P; level 5: 20 + 14 P), most summons larger
+   (level 2: 60 + 40 P or 100 + 60 P; level 3: 80 + 50 P).
+
 Fuel doubles the damage, the heal or the summon where there is one, else the
 size where that is sane, else the spell cannot be Fuelled. Summoned creatures
 leave after the battle. No spell brings an army back larger than it started
@@ -88,14 +94,14 @@ The mana is by level: 4, 7, 10, 14, 20.
 
 | Level | Spell           | School | What it does                                                                                                 |
 | ----: | --------------- | ------ | ------------------------------------------------------------------------------------------------------------ |
-|     1 | Mend            | Bloom  | Heals one stack for 20 + 10 P HP and brings back dead creatures.                                             |
-|     1 | Hold the Line   | Accord | All your stacks get +3 Defense for 2 rounds.                                                                 |
+|     1 | Mend            | Bloom  | Heals one stack for 30 + 15 P HP and brings back dead creatures.                                             |
+|     1 | Hold the Line   | Accord | All your stacks get +5 Defense for 3 rounds.                                                                 |
 |     2 | Charge!         | Accord | One of your stacks deals double damage with its next attack.                                                 |
 |     2 | Royal Volley    | Storm  | Arrows deal 40 + 18 P damage to one enemy stack.                                                             |
 |     3 | Royal Pardon    | Bloom  | Heals all your stacks for 20 + 10 P HP, bringing back dead creatures, and ends every harmful effect on them. |
-|     3 | Reinforcements  | Accord | Calls Squires worth 60 + 30 P HP to an empty hex to fight for you this battle.                               |
-|     4 | Shining Armour  | Accord | All your stacks take 40% less damage from attacks for 2 rounds.                                              |
-|     5 | Miracle at Dawn | Bloom  | All your stacks heal 100 + 40 P HP; dead creatures and even fallen stacks come back.                         |
+|     3 | Reinforcements  | Accord | Calls Squires worth 80 + 50 P HP to an empty hex to fight for you this battle.                               |
+|     4 | Shining Armour  | Accord | All your stacks take 30% less damage from attacks for 3 rounds.                                              |
+|     5 | Miracle at Dawn | Bloom  | All your stacks heal 80 + 30 P HP; dead creatures and even fallen stacks come back.                          |
 
 Two calls made while building it. Royal Pardon revives (the design did not
 say): a heal that does not can only fill the top creature of a stack, a few HP
@@ -105,16 +111,16 @@ as one that rose by Rise Again is.
 
 ### The Restless (cold, hunger, the dead rising): built
 
-| Level | Spell          | School | What it does                                                                                                                    |
-| ----: | -------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------- |
-|     1 | Last Breath    | Hush   | Built: deals 20 + 10 P damage to one stack.                                                                                     |
-|     1 | Grave Chill    | Hush   | One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.                                                      |
-|     2 | Up Again       | Hush   | Skeletons worth 40 + 20 P HP rise for you from any fallen stack, friend or foe.                                                 |
-|     2 | Blood Thirst   | Hush   | For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.                                         |
-|     3 | Terror         | Clock  | No enemy stack can strike back for 2 rounds.                                                                                    |
-|     3 | Plague         | Hush   | One enemy stack loses 25 + 11 P HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.               |
-|     4 | Death's Door   | Hush   | Deals 110 + 45 P damage to one enemy stack; if it dies, it rises as Skeletons on your side.                                     |
-|     5 | The Long Night | Hush   | For 3 rounds, every enemy stack loses 30 + 13 P HP at the end of each round and your most wounded stack heals half of all that. |
+| Level | Spell          | School | What it does                                                                                                                  |
+| ----: | -------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+|     1 | Last Breath    | Hush   | Built: deals 20 + 10 P damage to one stack.                                                                                   |
+|     1 | Grave Chill    | Hush   | One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.                                                    |
+|     2 | Up Again       | Hush   | Skeletons worth 100 + 60 P HP rise for you from any fallen stack, friend or foe.                                              |
+|     2 | Blood Thirst   | Hush   | For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.                                       |
+|     3 | Terror         | Clock  | No enemy stack can strike back for 3 rounds.                                                                                  |
+|     3 | Plague         | Hush   | One enemy stack loses 10 + 6 P HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.              |
+|     4 | Death's Door   | Hush   | Deals 80 + 35 P damage to one enemy stack; if it dies, it rises as Skeletons on your side.                                    |
+|     5 | The Long Night | Hush   | For 3 rounds, every enemy stack loses 6 + 4 P HP at the end of each round and your most wounded stack heals half of all that. |
 
 Calls made while building it (bzc.304):
 
@@ -132,16 +138,16 @@ Calls made while building it (bzc.304):
 
 ### The Goblin Horde (noise, mobs, explosions): built
 
-| Level | Spell             | School | What it does                                                                                                  |
-| ----: | ----------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
-|     1 | War Paint         | Bloom  | Built: your stack deals 10 + 2 P% more damage for 3 rounds, growing by 10% each turn.                         |
-|     1 | Big Rock          | Storm  | Deals 25 + 12 P damage to one enemy stack and knocks it back 1 hex.                                           |
-|     2 | Hurry Up!         | Clock  | One of your stacks takes an extra turn this round.                                                            |
-|     2 | Stink Bomb        | Hush   | Every stack on a hex and the 6 around it, friend or foe, takes 20 + 9 P damage and cannot shoot for 2 rounds. |
-|     3 | Mob Rule          | Bloom  | All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.                             |
-|     3 | Boom Barrel       | Storm  | Deals 45 + 20 P damage to every stack on a hex and the 6 around it, friend or foe.                            |
-|     4 | Big Loud Horn     | Storm  | All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.                                        |
-|     5 | Smash Everything! | Storm  | For 2 rounds all your stacks deal double damage, but have 4 less Defense.                                     |
+| Level | Spell             | School | What it does                                                                                                 |
+| ----: | ----------------- | ------ | ------------------------------------------------------------------------------------------------------------ |
+|     1 | War Paint         | Bloom  | Built: your stack deals 10 + 2 P% more damage for 3 rounds, growing by 10% each turn.                        |
+|     1 | Big Rock          | Storm  | Deals 25 + 12 P damage to one enemy stack and knocks it back 1 hex.                                          |
+|     2 | Hurry Up!         | Clock  | One of your stacks takes an extra turn this round.                                                           |
+|     2 | Stink Bomb        | Hush   | Every stack on a hex and the 6 around it, friend or foe, takes 8 + 5 P damage and cannot shoot for 2 rounds. |
+|     3 | Mob Rule          | Bloom  | All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.                            |
+|     3 | Boom Barrel       | Storm  | Deals 20 + 11 P damage to every stack on a hex and the 6 around it, friend or foe.                           |
+|     4 | Big Loud Horn     | Storm  | All your stacks get +6 Attack and +2 Speed for 2 rounds and act first.                                       |
+|     5 | Smash Everything! | Storm  | For 3 rounds all your stacks deal double damage, but have 4 less Defense.                                    |
 
 Calls made while building it (bzc.304):
 
@@ -159,13 +165,13 @@ Calls made while building it (bzc.304):
 
 | Level | Spell             | School | What it does                                                                                         |
 | ----: | ----------------- | ------ | ---------------------------------------------------------------------------------------------------- |
-|     1 | Sugar Rush        | Clock  | One of your stacks moves 3 hexes further, gets +2 Attack and acts first for 2 rounds.                |
-|     1 | Sticky Toffee     | Clock  | One enemy stack cannot walk for 2 rounds.                                                            |
-|     2 | Slice of Cake     | Accord | Heals one of your stacks for 40 + 18 P HP, brings back its dead and ends every harmful effect on it. |
-|     2 | Gingerbread Guard | Accord | Bakes Gingerbread Men worth 40 + 20 P HP on an empty hex to fight for you this battle.               |
+|     1 | Sugar Rush        | Clock  | One of your stacks moves 3 hexes further, gets +4 Attack and acts first for 3 rounds.                |
+|     1 | Sticky Toffee     | Clock  | One enemy stack cannot walk for 3 rounds.                                                            |
+|     2 | Slice of Cake     | Accord | Heals one of your stacks for 50 + 25 P HP, brings back its dead and ends every harmful effect on it. |
+|     2 | Gingerbread Guard | Accord | Bakes Gingerbread Men worth 60 + 40 P HP on an empty hex to fight for you this battle.               |
 |     3 | Brain Freeze      | Clock  | One enemy stack, however big, misses its next turn.                                                  |
-|     3 | Gumball Hail      | Clock  | Deals 20 + 9 P damage to every enemy stack.                                                          |
-|     4 | Sugar Crash       | Clock  | For 2 rounds every enemy stack acts last, moves 2 hexes less and deals 25% less damage.              |
+|     3 | Gumball Hail      | Clock  | Deals 6 + 6 P damage to every enemy stack.                                                           |
+|     4 | Sugar Crash       | Clock  | For 3 rounds every enemy stack acts last, moves 2 hexes less and deals 40% less damage.              |
 |     5 | Nap Time          | Clock  | Every enemy stack falls asleep and misses its next turn; any damage wakes a stack up.                |
 
 Calls made while building it (bead bzc.309):
@@ -181,14 +187,14 @@ Calls made while building it (bead bzc.309):
 
 | Level | Spell              | School | What it does                                                                                          |
 | ----: | ------------------ | ------ | ----------------------------------------------------------------------------------------------------- |
-|     1 | Chain Spark        | Storm  | Deals 25 + 12 P damage to one enemy stack and half as much to one enemy stack next to it.             |
+|     1 | Chain Spark        | Storm  | Deals 10 + 10 P damage to one enemy stack and half as much to one enemy stack next to it.             |
 |     1 | Plate Up           | Hush   | One of your stacks gets +4 Defense for 3 rounds.                                                      |
 |     2 | Clockwork Gunners  | Clock  | Calls Rivet Gunners worth 40 + 20 P HP to an empty hex to fight for you this battle.                  |
-|     2 | Overheat           | Storm  | One of your stacks deals 50% more damage for 2 rounds, but takes 6 + 3 P damage at each of its turns. |
+|     2 | Overheat           | Storm  | One of your stacks deals 50% more damage for 3 rounds, but takes 6 + 3 P damage at each of its turns. |
 |     3 | Cannon Shot        | Storm  | Deals 60 + 22 P damage to every stack in one row, friend or foe.                                      |
 |     3 | Iron Wall          | Hush   | Puts up a wall on 3 empty hexes in a line for 3 rounds; nobody can walk through it.                   |
-|     4 | Thunderhead        | Storm  | Lightning deals 70 + 30 P damage to each of the four strongest enemy stacks.                          |
-|     5 | The Big Red Button | Storm  | Deals 120 + 48 P damage to every enemy stack and a quarter of that to your own.                       |
+|     4 | Thunderhead        | Storm  | Lightning deals 15 + 8 P damage to each of the four strongest enemy stacks.                           |
+|     5 | The Big Red Button | Storm  | Deals 20 + 14 P damage to every enemy stack and a quarter of that to your own.                        |
 
 Calls made while building it (bead bzc.309):
 
@@ -211,16 +217,16 @@ Calls made while building it (bead bzc.309):
 
 ### The Lost World (beasts, tar, a falling star): built
 
-| Level | Spell         | School | What it does                                                                                                          |
-| ----: | ------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
-|     1 | Hot Rock      | Storm  | Deals 18 + 8 P damage to one enemy stack, and 6 + 3 P more at each of its next 2 turns.                               |
-|     1 | Thick Hide    | Bloom  | One of your stacks takes 30% less damage from attacks for 3 rounds.                                                   |
-|     2 | Call the Pack | Bloom  | Calls Raptors worth 40 + 20 P HP to an empty hex to fight for you this battle.                                        |
-|     2 | Roar          | Accord | One enemy stack is driven back 3 hexes and cannot strike back this round or the next.                                 |
-|     3 | Blood Frenzy  | Bloom  | One of your stacks deals 50% more damage and moves 2 hexes further for 3 rounds.                                      |
-|     3 | Tar Pit       | Accord | Stacks on a hex and the 6 around it, friend or foe, cannot walk for 2 rounds.                                         |
-|     4 | Trample       | Bloom  | A herd runs down a row and the rows beside it: 60 + 26 P damage to every enemy stack there.                           |
-|     5 | The Big One   | Storm  | A meteor: 140 + 56 P damage to every stack within 2 hexes of a hex, friend or foe, and the ground burns for 2 rounds. |
+| Level | Spell         | School | What it does                                                                                                         |
+| ----: | ------------- | ------ | -------------------------------------------------------------------------------------------------------------------- |
+|     1 | Hot Rock      | Storm  | Deals 18 + 8 P damage to one enemy stack, and 6 + 3 P more at each of its next 2 turns.                              |
+|     1 | Thick Hide    | Bloom  | One of your stacks takes 30% less damage from attacks for 3 rounds.                                                  |
+|     2 | Call the Pack | Bloom  | Calls Raptors worth 40 + 20 P HP to an empty hex to fight for you this battle.                                       |
+|     2 | Roar          | Accord | One enemy stack is driven back 3 hexes and cannot strike back this round or the next.                                |
+|     3 | Blood Frenzy  | Bloom  | One of your stacks deals 30% more damage and moves 2 hexes further for 3 rounds.                                     |
+|     3 | Tar Pit       | Accord | Stacks on a hex and the 6 around it, friend or foe, cannot walk for 2 rounds.                                        |
+|     4 | Trample       | Bloom  | A herd runs down a row and the rows beside it: 40 + 24 P damage to every enemy stack there.                          |
+|     5 | The Big One   | Storm  | A meteor: 90 + 42 P damage to every stack within 2 hexes of a hex, friend or foe, and the ground burns for 2 rounds. |
 
 Calls made while building it (bead bzc.310):
 

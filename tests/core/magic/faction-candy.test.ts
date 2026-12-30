@@ -54,27 +54,27 @@ describe("the Candy Kingdom's book", () => {
 
   it("says it plainly, with real numbers", () => {
     expect(factionSpells("candy").map((s) => s.text(3))).toEqual([
-      "One of your stacks moves 3 hexes further, gets +2 Attack and acts first for 2 rounds.",
-      "One enemy stack cannot walk for 2 rounds.",
-      "Heals one of your stacks for 94 HP, brings back its dead and ends every harmful effect on it.",
-      "Bakes 11 Gingerbread Men on an empty hex to fight for you this battle.",
+      "One of your stacks moves 3 hexes further, gets +4 Attack and acts first for 3 rounds.",
+      "One enemy stack cannot walk for 3 rounds.",
+      "Heals one of your stacks for 125 HP, brings back its dead and ends every harmful effect on it.",
+      "Bakes 20 Gingerbread Men on an empty hex to fight for you this battle.",
       "One enemy stack, however big, misses its next turn.",
-      "Deals 47 damage to every enemy stack.",
-      "For 2 rounds every enemy stack acts last, moves 2 hexes less and deals 25% less damage.",
+      "Deals 24 damage to every enemy stack.",
+      "For 3 rounds every enemy stack acts last, moves 2 hexes less and deals 40% less damage.",
       "Every enemy stack falls asleep and misses its next turn; any damage wakes a stack up.",
     ]);
   });
 });
 
 describe("each spell", () => {
-  it("Sugar Rush: 3 hexes further, +2 Attack, first in the next round", () => {
+  it("Sugar Rush: 3 hexes further, +4 Attack, first in the next round", () => {
     const s0 = field();
     const s1 = cast(s0, "sugar-rush", [S("a1")]).state;
     expect(effectiveSpeed(stack(s1, "a1"))).toBe(8);
     expect(stack(s1, "a1").conditions).toMatchObject([
-      { kind: "quickened", size: 3, clock: 2 },
-      { kind: "fired-up", size: 2, clock: 2 },
-      { kind: "hastened", clock: 2 },
+      { kind: "quickened", size: 3, clock: 3 },
+      { kind: "fired-up", size: 4, clock: 3 },
+      { kind: "hastened", clock: 3 },
     ]);
     // Before the leader (Speed 9) when the next round starts.
     expect(turnOrder(defendRounds(s1, 1).state)[0]).toBe("a1");
@@ -94,37 +94,48 @@ describe("each spell", () => {
     expect(walk(at)).not.toBeNull();
     expect(strike(s1, "d0", "a1").hp).toBeGreaterThan(0);
     expect(() => cast(s0, "sticky-toffee", [S("a1")])).toThrow();
-    // "for 2 rounds": this one and the next.
-    expect(kinds(defendRounds(s1, 1).state, "d0")).toEqual(["stuck"]);
-    expect(kinds(defendRounds(s1, 2).state, "d0")).toEqual([]);
+    // "for 3 rounds": this one and the next two.
+    expect(kinds(defendRounds(s1, 2).state, "d0")).toEqual(["stuck"]);
+    expect(kinds(defendRounds(s1, 3).state, "d0")).toEqual([]);
   });
 
   it("Slice of Cake: heals, brings back the dead, ends what harms", () => {
-    const s0 = withConditions(patch(field(), "a1", { count: 2 }), "a1", [
-      { kind: "burning", size: 5, clock: 3 },
-      { kind: "stuck", clock: 2 },
-      { kind: "shielded", size: 2, clock: 3 },
-    ]);
+    const s0 = withConditions(
+      patch(
+        field([
+          { hex: { col: 1, row: 5 } },
+          { hex: { col: 1, row: 6 }, count: 20 },
+        ]),
+        "a1",
+        { count: 2 },
+      ),
+      "a1",
+      [
+        { kind: "burning", size: 5, clock: 3 },
+        { kind: "stuck", clock: 2 },
+        { kind: "shielded", size: 2, clock: 3 },
+      ],
+    );
     const s1 = cast(s0, "slice-of-cake", [S("a1")]).state;
-    // 40 + 18 x 2 = 76 HP on 2 Pikemen of 10 HP.
-    expect(stack(s1, "a1")).toMatchObject({ count: 10, topHp: 6 });
+    // 50 + 25 x 2 = 100 HP on 2 Pikemen of 10 HP.
+    expect(stack(s1, "a1")).toMatchObject({ count: 12, topHp: 10 });
     expect(kinds(s1, "a1")).toEqual(["shielded"]);
   });
 
-  it("Gingerbread Guard: 40 + 20 P HP of them, gone after the battle", () => {
+  it("Gingerbread Guard: 60 + 40 P HP of them, gone after the battle", () => {
     const s1 = cast(field(), "gingerbread-guard", [H(4, 4)]).state;
-    // 80 HP at 9 a head.
+    // 140 HP at 9 a head.
     expect(
       s1.stacks.filter((s) => s.creature.id === "gingerbread-man"),
-    ).toMatchObject([{ count: 8, summoned: true, side: "attacker" }]);
+    ).toMatchObject([{ count: 15, summoned: true, side: "attacker" }]);
     expect(battleResult(s1, "eliminated").stacks).toHaveLength(4);
   });
 
-  it("Gumball Hail: 20 + 9 P to every enemy, none to you", () => {
+  it("Gumball Hail: 6 + 6 P to every enemy, none to you", () => {
     const s0 = field();
     const s1 = cast(s0, "gumball-hail", []).state;
     expect(["a0", "a1", "d0", "d1"].map((id) => hpLost(s0, s1, id))).toEqual([
-      0, 0, 38, 38,
+      0, 0, 18, 18,
     ]);
   });
 
@@ -142,7 +153,7 @@ describe("each spell", () => {
     const s1 = cast(s0, "sugar-crash", []).state;
     expect(turnOrder(s1)).toEqual(["a0", "a1", "d0", "d1"]);
     expect(effectiveSpeed(stack(s1, "d0"))).toBe(3);
-    expect(strike(s1, "d0", "a1").hp).toBe(Math.round(plain * 0.75));
+    expect(strike(s1, "d0", "a1").hp).toBe(Math.round(plain * 0.6));
     expect(kinds(s1, "a1")).toEqual([]);
   });
 });

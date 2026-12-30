@@ -111,10 +111,10 @@ describe("the Lost World's book", () => {
       "One of your stacks takes 30% less damage from attacks for 3 rounds.",
       "Calls 5 Raptors to an empty hex to fight for you this battle.",
       "One enemy stack is driven back 3 hexes and cannot strike back this round or the next.",
-      "One of your stacks deals 50% more damage and moves 2 hexes further for 3 rounds.",
+      "One of your stacks deals 30% more damage and moves 2 hexes further for 3 rounds.",
       "Stacks on a hex and the 6 around it, friend or foe, cannot walk for 2 rounds.",
-      "A herd runs down a row and the rows beside it: 138 damage to every enemy stack there.",
-      "A meteor deals 308 damage to every stack within 2 hexes of a hex, friend or foe, and the ground there burns for 2 rounds.",
+      "A herd runs down a row and the rows beside it: 112 damage to every enemy stack there.",
+      "A meteor deals 216 damage to every stack within 2 hexes of a hex, friend or foe, and the ground there burns for 2 rounds.",
     ]);
   });
 });
@@ -164,16 +164,16 @@ describe("each spell", () => {
     expect(() => cast(s0, "call-the-pack", [H(8, 5)])).toThrow();
   });
 
-  it("Blood Frenzy: 50% more damage and 2 more Speed for 3 rounds", () => {
+  it("Blood Frenzy: 30% more damage and 2 more Speed for 3 rounds", () => {
     const s0 = field(
       [{ hex: at(1, 5) }, { hex: at(7, 5) }],
       [{ hex: at(8, 5), count: 40 }],
     );
     const plain = strike(s0, "a1", "d0").hp;
     const s1 = cast(s0, "blood-frenzy", [S("a1")]).state;
-    expect(strike(s1, "a1", "d0").hp).toBe(Math.round(plain * 1.5));
+    expect(strike(s1, "a1", "d0").hp).toBe(Math.round(plain * 1.3));
     expect(stack(s1, "a1").conditions).toMatchObject([
-      { kind: "enraged", size: 50, clock: 3 },
+      { kind: "enraged", size: 30, clock: 3 },
       { kind: "quickened", size: 2, clock: 3 },
     ]);
   });
@@ -188,7 +188,7 @@ describe("each spell", () => {
     expect(kinds(s1, "a0")).toEqual([]);
   });
 
-  it("Trample: 60 + 26 P to every enemy of three rows, no friend", () => {
+  it("Trample: 40 + 24 P to every enemy of three rows, no friend", () => {
     const s0 = field(
       [{ hex: at(1, 5) }, { hex: at(5, 5), count: 30 }],
       [
@@ -200,7 +200,7 @@ describe("each spell", () => {
     const s1 = cast(s0, "trample", [H(3, 5)]).state;
     expect(
       ["d0", "d1", "d2", "a0", "a1"].map((id) => hpLost(s0, s1, id)),
-    ).toEqual([112, 112, 0, 0, 0]);
+    ).toEqual([88, 88, 0, 0, 0]);
   });
 });
 
@@ -265,9 +265,9 @@ describe("The Big One", () => {
   );
   const s1 = cast(s0, "the-big-one", [H(8, 5)]).state;
 
-  it("deals 140 + 56 P to friend and foe within 2 hexes", () => {
+  it("deals 90 + 42 P to friend and foe within 2 hexes", () => {
     expect(["a0", "a1", "d0", "d1"].map((id) => hpLost(s0, s1, id))).toEqual([
-      0, 252, 252, 0,
+      0, 174, 174, 0,
     ]);
   });
 
@@ -379,6 +379,6 @@ describe("the battle AI casts each when it is good", () => {
     expect(a?.act).toBe("the-big-one");
     const after = applyAction(s, a!).state;
     for (const id of ["a0", "a1", "a2"]) expect(hpLost(s, after, id)).toBe(0);
-    expect(hpLost(s, after, "d1")).toBe(420);
+    expect(hpLost(s, after, "d1")).toBe(300);
   });
 });
