@@ -182,7 +182,7 @@ describe("battle AI", () => {
       expect(hexDistance(a.to, { col: 14, row: 5 })).toBe(9);
   });
 
-  it("does not suicide into a much stronger stack", () => {
+  it("does not suicide into a much stronger stack, unless it is a guard", () => {
     const s = start({
       attacker: {
         hero: null,
@@ -193,6 +193,13 @@ describe("battle AI", () => {
         stacks: [{ creature: OGRE, count: 10, hex: { col: 7, row: 5 } }],
       },
     });
-    expect(chooseAiAction(s).type).not.toBe("attack");
+    // A neutral guard (no hero, no native stack) fights what it can reach
+    // (bead bzc.321.4); an army's stack does not throw itself away.
+    expect(chooseAiAction(s).type).toBe("attack");
+    const army = {
+      ...s,
+      stacks: s.stacks.map((x) => ({ ...x, native: true })),
+    };
+    expect(chooseAiAction(army).type).not.toBe("attack");
   });
 });

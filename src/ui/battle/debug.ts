@@ -48,6 +48,7 @@
  *                  fort=0..3 its fort level (0-1 camp, 2-3 fort; default 3);
  *                  fort 1+ is a siege (walls, gate; 2+ moat; 3 towers,
  *                  towers=N their dwellings, default 3; bead bzc.256)
+ *   round=N        the battle is in round N (13: the round limit's warning)
  *   walls=gate:0,wall-1:1   a siege's pieces at those HP (0: rubble)
  */
 
@@ -646,6 +647,9 @@ export function startBattleDebug(route: Route): void {
       state ?? createBattle(engineSetup()).state,
     );
   }
+  const round = Number(p.get("round") ?? "0");
+  if (Number.isInteger(round) && round > 0)
+    state = { ...(state ?? createBattle(engineSetup()).state), round };
   const walls = p.get("walls");
   if (walls !== null)
     state = debugWalls(state ?? createBattle(engineSetup()).state, walls);

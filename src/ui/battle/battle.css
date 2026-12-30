@@ -40,9 +40,40 @@
   display: inline-flex;
 }
 
+/* In the last rounds the warning takes the empty third on the right too. */
+.bm-top.bm-top-warned {
+  grid-template-columns: auto 1fr;
+}
+
+.bm-top-warned .bm-queue {
+  justify-self: center;
+}
+
+.bm-clock {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Who wins if time runs out, beside the round (bead bzc.321.4). */
+.bm-round-warning {
+  font:
+    bold 14px Georgia,
+    serif;
+  color: #ffd65c;
+}
+
+.bm-round-ours + .bm-round-warning {
+  color: #c8e6a8;
+}
+
+.bm-round-theirs + .bm-round-warning {
+  color: #ffb9a0;
+}
+
 /* "Round 3 / 15"; the limit's verdict is in its hover card (RULES_V2 1.12). */
 .bm-round {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 6px;

@@ -457,7 +457,9 @@ Changes:
    "Round 2" divider; hover shows the stack card, click flashes the stack on
    the field. The round chip becomes "Round 1 / 15" with an hourglass; the
    verdict at the limit moves to its hover card in plain words ("If the
-   battle ends now, you win").
+   battle ends now, you win"). In the last three rounds one sentence beside
+   the chip says it openly: "If time runs out, the enemy wins by 608 fight
+   value" (bead bzc.321.4).
 3. P1 Status line (UI2-05, after bzc.47): the bottom panel is one line that
    says what a click does now, in every mode: "Move here", "Attack Ogres:
    52-60 damage, kills 2, they strike back", "Cast Nettle on Goblins",

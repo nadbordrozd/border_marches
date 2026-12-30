@@ -75,8 +75,12 @@ describe("sea guards advance (NAVAL 3.6 and 12)", () => {
     const end = autoplay(knightsAndShark());
     expect(end.winner).not.toBeNull();
     expect(end.round).toBeLessThan(6);
-    // Without the rule it keeps out of the knights' reach to the limit.
-    const waited = autoplay(knightsAndShark(), { seaGuardsAdvance: 0 });
+    // Without the rule (and the one that a guard strikes what it can reach,
+    // bead bzc.321.4) it keeps out of the knights' reach to the limit.
+    const waited = autoplay(knightsAndShark(), {
+      seaGuardsAdvance: 0,
+      guardsStrike: 0,
+    });
     expect(waited.round).toBe(15);
     expect(getStack(waited, "d0").count).toBe(3);
   });

@@ -2583,7 +2583,8 @@ class BattleScreen {
 
   /**
    * The top bar (UI2-03): the round chip ("Round 3 / 15" with an hourglass;
-   * the limit's verdict in its hover card) and the turn queue as creature
+   * the limit's verdict in its hover card, and beside it in the last three
+   * rounds) and the turn queue as creature
    * portraits, as many as fit. Hover a portrait for its stack card; click
    * it to flash the stack on the field.
    */
@@ -2602,7 +2603,8 @@ class BattleScreen {
       { ...s, round: this.scene.round || s.round },
       player,
     );
-    const near = !this.deploying && limit.roundsLeft <= 3;
+    const warning = this.deploying ? null : limit.warning;
+    const near = warning !== null;
     const round = el(
       "span",
       `bm-round${near ? " bm-round-near" : ""}${
@@ -2626,13 +2628,19 @@ class BattleScreen {
             el("div", "gm-tip-line bm-dim", limit.rule),
           ]),
     );
-    this.top.append(round);
+    // The last rounds say beside the chip who wins if time runs out.
+    const clock = el("div", "bm-clock");
+    clock.append(round);
+    if (warning !== null) clock.append(el("span", "bm-round-warning", warning));
+    this.top.classList.toggle("bm-top-warned", near);
+    this.top.append(clock);
     const queue = el("div", "bm-queue");
     this.top.append(queue);
     // The queue is centred, so it has the bar less the chip on both sides
-    // (and the padding and gaps); a bar not laid out yet gets the full eight.
+    // (and the padding and gaps); beside a warning it has what is left. A bar
+    // not laid out yet gets the full eight.
     const width = this.top.clientWidth;
-    const room = width - 2 * round.offsetWidth - 36;
+    const room = width - (near ? 1 : 2) * clock.offsetWidth - 36;
     const entries = turnQueue(s, width > 0 ? queueSlots(room) : QUEUE_MAX);
     for (const e of entries) queue.append(this.queueTile(e));
     flip(queue);

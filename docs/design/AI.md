@@ -1741,6 +1741,66 @@ the noise; the largest moves (Deepforge -3.4, Lost World +3.4) are about
 after (BALANCE.md round 6 measured it with more seeds). Raw outputs:
 `.orchestration/sim/{guards,report}-{before,after}.txt` (git-ignored).
 
+## Guards never stand off (bead bzc.321.4)
+
+A player with 41 Squires and 15 Longbowmen attacked 41 Orc Brutes. The
+Brutes killed the archers, then stood beside the Squires and Defended from
+round 6 to round 15, and won on the round limit. Reproduced in one
+hand-built battle (seed 724676, six Brute stacks as the map deploys them,
+the player holding still).
+
+The cause is the one-turn search. It counts the retaliation in full against
+the first stack to strike and does not see that its friends' blows then go
+unanswered. At round 6, for each stack of seven Brutes beside the Squires:
+
+| Choice             | Score (value gained) |
+| ------------------ | -------------------: |
+| Defend             |                    0 |
+| Best move          |                    0 |
+| Attack the Squires |                 -639 |
+
+`guardsPress` and `standoffRounds` did act, but they (like `aheadPresses`)
+only change the weights of the two sides' reach, fear and pull. With the
+stacks already in contact those hardly differ between the choices, and none
+of them sees the friends' blows that follow. `lastStand` is for the side
+behind on the clock, and the guard was ahead. Every stack reasoned alike, so
+none went first, although together they were worth more than twice the
+Squires.
+
+**The rule** (`guardStrikes`, weight `guardsStrike`, 1): when a neutral
+guard's stack has an enemy in reach and the search picks Defend, Wait or a
+move, it makes its best attack or shot instead. It holds only for a reason:
+
+- a friend's shot is still to come this round: it Waits (once a round, so
+  it strikes after the shot);
+- it walks toward an enemy that is shooting at the guard, past the front
+  line;
+- it defends a siege (the walls hold it);
+- nothing is in reach.
+
+An ability or a creature's spell is left alone. The rule reads the same
+guard test as the others (no hero, no native stack), so AI heroes, their
+armies and faction garrisons choose exactly as before. It applies in both
+modes, so an AI hero's fights against guards change too. The rule does not
+look at the odds: a hopeless guard attacks as well.
+
+The same battle now ends in round 7: the Brutes attack every round from
+round 4 and win by killing the army, not on the clock.
+
+Left as it was: a guard that nothing out-shoots can still stop outside the
+enemy's reach until its fear fades in round 7 (`fearRounds`), then comes
+in. Bead bzc.321.7 takes up how soon battles get going.
+
+In the last three rounds the battle screen says beside the round counter
+who wins if time runs out and by how much (`roundLimitInfo`'s `warning`).
+The round-limit rule itself is unchanged.
+
+Tests: `tests/core/battle/ai-guards-strike.test.ts` (single hand-built
+battles: these Brutes, 41 Brutes against 37 Squires, a mixed guard, a
+shooter guard, a naval guard, each in both modes; the old weight shown to
+stand off; each reason to hold on its own). No simulation was run, so the
+effect on guard difficulty and on the AI's expansion is not measured.
+
 ## Top dwellings at Heroes prices (bead bzc.243)
 
 The tier 4-6 dwellings went to Heroes prices (about 5000, 12,000 and

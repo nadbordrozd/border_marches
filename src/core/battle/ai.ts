@@ -73,6 +73,11 @@
  *   guard the enemy out-shoots fears no reach (`outshotGuardsAdvance`, as
  *   sea guards). Before, guards stopped at the edge of the player's melee
  *   reach and Defended there while the player's archers shot them.
+ * - **Guards strike** (bead bzc.321.4; docs/design/AI.md "Guards never
+ *   stand off"): a neutral guard's stack with an enemy in reach attacks
+ *   even when the one-turn search prefers to Defend, because that search
+ *   counts the first stack's retaliation and not the blows its friends then
+ *   land unanswered (`guardStrikes`).
  * - **Tuning.** The weights ({@link DEFAULT_AI_WEIGHTS}) were set with the
  *   batch runner, tests/sim/battles.ts (`npm run sim:battles`).
  * - **Pruning.** Moves are first scored on a board with the stack simply
@@ -233,6 +238,12 @@ export interface AiWeights {
    */
   readonly outshotGuardsAdvance: number;
   /**
+   * 1: a neutral guard's stack with an enemy in reach attacks it instead of
+   * Defending or stepping aside ({@link guardStrikes}, bead bzc.321.4); 0:
+   * it takes the search's best action whatever it is.
+   */
+  readonly guardsStrike: number;
+  /**
    * The side ahead on the round-limit verdict presses too in the last
    * this many rounds when its fight value left is at least `aheadLead`
    * times the other's (0: never).
@@ -351,6 +362,7 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   guardsPress: 1,
   seaGuardsAdvance: 1,
   outshotGuardsAdvance: 1,
+  guardsStrike: 1,
   aheadRounds: 3,
   aheadLead: 1.5,
   standoffRounds: 2,
@@ -754,6 +766,84 @@ function waitsToStrike(
   });
 }
 
+/** A friendly stack still to come in this round's queue that can shoot. */
+function shotToCome(state: BattleState, self: BattleStack): boolean {
+  return state.queue.some((id) => {
+    if (id === self.id) return false;
+    const x = state.stacks.find((s) => s.id === id);
+    return (
+      x !== undefined &&
+      isAlive(x) &&
+      x.side === self.side &&
+      !bears(x, "cannotAct") &&
+      canShoot(state, x.id)
+    );
+  });
+}
+
+/**
+ * Whether `move` brings the stack nearer to an enemy shooter that shoots
+ * now: it goes past the front line to silence it, which is no standing off.
+ */
+function closesOnShooter(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+  move: BattleAction,
+): boolean {
+  if (move.type !== "move" || liveShooter(self)) return false;
+  const there = { ...self, hex: move.to };
+  return state.stacks.some(
+    (e) =>
+      isAlive(e) &&
+      e.side !== self.side &&
+      canShoot(state, e.id) &&
+      turnsToStandBy(ctx, there, e.hex) < turnsToStandBy(ctx, self, e.hex),
+  );
+}
+
+/**
+ * What a neutral guard's stack does instead of `best` when `best` is no
+ * attack although an enemy is in reach (bead bzc.321.4), or null to leave
+ * `best`: its best attack, or a Wait while a friend's shot is still to come
+ * this round (a stack waits once a round, so it attacks after the shot).
+ *
+ * The one-turn search counts the retaliation in full against the first
+ * stack to strike and cannot see that its friends' blows then go
+ * unanswered, so every stack of a guard far stronger than the player
+ * Defended round after round, and the guard won on the round limit.
+ *
+ * Left alone: a siege's defenders (they hold their walls), an ability or a
+ * spell, and a walk toward an enemy that is shooting them.
+ */
+function guardStrikes(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+  best: Scored,
+  scored: readonly Scored[],
+): BattleAction | null {
+  if (ctx.w.guardsStrike <= 0 || !ctx.guard || state.siege !== undefined)
+    return null;
+  const { type } = best.action;
+  if (type !== "defend" && type !== "wait" && type !== "move") return null;
+  const strike = bestOf(
+    scored.filter(
+      ({ action: { type: t } }) =>
+        t === "attack" || t === "shoot" || t === "shootHex",
+    ),
+  );
+  if (strike === null || closesOnShooter(ctx, state, self, best.action))
+    return null;
+  const wait = scored.find((o) => o.action.type === "wait");
+  return strike.action.type === "attack" &&
+    wait !== undefined &&
+    canWait(self) &&
+    shotToCome(state, self)
+    ? wait.action
+    : strike.action;
+}
+
 /**
  * The board on which `self`'s attack `a` would be made later in the round
  * ({@link waitsToStrike}), or null when waiting changes nothing for it or
@@ -872,6 +962,8 @@ class Context {
   readonly presses: boolean;
   /** The weight of the enemy's material ({@link enemyMaterialWeight}). */
   readonly enemyWeight: number;
+  /** This side is a neutral guard ({@link isNeutralGuard}). */
+  readonly guard: boolean;
   /**
    * A neutral guard with Swimmers on a field with sea (NAVAL.md 12): it
    * advances on the enemy's deck, fearing no reach (threatWeights).
@@ -949,15 +1041,16 @@ class Context {
         rounds: Math.max(...walls.map((g) => g.clock ?? 0)),
       };
     }
+    this.guard = isNeutralGuard(state, me);
     this.seaGuard =
       w.seaGuardsAdvance > 0 &&
       this.swimDist !== this.dist &&
-      isNeutralGuard(state, me) &&
+      this.guard &&
       state.stacks.some(
         (s) => s.side === me && isAlive(s) && traitsOf(s.creature).swims,
       );
     this.presses =
-      (w.guardsPress > 0 && isNeutralGuard(state, me)) ||
+      (w.guardsPress > 0 && this.guard) ||
       (w.behindPresses > 0
         ? roundLimitWinner(state) !== me
         : me === "attacker") ||
@@ -967,8 +1060,7 @@ class Context {
     const outshot =
       shootingValue(state, enemySide(me)) > shootingValue(state, me);
     this.outshot = w.underFire > 0 && outshot;
-    this.outshotGuard =
-      w.outshotGuardsAdvance > 0 && outshot && isNeutralGuard(state, me);
+    this.outshotGuard = w.outshotGuardsAdvance > 0 && outshot && this.guard;
   }
 
   /**
@@ -3181,11 +3273,13 @@ export function chooseAiAction(
   if (!stackBest) throw new Error("no action: the battle is over");
   // What the stack does when no hero act is chosen.
   const stackAction =
+    guardStrikes(ctx, state, self, stackBest, scored) ??
     (holdsForSteam(state, self, stackBest.action, ctx.w)
       ? scored.find((o) => o.action.type === "defend")?.action
       : waitsToStrike(ctx, state, self, stackBest, scored)
         ? scored.find((o) => o.action.type === "wait")?.action
-        : undefined) ?? stackBest.action;
+        : undefined) ??
+    stackBest.action;
   if (options.heroActs === false || !state.sides[self.side].hero)
     return stackAction;
   const last = lastTurnOfRound(state, self);

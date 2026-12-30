@@ -381,7 +381,15 @@ export interface RoundLimitInfo {
   readonly score: string;
   /** The rule, for the hover card. */
   readonly rule: string;
+  /**
+   * In the last {@link WARNING_ROUNDS} rounds, the sentence shown beside
+   * the round: who wins if time runs out, and by how much. Else null.
+   */
+  readonly warning: string | null;
 }
+
+/** Rounds at the end of a battle that show the round limit's warning. */
+export const WARNING_ROUNDS = 3;
 
 /**
  * What the round limit means now: rounds left and who would win if it were
@@ -409,6 +417,7 @@ export function roundLimitInfo(
         : "the enemy wins";
   const tie = value.attacker === value.defender;
   const other: BattleSide = player === "defender" ? "attacker" : "defender";
+  const lead = Math.abs(value.attacker - value.defender);
   const score =
     player === null
       ? `Fight value left: attacker ${value.attacker}, defender ${value.defender}.`
@@ -427,5 +436,9 @@ export function roundLimitInfo(
     rule:
       `If neither side is beaten by the end of round ${limit}, the side ` +
       "with more fight value left wins and the loser's survivors flee.",
+    warning:
+      roundsLeft > WARNING_ROUNDS
+        ? null
+        : `If time runs out, ${who} ${tie ? "the tie" : `by ${lead} fight value`}.`,
   };
 }

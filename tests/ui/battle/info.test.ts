@@ -86,4 +86,36 @@ describe("roundLimitInfo", () => {
     expect(last.verdict).toBe("If the battle ends now, the defender wins.");
     expect(last.score).toBe("Fight value left: attacker 925, defender 1135.");
   });
+
+  it("warns in the last three rounds who wins if time runs out, and by how much", () => {
+    // 6 x 211 = 1266 against 5 x 227 = 1135.
+    const s = battle(
+      [unit("man-at-arms", 6, at(3, 5))],
+      [unit("orc-brute", 5, at(10, 5))],
+    );
+    const at13 = { ...s, round: 13 };
+    expect(roundLimitInfo({ ...s, round: 12 }, "attacker").warning).toBeNull();
+    for (const round of [13, 14, 15])
+      expect(roundLimitInfo({ ...s, round }, "attacker").warning).toBe(
+        "If time runs out, you win by 131 fight value.",
+      );
+    expect(roundLimitInfo(at13, "defender").warning).toBe(
+      "If time runs out, the enemy wins by 131 fight value.",
+    );
+    expect(roundLimitInfo(at13, null).warning).toBe(
+      "If time runs out, the attacker wins by 131 fight value.",
+    );
+    // A shorter limit moves the three rounds with it.
+    const short = { ...s, roundLimit: 6 };
+    expect(roundLimitInfo({ ...short, round: 3 }, null).warning).toBeNull();
+    expect(roundLimitInfo({ ...short, round: 4 }, null).warning).not.toBeNull();
+    // Even: the defender takes the tie.
+    const even = battle(
+      [unit("orc-brute", 5, at(3, 5))],
+      [unit("orc-brute", 5, at(10, 5))],
+    );
+    expect(roundLimitInfo({ ...even, round: 15 }, "attacker").warning).toBe(
+      "If time runs out, the enemy wins the tie.",
+    );
+  });
 });
