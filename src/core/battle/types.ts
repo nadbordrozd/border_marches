@@ -592,6 +592,8 @@ export type BattleAction =
        * with `swapAction`, e.g. Sworn); `to` must be its hex.
        */
       readonly swapWith?: StackId;
+      /** Spend Heartened for an extra turn afterwards (default true). */
+      readonly hearten?: boolean;
     }
   | {
       readonly type: "attack";

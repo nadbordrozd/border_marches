@@ -50,12 +50,14 @@ import {
 } from "../../../src/render/battle/heroes.ts";
 import { overField } from "../../../src/render/battle/renderer.ts";
 import {
+  END_LOW,
   HORIZON_Y,
   SCENERY_LEFT,
   SCENERY_RIGHT,
   cloudSpots,
   decalSpots,
   edgeSpots,
+  endDrops,
   horizonRow,
   offField,
   patchSpots,
@@ -249,6 +251,38 @@ describe("scenery layout", () => {
           SCENERY_RIGHT,
         );
       }
+  });
+
+  it("no horizon piece ends in a wall: both ends run down to the plain (bzc.321.6)", () => {
+    let walls = 0;
+    for (const terrain of Object.keys(
+      BATTLE_SCENERY,
+    ) as (keyof typeof BATTLE_SCENERY)[])
+      for (const { path } of battleScenery(terrain)!.horizon) {
+        const png = decodePng(readFileSync(join(PUBLIC, path))) as {
+          width: number;
+          height: number;
+          data: Uint8Array;
+        };
+        const heights = Array.from({ length: png.width }, (_, x) => {
+          for (let y = 0; y < png.height; y++)
+            if (png.data[(y * png.width + x) * 4 + 3]! > 127)
+              return png.height - y;
+          return 0;
+        });
+        const drops = endDrops(heights);
+        const cut = heights.map((h, x) => Math.max(0, h - drops[x]!));
+        const ends = [cut[0]!, cut.at(-1)!];
+        expect(Math.max(...ends), path).toBeLessThanOrEqual(END_LOW);
+        if (Math.max(heights[0]!, heights.at(-1)!) > 20) walls++;
+        // No step of its own on the way: columns sink a few rows at a time.
+        for (let x = 1; x < drops.length; x++)
+          expect(Math.abs(drops[x]! - drops[x - 1]!), path).toBeLessThan(4);
+        // The middle of the picture stays as it was painted.
+        expect(drops[Math.floor(png.width / 2)], path).toBe(0);
+      }
+    // The pictures themselves are cropped: grass, volcanic, snow, frosting...
+    expect(walls).toBeGreaterThan(4);
   });
 
   it("clouds float above the horizon", () => {

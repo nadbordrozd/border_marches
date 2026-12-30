@@ -332,6 +332,26 @@
   transform: translate(-50%, 0);
 }
 
+/* The attack's forecast: its top left corner is placed (tip-place.ts). */
+.bm-tip.bm-tip-free {
+  transform: none;
+}
+
+/* What the enemy pointed at means to do on its turn. */
+.bm-tip-plan {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #ff9c80;
+}
+
+/* On touch, after the first tap: what the second one does. */
+.bm-tip-again {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffd85c;
+}
+
 .bm-tip-big {
   font:
     bold 20px Verdana,
@@ -476,8 +496,8 @@
 }
 
 .bm-tip-why {
-  max-width: 300px;
-  margin-top: 2px;
+  max-width: 210px;
+  margin: 2px auto 0;
   white-space: normal;
   font-size: 11px;
   line-height: 1.3;
@@ -759,6 +779,12 @@
   font-size: 12px;
   line-height: 1.35;
   color: #f0e6c8;
+}
+
+/* A line or two about the ground or a plan: no wider than its words. */
+.bm-cond-card.bm-cond-brief {
+  width: max-content;
+  max-width: 300px;
 }
 
 .bm-cond-row {

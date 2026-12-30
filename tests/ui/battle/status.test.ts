@@ -165,7 +165,7 @@ describe("statusLine", () => {
   it("idle turn, out of reach and inspect", () => {
     const s = field();
     expect(statusLine(s, turn({ kind: "none" })).text).toBe(
-      "Raptors ×7: click a shaded hex to move or an enemy to attack",
+      "Raptors ×7: click a lit hex to move or an enemy to attack",
     );
     expect(
       statusLine(s, { ...turn({ kind: "none" }), swaps: true } as StatusMode)

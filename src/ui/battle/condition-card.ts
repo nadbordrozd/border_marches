@@ -130,7 +130,8 @@ export function conditionCard(
       ),
     );
   if (rows.length === 0) return null;
-  const card = el("div.bm-cond-card", ...rows);
+  const brief = (stack?.conditions.length ?? 0) === 0;
+  const card = el(`div.bm-cond-card${brief ? ".bm-cond-brief" : ""}`, ...rows);
   // The names are the conditions' own keywords; the meta line is skipped so
   // the boxes explain the conditions and their effects, not "size" or a
   // school on every hover.

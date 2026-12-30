@@ -12,15 +12,12 @@ import { iconFor } from "../../../src/assets/icons.ts";
 import { isKeyword, keyword } from "../../../src/data/keywords.ts";
 import {
   BADGE_SIZE,
-  CHIP_DX,
-  CHIP_DY,
-  CHIP_H,
   LOSS_COLOR,
   MAX_BADGES,
   badgeAt,
   badgeRects,
   badgeRow,
-  besideBadges,
+  badgeRowWidth,
   pipOf,
   visibleLinks,
 } from "../../../src/render/battle/grammar-view.ts";
@@ -89,7 +86,7 @@ describe("condition badges (UI2-04)", () => {
     }
   });
 
-  it("shows at most three badges, Holds, links, banes then boons, and +N", () => {
+  it("shows two plates at most, Holds, links, banes then boons, and +N", () => {
     const pips = [
       pip("lucky", {}, 1),
       pip("venomed", { bane: true }, 2),
@@ -97,14 +94,11 @@ describe("condition badges (UI2-04)", () => {
       pip("sworn", { link: "d0" }, 4),
       pip("frozen", { bane: true, hold: true }, 5),
     ];
+    // Three until bzc.321.6: in a crowd the third lay on the next stack.
+    expect(MAX_BADGES).toBe(2);
     const row = badgeRow(pips);
-    expect(MAX_BADGES).toBe(3);
-    expect(row.shown.map((p) => p.kind)).toEqual([
-      "frozen",
-      "sworn",
-      "venomed",
-    ]);
-    expect(row.more).toBe(2);
+    expect(row.shown.map((p) => p.kind)).toEqual(["frozen"]);
+    expect(row.more).toBe(4);
     expect(badgeRow(pips.slice(0, 2))).toEqual({
       shown: [pips[1], pips[0]],
       more: 0,
@@ -112,58 +106,63 @@ describe("condition badges (UI2-04)", () => {
     expect(badgeRow([])).toEqual({ shown: [], more: 0 });
   });
 
-  it("lays the badges in one row under the count chip", () => {
-    const feet = { x: 100, y: 200 };
-    const pips = [
-      pip("venomed", { bane: true }, 1),
-      pip("lucky", {}, 2),
-      pip("shaken", { bane: true }, 3),
-      pip("burning", { bane: true }, 4),
-    ];
-    const rects = badgeRects(feet, pips);
-    expect(rects).toHaveLength(4);
-    const chipBottom = Math.round(feet.y + CHIP_DY) + CHIP_H;
-    for (const r of rects) {
-      expect(r.y).toBeGreaterThan(chipBottom);
-      expect(r.h).toBe(BADGE_SIZE);
+  it("lays the badges in one row from its corner, as wide as it says", () => {
+    const corner = { x: 100, y: 200 };
+    const two = [pip("venomed", { bane: true }, 1), pip("lucky", {}, 2)];
+    const three = [...two, pip("shaken", { bane: true }, 3)];
+    for (const pips of [two.slice(0, 1), two, three]) {
+      const rects = badgeRects(corner, pips);
+      expect(rects[0]).toMatchObject({ ...corner, h: BADGE_SIZE });
+      const last = rects.at(-1)!;
+      expect(last.x + last.w - corner.x).toBe(badgeRowWidth(pips));
+      expect(new Set(rects.map((r) => r.y)).size).toBe(1);
     }
-    expect(rects[0]!.x).toBe(feet.x + CHIP_DX);
-    expect(rects[1]!.x).toBeGreaterThanOrEqual(rects[0]!.x + BADGE_SIZE);
-    expect(rects.slice(0, 3).map((r) => r.pip?.kind)).toEqual([
+    expect(badgeRects(corner, two).map((r) => r.pip?.kind)).toEqual([
       "venomed",
-      "shaken",
-      "burning",
+      "lucky",
     ]);
-    expect(rects[3]).toMatchObject({ pip: null, more: 1 });
-    expect(badgeRects(feet, [])).toEqual([]);
+    expect(badgeRects(corner, three).at(-1)).toMatchObject({
+      pip: null,
+      more: 2,
+    });
+    expect(badgeRects(corner, [])).toEqual([]);
+    expect(badgeRowWidth([])).toBe(0);
+  });
+
+  it("a row with room for one plate says in its corner that there are more", () => {
+    const pips = [pip("lucky", {}, 1), pip("venomed", { bane: true }, 2)];
+    const rects = badgeRects({ x: 0, y: 0 }, pips, 1);
+    expect(rects).toHaveLength(1);
+    expect(rects[0]).toMatchObject({ w: BADGE_SIZE, more: 1 });
+    expect(rects[0]!.pip?.kind).toBe("venomed");
+    expect(badgeRowWidth(pips, 1)).toBe(BADGE_SIZE);
   });
 
   it("finds the stack whose badges are pointed at", () => {
+    const base = { x: 100, y: 200, visible: true, count: 5 };
+    const lucky = [pip("lucky")];
     const units = [
-      {
-        id: "a0",
-        x: 100,
-        y: 200,
-        visible: true,
-        count: 5,
-        pips: [pip("lucky")],
-      },
-      {
-        id: "a1",
-        x: 300,
-        y: 200,
-        visible: false,
-        count: 5,
-        pips: [pip("lucky")],
-      },
-      { id: "a2", x: 500, y: 200, visible: true, count: 5, pips: [] },
+      { ...base, id: "a0", pips: lucky },
+      { ...base, id: "a1", x: 300, visible: false, pips: lucky },
+      { ...base, id: "a2", x: 500, pips: [] },
     ];
-    const r = badgeRects(units[0]!, units[0]!.pips)[0]!;
-    expect(badgeAt(units, { x: r.x + 8, y: r.y + 8 })).toBe("a0");
-    expect(badgeAt(units, { x: r.x + 8, y: r.y - 20 })).toBeNull();
+    const box = { x: 4, y: 2, w: BADGE_SIZE, h: BADGE_SIZE };
+    const rows = new Map(
+      units.map((u) => [
+        u.id,
+        {
+          chip: null,
+          badges: u.pips.length > 0 ? box : null,
+          intent: null,
+          swap: null,
+        },
+      ]),
+    );
+    expect(badgeAt(units, rows, { x: 112, y: 210 })).toBe("a0");
+    expect(badgeAt(units, rows, { x: 112, y: 190 })).toBeNull();
     // Hidden stacks and stacks without conditions have no badges.
-    expect(badgeAt(units, { x: 300 + 12, y: r.y + 8 })).toBeNull();
-    expect(badgeAt(units, { x: 500 + 12, y: r.y + 8 })).toBeNull();
+    expect(badgeAt(units, rows, { x: 312, y: 210 })).toBeNull();
+    expect(badgeAt(units, rows, { x: 512, y: 210 })).toBeNull();
   });
 
   it("draws link lines only for the active or the hovered stack", () => {
@@ -176,26 +175,5 @@ describe("condition badges (UI2-04)", () => {
     expect(visibleLinks(links, "d1", "d0")).toEqual([links[0]]);
     expect(visibleLinks(links, "a2", "a0")).toEqual(links);
     expect(visibleLinks(links, "d1", "a3")).toEqual([]);
-  });
-
-  it("an intent label moves off the badges of the stack above (bzc.310)", () => {
-    // A stack two rows up, 96 px higher, with one condition.
-    const row = badgeRects({ x: 400, y: 104 }, [
-      pip("burning", { bane: true }),
-    ]);
-    const [r] = row;
-    const y = 200 - 74;
-    // Centred over the stack below it would lie on the badge.
-    expect(besideBadges(381, y, 38, [row])).toBe(r!.x - 38 - 3);
-    // At the field's edge it goes to the right of the badge.
-    expect(
-      besideBadges(10, y, 38, [
-        badgeRects({ x: 20, y: 104 }, [pip("burning")]),
-      ]),
-    ).toBe(20 + CHIP_DX + BADGE_SIZE + 3);
-    // Nowhere near one, or with none about, it stays.
-    expect(besideBadges(200, y, 38, [row])).toBe(200);
-    expect(besideBadges(381, y + 60, 38, [row])).toBe(381);
-    expect(besideBadges(381, y, 38, [[]])).toBe(381);
   });
 });

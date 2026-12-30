@@ -159,6 +159,24 @@ describe("battle grammar view", () => {
     expect(marks).toHaveLength(1);
     expect(marks[0]!.stackId).toBe("d0");
     expect(marks[0]!.text).toMatch(/^attack → (Triceratops|Ogres) \d+$/);
+    expect(marks[0]!.mark).toBe("attack");
+  });
+
+  it("a mark warns of an attack, a shot or an act, not of a walk (bzc.321.6)", () => {
+    const s = board();
+    const [plain] = enemyIntents(s, "attacker");
+    const mark = (action: BattleAction | null) =>
+      intentMarkers(s, [{ ...plain!, action }])[0]!.mark;
+    const stackId = "d0";
+    expect(mark({ type: "shoot", stackId, targetId: "a0" })).toBe("shoot");
+    expect(mark({ type: "shootHex", stackId, at: at(6, 5) })).toBe("shoot");
+    expect(
+      mark({ type: "ability", stackId, ability: "sting", targets: [] }),
+    ).toBe("act");
+    expect(mark({ type: "move", stackId, to: at(8, 5) })).toBeNull();
+    expect(mark({ type: "defend", stackId })).toBeNull();
+    expect(mark({ type: "wait", stackId })).toBeNull();
+    expect(mark(null)).toBeNull();
   });
 
   it("intent markers name a spell or an ability, never a rule's word (bzc.312)", () => {

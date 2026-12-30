@@ -61,7 +61,10 @@ everything new is drawn, nothing is a hex.
   with 35% of the horizon sky colour laid over it (distance), and a front
   row on the horizon line. A flat far-ground band in a hazed tone of the
   field's ground fills under them, so a gap at two pieces' feet reads as a
-  distant plain.
+  distant plain. Many pieces are crops of a wider picture whose last hill
+  ends in a straight wall; `endDrops` (scenery.ts) sinks the columns near
+  such an end in a smooth slope, so every piece runs down to the plain at
+  both sides (bead bzc.321.6). The files stay as they are.
 - **Meadow foot**: the field's own ground pattern redrawn over the bottom
   0-6 rows of the horizon in a random walk, so the hills rise out of the
   meadow instead of standing on a ruled line.

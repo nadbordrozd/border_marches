@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applyAction, legalActions } from "../../../src/core/battle/index.ts";
 import {
   QUEUE_MAX,
+  QUEUE_MOST,
   queueCount,
   queueSlots,
   turnQueue,
@@ -86,6 +87,26 @@ describe("turnQueue", () => {
       ["a1:extra", true, true, "extra turn"],
       ["a1", false, false, ""],
     ]);
+  });
+
+  it("shows every living stack of a full battle, however late it acts (bzc.321.6)", () => {
+    const seven = (col: number) =>
+      [0, 1, 3, 4, 6, 7, 9].map((row, i) =>
+        unit("goblin", 5 + i, at(col, row)),
+      );
+    let s = battle(seven(1), seven(13));
+    for (let turn = 0; turn < 16; turn++) {
+      const q = turnQueue(s);
+      const shown = new Set(q.flatMap((e) => (e.kind === "stack" ? e.id : [])));
+      expect([...shown].sort()).toEqual(s.stacks.map((x) => x.id).sort());
+      expect(q.filter((e) => e.kind !== "divider").length).toBeLessThanOrEqual(
+        QUEUE_MOST,
+      );
+      s = applyAction(s, {
+        type: "defend",
+        stackId: s.activeStackId!,
+      }).state;
+    }
   });
 
   it("carries side, portrait, count and plural name", () => {
@@ -184,8 +205,10 @@ describe("turnQueue", () => {
 });
 
 describe("queueSlots", () => {
-  it("fits eight at 1280 wide and fewer in a narrow bar, never none", () => {
-    expect(queueSlots(1280 - 2 * 120 - 36)).toBe(QUEUE_MAX);
+  it("fits every stack of a full battle at 1024 wide, fewer in a narrow bar, never none", () => {
+    // Was cut at eight: with twelve stacks four were on no tile (bzc.321.6).
+    expect(queueSlots(1024 - 2 * 120 - 36)).toBeGreaterThanOrEqual(14);
+    expect(queueSlots(3000)).toBe(QUEUE_MOST);
     expect(queueSlots(200)).toBeLessThan(QUEUE_MAX);
     expect(queueSlots(200)).toBeGreaterThan(1);
     expect(queueSlots(0)).toBe(1);

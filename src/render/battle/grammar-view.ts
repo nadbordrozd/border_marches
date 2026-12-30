@@ -5,9 +5,10 @@
  *
  * Condition badges (UI_V2 UI2-04): each condition shows as its 16 px icon
  * (`iconFor("condition", kind, 16)`, the art the keyword registry names) on
- * a small plate under the stack's count chip, at most {@link MAX_BADGES} and
- * a "+N" plate for the rest. Link lines are drawn only for links that touch
- * the active or the hovered stack.
+ * a small plate in the stack's hex: two, or the first and a "+N" plate for
+ * the rest, so the row fits the hex (bead bzc.321.6; tags.ts places it).
+ * Link lines are drawn only for links that touch the active or the hovered
+ * stack.
  */
 
 import {
@@ -91,8 +92,8 @@ export function conditionPips(state: BattleState, id: StackId): ConditionPip[] {
   return getStack(state, id).conditions.map(pipOf);
 }
 
-/** Badges under one count chip at most; the rest are counted on a "+N". */
-export const MAX_BADGES = 3;
+/** Plates in one row at most; with more conditions the last says "+N". */
+export const MAX_BADGES = 2;
 
 /** Holds, then links, then banes, then boons; list order within each. */
 export function badgeOrder<T extends ConditionPip>(pips: readonly T[]): T[] {
@@ -106,18 +107,17 @@ export function badgeOrder<T extends ConditionPip>(pips: readonly T[]): T[] {
 
 /**
  * The badges one stack shows: Holds first, then links, then banes, then
- * boons (list order within each), at most {@link MAX_BADGES}, and how many
- * more it bears.
+ * boons (list order within each), all of them when they fit in
+ * {@link MAX_BADGES} plates, else one less and how many more it bears.
  */
 export function badgeRow(pips: readonly ConditionPip[]): {
   readonly shown: readonly ConditionPip[];
   readonly more: number;
 } {
   const sorted = badgeOrder(pips);
-  return {
-    shown: sorted.slice(0, MAX_BADGES),
-    more: Math.max(0, sorted.length - MAX_BADGES),
-  };
+  const shown =
+    sorted.length <= MAX_BADGES ? sorted : sorted.slice(0, MAX_BADGES - 1);
+  return { shown, more: sorted.length - shown.length };
 }
 
 /** A badge plate: a 16 px icon inside a 1 px border. */
@@ -125,11 +125,22 @@ export const BADGE_SIZE = 18;
 /** Pixels between plates. */
 export const BADGE_GAP = 1;
 /** Width of the "+N" plate. */
-export const MORE_W = 20;
-/** The count chip's offset from the feet and its height (renderer.ts). */
-export const CHIP_DX = 4;
-export const CHIP_DY = 2;
-export const CHIP_H = 15;
+export const MORE_W = 18;
+
+/**
+ * The width of a stack's badge row, 0 without conditions. `plates` is how
+ * many it may have: one where neighbours leave no room for more.
+ */
+export function badgeRowWidth(
+  pips: readonly ConditionPip[],
+  plates = MAX_BADGES,
+): number {
+  if (plates === 1) return pips.length === 0 ? 0 : BADGE_SIZE;
+  const n = Math.min(pips.length, MAX_BADGES);
+  if (n === 0) return 0;
+  const last = pips.length > MAX_BADGES ? MORE_W : BADGE_SIZE;
+  return (n - 1) * (BADGE_SIZE + BADGE_GAP) + last;
+}
 
 export interface BadgeRect {
   readonly x: number;
@@ -138,21 +149,38 @@ export interface BadgeRect {
   readonly h: number;
   /** The condition on this plate, or null for the "+N" plate. */
   readonly pip: ConditionPip | null;
-  /** How many more conditions the "+N" plate stands for (0 on icons). */
+  /**
+   * How many more conditions there are: on the "+N" plate, or in the corner
+   * of the one icon there is room for (0 on other icons).
+   */
   readonly more: number;
 }
 
 /**
- * Where a stack's badges sit, in stage pixels: one row just under the count
- * chip, from the chip's left edge.
+ * A stack's badge plates, in stage pixels: one row whose top left corner is
+ * `at` (the stack's own place for it: `UnitTags.badges` in tags.ts). In a
+ * row one plate wide the first icon says in its corner how many more.
  */
 export function badgeRects(
-  feet: Point,
+  at: Point,
   pips: readonly ConditionPip[],
+  plates = MAX_BADGES,
 ): BadgeRect[] {
   const { shown, more } = badgeRow(pips);
-  const y = Math.round(feet.y + CHIP_DY) + CHIP_H + 1;
-  let x = Math.round(feet.x + CHIP_DX);
+  const y = Math.round(at.y);
+  let x = Math.round(at.x);
+  const first = shown[0];
+  if (plates === 1 && first !== undefined)
+    return [
+      {
+        x,
+        y,
+        w: BADGE_SIZE,
+        h: BADGE_SIZE,
+        pip: first,
+        more: pips.length - 1,
+      },
+    ];
   const out: BadgeRect[] = [];
   for (const pip of shown) {
     out.push({ x, y, w: BADGE_SIZE, h: BADGE_SIZE, pip, more: 0 });
@@ -162,34 +190,10 @@ export function badgeRects(
   return out;
 }
 
-/** The height of an enemy intent label (renderer.ts). */
-export const INTENT_H = 14;
-
 /**
- * Where an intent label goes: it hangs over a stack's head, right where the
- * condition badges of a stack two rows up are, so it moves left of a badge
- * row it would cover (right of it at the field's edge; bead bzc.310).
+ * The stack whose badge row is under `p`, if any. `rows` gives each row's
+ * place as an offset from the stack's feet.
  */
-export function besideBadges(
-  x: number,
-  y: number,
-  w: number,
-  rows: readonly (readonly BadgeRect[])[],
-): number {
-  for (const row of rows) {
-    const first = row[0];
-    const last = row[row.length - 1];
-    if (first === undefined || last === undefined) continue;
-    const end = last.x + last.w;
-    if (y >= first.y + first.h + 1 || y + INTENT_H <= first.y - 1) continue;
-    if (x >= end + 1 || x + w <= first.x - 1) continue;
-    const left = first.x - w - 3;
-    return left >= 0 ? left : end + 3;
-  }
-  return x;
-}
-
-/** The stack whose badge row is under `p`, if any (the last drawn wins). */
 export function badgeAt(
   units: Iterable<{
     readonly id: StackId;
@@ -197,27 +201,29 @@ export function badgeAt(
     readonly y: number;
     readonly visible: boolean;
     readonly count: number;
-    readonly pips: readonly ConditionPip[];
   }>,
+  rows: ReadonlyMap<
+    StackId,
+    {
+      readonly badges: {
+        readonly x: number;
+        readonly y: number;
+        readonly w: number;
+        readonly h: number;
+      } | null;
+    }
+  >,
   p: Point,
 ): StackId | null {
-  let hit: StackId | null = null;
   for (const u of units) {
-    if (!u.visible || u.count <= 0) continue;
-    const rects = badgeRects(u, u.pips);
-    const first = rects[0];
-    const last = rects[rects.length - 1];
-    if (first === undefined || last === undefined) continue;
+    const row = rows.get(u.id)?.badges;
+    if (!u.visible || u.count <= 0 || !row) continue;
+    const x = p.x - u.x - row.x;
+    const y = p.y - u.y - row.y;
     // The whole row, gaps and borders included.
-    if (
-      p.x >= first.x - 1 &&
-      p.x <= last.x + last.w &&
-      p.y >= first.y - 1 &&
-      p.y <= first.y + first.h
-    )
-      hit = u.id;
+    if (x >= -1 && x <= row.w + 1 && y >= -1 && y <= row.h + 1) return u.id;
   }
-  return hit;
+  return null;
 }
 
 export interface LinkLine {

@@ -1,7 +1,9 @@
 /**
  * Draws a battle {@link Scene} on a 2D canvas: the terrain's textured ground
  * with faint hex outlines (Heroes II style), the hover and turn overlays,
- * obstacles and units back to front, count chips, and the effects.
+ * obstacles and units back to front, the stacks' small marks (counts,
+ * condition badges, enemy plans: each inside its own hex and off every
+ * head, tags.ts), and the effects.
  *
  * Sprites are drawn 1:1 in stage pixels (never resampled; the stage is
  * scaled as a whole by the zoom). Creature art faces right (south-east); a
@@ -24,16 +26,7 @@ import {
   standsUp,
   unitImage,
 } from "./assets.ts";
-import {
-  BADGE_SIZE,
-  CHIP_DX,
-  CHIP_DY,
-  CHIP_H,
-  INTENT_H,
-  badgeRects,
-  besideBadges,
-  visibleLinks,
-} from "./grammar-view.ts";
+import { BADGE_SIZE, badgeRects, visibleLinks } from "./grammar-view.ts";
 import type { GroundMark } from "./grammar-view.ts";
 import { dimRgb, dimmed } from "./dim.ts";
 import { bannerBox, heroSpot, drawHero } from "./heroes.ts";
@@ -46,12 +39,20 @@ import {
   HEX_SIZE,
   STAGE_H,
   STAGE_W,
-  feetPoint,
   hexCorners,
   hexToStage,
   stageToHex,
 } from "./geometry.ts";
-import type { Badge, Banner, HexMark, Scene, UnitView } from "./scene.ts";
+import type {
+  Badge,
+  Banner,
+  HexMark,
+  IntentMark,
+  Scene,
+  UnitView,
+} from "./scene.ts";
+import { DEFEND_W, sceneTags } from "./tags.ts";
+import type { TagBox, UnitTags } from "./tags.ts";
 import { stillContext, stillCopy } from "../still.ts";
 import { drawFx, motifScale, pixLine } from "../fx/field.ts";
 import {
@@ -208,7 +209,8 @@ function blitSquashed(
 const MARK_STYLE: Readonly<
   Record<HexMark, { fill: string | null; stroke: string | null; width: number }>
 > = {
-  reachable: { fill: "rgba(10, 18, 0, 0.17)", stroke: null, width: 0 },
+  // Lit, never darkened: a dark hex reads as blocked (bead bzc.321.6).
+  reachable: { fill: "rgba(255, 244, 190, 0.2)", stroke: null, width: 0 },
   path: { fill: "rgba(255, 246, 200, 0.16)", stroke: null, width: 0 },
   "move-target": {
     fill: "rgba(255, 246, 200, 0.28)",
@@ -336,6 +338,7 @@ function drawMarks(
     }
   }
   if (only !== undefined) return;
+  drawReachEdge(ctx, scene);
   if (overlay.active) {
     // The turn glow: a stepped pulse (no soft glow), still when reduced.
     const step = Math.floor(scene.now / 160) % 6;
@@ -357,21 +360,16 @@ function drawMarks(
 }
 
 /**
- * An area as one outline: every hex edge whose neighbour across is not in
- * the area, dashed orange over a light wash.
+ * The path round some hexes: every hex edge whose neighbour across is not
+ * one of them.
  */
-function drawArea(ctx: CanvasRenderingContext2D, scene: Scene): void {
-  const area = scene.overlay.area;
-  if (!area || area.length === 0) return;
-  const inside = new Set(area.map(hexIndex));
-  ctx.save();
-  for (const h of area) {
-    hexPath(ctx, h, 0.5);
-    ctx.fillStyle = "rgba(255, 150, 60, 0.16)";
-    ctx.fill();
-  }
+function outlinePath(
+  ctx: CanvasRenderingContext2D,
+  hexes: readonly Hex[],
+): void {
+  const inside = new Set(hexes.map(hexIndex));
   ctx.beginPath();
-  for (const h of area) {
+  for (const h of hexes) {
     const c = hexToStage(h);
     const pts = hexCorners(h, 1);
     for (let i = 0; i < 6; i++) {
@@ -387,6 +385,47 @@ function drawArea(ctx: CanvasRenderingContext2D, scene: Scene): void {
       ctx.lineTo(b.x, b.y);
     }
   }
+}
+
+/**
+ * The reach's edge: a thin light line on a dark one, so the lit hexes show
+ * on pale grounds (snow, sand) as well as on dark ones.
+ */
+function drawReachEdge(ctx: CanvasRenderingContext2D, scene: Scene): void {
+  const { marks, active } = scene.overlay;
+  const hexes = [...marks]
+    .filter(([, m]) => m !== "target-blocked" && m !== "inspect")
+    .map(([i]) => hexFromIndex(i));
+  if (![...marks.values()].includes("reachable")) return;
+  // The stack's own hex is inside: no line between it and where it can go.
+  if (active) hexes.push(active);
+  outlinePath(ctx, hexes);
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(24, 20, 6, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(255, 246, 200, 0.85)";
+  ctx.lineWidth = 1.25;
+  ctx.stroke();
+  ctx.restore();
+}
+
+/**
+ * An area as one outline: every hex edge whose neighbour across is not in
+ * the area, dashed orange over a light wash.
+ */
+function drawArea(ctx: CanvasRenderingContext2D, scene: Scene): void {
+  const area = scene.overlay.area;
+  if (!area || area.length === 0) return;
+  ctx.save();
+  for (const h of area) {
+    hexPath(ctx, h, 0.5);
+    ctx.fillStyle = "rgba(255, 150, 60, 0.16)";
+    ctx.fill();
+  }
+  outlinePath(ctx, area);
   ctx.lineCap = "round";
   ctx.strokeStyle = "#1a1208";
   ctx.lineWidth = 4.5;
@@ -398,36 +437,34 @@ function drawArea(ctx: CanvasRenderingContext2D, scene: Scene): void {
   ctx.restore();
 }
 
-/** A round badge with a glyph (swap partners) above a unit's head. */
-function drawSwapBadges(ctx: CanvasRenderingContext2D, scene: Scene): void {
-  const swaps = scene.overlay.swaps;
-  if (!swaps || swaps.length === 0) return;
-  for (const h of swaps) {
-    const f = feetPoint(h);
-    const x = f.x + 16;
-    const y = f.y - 54;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, 8.5, 0, Math.PI * 2);
-    ctx.fillStyle = "#123a36";
-    ctx.fill();
-    ctx.strokeStyle = TEAL;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // Two arrows: the swap glyph.
-    ctx.strokeStyle = TEAL;
-    ctx.lineWidth = 1.6;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(x - 4.5, y - 2);
-    ctx.lineTo(x + 4.5, y - 2);
-    ctx.lineTo(x + 2, y - 4.5);
-    ctx.moveTo(x + 4.5, y + 2);
-    ctx.lineTo(x - 4.5, y + 2);
-    ctx.lineTo(x - 2, y + 4.5);
-    ctx.stroke();
-    ctx.restore();
-  }
+/** A round badge with a glyph on a swap partner. */
+function drawSwapBadge(
+  ctx: CanvasRenderingContext2D,
+  u: UnitView,
+  box: TagBox,
+): void {
+  const x = Math.round(u.x) + box.x + box.w / 2;
+  const y = Math.round(u.y) + box.y + box.h / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, 7.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#123a36";
+  ctx.fill();
+  ctx.strokeStyle = TEAL;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  // Two arrows: the swap glyph.
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x - 4, y - 2);
+  ctx.lineTo(x + 4, y - 2);
+  ctx.lineTo(x + 1.5, y - 4.5);
+  ctx.moveTo(x + 4, y + 2);
+  ctx.lineTo(x - 4, y + 2);
+  ctx.lineTo(x - 1.5, y + 4.5);
+  ctx.stroke();
+  ctx.restore();
 }
 
 /** Chosen-target order numbers, at the top of each hex. */
@@ -466,12 +503,12 @@ function drawStrikeArrow(ctx: CanvasRenderingContext2D, scene: Scene): void {
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len;
   const uy = dy / len;
-  // Arrow across the shared edge.
-  const x0 = a.x + ux * (len * 0.12);
-  const y0 = a.y + uy * (len * 0.12);
+  // A short arrow across the shared edge, off the attacker's own face.
+  const x0 = a.x + ux * (len * 0.3);
+  const y0 = a.y + uy * (len * 0.3);
   const x1 = a.x + ux * (len * 0.7);
   const y1 = a.y + uy * (len * 0.7);
-  const hw = 9;
+  const hw = 8;
   ctx.save();
   ctx.lineJoin = "round";
   ctx.beginPath();
@@ -565,6 +602,18 @@ const UNIT_COLOURS = {
   },
 } as const;
 
+/** Where a sprite's flat copy is drawn for a 2 px outline round it. */
+const OUTLINE = [
+  [-2, 0],
+  [2, 0],
+  [0, -2],
+  [0, 2],
+  [-1, -1],
+  [1, -1],
+  [-1, 1],
+  [1, 1],
+] as const;
+
 function drawUnit(
   ctx: CanvasRenderingContext2D,
   art: BattleArt,
@@ -573,6 +622,8 @@ function drawUnit(
   reduced: boolean,
   /** Targeting: this stack cannot be chosen, all of it is darkened. */
   dim: boolean,
+  /** The stack the pointed attack would hit: outlined in red. */
+  struck = false,
 ): void {
   const entry = unitImage(art.units, u.creatureId);
   // Still loading (its file failed once): its count chip marks the hex.
@@ -615,6 +666,12 @@ function drawUnit(
   const footMid = (f.footLeft + f.footRight) / 2;
   const left = Math.round(u.x - (flip ? img.width - footMid : footMid));
   const top = Math.round(u.y - f.contactY - u.lift);
+  if (struck) {
+    // Its hex is hidden under it in a crowd: the sprite says it itself.
+    const edge = silhouette(img, "#ff4b33");
+    for (const [dx, dy] of OUTLINE)
+      blitSquashed(ctx, edge, left + dx, top + dy, u.squash);
+  }
   blitSquashed(ctx, look(img), left, top, u.squash);
   if (hasPip(u, "frozen")) {
     // A hold: an icy tint over the sprite, with a few frost pixels.
@@ -830,20 +887,23 @@ function drawWallMark(
   ctx.drawImage(img, 0, 0, img.width, h, x, y, img.width, h);
 }
 
-/** The stack count chip under a unit: it carries news, so it is always on top. */
+/**
+ * A stack's count and condition badges: they carry news, so they lie over
+ * every sprite, at the places tags.ts gives them.
+ */
 function drawChip(
   ctx: CanvasRenderingContext2D,
   u: UnitView,
+  tags: UnitTags | undefined,
   active: boolean,
 ): void {
   // A stack falling to 0 shows no chip while it collapses.
-  if (u.count <= 0) return;
-  const text = String(u.count);
-  ctx.font = NUMBER_FONT;
-  const w = Math.max(20, Math.ceil(ctx.measureText(text).width) + 10);
-  const h = CHIP_H;
-  const x = Math.round(u.x + CHIP_DX);
-  const y = Math.round(u.y + CHIP_DY);
+  if (u.count <= 0 || !tags?.chip) return;
+  const fx = Math.round(u.x);
+  const fy = Math.round(u.y);
+  const { w, h } = tags.chip;
+  const x = fx + Math.round(tags.chip.x);
+  const y = fy + Math.round(tags.chip.y);
   ctx.globalAlpha = u.alpha;
   ctx.fillStyle = SIDE_COLORS[u.side].chip;
   ctx.strokeStyle = active ? "#ffd65c" : "#0d0b08";
@@ -852,28 +912,40 @@ function drawChip(
   ctx.roundRect(x, y, w, h, 3);
   ctx.fill();
   ctx.stroke();
+  const shield = u.defending ? DEFEND_W : 0;
+  ctx.font = NUMBER_FONT;
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(text, x + w / 2, y + h / 2 + 0.5);
-  // Defend: a blue pip left of the chip.
+  ctx.fillText(String(u.count), x + (w + shield) / 2, y + h / 2 + 0.5);
   if (u.defending) {
-    ctx.fillStyle = "#5aa8ff";
-    ctx.strokeStyle = "#0d0b08";
-    ctx.lineWidth = 1.5;
+    // Defend: a little shield before the number.
+    ctx.fillStyle = "#8fc8ff";
     ctx.beginPath();
-    ctx.arc(x - 8, y + h / 2, 6, 0, Math.PI * 2);
+    ctx.moveTo(x + 4, y + 3);
+    ctx.lineTo(x + 12, y + 3);
+    ctx.lineTo(x + 12, y + 8);
+    ctx.lineTo(x + 8, y + 12);
+    ctx.lineTo(x + 4, y + 8);
+    ctx.closePath();
     ctx.fill();
-    ctx.stroke();
   }
-  // Conditions: icon badges in a row under the chip, then "+N".
-  for (const r of badgeRects(u, u.pips)) {
-    if (r.pip === null) drawMorePlate(ctx, r.x, r.y, r.w, r.more);
-    else {
-      drawConditionPlate(ctx, r.x, r.y, r.pip.kind, r.pip.bane ? BANE : BOON);
-      if (r.pip.size !== undefined) drawBadgeSize(ctx, r.x, r.y, r.pip.size);
+  // Conditions: a row of icon badges, the last "+N" when there are more.
+  const row = tags.badges;
+  if (row !== null)
+    for (const r of badgeRects(
+      { x: fx + row.x, y: fy + row.y },
+      u.pips,
+      row.w <= BADGE_SIZE ? 1 : undefined,
+    )) {
+      if (r.pip === null) drawMorePlate(ctx, r.x, r.y, r.w, r.more);
+      else {
+        drawConditionPlate(ctx, r.x, r.y, r.pip.kind, r.pip.bane ? BANE : BOON);
+        if (r.more > 0) drawMoreCorner(ctx, r.x, r.y);
+        else if (r.pip.size !== undefined)
+          drawBadgeSize(ctx, r.x, r.y, r.pip.size);
+      }
     }
-  }
   ctx.globalAlpha = 1;
 }
 
@@ -902,6 +974,23 @@ function drawConditionPlate(
   if (icon) ctx.drawImage(icon, x + 1, y + 1, 16, 16);
 }
 
+/** "There are more": a small plus in the corner of a lone badge. */
+function drawMoreCorner(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+): void {
+  const bx = x + BADGE_SIZE - 7;
+  const by = y + BADGE_SIZE - 7;
+  ctx.fillStyle = INK;
+  ctx.fillRect(bx - 1, by - 1, 9, 9);
+  ctx.fillStyle = "#5c3a1a";
+  ctx.fillRect(bx, by, 7, 7);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(bx + 1, by + 3, 5, 1);
+  ctx.fillRect(bx + 3, by + 1, 1, 5);
+}
+
 /**
  * A gauge's size in the badge's lower right corner (Steam 1 to 3): white
  * on a dark tab, so it reads over the icon.
@@ -928,7 +1017,7 @@ function drawBadgeSize(
   ctx.fillText(String(size), bx + w / 2, by + h / 2 + 0.5);
 }
 
-/** The "+N" plate after three badges. */
+/** The "+N" plate that ends a row with more conditions than fit. */
 function drawMorePlate(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -991,18 +1080,14 @@ function drawShellRings(ctx: CanvasRenderingContext2D, scene: Scene): void {
  * The shell marker (32 px, 1x) on each target hex, over the units: it is
  * the one thing on that hex that must read, and a stack standing there is
  * the one it will hit. It sits low in the hex's left half, at the stack's
- * feet and clear of its count chip (which starts right of the feet).
+ * feet, under the counts.
  */
 function drawShellMarkers(ctx: CanvasRenderingContext2D, scene: Scene): void {
   const icon = shellMarkerIcon();
   if (icon === null) return;
   for (const sh of scene.shells) {
     const c = hexToStage(sh.hex);
-    ctx.drawImage(
-      icon,
-      Math.round(c.x + CHIP_DX - icon.width),
-      Math.round(c.y - 10),
-    );
+    ctx.drawImage(icon, Math.round(c.x + 4 - icon.width), Math.round(c.y - 10));
   }
 }
 
@@ -1110,41 +1195,104 @@ function drawLinks(
   }
 }
 
-/** Enemy intent badges above stacks, with a thin line to the target. */
-function drawIntents(ctx: CanvasRenderingContext2D, scene: Scene): void {
-  ctx.font = "bold 10px Verdana, Geneva, sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  const badges = [...scene.units.values()]
-    .filter((u) => u.visible && u.count > 0)
-    .map((u) => badgeRects(u, u.pips));
+/** The plan marks' colours, by the letters of {@link INTENT_PIXELS}. */
+const INTENT_COLOURS: Readonly<Record<string, string>> = {
+  w: "#fff4e0",
+  g: "#ffb44a",
+  r: "#ff7a5c",
+  v: "#e2b0ff",
+};
+
+/** The plan marks, 11 x 11 pixels: a sword, an arrow, a spark. */
+const INTENT_PIXELS: Readonly<Record<IntentMark, readonly string[]>> = {
+  attack: [
+    "........www",
+    ".......wwww",
+    "......wwww.",
+    ".....wwww..",
+    "....wwww...",
+    "g..wwww....",
+    "ggwwww.....",
+    ".ggww......",
+    "..ggg......",
+    ".gg.gg.....",
+    "gg...g.....",
+  ],
+  shoot: [
+    ".....wwwwww",
+    "......wwwww",
+    ".......wwww",
+    "......ggwww",
+    ".....gg..ww",
+    "....gg....w",
+    "r..gg......",
+    "rrgg.......",
+    "rrrr.......",
+    "rrrrr......",
+    ".rrrr......",
+  ],
+  act: [
+    ".....v.....",
+    ".....v.....",
+    "....vvv....",
+    "....vwv....",
+    "..vvvwvvv..",
+    "vvvwwwwwvvv",
+    "..vvvwvvv..",
+    "....vwv....",
+    "....vvv....",
+    ".....v.....",
+    ".....v.....",
+  ],
+};
+
+/**
+ * What the enemies are about to do: a small mark in each one's own hex; the
+ * words are for the stack pointed at (the screen's card), and so is the
+ * line from a stack to the one it means to hit (bead bzc.321.6).
+ */
+function drawIntents(
+  ctx: CanvasRenderingContext2D,
+  scene: Scene,
+  tags: ReadonlyMap<StackId, UnitTags>,
+  hoverId: StackId | null,
+): void {
   for (const it of scene.intents) {
     const u = scene.units.get(it.stackId);
     if (!u || !u.visible) continue;
     const t = it.target ? scene.units.get(it.target) : undefined;
-    if (t && t.visible) {
+    if (
+      hoverId !== null &&
+      (hoverId === u.id || hoverId === t?.id) &&
+      t?.visible
+    ) {
       ctx.save();
-      ctx.strokeStyle = "rgba(255, 120, 90, 0.75)";
+      ctx.strokeStyle = "rgba(255, 120, 90, 0.85)";
       ctx.lineWidth = 1.5;
       ctx.setLineDash([3, 4]);
       ctx.beginPath();
-      ctx.moveTo(u.x, u.y - 62);
-      ctx.lineTo(t.x, t.y - 40);
+      ctx.moveTo(u.x, u.y - 16);
+      ctx.lineTo(t.x, t.y - 16);
       ctx.stroke();
       ctx.restore();
     }
-    const w = Math.ceil(ctx.measureText(it.text).width) + 10;
-    const y = Math.round(u.y - 74);
-    const x = besideBadges(Math.round(overField(u.x, w) - w / 2), y, w, badges);
-    ctx.fillStyle = "rgba(40, 12, 10, 0.86)";
-    ctx.strokeStyle = "#ff8a6a";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, INTENT_H, 3);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#ffe0d6";
-    ctx.fillText(it.text, x + w / 2, y + 7.5);
+    const box = tags.get(it.stackId)?.intent;
+    if (it.mark === null || !box) continue;
+    const x = Math.round(u.x) + Math.round(box.x);
+    const y = Math.round(u.y) + Math.round(box.y);
+    ctx.fillStyle = INK;
+    ctx.fillRect(x, y + 1, box.w, box.h - 2);
+    ctx.fillRect(x + 1, y, box.w - 2, box.h);
+    ctx.fillStyle = "#6e1f16";
+    ctx.fillRect(x + 1, y + 1, box.w - 2, box.h - 2);
+    INTENT_PIXELS[it.mark].forEach((line, j) => {
+      [...line].forEach((c, i) => {
+        const colour = INTENT_COLOURS[c];
+        if (colour === undefined) return;
+        ctx.fillStyle = colour;
+        ctx.fillRect(x + 2 + i, y + 2 + j, 1, 1);
+      });
+    });
   }
 }
 
@@ -1462,7 +1610,9 @@ export function renderBattle(
     if (d.kind === "unit") {
       // Targeting: stacks that cannot be chosen are darkened.
       const dim = focus?.dim === true && !focus.stacks.has(d.unit.id);
-      drawUnit(ctx, art, d.unit, scene.now, scene.reduced, dim);
+      const struck =
+        scene.overlay.marks.get(hexIndex(d.unit.home)) === "target";
+      drawUnit(ctx, art, d.unit, scene.now, scene.reduced, dim, struck);
     } else if (d.kind === "hero") {
       const hero = art.heroes[d.side];
       if (hero) drawHero(ctx, d.side, hero, scene.now, scene.reduced, spot);
@@ -1484,12 +1634,16 @@ export function renderBattle(
     drawSiegeMarks(ctx, siege, scene.now, scene.reduced);
   }
   drawLinks(ctx, scene, input.activeId, input.hoverId ?? null);
-  for (const u of scene.units.values()) {
-    if (u.visible) drawChip(ctx, u, u.id === input.activeId);
-  }
   drawShellMarkers(ctx, scene);
-  drawIntents(ctx, scene);
-  drawSwapBadges(ctx, scene);
+  const tags = sceneTags(scene);
+  for (const u of scene.units.values()) {
+    if (u.visible) drawChip(ctx, u, tags.get(u.id), u.id === input.activeId);
+  }
+  drawIntents(ctx, scene, tags, input.hoverId ?? null);
+  for (const u of scene.units.values()) {
+    const box = u.visible ? tags.get(u.id)?.swap : null;
+    if (box) drawSwapBadge(ctx, u, box);
+  }
   drawStrikeArrow(ctx, scene);
   if (siege?.boulder) drawBoulder(ctx, siege.boulder);
   drawEffects(ctx, scene, spot);

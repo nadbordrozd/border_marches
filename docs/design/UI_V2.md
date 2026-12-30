@@ -424,7 +424,7 @@ Changes:
 ### Battle
 
 Heroes III: the battlefield fills the screen; the active stack's movement
-range is shaded; the cursor shows the action; the one status line names the
+range is marked; the cursor shows the action; the one status line names the
 action and the damage range; the stack info is a small window on
 right-click; the spellbook covers the field only while it is open; spells
 with no target cannot be chosen. HotA and IV add a turn queue of creature
@@ -452,7 +452,8 @@ Changes:
 1. P1 Field fills the window (UI2-02): `fitZoom` takes quarter steps from
    1x (1.25, 1.5, ...) with image smoothing off, so 1920x1080 shows the field
    at 1.5x and 1280x800 loses its side bars; hit-testing follows the zoom.
-2. P1 Turn queue of portraits (UI2-03): the next eight stacks as creature
+2. P1 Turn queue of portraits (UI2-03): the next eight stacks, or as many as it
+   takes to show every living stack (bead bzc.321.6), as creature
    heads in side-coloured frames with the count, the active one larger, a
    "Round 2" divider; hover shows the stack card, click flashes the stack on
    the field. The round chip becomes "Round 1 / 15" with an hourglass; the
@@ -466,14 +467,45 @@ Changes:
    "Choose an enemy stack for Nettle (Esc to cancel)"; the rules paragraph
    moves to the Keys help.
 4. P2 Condition badges (UI2-04, after bzc.46): the registry's icons instead
-   of letters, at most three under the count and "+N"; hover lists them with
-   keyword boxes. Link lines appear only for the active or hovered stack.
+   of letters, at most two plates beside the count: two icons, or the first
+   and "+N"; hover lists them with keyword boxes. Link lines appear only for
+   the active or hovered stack.
 5. P2 Action bar (UI2-05): icon plus a short label that never truncates; the
    full name and effect on hover; Auto and Speed as a small cluster at the
    right of the bar instead of a separate block.
 6. P3 The battle spellbook (after bzc.47) docks to one side (left half at
    1280, a third at 1920) so the field stays visible while choosing.
    (UI2-13)
+
+### A crowded battle
+
+Bead bzc.321.6. The creatures come first: marks are small, and words appear
+on hover (on touch: with the first tap, before anything is done).
+
+- **Marks** (`src/render/battle/tags.ts`): the count at the front foot, the
+  condition badges at the back foot, an enemy's plan before its chest. Each
+  is drawn above every sprite, inside its own stack's hex and off every
+  head (`src/assets/unit-heads.ts`); in a crowd it takes the nearest free
+  place, and the badge row shrinks to one icon with a small plus.
+- **An enemy's plan** is a 15 px mark: a sword (attack), an arrow (shot) or
+  a spark (spell or ability). A move, a Wait and a Defend have none. The
+  words ("Its plan: attack → Longbowmen 45") stand in the enemy's hover card
+  and in the attack's forecast; the dashed line to the plan's target shows
+  while either stack is pointed at.
+- **Reach** is a light wash with a thin outline, never darker than the
+  ground: darker is kept for what cannot be chosen.
+- **The forecast** hangs where it hides the fewest stacks
+  (`src/ui/battle/tip-place.ts`), and the target is outlined in red.
+- **While a target is chosen** (a spell, an ability, the catapult, the walk
+  after an attack) only the target's own forecast shows: no card about a
+  corpse, the ground or another stack.
+- **Extra turn** (the condition Heartened): the switch in the action bar is
+  off at the start of every turn, so no action spends it unless the player
+  asks. The engine's own default is still to spend it; the computer's
+  stacks do.
+
+`node tests/ui/crowded-battle-check.mjs` asserts all of this on a hand-built
+battle.
 
 ### Casting
 
@@ -689,8 +721,8 @@ auto-resolved.
   overflows at 1280 wide (it shows fewer entries); hover card and click
   flash work; screenshots of rounds 1 and 2.
 - **UI2-04** (`ui`): every condition kind in the engine has an icon (test
-  over the condition kinds against the bzc.46 registry); at most three
-  badges plus "+N"; link lines drawn only for the active or hovered stack;
+  over the condition kinds against the bzc.46 registry); at most two
+  badges, or one plus "+N"; link lines drawn only for the active or hovered stack;
   screenshots of a grammar-heavy scenario (`scenario=restless&grammar=1`).
 - **UI2-05** (`ui`): a pure function maps (mode, hovered hex, chosen act)
   to the status sentence, with unit tests for move, melee, shoot, swap,

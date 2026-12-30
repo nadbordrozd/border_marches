@@ -19,6 +19,7 @@ import {
 import type { BattleStack, BattleState } from "../../core/battle/index.ts";
 import type { HoverIntent } from "./intent.ts";
 import type { CastPreview } from "./magic.ts";
+import { canHearten } from "./targeting.ts";
 import {
   conjugate,
   creatureName,
@@ -33,13 +34,13 @@ import {
 export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
   [
     "Click",
-    "What the status line says: a shaded hex moves there; an enemy is attacked from the side the pointer is on, or shot; a ⇄ partner swaps places",
+    "What the status line says: a lit hex moves there; an enemy is attacked from the side the pointer is on, or shot; a ⇄ partner swaps places",
   ],
   ["Right-click", "A stack's details; leaves a chosen spell or act"],
   ["Hover", "An enemy shows the exact damage, kills and retaliation"],
   [
     "1–9, C, H",
-    "The action bar: abilities, pages, the Command, items, Heartened",
+    "The action bar: abilities, pages, the Command, items, a Heartened stack's extra turn",
   ],
   [
     "B",
@@ -313,7 +314,7 @@ function turnLine(
           tone: "idle",
         };
       return {
-        text: `${who}: click a shaded hex to move or an enemy to attack${mode.swaps ? ", or a ⇄ partner to swap" : ""}${a !== null ? stokeHint(a) : ""}`,
+        text: `${who}: click a lit hex to move or an enemy to attack${mode.swaps ? ", or a ⇄ partner to swap" : ""}${a !== null ? stokeHint(a) : ""}${canHearten(state) ? "; Extra turn lets it act twice" : ""}`,
         tone: "idle",
       };
   }

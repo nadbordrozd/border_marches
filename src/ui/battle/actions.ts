@@ -4,13 +4,13 @@
  * exact rule text, its use state and why it is disabled.
  *
  * - The stack: its activated abilities (once per battle or every turn),
- *   a shot at a hex (Bomb), its creature pages, and the Heartened switch.
+ *   a shot at a hex (Bomb), its creature pages, and the Extra turn switch.
  * - The hero: the spellbook, the Command (with C and whether it is used)
  *   and item acts.
  * - The turn: Wait, Defend and Undo.
  *
  * Hotkeys: digits 1 to 9 in bar order for the stack's and items' actions,
- * C for the Command, H for Heartened, B, W, D and U as before.
+ * C for the Command, H for the extra turn, B, W, D and U as before.
  */
 
 import {
@@ -92,7 +92,7 @@ export interface BarAction {
   readonly reason: string | null;
   /** A short badge: "once", "used", "every turn", a mana count. */
   readonly badge: string | null;
-  /** For a toggle (Heartened): whether it is on. */
+  /** For a toggle (the extra turn): whether it is on. */
   readonly on?: boolean;
   /** What pressing it starts: a targeting mode, a page cast, or a command. */
   readonly mode?: { readonly kind: ModeKind; readonly id: string };
@@ -106,7 +106,7 @@ export interface BarContext {
   readonly notTurnReason?: string;
   /** Take-back has something to undo. */
   readonly canUndo: boolean;
-  /** The Heartened switch: spend it after this action. */
+  /** The Extra turn switch: end Heartened for one after this action. */
   readonly heartenSpend: boolean;
   /** The hero's name, for tooltips. */
   readonly heroName?: string;
@@ -315,17 +315,19 @@ function heartenAction(
   return {
     key: "hearten",
     group: "stack",
-    label: ctx.heartenSpend ? "Spend Heartened" : "Keep Heartened",
-    short: "Heartened",
+    label: ctx.heartenSpend
+      ? "Extra turn: after this action"
+      : "Extra turn: saved for later",
+    short: "Extra turn",
     hotkey: "H",
     icon: { icon: "condition", id: "heartened" },
     rule: text,
     usage: ctx.heartenSpend
-      ? "On: after this action the stack ends Heartened for an extra turn. Press H to keep it for later."
-      : "Off: the stack keeps Heartened after this action. Press H to spend it. (A move or a Wait does not take the choice.)",
+      ? "On: when this action is done the stack acts once more, and Heartened ends. Press again to save it for later."
+      : "Off: the stack acts once, as usual, and stays Heartened. Press before its action to have it act once more afterwards.",
     state: ctx.playerTurn ? "ready" : "blocked",
     reason: ctx.playerTurn ? null : (ctx.notTurnReason ?? "Not your turn"),
-    badge: ctx.heartenSpend ? "spend" : "keep",
+    badge: ctx.heartenSpend ? "on" : "off",
     on: ctx.heartenSpend,
   };
 }

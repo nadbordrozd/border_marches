@@ -240,7 +240,7 @@ describe("the action bar", () => {
     });
   });
 
-  it("shows the Heartened switch only while it can be spent", () => {
+  it("shows the Extra turn switch only while there is one (named Heartened until bzc.321.6)", () => {
     const s = giveTurn(
       battle(
         { stacks: [unit("knight", 2, at(1, 5))] },
@@ -269,13 +269,18 @@ describe("the action bar", () => {
     });
     expect(byKey(actionBar(h, MY_TURN), "hearten")).toMatchObject({
       hotkey: "H",
-      label: "Spend Heartened",
+      label: "Extra turn: after this action",
+      short: "Extra turn",
       on: true,
-      badge: "spend",
+      badge: "on",
     });
     expect(
       byKey(actionBar(h, { ...MY_TURN, heartenSpend: false }), "hearten"),
-    ).toMatchObject({ label: "Keep Heartened", on: false, badge: "keep" });
+    ).toMatchObject({
+      label: "Extra turn: saved for later",
+      on: false,
+      badge: "off",
+    });
     const spentThisRound = patch(h, "a0", { extraTurnRound: h.round });
     expect(
       actionBar(spentThisRound, MY_TURN).some((a) => a.key === "hearten"),

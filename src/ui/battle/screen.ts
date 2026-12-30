@@ -92,6 +92,10 @@ import { onMotionChange, reducedMotion } from "../motion.ts";
 import { flipChildren } from "../anim.ts";
 import type { Speed } from "./animate.ts";
 import { badgeAt, intentMarkers, sizedName } from "./grammar.ts";
+import { headBox, sceneTags } from "../../render/battle/tags.ts";
+import { tipSpot } from "./tip-place.ts";
+import type { TagBox } from "../../render/battle/tags.ts";
+import type { TipBox } from "./tip-place.ts";
 import { conditionCard } from "./condition-card.ts";
 import {
   bookSwitchOff,
@@ -102,7 +106,7 @@ import {
 } from "./switches.ts";
 import type { SwitchKind } from "./switches.ts";
 import { roundLimitInfo, stackInfo } from "./info.ts";
-import { QUEUE_MAX, queueCount, queueSlots, turnQueue } from "./queue.ts";
+import { queueCount, queueSlots, turnQueue } from "./queue.ts";
 import type { QueueEntry } from "./queue.ts";
 import { heroFace, heroStory, specialLine } from "../hero-portrait.ts";
 import { setTip, tipCard } from "../tooltip.ts";
@@ -428,6 +432,19 @@ export interface BattleHook {
     readonly step: string | null;
     readonly pickFor: StackId | null;
   } | null;
+  /**
+   * Every stack on the field: the middle of its hex, its head and the marks
+   * drawn on it, in page pixels; `scale` is page pixels per stage pixel.
+   */
+  marks(): {
+    readonly scale: number;
+    readonly stacks: readonly {
+      readonly id: StackId;
+      readonly hex: { readonly x: number; readonly y: number };
+      readonly head: TipBox;
+      readonly marks: readonly (TipBox & { readonly kind: string })[];
+    }[];
+  };
 }
 
 declare global {
@@ -486,8 +503,11 @@ class BattleScreen {
    */
   private catapultAim: { cursor: number } | null = null;
   private afterStep: AfterStep | null = null;
-  /** Heartened: spend it after this action (the player may keep it). */
-  private heartenSpend = true;
+  /**
+   * The extra turn of a Heartened stack: taken after this action only when
+   * the player asked for it (bead bzc.321.6).
+   */
+  private heartenSpend = false;
   private heartenFor = "";
   /** Applied actions this battle, for take-back (RULES_V2 1.13). */
   private history: HistoryEntry[] = [];
@@ -696,6 +716,7 @@ class BattleScreen {
               pickFor: c.pickFor,
             };
       },
+      marks: () => this.pageMarks(),
     };
     this.cleanup.push(() => {
       delete window.__bmBattle;
@@ -946,7 +967,7 @@ class BattleScreen {
     if (this.pendingAction) this.pendingAction(action);
   }
 
-  /** A player's action, with their Heartened choice. */
+  /** A player's action, with their choice about the extra turn. */
   private commitPlayer(action: BattleAction): void {
     this.commit(withHearten(action, this.heartenSpend));
   }
@@ -1104,6 +1125,8 @@ class BattleScreen {
       const key = this.tapKey();
       if (key !== "direct" && this.tapConfirm.tap(key) !== "confirm") {
         this.renderPanel();
+        // Again, now that the forecast can say what the second tap does.
+        this.placeTip();
         return;
       }
     }
@@ -1468,7 +1491,7 @@ class BattleScreen {
   /** The floating damage tooltip above the hovered target. */
   private placeTip(): void {
     const it = this.intent;
-    this.tip.classList.remove("bm-tip-kw");
+    this.tip.classList.remove("bm-tip-kw", "bm-tip-free", "bm-below");
     const modeTip = this.modeTip();
     if (modeTip !== null) {
       this.tip.replaceChildren(...modeTip.lines);
@@ -1556,14 +1579,25 @@ class BattleScreen {
           [struck.attackLine, ...struck.bonuses].join(" · "),
         ),
       );
+    const plan = this.planOf(target.id);
+    if (plan !== null) this.tip.append(el("div", "bm-tip-plan", plan));
+    // The status line says it too, but a narrow one may cut its end off.
+    if (this.tapConfirm.current() !== null)
+      this.tip.append(el("div", "bm-tip-again", "Tap again to attack"));
     this.tip.hidden = false;
-    // Above the target's head; below its feet when that would leave the field.
-    const c = hexToStage(target.hex);
-    const above = this.toWrap({ x: c.x, y: c.y - 60 });
-    const below = this.toWrap({ x: c.x, y: c.y + 40 });
-    const flip = above.y - this.tip.offsetHeight < 2;
-    this.tip.classList.toggle("bm-below", flip);
-    const p = flip ? below : above;
+    // Beside the target, wherever it hides the fewest stacks.
+    this.tip.classList.add("bm-tip-free");
+    const stacks = this.standing();
+    const p = tipSpot(
+      { w: this.tip.offsetWidth, h: this.tip.offsetHeight },
+      { w: this.stageWrap.clientWidth, h: this.stageWrap.clientHeight },
+      stacks.find((x) => x.id === target.id)?.body ?? {
+        ...this.toWrap(hexToStage(target.hex)),
+        w: 0,
+        h: 0,
+      },
+      stacks,
+    );
     this.tip.style.left = `${Math.round(p.x)}px`;
     this.tip.style.top = `${Math.round(p.y)}px`;
   }
@@ -1722,13 +1756,83 @@ class BattleScreen {
     return { hex: at, lines };
   }
 
+  /** The stack whose condition badges are under a stage point, if any. */
+  private badgeUnder(p: Point): StackId | null {
+    return badgeAt(this.scene.units.values(), sceneTags(this.scene), p);
+  }
+
+  /** What an enemy means to do on its turn, in words, when it has a mark. */
+  private planOf(id: StackId): string | null {
+    const plan = this.scene.intents.find((x) => x.stackId === id);
+    return plan === undefined || plan.mark === null
+      ? null
+      : `Its plan: ${plan.text}`;
+  }
+
+  /** The page hook's view of the stacks and their marks. */
+  private pageMarks(): ReturnType<BattleHook["marks"]> {
+    const r = this.stageWrap.getBoundingClientRect();
+    const page = (b: TipBox): TipBox => {
+      const p = this.toWrap(b);
+      const q = this.toWrap({ x: b.x + b.w, y: b.y + b.h });
+      return { x: r.x + p.x, y: r.y + p.y, w: q.x - p.x, h: q.y - p.y };
+    };
+    const tags = sceneTags(this.scene);
+    return {
+      scale: page({ x: 0, y: 0, w: 100, h: 0 }).w / 100,
+      stacks: [...this.scene.units.values()]
+        .filter((u) => u.visible)
+        .map((u) => {
+          const c = page({ ...hexToStage(u.home), w: 0, h: 0 });
+          return {
+            id: u.id,
+            hex: { x: c.x, y: c.y },
+            head: page(headBox(u.creatureId, u.facing, u.x, u.y)),
+            marks: Object.entries(tags.get(u.id) ?? {}).flatMap(
+              ([kind, b]: [string, TagBox | null]) =>
+                b === null
+                  ? []
+                  : [
+                      {
+                        kind,
+                        ...page({ ...b, x: u.x + b.x, y: u.y + b.y }),
+                      },
+                    ],
+            ),
+          };
+        }),
+    };
+  }
+
+  /**
+   * The stacks as the tooltip's placing sees them, in the stage wrapper's
+   * pixels: heads must stay in view, bodies should.
+   */
+  private standing(): { id: StackId; head: TipBox; body: TipBox }[] {
+    const toWrap = (x: number, y: number, w: number, h: number): TipBox => {
+      const a = this.toWrap({ x, y });
+      const b = this.toWrap({ x: x + w, y: y + h });
+      return { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y };
+    };
+    return [...this.scene.units.values()]
+      .filter((u) => u.visible)
+      .map((u) => {
+        const b = headBox(u.creatureId, u.facing, u.x, u.y);
+        return {
+          id: u.id,
+          head: toWrap(b.x, b.y, b.w, b.h),
+          body: toWrap(u.x - 24, b.y, 48, u.y + 18 - b.y),
+        };
+      });
+  }
+
   /**
    * The stack under the pointer: one whose condition badges are pointed at,
    * else the one standing on the pointed hex (UI2-04: its links show).
    */
   private hoveredStackId(): StackId | null {
     if (this.pointer === null) return null;
-    const badge = badgeAt(this.scene.units.values(), this.pointer);
+    const badge = this.badgeUnder(this.pointer);
     if (badge !== null) return badge;
     const h = pointAtField(this.state, this.pointer).hex;
     if (h === null) return null;
@@ -1743,9 +1847,13 @@ class BattleScreen {
    */
   private placeInfoTip(): void {
     this.tip.hidden = true;
-    this.tip.classList.remove("bm-tip-kw");
     if (this.pointer === null || this.animating) return;
-    const badge = badgeAt(this.scene.units.values(), this.pointer);
+    // While a target is chosen only the target's own forecast shows: the
+    // remains or the conditions under the pointer would cover the field
+    // the choice is made on (bead bzc.321.6).
+    if (this.casting || this.aiming || this.afterStep || this.catapultAim)
+      return;
+    const badge = this.badgeUnder(this.pointer);
     const h =
       badge !== null
         ? getStack(this.state, badge).hex
@@ -1753,16 +1861,23 @@ class BattleScreen {
     if (h === null) return;
     const stack =
       this.state.stacks.find((s) => isAlive(s) && sameHex(s.hex, h)) ?? null;
-    const g =
+    const ground =
       badge !== null
         ? null
         : (this.state.ground.find((x) => sameHex(x.hex, h)) ?? null);
+    // Remains harm nobody who walks over them: no card on a move.
+    const g =
+      ground?.class === "remains" && this.intent.kind === "move"
+        ? null
+        : ground;
     // A siege (bead bzc.256): the wall, gate, rubble, moat or causeway
     // under the pointer, and a shooter's half damage over the walls.
     const siege = [
       ...siegeHexLines(this.state, h),
       ...(stack ? siegeStackLines(this.state, stack) : []),
     ];
+    const plan = stack === null ? null : this.planOf(stack.id);
+    if (plan !== null) siege.push(plan);
     const card = conditionCard(this.state, stack, g, h, siege);
     if (card === null) return;
     this.tip.replaceChildren(card);
@@ -1803,13 +1918,13 @@ class BattleScreen {
 
   // ---------------------------------------------------------- action bar
 
-  /** The Heartened switch belongs to one turn: reset it for a new one. */
+  /** The Extra turn switch belongs to one turn: reset it for a new one. */
   private syncHearten(): void {
     const a = activeStack(this.state);
     const k = a ? `${this.state.round}:${a.id}:${a.extraTurnRound}` : "";
     if (k !== this.heartenFor) {
       this.heartenFor = k;
-      this.heartenSpend = true;
+      this.heartenSpend = false;
     }
   }
 
@@ -2638,10 +2753,10 @@ class BattleScreen {
     this.top.append(queue);
     // The queue is centred, so it has the bar less the chip on both sides
     // (and the padding and gaps); beside a warning it has what is left. A bar
-    // not laid out yet gets the full eight.
+    // not laid out yet gets the full queue.
     const width = this.top.clientWidth;
     const room = width - (near ? 1 : 2) * clock.offsetWidth - 36;
-    const entries = turnQueue(s, width > 0 ? queueSlots(room) : QUEUE_MAX);
+    const entries = turnQueue(s, width > 0 ? queueSlots(room) : undefined);
     for (const e of entries) queue.append(this.queueTile(e));
     flip(queue);
   }

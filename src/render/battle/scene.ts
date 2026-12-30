@@ -38,12 +38,14 @@ export interface UnitView {
   /** Feet position in stage pixels. */
   x: number;
   y: number;
+  /** The hex it last rested on: its marks are placed for it (tags.ts). */
+  home: Hex;
   count: number;
   /** 0..1; dying units fade out. */
   alpha: number;
   /** Red hit flash, 0..1. */
   flash: number;
-  /** Conditions in list order, drawn as badges under the count chip. */
+  /** Conditions in list order, drawn as badges beside the count. */
   pips: ConditionPip[];
   defending: boolean;
   visible: boolean;
@@ -194,11 +196,20 @@ export interface TargetFocus {
   readonly dim: boolean;
 }
 
-/** An enemy intent badge (RULES_V2 1.13) above a stack. */
+/** The small picture of what an enemy is about to do to someone. */
+export type IntentMark = "attack" | "shoot" | "act";
+
+/**
+ * What an enemy stack would do now (RULES_V2 1.13): a small mark on the
+ * field when it strikes, shoots or casts, none when it only moves, waits or
+ * misses its turn; the words show when the stack is pointed at (bead
+ * bzc.321.6).
+ */
 export interface IntentBadge {
   readonly stackId: StackId;
   readonly target: StackId | null;
   readonly text: string;
+  readonly mark: IntentMark | null;
 }
 
 export interface Scene {
@@ -272,6 +283,7 @@ export function syncScene(scene: Scene, state: BattleState): void {
       creatureId: s.creature.id,
       x: p.x,
       y: p.y,
+      home: s.hex,
       count: s.count,
       alpha: 1,
       flash: 0,
@@ -284,6 +296,7 @@ export function syncScene(scene: Scene, state: BattleState): void {
     };
     view.x = p.x;
     view.y = p.y;
+    view.home = s.hex;
     view.count = s.count;
     view.alpha = 1;
     view.flash = 0;
@@ -324,6 +337,7 @@ export function ensureUnit(
     creatureId: s.creature.id,
     x: p.x,
     y: p.y,
+    home: s.hex,
     count: s.count,
     alpha: 0,
     flash: 0,

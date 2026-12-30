@@ -71,8 +71,14 @@ export type QueueEntry =
     }
   | { readonly kind: "divider"; readonly key: string; readonly round: number };
 
-/** The queue shows at most this many tiles (stacks and events). */
+/**
+ * The queue shows this many tiles (stacks and events), and more when a
+ * living stack would be left out (bead bzc.321.6): in a full battle the
+ * last to act were on none of the eight.
+ */
 export const QUEUE_MAX = 8;
+/** No bar has room for more than this many. */
+export const QUEUE_MOST = 24;
 
 /** Widths in CSS pixels of the queue's parts (battle.css keeps them). */
 export const QUEUE_TILE_W = 29;
@@ -88,12 +94,12 @@ export function queueCount(n: number): string {
 
 /**
  * How many tiles fit in `width` CSS pixels: the active tile, the divider
- * and as many plain tiles as fit, never more than QUEUE_MAX and at least 1.
+ * and as many plain tiles as fit, never more than QUEUE_MOST and at least 1.
  */
 export function queueSlots(width: number): number {
   const room = width - QUEUE_NOW_W - QUEUE_DIVIDER_W;
   const more = Math.floor(room / QUEUE_TILE_W);
-  return Math.max(1, Math.min(QUEUE_MAX, 1 + Math.max(0, more)));
+  return Math.max(1, Math.min(QUEUE_MOST, 1 + Math.max(0, more)));
 }
 
 /**
@@ -118,15 +124,48 @@ function slotKey(
 /**
  * The queue as the player sees it: this round's remaining turns (the active
  * stack first, then extra turns, the queue and waiting stacks; scheduled
- * events after them), then a divider and the next round's order, cut to
- * `slots` tiles. The divider only shows when a next-round tile follows it.
- * A finished battle shows this round's survivors with no active tile and
- * no next round; during deployment (round 0) the queue is round 1's order.
+ * events after them), then a divider and the next round's order. It is
+ * QUEUE_MAX tiles long, or as long as it takes to show every living stack,
+ * cut to the `slots` that fit. The divider only shows when a next-round
+ * tile follows it. A finished battle shows this round's survivors with no
+ * active tile and no next round; during deployment (round 0) the queue is round 1's order.
  */
 export function turnQueue(
   state: BattleState,
-  slots: number = QUEUE_MAX,
+  slots: number = QUEUE_MOST,
 ): QueueEntry[] {
+  return cutQueue(
+    state,
+    Math.min(slots, Math.max(QUEUE_MAX, tilesForAll(state))),
+  );
+}
+
+/** How many tiles it takes until every living stack is on one. */
+function tilesForAll(state: BattleState): number {
+  const missing = new Set(state.stacks.filter(isAlive).map((s) => s.id));
+  const all = cutQueue(state, Infinity);
+  let tiles = 0;
+  let next = false;
+  for (const e of all) {
+    if (missing.size === 0) break;
+    if (e.kind === "divider") {
+      next = true;
+      continue;
+    }
+    tiles++;
+    if (e.kind === "stack") missing.delete(e.id);
+  }
+  // What lands at the next round's start keeps its tiles (cutQueue).
+  const landing = all.slice(all.findIndex((e) => e.kind === "divider") + 1);
+  return next
+    ? tiles
+    : tiles +
+        landing.filter((e) => e.kind === "event" && (e.shell ?? e.deckGun))
+          .length;
+}
+
+/** The queue, cut to `slots` tiles. */
+function cutQueue(state: BattleState, slots: number): QueueEntry[] {
   const out: QueueEntry[] = [];
   let tiles = 0;
   const over = state.winner !== null;

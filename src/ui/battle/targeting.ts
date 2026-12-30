@@ -524,7 +524,7 @@ export function withAfter(attack: AttackAction, to: Hex | null): AttackAction {
 }
 
 // ---------------------------------------------------------------------------
-// Heartened: keep or spend
+// Heartened: its extra turn, only when the player asks for it
 
 /** The active stack bears Heartened and may spend it after this turn. */
 export function canHearten(state: BattleState): boolean {
@@ -538,9 +538,11 @@ export function canHearten(state: BattleState): boolean {
 }
 
 /**
- * The action with the player's Heartened choice: `spend` false keeps it
- * (`hearten: false`) on the actions that take the choice. Moves and Waits
- * do not take it (a move spends it; a wait does not end the turn).
+ * The action with the player's choice about the extra turn: `spend` false
+ * keeps Heartened (`hearten: false`) on every action that ends the turn, a
+ * plain move too (bead bzc.321.6). A Wait or a hero's act does not end it,
+ * so there is nothing to choose. The engine's own default is to spend: the
+ * computer's stacks do.
  */
 export function withHearten(
   action: BattleAction,
@@ -548,6 +550,7 @@ export function withHearten(
 ): BattleAction {
   if (spend) return action;
   switch (action.type) {
+    case "move":
     case "attack":
     case "shoot":
     case "shootHex":

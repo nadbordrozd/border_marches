@@ -13,6 +13,7 @@ import {
   getStack,
   hexDistance,
   isAdjacent,
+  makeCondition,
   neighbors,
   previewAttack,
   registerAct,
@@ -424,12 +425,46 @@ describe("Heartened: keep or spend", () => {
       stackId: "a0",
       hearten: false,
     });
+    // A plain move used to spend it whatever the switch said (bzc.321.6).
     expect(
       keep({ type: "move", stackId: "a0", to: { col: 1, row: 1 } }),
-    ).not.toHaveProperty("hearten");
+    ).toMatchObject({ hearten: false });
     expect(keep({ type: "wait", stackId: "a0" })).not.toHaveProperty("hearten");
     const spend = { type: "defend" as const, stackId: "a0" };
     expect(withHearten(spend, true)).toBe(spend);
+  });
+
+  it("a plain move spends the extra turn only when asked to", () => {
+    const s = giveTurn(
+      battle(
+        { stacks: [unit("knight", 2, at(1, 5)), unit("squire", 9, at(1, 8))] },
+        { stacks: [unit("goblin", 10, at(12, 5))] },
+      ),
+      "a0",
+    );
+    const h: BattleState = {
+      ...s,
+      stacks: s.stacks.map((x) =>
+        x.id === "a0"
+          ? {
+              ...x,
+              conditions: [makeCondition({ kind: "heartened" }, 60, "t")],
+            }
+          : x,
+      ),
+    };
+    const move = { type: "move", stackId: "a0", to: at(2, 5) } as const;
+    const bears = (x: BattleState) =>
+      x.stacks
+        .find((y) => y.id === "a0")!
+        .conditions.some((c) => c.kind === "heartened");
+    const kept = applyAction(h, withHearten(move, false)).state;
+    expect(kept.stacks.find((x) => x.id === "a0")!.hex).toEqual(at(2, 5));
+    expect(bears(kept)).toBe(true);
+    expect(kept.activeStackId).not.toBe("a0");
+    const spent = applyAction(h, withHearten(move, true)).state;
+    expect(bears(spent)).toBe(false);
+    expect(spent.activeStackId).toBe("a0");
   });
 
   it("is offered while the active stack bears Heartened", () => {

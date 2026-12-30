@@ -152,7 +152,7 @@ describe("Steam and Stoke on the screen", () => {
   it("the status line and the Defend button say what D does", () => {
     const s = until(stoked(), "a0");
     expect(statusLine(s, turn({ kind: "none" })).text).toBe(
-      "Steam Tanks ×2: click a shaded hex to move or an enemy to attack; D stokes: Steam 1",
+      "Steam Tanks ×2: click a lit hex to move or an enemy to attack; D stokes: Steam 1",
     );
     const bar = actionBar(s, ctx).find((a) => a.key === "defend");
     expect(bar).toMatchObject({ label: "Stoke", hotkey: "D" });

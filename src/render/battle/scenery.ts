@@ -88,6 +88,69 @@ export function horizonRow(
   return out;
 }
 
+/** An end of a horizon piece this low needs no slope of its own. */
+export const END_LOW = 2;
+/** How long an end's slope down to the plain is, per pixel of its height. */
+const END_RUN = 2.2;
+
+/**
+ * How far each column of a horizon piece sinks so that both its ends run
+ * down to the plain (bead bzc.321.6). Many pieces are crops of a wider
+ * picture: a hill cut in half ended in a straight wall against the sky.
+ * `heights` is each column's height above the piece's bottom row; the
+ * columns near a high end sink in a smooth slope, those of the middle and
+ * of an end that is already low stay as they are.
+ */
+export function endDrops(heights: readonly number[]): number[] {
+  const w = heights.length;
+  const drops = heights.map(() => 0);
+  for (const right of [false, true]) {
+    const at = (k: number): number => (right ? w - 1 - k : k);
+    // The tallest of the last columns: a notch at the very edge hides none.
+    const high = Math.max(...[0, 1, 2, 3].map((k) => heights[at(k)] ?? 0));
+    if (high <= END_LOW) continue;
+    const run = Math.min(Math.floor(w / 2), Math.ceil(high * END_RUN));
+    for (let k = 0; k < run; k++) {
+      const t = 1 - k / run;
+      const x = at(k);
+      drops[x] = Math.max(
+        drops[x] ?? 0,
+        Math.round(high * t * t * (3 - 2 * t)),
+      );
+    }
+  }
+  return drops;
+}
+
+/** Each column's height above the bottom row (its highest opaque pixel). */
+function columnHeights(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const { data } = ctx.getImageData(0, 0, w, h);
+  return Array.from({ length: w }, (_, x) => {
+    for (let y = 0; y < h; y++)
+      if ((data[(y * w + x) * 4 + 3] ?? 0) > 127) return h - y;
+    return 0;
+  });
+}
+
+/** A horizon piece whose ends run down to the plain ({@link endDrops}). */
+export function slopedEnds(img: Img): Img {
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (ctx === null) return img;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, 0, 0);
+  const drops = endDrops(columnHeights(ctx, c.width, c.height));
+  drops.forEach((d, x) => {
+    if (d === 0) return;
+    ctx.clearRect(x, 0, 1, c.height);
+    if (d < c.height)
+      ctx.drawImage(img, x, 0, 1, c.height - d, x, d, 1, c.height - d);
+  });
+  return c;
+}
+
 /** Clouds over the sky band: `x` the centre, `y` the cloud's top. */
 export function cloudSpots(seed: number, kinds: number): Spot[] {
   if (kinds === 0) return [];
@@ -375,16 +438,17 @@ export function paintScenery(
     const img = images.clouds[c.index];
     if (img) ctx.drawImage(img, Math.round(c.x - img.width / 2), c.y);
   }
-  const widths = images.horizon.map((img) => img.width);
+  const horizon = images.horizon.map(slopedEnds);
+  const widths = horizon.map((img) => img.width);
   const haze = row.sky[row.sky.length - 1] ?? sky;
-  const back = images.horizon.map((img) => hazed(img, haze, HORIZON_BACK_HAZE));
+  const back = horizon.map((img) => hazed(img, haze, HORIZON_BACK_HAZE));
   for (const s of horizonRow(seed, widths, SCENERY_LEFT, SCENERY_RIGHT, 1)) {
     const img = back[s.index];
     if (img)
       ctx.drawImage(img, s.x, HORIZON_Y - HORIZON_BACK_RISE - img.height);
   }
   for (const s of horizonRow(seed, widths, SCENERY_LEFT, SCENERY_RIGHT, 2)) {
-    const img = images.horizon[s.index];
+    const img = horizon[s.index];
     if (img) ctx.drawImage(img, s.x, HORIZON_Y - img.height);
   }
   // A town battle's landmark stands on the horizon behind the defender.

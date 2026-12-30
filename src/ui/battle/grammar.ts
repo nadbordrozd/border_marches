@@ -37,6 +37,7 @@ import type {
   School,
   StackId,
 } from "../../core/battle/index.ts";
+import type { IntentBadge, IntentMark } from "../../render/battle/scene.ts";
 import { conjugate, creatureName } from "./preview.ts";
 
 export {
@@ -460,17 +461,15 @@ export function chainLines(
   return out;
 }
 
-export interface IntentMarker {
-  readonly stackId: StackId;
-  readonly target: StackId | null;
-  readonly text: string;
-}
-
-/** A short marker per enemy intent: "attack → Raptors 42", "Sting → Ogres". */
+/**
+ * What each enemy would do, in words ("attack → Raptors 42", "Sting →
+ * Ogres") and as the small mark the field shows (null for a move, a Wait, a
+ * Defend or a missed turn: nothing to warn of).
+ */
 export function intentMarkers(
   state: BattleState,
   intents: readonly Intent[],
-): IntentMarker[] {
+): IntentBadge[] {
   const name = namer(state);
   return intents.map((it) => {
     const a = it.action;
@@ -482,6 +481,7 @@ export function intentMarkers(
           it.skippedBy === null
             ? "misses its turn"
             : `${conditionKind(it.skippedBy).name}: skips`,
+        mark: null,
       };
     }
     if (a.type === "attack" || a.type === "shoot") {
@@ -493,6 +493,7 @@ export function intentMarkers(
         stackId: it.stackId,
         target: a.targetId,
         text: `${a.type === "shoot" ? "shoot" : "attack"} → ${name(a.targetId)}${dmg}`,
+        mark: a.type,
       };
     }
     const { act, on } = intentAct(a);
@@ -500,8 +501,23 @@ export function intentMarkers(
       stackId: it.stackId,
       target: on,
       text: on === null ? act : `${act} → ${name(on)}`,
+      mark: intentMark(a),
     };
   });
+}
+
+/** The mark of an intent that is no plain attack or shot. */
+function intentMark(a: BattleAction): IntentMark | null {
+  switch (a.type) {
+    case "creatureCast":
+    case "heroAct":
+    case "ability":
+      return "act";
+    case "shootHex":
+      return "shoot";
+    default:
+      return null;
+  }
 }
 
 /**
