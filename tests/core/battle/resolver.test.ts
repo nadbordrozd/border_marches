@@ -148,7 +148,12 @@ describe("createBattleResolver", () => {
       ],
       killedHp: { attacker: 8, defender: 10 },
     });
-    expect(r).toEqual({ winner: "defender", attacker: [0], defender: [2] });
+    expect(r).toEqual({
+      winner: "defender",
+      attacker: [0],
+      defender: [2],
+      rounds: expect.any(Number),
+    });
   });
 
   it("at the round limit the winner keeps its survivors and the loser's flee", () => {
@@ -179,9 +184,19 @@ describe("createBattleResolver", () => {
     };
     expect(
       gameResultFromEngine(setup, { ...base, winner: "attacker" }),
-    ).toEqual({ winner: "attacker", attacker: [4], defender: [0] });
+    ).toEqual({
+      winner: "attacker",
+      attacker: [4],
+      defender: [0],
+      rounds: expect.any(Number),
+    });
     expect(
       gameResultFromEngine(setup, { ...base, winner: "defender" }),
-    ).toEqual({ winner: "defender", attacker: [0], defender: [2] });
+    ).toEqual({
+      winner: "defender",
+      attacker: [0],
+      defender: [2],
+      rounds: expect.any(Number),
+    });
   });
 });

@@ -158,7 +158,8 @@ describe("fight families (strength.ts)", () => {
       heroId: hero.id,
     });
     expect(first?.simulated).toBe(true);
-    expect(sims).toBe(2);
+    // One simulation decides a fight with neutrals (bead bzc.324.1).
+    expect(sims).toBe(1);
     const s2: GameState = {
       ...s0,
       heroes: [{ ...hero, army: army(["squire", 60]) }],
@@ -169,13 +170,13 @@ describe("fight families (strength.ts)", () => {
       heroId: hero.id,
     });
     expect(second?.win).toBe(true);
-    expect(sims).toBe(2);
+    expect(sims).toBe(1);
     expect(oracle.inferred).toBe(1);
     // Without families it is simulated again.
     const plain = new FightOracle(counting, { families: false });
     plain.estimate(s1, { kind: "monster", objectId: "m1", heroId: hero.id });
     plain.estimate(s2, { kind: "monster", objectId: "m2", heroId: hero.id });
-    expect(sims).toBe(6);
+    expect(sims).toBe(3);
   });
 
   it("charges the turn budget by the cost model it is given", () => {
@@ -188,7 +189,7 @@ describe("fight families (strength.ts)", () => {
       { ...s, heroes: [{ ...hero, army: army(["squire", 40]) }] },
       { kind: "monster", objectId: "m1", heroId: hero.id },
     );
-    expect(oracle.simCost).toBe(14);
+    expect(oracle.simCost).toBe(7);
   });
 });
 

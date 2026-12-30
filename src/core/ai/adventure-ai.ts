@@ -53,7 +53,7 @@ import { getCreature } from "../../data/creatures.ts";
 import { KEYSTONE_ITEM } from "../../data/factionTowns.ts";
 import { findSkill } from "../../data/skills.ts";
 import type { MapObject } from "../map/types.ts";
-import { inBounds, isPassable } from "../map/types.ts";
+import { DIRECTIONS_8, inBounds, isPassable } from "../map/types.ts";
 import {
   adventureCastError,
   adventurePower,
@@ -68,6 +68,7 @@ import {
   scuttleTargets,
 } from "../magic/naval-spells.ts";
 import { SHIP_PRICE } from "../../data/naval.ts";
+import { ROAD_MOVE_COST } from "../../data/movement.ts";
 import {
   SCROLL_VALUE,
   factionSpells,
@@ -125,9 +126,15 @@ import {
 } from "../game/index.ts";
 import { canCarry } from "../game/artifacts.ts";
 import { scrollCaseSize } from "../game/effects.ts";
-import { featInfo, featWeight } from "../game/hero.ts";
+import { featInfo, featWeight, vowBarsCreature } from "../game/hero.ts";
 import { cutsCorner, standsOn } from "../game/pathfinding.ts";
-import { landPointsNow, pathIn, reachFor, type Reach } from "./reach.ts";
+import {
+  landPointsNow,
+  pathIn,
+  reachFor,
+  type Reach,
+  waystoneExits,
+} from "./reach.ts";
 import { harbourPlan, shipsToScuttle } from "./naval-ai.ts";
 import { gateOpen, inSanctuary, playerListed } from "../game/site-state.ts";
 import { slotFor } from "../game/state.ts";
@@ -151,12 +158,14 @@ import {
 import {
   armyFv,
   fastPredictedMs,
+  fastSpentMs,
   FightOracle,
   heroPower,
   stackFv,
   statFactor,
   type FightEstimate,
 } from "./strength.ts";
+import { BAR_RATIO, walkField, walkFrom } from "./threat.ts";
 import {
   DIFFICULTY,
   difficultyOf,
@@ -164,7 +173,43 @@ import {
   type DifficultyParams,
 } from "./difficulty.ts";
 
+/**
+ * What the AI thought, for a reader (the match runner's day log, bead
+ * bzc.324.1): the target a hero sets out for, a fight it turned down, or
+ * why it stays where it is. Notes never change a decision.
+ */
+export type AiNote =
+  | {
+      type: "goal";
+      hero: string;
+      key: string;
+      value: number;
+      /** Days of travel. */
+      days: number;
+      /** Predicted loss share of the fight on arrival, if any. */
+      loss?: number;
+      /** The best other target's key and its score as a share of this one. */
+      next?: string;
+      nextShare?: number;
+    }
+  | {
+      type: "refused";
+      hero: string;
+      key: string;
+      value: number;
+      ratio: number;
+      win: boolean;
+      loss: number;
+      /** Put off for want of thinking budget, not judged a loss. */
+      waiting: boolean;
+    }
+  | { type: "rest"; hero: string; why: string };
+
 export interface AdventureAiOptions {
+  /** Told what the AI thinks as it decides (the match runner's day log). */
+  note?: (note: AiNote) => void;
+  /** Counted work a turn may do (default TURN_LIMIT_MS; tests). */
+  workLimit?: number;
   /**
    * Resolver for simulated close fights (default: the game's auto-battle).
    * null: fast fight-value estimates only.
@@ -206,7 +251,24 @@ const XP_VALUE = 0.5;
 /** Value of an unexplored cell brought into sight. */
 const EXPLORE_CELL = 28;
 /** Fewest new cells that make a cell worth walking to for the view. */
+/**
+ * How long a computer player's turn may take, in milliseconds counted from
+ * the work done, never timed (bead bzc.324.1): planning (cells the path
+ * searches reached, objects weighed), battles simulated and battles really
+ * fought, each at what it took of CPU in whole games. Past it the heroes
+ * rest until tomorrow; the towns still build and recruit. Meant to keep a
+ * turn under two seconds on the largest map.
+ */
+export const TURN_LIMIT_MS = 1400;
+/** A battle really fought without the battle screen, with its aftermath. */
+const FOUGHT_MS = 90;
+const CELL_MS = 0.012;
+const OBJECT_MS = 0.023;
+/** A map cell of a walk field (threat.ts; 5 ms for all of XL's). */
+const FIELD_CELL_MS = 0.00025;
 const MIN_NEW_CELLS = 5;
+/** Below this fight value a hero is a scout, not an army (bead bzc.324.1). */
+const SCOUT_FV = 1000;
 /** Value of clearing a neutral stack beyond what it guards. */
 const CLEAR_VALUE = 350;
 /** Days a rival hero gone into the fog still puts a town on watch. */
@@ -231,6 +293,13 @@ const FINISH_TOWNS = 3;
  * our towns (iteration 4; was 1.3 like any hero fight).
  */
 const DEFEND_EDGE = 1.15;
+/**
+ * A main hero joins its garrison to its army against a rival in reach when
+ * the two together have at least this share of the rival's power (bead
+ * bzc.324.1): behind the walls that is still a fight; below it the hero is
+ * no help and the garrison stays apart.
+ */
+const JOIN_SHARE = 0.7;
 /** Extra days added to every target (prefers fewer, bigger trips). */
 const DAY_OFFSET = 0.35;
 /**
@@ -562,6 +631,7 @@ export class AdventureAi implements PlayerController {
   /** This decide call's difficulty parameters. */
   private params: DifficultyParams = DIFFICULTY.normal;
   private readonly openings: boolean;
+  private readonly note: ((note: AiNote) => void) | undefined;
   /** "<player>:<object>" -> last day it is not worth a visit. */
   private readonly futile = new Map<string, number>();
   /** Hero id -> its target key (goal memory). */
@@ -579,6 +649,12 @@ export class AdventureAi implements PlayerController {
   private turnSims = 0;
   /** The oracle's predicted simulation cost when this turn began. */
   private turnSimAt = 0;
+  /** Heroes that rest today: where they stood, and the goal they keep. */
+  private readonly settled = new Map<string, { at: string; goal?: string }>();
+  /** Work done and battles fought before this turn; what a turn may do. */
+  private turnPlanAt = 0;
+  private turnBattlesAt = 0;
+  private readonly workLimit: number;
   /** Player -> its main hero's id (sticky: see mainHero). */
   private readonly mains = new Map<number, string>();
   /** "<player>:<town>" -> last day the main hero took troops there. */
@@ -622,6 +698,16 @@ export class AdventureAi implements PlayerController {
    */
   private readonly shipVerdicts = new Map<string, boolean>();
 
+  /** Cells every path search reached since construction (planning work). */
+  cellsSearched = 0;
+  /** Cells of every walk field computed (planning work). */
+  private cellsWalked = 0;
+  /** Map objects weighed as targets since construction (planning work). */
+  objectsWeighed = 0;
+  /** Today's walk fields toward the player's towns (threat.ts). */
+  private fieldKey = "";
+  private readonly fields = new Map<string, Float64Array>();
+
   constructor(options: AdventureAiOptions = {}) {
     registerSpells();
     const resolver =
@@ -630,9 +716,12 @@ export class AdventureAi implements PlayerController {
         : options.resolver;
     this.oracle = new FightOracle(resolver, {
       costOf: options.simCost ?? fastPredictedMs,
+      ...(options.simCost === undefined ? { spent: fastSpentMs } : {}),
       families: options.families ?? true,
     });
     this.openings = options.openings ?? true;
+    this.note = options.note;
+    this.workLimit = options.workLimit ?? TURN_LIMIT_MS;
     this.difficulty = options.difficulty;
     this.horizon = options.horizonDays ?? 4;
   }
@@ -671,6 +760,8 @@ export class AdventureAi implements PlayerController {
       this.turnKey = turnKey;
       this.turnSims = params.simsPerTurn;
       this.turnSimAt = this.oracle.simCost;
+      this.turnPlanAt = this.planned();
+      this.turnBattlesAt = state.battles;
     }
     const before = this.oracle.simulations;
     const left = params.turnSimMs - (this.oracle.simCost - this.turnSimAt);
@@ -680,6 +771,30 @@ export class AdventureAi implements PlayerController {
     const action = this.decideTurn(state, player);
     this.turnSims -= this.oracle.simulations - before;
     return action;
+  }
+
+  /** This turn's work so far, in counted milliseconds. */
+  private turnWork(state: GameState): number {
+    return (
+      this.planned() -
+      this.turnPlanAt +
+      (this.oracle.simCost - this.turnSimAt) +
+      (state.battles - this.turnBattlesAt) * FOUGHT_MS
+    );
+  }
+
+  /** Planning work since construction, in counted milliseconds. */
+  planned(): number {
+    return (
+      this.cellsSearched * CELL_MS +
+      this.objectsWeighed * OBJECT_MS +
+      this.cellsWalked * FIELD_CELL_MS
+    );
+  }
+
+  /** Counted cost of the battles simulated so far, in budget ms. */
+  get simCost(): number {
+    return this.oracle.simCost;
   }
 
   /** Milliseconds actually spent simulating battles so far (profiling). */
@@ -696,6 +811,7 @@ export class AdventureAi implements PlayerController {
       this.upkeep(turn) ??
       this.buyShips(turn) ??
       this.townActions(turn) ??
+      (this.turnWork(state) >= this.workLimit ? { type: "end-turn" } : null) ??
       this.ferry(turn) ??
       this.digging(turn) ??
       this.scouting(turn) ??
@@ -836,14 +952,17 @@ export class AdventureAi implements PlayerController {
         armyFv(town.garrison) * (1 + 0.05 * 2) +
         (defenders === undefined ? 0 : heroPower(defenders));
       for (const foe of enemies) {
-        const d = chebyshev(foe.x, foe.y, obj.x, obj.y);
         const p = heroPower(foe);
+        const near = foe.maxMp * 2.6 + 200;
+        if (chebyshev(foe.x, foe.y, obj.x, obj.y) * ROAD_MOVE_COST > near) {
+          continue;
+        }
+        const d = this.rivalWalk(state, player, obj, foe, p);
         // Within about two days: the town keeps its garrison home.
-        if (d <= (foe.maxMp / 100) * 2.6 + 2) {
+        if (d <= near) {
           alert.set(town.id, Math.max(alert.get(town.id) ?? 0, p));
         }
-        const reach = (foe.maxMp / 100) * 1.6 + 1;
-        if (d > reach) continue;
+        if (d > foe.maxMp * 1.6 + 100) continue;
         if (p > defence) {
           threatened.set(town.id, Math.max(threatened.get(town.id) ?? 0, p));
         }
@@ -880,6 +999,7 @@ export class AdventureAi implements PlayerController {
         foe,
         Math.max(foe.maxMp, landPointsNow(state, foe)),
       );
+      this.searched(r);
       for (const i of r.cost.keys()) {
         const x = i % w;
         const y = (i - x) / w;
@@ -946,6 +1066,141 @@ export class AdventureAi implements PlayerController {
     };
     turn.gather = this.wantsReserves(turn);
     return turn;
+  }
+
+  /**
+   * The walk field to an own town (threat.ts), kept for the day (one takes
+   * up to 5 ms on XL): what a rival might walk, or the ways the player
+   * knows (`known`).
+   */
+  private walkFieldTo(
+    state: GameState,
+    player: number,
+    town: { id: string; x: number; y: number },
+    power: number,
+    known: boolean,
+  ): Float64Array {
+    const key = `${state.day}:${player}`;
+    if (key !== this.fieldKey) {
+      this.fieldKey = key;
+      this.fields.clear();
+    }
+    // Powers in steps of a quarter: a few fields a turn, not one a hero.
+    const step = Math.floor(Math.log(Math.max(1, power)) / Math.log(1.25));
+    const id = `${known ? "home" : "rival"}:${town.id}:${step}`;
+    let field = this.fields.get(id);
+    if (field === undefined) {
+      const explored = state.players.find((p) => p.id === player)?.explored;
+      field = walkField(
+        state,
+        explored ?? [],
+        town,
+        1.25 ** (known ? step : step + 1),
+        known ? { limit: Infinity, knownTo: player } : {},
+      );
+      this.fields.set(id, field);
+      this.cellsWalked += field.length;
+    }
+    return field;
+  }
+
+  /**
+   * What a rival hero of `power` standing (or last seen) at (x, y) walks to
+   * reach the town, in movement points (bead bzc.324.1, threat.ts): round
+   * the mountains and guards the player knows, not as the crow flies. On a
+   * naval map, where a rival may sail, still the straight line.
+   */
+  private rivalWalk(
+    state: GameState,
+    player: number,
+    town: { id: string; x: number; y: number },
+    foe: { x: number; y: number },
+    power: number,
+  ): number {
+    const straight = chebyshev(foe.x, foe.y, town.x, town.y);
+    if (state.ships !== undefined || straight <= 1) return straight * 100;
+    const field = this.walkFieldTo(state, player, town, power, false);
+    return walkFrom(field, state.map.width, foe.x, foe.y);
+  }
+
+  /** Counts a path search toward the turn's planning work. */
+  private searched(r: Reach): void {
+    this.cellsSearched += r.cost.size;
+  }
+
+  /**
+   * Whether an army carried to (x, y), a two-way waystone's twin, could
+   * step off it and back on: some seen, open cell beside it that no stack
+   * too strong for the hero watches. (XL seed 31: the goblins' main hero
+   * beat a stack from a waystone's cell, was carried into a ring of guards
+   * and stood there from day 7 to day 84.)
+   */
+  private mayStepOff(
+    state: GameState,
+    player: number,
+    hero: HeroState,
+    x: number,
+    y: number,
+  ): boolean {
+    const { map } = state;
+    const seen = state.players.find((p) => p.id === player)?.explored ?? [];
+    if (seen[y * map.width + x] !== true) return false;
+    const power = heroPower(hero);
+    const strong = Object.values(state.monsters).filter(
+      (m) =>
+        chebyshev(m.x, m.y, x, y) <= 2 &&
+        stackFv(m.creature, m.count) * BAR_RATIO > power,
+    );
+    return DIRECTIONS_8.some(([dx, dy]) => {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (!inBounds(map, nx, ny)) return false;
+      const cell = map.cells[ny * map.width + nx];
+      return (
+        cell !== undefined &&
+        seen[ny * map.width + nx] === true &&
+        isPassable(cell) &&
+        !strong.some((m) => chebyshev(m.x, m.y, nx, ny) <= 1)
+      );
+    });
+  }
+
+  /**
+   * Whether the hero may step into the waystone entered at `cell` (bead
+   * bzc.324.1). A one-way waystone is a trap for an army: main heroes
+   * stepped through to look around, found the way back guarded or missing
+   * and never saw their towns' troops again (M map seed 21: two of three
+   * players). An army goes only when it knows a way from the exit to one
+   * of its towns, past no stack it could not beat; a scout with next to
+   * nothing may go and look.
+   */
+  private mayReturn(
+    state: GameState,
+    player: number,
+    hero: HeroState,
+    cell: number,
+  ): boolean {
+    if (state.ships !== undefined) return true;
+    if (armyFv(hero.army) < SCOUT_FV) return true;
+    const w = state.map.width;
+    const exit = waystoneExits(state).get(cell);
+    if (exit === undefined) return true;
+    const x = exit % w;
+    const y = (exit - x) / w;
+    const stone = state.map.objects.find(
+      (o) => o.kind === "teleport" && o.y * w + o.x === cell,
+    );
+    if (stone?.data["type"] !== "one-way-waystone") {
+      return this.mayStepOff(state, player, hero, x, y);
+    }
+    const homes = Object.values(state.towns).filter((t) => t.owner === player);
+    if (homes.length === 0) return true;
+    return homes.some((t) => {
+      const obj = state.map.objects.find((o) => o.id === t.id);
+      if (obj === undefined) return false;
+      const field = this.walkFieldTo(state, player, obj, heroPower(hero), true);
+      return walkFrom(field, w, x, y) < Infinity;
+    });
   }
 
   /** What `player` remembers of rival heroes (see `seen`). */
@@ -1163,10 +1418,15 @@ export class AdventureAi implements PlayerController {
         if (foe === undefined || !foe.alive || foe.owner !== seen.owner) {
           continue;
         }
-        const walk = (seen.maxMp / 100) * (since + 2) + 2;
-        if (chebyshev(seen.x, seen.y, obj.x, obj.y) > walk) continue;
+        const walk = seen.maxMp * (since + 2) + 200;
+        if (chebyshev(seen.x, seen.y, obj.x, obj.y) * ROAD_MOVE_COST > walk) {
+          continue;
+        }
         const p = seen.power * Math.max(0.3, 1 - since / (WATCH_DAYS + 2));
         if (p <= defence) continue;
+        if (this.rivalWalk(state, player, obj, seen, seen.power) > walk) {
+          continue;
+        }
         watch.set(town.id, Math.max(watch.get(town.id) ?? 0, p));
       }
     }
@@ -1528,18 +1788,21 @@ export class AdventureAi implements PlayerController {
       // unless the main hero is here and, with it, clearly the stronger
       // (it takes the troops to meet the enemy).
       const foe = turn.alert.get(town.id);
+      // One army (bead bzc.324.1): a hero in a town and its garrison fight
+      // one after the other, never together, so a main hero in reach of a
+      // rival takes the garrison into its own army whenever that army can
+      // stand up to it: it then goes out to beat the rival, or holds the
+      // town behind the walls. (It sat for weeks with 12,000 beside a
+      // garrison of 24,000, and lost both in turn to a hero of 31,000.)
+      const joined = isMain ? this.joinedPower(hero, town) : 0;
       const mainHolds =
-        isMain &&
-        foe !== undefined &&
-        heroPower(hero) + armyFv(town.garrison) >= foe * 1.3;
+        isMain && foe !== undefined && joined >= foe * JOIN_SHARE;
       // A rival last seen nearby may come out of the fog (iteration 3):
-      // the garrison stays unless the main hero alone is clearly the
-      // stronger.
+      // the garrison stays unless the main hero with it is the stronger.
       const watched = turn.watch.get(town.id);
-      const watchHolds =
-        isMain && watched !== undefined && heroPower(hero) >= watched * 1.3;
+      const watchHolds = isMain && watched !== undefined && joined >= watched;
       const keep =
-        threat ||
+        (threat && !mainHolds) ||
         (foe !== undefined && !mainHolds) ||
         (watched !== undefined && !watchHolds);
       // A town rivals roam near keeps a guard (iteration 3): the main
@@ -1547,12 +1810,8 @@ export class AdventureAi implements PlayerController {
       // A town only the main hero's presence holds (iteration 4) wants
       // a garrison that holds it alone.
       const holdOff = isMain ? turn.held.get(town.id) : undefined;
-      const guard = keep
-        ? 0
-        : Math.max(
-            this.guardOf(turn, town),
-            holdOff === undefined ? 0 : holdOff / 1.05,
-          );
+      const rally = mainHolds && (threat || holdOff !== undefined);
+      const guard = keep || rally ? 0 : this.guardOf(turn, town);
       // A town only the main hero's presence holds (iteration 4): when
       // part of its army makes the garrison hold alone, it leaves that
       // part and goes on (main heroes sat in such towns for weeks).
@@ -1705,9 +1964,15 @@ export class AdventureAi implements PlayerController {
       if (seen.owner === turn.player || state.day - seen.day > 7) continue;
       const foe = state.heroes.find((h) => h.id === id);
       if (foe === undefined || !foe.alive || foe.owner !== seen.owner) continue;
-      const walk = (seen.maxMp / 100) * 3 + 2;
-      if (chebyshev(seen.x, seen.y, obj.x, obj.y) > walk) continue;
-      p = Math.max(p, seen.power);
+      if (seen.power <= p) continue;
+      const walk = seen.maxMp * 3 + 200;
+      if (chebyshev(seen.x, seen.y, obj.x, obj.y) * ROAD_MOVE_COST > walk) {
+        continue;
+      }
+      if (this.rivalWalk(state, turn.player, obj, seen, seen.power) > walk) {
+        continue;
+      }
+      p = seen.power;
     }
     // A town other than the capital with a rival's town within three
     // days is on the front: it keeps some guard even when no rival hero
@@ -1751,6 +2016,15 @@ export class AdventureAi implements PlayerController {
       if (foe !== undefined && foe.alive && foe.owner === rival) return true;
     }
     return false;
+  }
+
+  /** The hero's power with every garrison stack it has room for. */
+  private joinedPower(hero: HeroState, town: TownState): number {
+    const more = this.handOffs(town.garrison, hero).reduce(
+      (n, h) => n + h.fv,
+      0,
+    );
+    return heroPower(hero) + more * heroStatsFactor(hero);
   }
 
   /** Notes troops left in `town` today (see garrisonToHero). */
@@ -1834,6 +2108,7 @@ export class AdventureAi implements PlayerController {
     const heroFv = armyFv(hero.army);
     for (const { s, i } of order) {
       if (s === null) continue;
+      if (vowBarsCreature(hero, s.creature) !== null) continue;
       const to = slotFor(hero.army, s.creature);
       if (to < 0) continue;
       const unit = getCreature(s.creature).fightValue;
@@ -1870,7 +2145,7 @@ export class AdventureAi implements PlayerController {
     let strong = -1;
     let strongFv = 0;
     g.forEach((s, i) => {
-      if (s === null) return;
+      if (s === null || vowBarsCreature(hero, s.creature) !== null) return;
       const fv = stackFv(s.creature, s.count);
       if (total - fv + weakFv < keep) return;
       if (fv > strongFv) {
@@ -1900,9 +2175,9 @@ export class AdventureAi implements PlayerController {
    */
   private handOffs(
     from: ArmySlots,
-    to: ArmySlots,
+    taker: HeroState,
   ): Array<{ from: number; to: number; count: number; fv: number }> {
-    const dst = to.map((s) => (s === null ? null : { ...s }));
+    const dst = taker.army.map((s) => (s === null ? null : { ...s }));
     const out: Array<{ from: number; to: number; count: number; fv: number }> =
       [];
     const stacks = from
@@ -1916,6 +2191,10 @@ export class AdventureAi implements PlayerController {
     let left = stacks.reduce((n, x) => n + (x.s?.count ?? 0), 0);
     for (const { s, i } of stacks) {
       if (s === null) continue;
+      // A vow keeps some creatures out (bead bzc.324.1): the rules refuse
+      // the transfer, and a refused action ends the whole turn (goblins on
+      // XL seed 31 lost every turn from day 31 on).
+      if (vowBarsCreature(taker, s.creature) !== null) continue;
       const slot = slotFor(dst, s.creature);
       if (slot < 0) continue;
       let count = s.count;
@@ -1936,7 +2215,7 @@ export class AdventureAi implements PlayerController {
       if (hero === main) continue;
       if (Math.max(Math.abs(hero.x - main.x), Math.abs(hero.y - main.y)) !== 1)
         continue;
-      const first = this.handOffs(hero.army, main.army)[0];
+      const first = this.handOffs(hero.army, main)[0];
       if (first === undefined) continue;
       return {
         type: "transfer",
@@ -2022,7 +2301,7 @@ export class AdventureAi implements PlayerController {
     let reserve = 0;
     for (const h of turn.heroes) {
       if (h === main) continue;
-      reserve += this.handOffs(h.army, main.army).reduce((n, x) => n + x.fv, 0);
+      reserve += this.handOffs(h.army, main).reduce((n, x) => n + x.fv, 0);
     }
     reserve *= heroStatsFactor(main);
     if (reserve < power * 0.15) return false;
@@ -2065,6 +2344,27 @@ export class AdventureAi implements PlayerController {
     return false;
   }
 
+  /**
+   * What would make a hero that rests think again today: its own place,
+   * movement and army, and what the others opened up (stacks beaten, things
+   * taken, ground seen).
+   */
+  private stillness(turn: Turn, hero: HeroState): string {
+    const { state } = turn;
+    return [
+      state.day,
+      hero.x,
+      hero.y,
+      hero.mp,
+      hero.mana,
+      armyFv(hero.army),
+      Object.keys(state.monsters).length,
+      state.collected.length,
+      turn.exploredShare,
+      Object.values(state.towns).filter((t) => t.owner === turn.player).length,
+    ].join(":");
+  }
+
   private movement(turn: Turn): GameAction | null {
     const claimed = new Set<string>();
     for (const hero of turn.heroes) {
@@ -2077,6 +2377,14 @@ export class AdventureAi implements PlayerController {
       }
       // On a Dowse mark: wait for tomorrow's full movement to dig.
       if (this.onMark(turn, hero)) continue;
+      // Done for the day, and nothing near it has changed: not planned
+      // again after every step of the heroes behind it.
+      const done = this.settled.get(hero.id);
+      const still = this.stillness(turn, hero);
+      if (done !== undefined && done.at === still) {
+        if (done.goal !== undefined) claimed.add(done.goal);
+        continue;
+      }
       // A weak hero in a threatened town stays to defend it, and a hero
       // whose presence alone holds its town stays, unless it goes out to
       // beat a rival hero (iteration 3: a hero took a town, walked on,
@@ -2110,6 +2418,7 @@ export class AdventureAi implements PlayerController {
         this.lilyRoad(turn, hero, claimed, targets[0]);
       if (road !== null) return road;
       let resting = false;
+      let goal: string | undefined;
       let partial: GameAction | null = null;
       for (const t of targets) {
         if (t.parley !== undefined && hero.x === t.x && hero.y === t.y) {
@@ -2149,7 +2458,22 @@ export class AdventureAi implements PlayerController {
           if (part !== null && partial === null) partial = part;
           continue;
         }
+        // About to march in on the word of an earlier, similar fight:
+        // fight this one out first (bead bzc.324.1: on XL one such guess in
+        // twenty-five was off by over 15 points, and armies were halved).
+        if (t.battle !== undefined && today.length === steps.length) {
+          const sure = this.oracle.confirm(turn.state, t.battle);
+          if (
+            sure !== null &&
+            (!sure.win ||
+              sure.lossShare >
+                Math.min(0.95, (t.maxLoss ?? 0.3) * this.params.lossScale))
+          ) {
+            continue;
+          }
+        }
         claimed.add(t.key);
+        this.noteGoal(hero, t, targets);
         // Afloat, the trip going on at sea past today: Fair Wind first.
         const wind = this.fairWind(turn, hero, steps);
         if (wind !== null) return wind;
@@ -2158,6 +2482,7 @@ export class AdventureAi implements PlayerController {
           const spell = this.borrowedDay(turn, hero, steps);
           if (spell !== null) return spell;
           resting = true;
+          goal = t.key;
           break;
         }
         this.goals.set(hero.id, t.key);
@@ -2204,11 +2529,14 @@ export class AdventureAi implements PlayerController {
                 ending.y * turn.state.map.width + ending.x,
               )
             : undefined;
+        // What lies beside the way first: only the walk really made counts
+        // as reaching for the target (bead bzc.324.1: a pile was written
+        // off for a week because the hero picked up another on the way).
+        const grab = this.grabOnTheWay(turn, hero, today, t);
+        if (grab !== null) return grab;
         if (reachId !== undefined && !this.firstReach(turn, hero, reachId)) {
           continue;
         }
-        const grab = this.grabOnTheWay(turn, hero, today, t);
-        if (grab !== null) return grab;
         return {
           type: "move",
           heroId: hero.id,
@@ -2232,8 +2560,46 @@ export class AdventureAi implements PlayerController {
         const job = this.errand(turn, hero, town);
         if (job !== null) return job;
       }
+      this.settled.set(hero.id, {
+        at: still,
+        ...(goal === undefined ? {} : { goal }),
+      });
+      this.note?.({
+        type: "rest",
+        hero: hero.id,
+        why: resting
+          ? "out of movement for its goal"
+          : targets.length === 0
+            ? "nothing worth doing"
+            : threatened
+              ? "defends its town"
+              : held
+                ? "holds its town"
+                : "no safe way to any goal",
+      });
     }
     return null;
+  }
+
+  /** Tells the day log what the hero sets out for. */
+  private noteGoal(
+    hero: HeroState,
+    t: Target,
+    targets: readonly Target[],
+  ): void {
+    if (this.note === undefined) return;
+    const next = targets.find((x) => x !== t);
+    this.note({
+      type: "goal",
+      hero: hero.id,
+      key: t.key,
+      value: t.value,
+      days: t.cost / Math.max(1, hero.maxMp),
+      ...(t.fight === undefined ? {} : { loss: t.fight.lossShare }),
+      ...(next === undefined
+        ? {}
+        : { next: next.key, nextShare: next.score / Math.max(1, t.score) }),
+    });
   }
 
   /**
@@ -2344,7 +2710,7 @@ export class AdventureAi implements PlayerController {
       consider(o.y * w + o.x, free);
     }
     if (hero !== main && main !== undefined) {
-      const carried = this.handOffs(hero.army, main.army).reduce(
+      const carried = this.handOffs(hero.army, main).reduce(
         (n, h) => n + h.fv,
         0,
       );
@@ -2690,7 +3056,12 @@ export class AdventureAi implements PlayerController {
         hero,
         landPointsNow(turn.state, hero) + this.horizon * hero.maxMp,
         this.pointlessStops(turn, hero),
+        {
+          carried: (cell) =>
+            this.mayReturn(turn.state, turn.player, hero, cell),
+        },
       );
+      this.searched(r);
       turn.reach.set(hero.id, r);
     }
     return r;
@@ -2714,6 +3085,9 @@ export class AdventureAi implements PlayerController {
       ) {
         continue;
       }
+      // No path enters ground the player has not seen (bead bzc.324.1:
+      // weighing the whole map's objects took a fifth of an XL turn).
+      if (turn.explored[obj.y * w + obj.x] !== true) continue;
       if (state.collected.includes(obj.id)) continue;
       // A tent's value needs the reach being built: never pointless.
       if (objectTypeOf(obj) === "keymasters-tent") continue;
@@ -3092,10 +3466,9 @@ export class AdventureAi implements PlayerController {
       for (const t of ours) {
         const o = townObject(state, t.id);
         if (o === undefined) continue;
-        if (chebyshev(o.x, o.y, foe.x, foe.y) > (foe.maxMp / 100) * 1.6 + 1) {
-          continue;
-        }
-        if (foePower >= this.townDefence(state, t) * 0.25) near2town = 5000;
+        if (foePower < this.townDefence(state, t) * 0.25) continue;
+        const walk = this.rivalWalk(state, turn.player, o, foe, foePower);
+        if (walk <= foe.maxMp * 1.6 + 100) near2town = 5000;
       }
       // No hunting scouts and fresh hires (iteration 4: a third of all
       // player battles): a rival hero with a tenth of our army is fought
@@ -3265,10 +3638,7 @@ export class AdventureAi implements PlayerController {
     // --- Meet the main hero with troops.
     if (!isMain && turn.main !== undefined) {
       const m = turn.main;
-      const carried = this.handOffs(hero.army, m.army).reduce(
-        (n, h) => n + h.fv,
-        0,
-      );
+      const carried = this.handOffs(hero.army, m).reduce((n, h) => n + h.fv, 0);
       // Gathering for a big attack (iteration 2): any reserve counts and
       // the meeting outranks the secondary's own errands.
       const min = turn.gather ? 300 : Math.max(300, armyFv(m.army) * 0.08);
@@ -3317,6 +3687,9 @@ export class AdventureAi implements PlayerController {
         if (est !== null && est.win && t.chained !== undefined) {
           est = this.chainedFights(state, hero, est, t.chained);
         }
+        if (est !== null && est.win && t.battle.townId !== undefined) {
+          est = this.thenGarrison(state, hero, est, t.battle.townId);
+        }
         if (
           est === null ||
           !est.win ||
@@ -3324,6 +3697,16 @@ export class AdventureAi implements PlayerController {
             Math.min(0.95, (t.maxLoss ?? 0.3) * this.params.lossScale) ||
           est.ratio < (t.minRatio ?? 0)
         ) {
+          this.note?.({
+            type: "refused",
+            hero: hero.id,
+            key: t.key,
+            value: t.value,
+            ratio: est?.ratio ?? 0,
+            win: est?.win ?? false,
+            loss: est?.lossShare ?? 1,
+            waiting: est?.waiting ?? false,
+          });
           rejected?.push(
             `${t.key} value ${Math.round(t.value)} cost ${t.cost} ratio ${est?.ratio.toFixed(2)} win ${est?.win} loss ${est?.lossShare.toFixed(2)}`,
           );
@@ -3378,6 +3761,48 @@ export class AdventureAi implements PlayerController {
       lossFv,
       lossShare: own <= 0 ? 1 : lossFv / own,
       xp,
+    };
+  }
+
+  /**
+   * A rival hero beaten in its own town is only the first half (RULES_V2
+   * 5.5): the garrison fights next, against what is left of the army (bead
+   * bzc.324.1: a main hero with 31,000 went for a hero of 12,000 in a town
+   * that held 24,000 more, and kept 1,800).
+   */
+  private thenGarrison(
+    state: GameState,
+    hero: HeroState,
+    first: FightEstimate,
+    townId: string,
+  ): FightEstimate {
+    const town = state.towns[townId];
+    if (town === undefined || armyFv(town.garrison) <= 0) return first;
+    const own = armyFv(hero.army);
+    const left = 1 - first.lossShare;
+    const tired: HeroState = {
+      ...hero,
+      army: hero.army.map((s) => {
+        const count = s === null ? 0 : Math.round(s.count * left);
+        return s === null || count <= 0 ? null : { ...s, count };
+      }),
+    };
+    const next = this.oracle.estimate(
+      {
+        ...state,
+        heroes: state.heroes.map((h) => (h.id === hero.id ? tired : h)),
+      },
+      { kind: "town", objectId: townId, heroId: hero.id },
+    );
+    if (next === null) return first;
+    if (!next.win) return { ...next, lossFv: own, lossShare: 1 };
+    const lossFv = first.lossFv + next.lossFv;
+    return {
+      ...next,
+      lossFv,
+      lossShare: own <= 0 ? 1 : Math.min(1, lossFv / own),
+      ratio: Math.min(first.ratio, next.ratio),
+      xp: first.xp + next.xp,
     };
   }
 
@@ -3527,6 +3952,7 @@ export class AdventureAi implements PlayerController {
     obj: MapObject,
     explore: number,
   ): number {
+    this.objectsWeighed++;
     const { state, player } = turn;
     const until = this.futile.get(`${player}:${obj.id}`);
     if (until !== undefined && until >= state.day) return 0;
@@ -3538,6 +3964,8 @@ export class AdventureAi implements PlayerController {
         // would see there, when that is unexplored ground.
         const exit = obj.data["exit"];
         if (!Array.isArray(exit)) return 0;
+        const cell = obj.y * state.map.width + obj.x;
+        if (!this.mayReturn(state, player, hero, cell)) return 0;
         const n = this.newCells(turn, Number(exit[0]), Number(exit[1]), 4);
         return n < MIN_NEW_CELLS * 2 ? 0 : n * EXPLORE_CELL * explore * 0.7;
       }
@@ -3861,7 +4289,9 @@ export class AdventureAi implements PlayerController {
       },
     };
     const trialTurn: Turn = { ...turn, state: trial, reach: new Map() };
-    trialTurn.reach.set(hero.id, reachFor(trial, hero, hero.mp));
+    const far = reachFor(trial, hero, hero.mp);
+    this.searched(far);
+    trialTurn.reach.set(hero.id, far);
     const w = state.map.width;
     const plain = this.reachOf(turn, hero).cost;
     const options = this.targets(trialTurn, hero, claimed).filter((t) => {
@@ -3965,6 +4395,7 @@ export class AdventureAi implements PlayerController {
       this.pointlessStops(turn, hero),
       { moored: new Map([[at.y * w + at.x, PLANNED_SHIP]]) },
     );
+    this.searched(trial);
     const trialTurn: Turn = { ...turn, reach: new Map([[hero.id, trial]]) };
     const now = this.targets(turn, hero, new Set())[0];
     const top = this.targets(trialTurn, hero, new Set()).find((t) => {

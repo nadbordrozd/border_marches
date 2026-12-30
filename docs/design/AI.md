@@ -15,6 +15,8 @@ families, who is winning, openings, spells, quests) supersedes both.
 defence, consolidation, waystones, the difficulty levels) follows, and
 [Iteration 4](#iteration-4-bead-bzc41) (the war plan, the home guard by
 value, routes beside pointless stops, errands, Easy and Hard measured)
+after it, and [Iteration 5](#iteration-5-bead-bzc3241) (the day log, no
+one-way trips, threats by the walk, one army, the limit on a turn's work)
 comes last and supersedes all of them where they differ.
 
 ## Design
@@ -1827,3 +1829,137 @@ would have waited well into month two for it.
   for the Slayers' Lodge rather than building a Drill; builds it when
   affordable; buys the missing essence). No match was run (no simulations
   for this bead).
+
+## Iteration 5 (bead bzc.324.1)
+
+Three computer-against-computer games were written out day by day and read
+like a Heroes player would; the ten worst habits are listed below, worst
+first, and the first three (with the bugs found on the way) are fixed.
+
+### The day log
+
+`tools/sim/match.ts --log <file>` writes `<file>-<seed>.txt`: for every
+player and day its gold, armies, towns and mines; every hero's walk, what it
+goes for and why (worth, days, predicted loss), pickups, fights with the
+predicted and the real loss, fights turned down ("would lose", "loses 40%",
+or "put off" for want of thinking time), movement left over; every town's
+garrison, purchases and "NOTHING BUILT"; free things left lying near a hero;
+first contact and lost towns. A `HABITS` line per player counts idle hero
+days, unused movement, days ending where the hero stood two days before and
+so on. Off by default. The AI tells its reasons through
+`AdventureAiOptions.note`; the match plays the same with and without it.
+
+The games: S 2 players seed 11 (humans, goblins, 56 days), M 3 players seed
+21 (undead, candy, lost-world, 84 days), XL 4 players seed 31 at Hard
+(dwarves, humans, undead, goblins, 84 days).
+
+### The ten worst habits
+
+| #   | Habit                                                                                                         | Evidence (map seed, day)                                                                                                                                       | Now                      |
+| --- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 1   | A hero steps on a waystone and never comes home: its army is lost to the game, its troops wait at the town    | XL 31: goblins' first hero stood at 80,55 from day 7 to day 84. M 21: undead's Mortimer idle d30-55. S 11: goblins' Zizzik idle with 5,700 d13-28              | fixed                    |
+| 2   | Cheap fights put off for weeks for want of thinking time                                                      | put off 504 times on S, 2,687 on M, 7,963 on XL; S 11 humans' main idle d12-18 beside stacks half its strength                                                 | fixed                    |
+| 3   | Fear as the crow flies, and an army split between hero and garrison that is beaten one half after the other   | S 11: goblins' main at home d26-38 while an artifact lay half a day away; humans d41-50 12,300 in the hero, 49,000 in garrisons, against 30,000, town lost d50 | fixed                    |
+| 4   | A weak or beaten player gives up: no new hero is hired after the main hero falls, the last scout stands still | S 11 (after) goblins d19-22: 5,700 gold, a garrison of 2,400, a hero with one Bomb Chucker standing still, capital lost d22                                    | next                     |
+| 5   | Towns left almost empty while the main hero is a week away                                                    | S 11 (first try) both players walked into the other's capital (1,500 fight value inside) d19-20; M 21 (after) undead out d51                                   | next                     |
+| 6   | Gold lies unused: saving for one building stops the rest, and a missing resource is bought only above 12,000  | S 11 goblins 11,240 gold d27; M 21 (first try) candy 10,800 gold, nothing built d22-25, no essence; XL 31 goblins 407,000 gold on d84                          | next                     |
+| 7   | Trips home for troops the town then keeps its gold from (it is saving)                                        | M 21 undead d6-12 and d15-17, home every other day, nothing recruited                                                                                          | open                     |
+| 8   | Second heroes with one creature idle for weeks                                                                | S 11 humans' Rosamund 19 days of 47; M 21 candy's Brittle                                                                                                      | partly (fewer, not gone) |
+| 9   | Little of a big map is ever seen                                                                              | XL 31: 9-18% a player on day 56 before, 8-21% after; nobody meets anybody before day 34                                                                        | open                     |
+| 10  | The magic guild stops at level 2 until day 40-50; a scout's artifacts are not passed to the main hero         | guild 3 on d37-52 (XL), d47-64 (M), d48 (S)                                                                                                                    | open                     |
+
+### What changed
+
+- **Can it come back?** (`mayReturn`, `mayStepOff`). An army (1,000 fight
+  value or more) takes a one-way waystone only when it knows a walk from the
+  exit to one of its towns past no stack it could not beat, and a two-way
+  one only when the far side is seen and has a cell to step off to that no
+  strong stack watches. A forbidden waystone's cell is never entered, not
+  even to attack from (`ReachOptions.carried`). Scouts still go and look.
+- **More fights judged** (`strength.ts`). Guards fight as five or six stacks
+  now and the cost model still charged the old price: `fastPredictedMs` is
+  0.5 ms per stack squared (was 1.2; 96 battles measured), and once fought a
+  simulation is charged for the rounds it went on (`fastSpentMs`). Battles
+  have no dice, so a fight with a neutral stack is simulated once, not twice
+  (four seeds never disagreed on the winner; the loss moved by 4 points on
+  average). Rival heroes and sieges are still fought twice.
+- **A guess is checked before the march** (`FightOracle.confirm`). A fight
+  predicted from an earlier, similar one is simulated itself before the hero
+  walks into it, as long as the turn has budget.
+- **Threats by the walk** (`threat.ts`). How far a rival is from a town is
+  the walk round the mountains and guards the player knows of; unseen ground
+  counts as open, and a stack bars the way to a rival less than 1.5 times as
+  strong. Naval maps keep the straight line.
+- **One army**. A main hero in a town a rival can reach takes the garrison
+  into its army when the two together have at least 0.7 of the rival's
+  power. An attack on a hero in its town counts the garrison that fights
+  after it (`thenGarrison`).
+- **Bugs**. A pile was written off for a week when the hero picked up
+  another on the way to it. Troops a hero's vow keeps out were offered to it
+  again and again, and a refused action ends the whole turn (goblins on XL
+  lost every turn from day 31). Heroes that rest are not planned again after
+  every step of the others.
+
+### Thinking time
+
+One limit covers the whole turn: `TURN_LIMIT_MS` = 1,400 counted
+milliseconds of planning (0.012 per cell the path searches reach, 0.023 per
+object weighed), simulated battles and battles really fought (90 each). Past
+it the heroes rest until tomorrow, and the towns still build and recruit.
+Within it simulated battles have their own budget: 150, 400 and 550 ms a
+turn on Easy, Normal and Hard (Hard was 650). All of it counts work and
+never reads a clock, so a game plays the same on every computer;
+`tests/core/ai/adventure-ai-iteration5.test.ts` holds both limits.
+
+CPU milliseconds per turn, on a computer busy with other work (load 30-50):
+
+| Game      | Before: mean / 95% / max | After: mean / 95% / max |
+| --------- | ------------------------ | ----------------------- |
+| S, Normal | 212 / 547 / 1,375        | 189 / 638 / 793         |
+| M, Normal | 286 / 561 / 995          | 285 / 907 / 1,230       |
+| XL, Hard  | 848 / 1,526 / 2,211      | 626 / 1,268 / 2,303     |
+
+These games ran before the single limit was added, when planning alone was
+limited; of the 2,303 ms, 750 were battles really fought and moves carried
+out, which is why they are counted now. The slowest turn has **not** been
+measured in a whole XL game since: a turn at the limit should take 1.5-2 s
+on a computer as busy as this one. Besides simulated battles a turn is
+bounded by weighing the map's objects for each hero after each step, then by
+the path searches.
+
+### Before and after
+
+The same three games, days as far as the later run went:
+
+|                             | S before | S after | M before (d70) | M after (d70) | XL before (d56) | XL after (d56) |
+| --------------------------- | -------- | ------- | -------------- | ------------- | --------------- | -------------- |
+| Fight value of all armies   | 33,700   | 90,100  | 208,300        | 126,300       | 145,100         | 188,800        |
+| Guards beaten               | 73%      | 80%     | 61%            | 69%           | 22%             | 29%            |
+| Fights put off (whole game) | 504      | 56      | 2,687 (d84)    | 126           | 7,963 (d84)     | 115            |
+| First player seen           | d20      | d18     | d29            | d29           | d34             | d45            |
+| First fight between players | d25      | d19     | d44            | d35           | d42             | d47            |
+| First town lost to a rival  | d50      | d22     | d44            | d45           | none by d84     | none           |
+| First player out            | none     | d28     | none by d84    | d51           | none by d84     | none           |
+
+Better: guards fall faster, armies grow on S and XL, heroes stand idle less
+on S and XL (goblins on XL 29% to 25%, and to none in the last check). Worse
+or not better: an AI that uses its army also finishes a weak neighbour, so S
+is over in four weeks and undead were out on M on day 51; M's armies sum to
+less because two of three players were beaten. The big map is no better
+explored. One game per map, and one changed fight sends a game elsewhere:
+the winners say little, the habits more.
+
+`confirm`, `mayStepOff` and the single limit came after the last full set,
+because of what it showed: without the second simulation 10 of 247 fights
+on XL cost over 15 points more than predicted (2 of 199 before). A check of
+XL days 1-21 with the first two had none in 56, and the goblins' first hero
+in play. The allowed running time (an hour) was then used up.
+
+### Next
+
+1. After a lost main hero, hire a new one at once and give it the garrison;
+   scouts come home when a capital is threatened (habit 4).
+2. A home guard that grows with what rivals are known to have, on maps where
+   they are near (habit 5).
+3. Spend: buy the missing resource when nothing else can use the gold, and
+   build something cheap while saving (habit 6).

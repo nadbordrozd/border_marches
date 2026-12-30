@@ -237,6 +237,8 @@ export interface BattleResult {
   retreat?: "attacker" | "defender";
   /** Mana spent and scrolls used per side with a hero (RULES_V2 1.12). */
   magic?: { attacker?: MagicOutcome; defender?: MagicOutcome };
+  /** Rounds fought, when the engine says (what a simulation cost the AI). */
+  rounds?: number;
 }
 
 /**

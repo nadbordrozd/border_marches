@@ -4,7 +4,11 @@
  * strength.ts estimates fights, economy.ts runs the towns, match.ts plays
  * AI-only matches with per-day metrics (tools/sim/match.ts prints them).
  */
-export { AdventureAi, type AdventureAiOptions } from "./adventure-ai.ts";
+export {
+  AdventureAi,
+  type AdventureAiOptions,
+  type AiNote,
+} from "./adventure-ai.ts";
 export {
   armyFv,
   FightOracle,

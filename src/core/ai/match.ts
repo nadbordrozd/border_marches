@@ -99,6 +99,13 @@ export interface MatchOptions {
   difficulty?: Difficulty;
   /** Players without the difficulty's starting bonus (a passive human). */
   noBonus?: number[];
+  /**
+   * Reads the process's own CPU time in ms (bead bzc.324.1): on a busy
+   * machine the clock counts what others do too.
+   */
+  cpu?: () => number;
+  /** Running totals of the AI's counted work (read before and after turns). */
+  work?: () => readonly number[];
   /** Called after each finished day. */
   onDay?: (
     metrics: PlayerMetrics[],
@@ -140,6 +147,11 @@ export interface MatchResult {
    * rules and the battles fought).
    */
   thinkMs: number[][];
+  /** CPU ms of each player's turns and of deciding (empty without `cpu`). */
+  turnCpu: number[][];
+  thinkCpu: number[][];
+  /** Counted work of every turn in order (empty without `work`). */
+  turnWork: number[][];
   /** Actions the rules refused (each ended that player's turn early). */
   failures: Array<{ day: number; player: number; action: GameAction }>;
   /**
@@ -346,7 +358,12 @@ export function playMatch(options: MatchOptions): MatchResult {
   // driver's own end-turn (a controller bug: it cost that player its turn).
   let decided: GameAction | null = null;
   let thinking = 0;
+  let thinkingCpu = 0;
+  const cpu = options.cpu ?? ((): number => 0);
   const thinkMs: number[][] = state.players.map(() => []);
+  const turnCpu: number[][] = state.players.map(() => []);
+  const thinkCpu: number[][] = state.players.map(() => []);
+  const turnWork: number[][] = [];
   const failures: MatchResult["failures"] = [];
   const battleErrors: MatchResult["battleErrors"] = [];
   let lastStands = 0;
@@ -360,7 +377,9 @@ export function playMatch(options: MatchOptions): MatchResult {
       c = {
         decide: (s, player) => {
           const t = now();
+          const c0 = cpu();
           decided = inner.decide(s, player);
+          thinkingCpu += cpu() - c0;
           thinking += now() - t;
           return decided;
         },
@@ -461,10 +480,20 @@ export function playMatch(options: MatchOptions): MatchResult {
       heroesOf(state, player).map((h) => [h.id, `${h.x},${h.y}`]),
     );
     const t0 = now();
+    const c0 = cpu();
     thinking = 0;
+    thinkingCpu = 0;
+    const w0 = options.work?.() ?? [];
     const turn = tracedTurn(state, controllers, options.resolver, onAction);
+    if (options.work !== undefined) {
+      turnWork.push(options.work().map((n, i) => n - (w0[i] ?? 0)));
+    }
     turnMs[player]?.push(now() - t0);
     thinkMs[player]?.push(thinking);
+    if (options.cpu !== undefined) {
+      turnCpu[player]?.push(cpu() - c0);
+      thinkCpu[player]?.push(thinkingCpu);
+    }
     for (const e of turn.events) {
       if (e.type === "monster-defeated") {
         cleared[player] = (cleared[player] ?? 0) + 1;
@@ -514,6 +543,9 @@ export function playMatch(options: MatchOptions): MatchResult {
     guardsAtStart,
     turnMs,
     thinkMs,
+    turnCpu,
+    thinkCpu,
+    turnWork,
     failures,
     firstPlayerFight,
     firstTownLoss,

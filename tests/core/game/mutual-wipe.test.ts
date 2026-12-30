@@ -257,6 +257,8 @@ describe("the engine's mutual wipe reaches the game", () => {
       attacker: [0, 0],
       // An Enchanter's three stacks.
       defender: [0, 0, 0],
+      // Reported since bead bzc.324.1 (what a simulation cost the AI).
+      rounds: 2,
     });
     const { state } = ok(applyBattleResult(at, result));
     expect(state.pendingBattle).toBeNull();

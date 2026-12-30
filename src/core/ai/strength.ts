@@ -90,6 +90,8 @@ export interface FightEstimate {
   xp: number;
   /** Whether a real battle was simulated. */
   simulated: boolean;
+  /** Not judged yet: the turn's thinking budget ran out (then not won). */
+  waiting?: boolean;
 }
 
 /** Below this strength ratio a fight is lost without simulating. */
@@ -136,12 +138,26 @@ export function predictedMs(setup: BattleSetup): number {
  * Predicted milliseconds of one simulated battle with the battle AI's fast
  * mode (bead bzc.37; the default of {@link createBattleResolver} and so of
  * the adventure AI's simulations): 4.2-5.2 times cheaper than the full
- * mode by the timing table in docs/design/AI.md, so 1.2 ms per stack
- * squared, on the same scale as {@link predictedMs} (iteration 3).
+ * mode by the timing table in docs/design/AI.md. Measured again since
+ * guards fight as five or six stacks (bead bzc.324.1): 96 battles of 9-13
+ * stacks took 14-129 ms of CPU, 0.45 ms per stack squared. At the old 1.2
+ * one such battle ate half of Normal's turn.
  */
 export function fastPredictedMs(setup: BattleSetup): number {
   const n = setup.attacker.stacks.length + setup.defender.stacks.length;
-  return 1.2 * n * n;
+  return 0.5 * n * n;
+}
+
+/**
+ * What a simulated battle really took, in the budget's milliseconds: the
+ * rounds it went on for, counted, never timed (bead bzc.324.1: 72 battles
+ * of 9-13 stacks took 0.085 ms of CPU per round and stack squared; half of
+ * them ended within five rounds, the longest went on for seven). Long
+ * battles cost their turn more than fastPredictedMs promised.
+ */
+export function fastSpentMs(setup: BattleSetup, rounds: number): number {
+  const n = setup.attacker.stacks.length + setup.defender.stacks.length;
+  return 0.1 * rounds * n * n;
 }
 
 /**
@@ -283,6 +299,11 @@ export interface OracleOptions {
    * same turn budget then buys more simulations, with no other change.
    */
   costOf?: (setup: BattleSetup) => number;
+  /**
+   * What a battle of that many rounds cost, charged to the budget once it
+   * is fought (default: what costOf predicted).
+   */
+  spent?: (setup: BattleSetup, rounds: number) => number;
   /** Predict fights from their family's earlier results (default true). */
   families?: boolean;
 }
@@ -309,6 +330,7 @@ export class FightOracle {
   /** Fights put off for want of budget (profiling). */
   deferrals = 0;
   private readonly costOf: (setup: BattleSetup) => number;
+  private readonly spent: OracleOptions["spent"];
   private readonly useFamilies: boolean;
   /** Creatures that held out in a simulation against a far bigger army. */
   private readonly stubborn = new Set<string>();
@@ -343,6 +365,7 @@ export class FightOracle {
     options: OracleOptions = {},
   ) {
     this.costOf = options.costOf ?? predictedMs;
+    this.spent = options.spent;
     this.useFamilies = options.families ?? true;
   }
 
@@ -379,7 +402,29 @@ export class FightOracle {
     return this.estimateSetup(setup);
   }
 
-  estimateSetup(setup: BattleSetup): FightEstimate {
+  /**
+   * The fight simulated, when its estimate was only a prediction from its
+   * family and the budget still allows a battle; else null (nothing more
+   * to learn now). The result replaces the prediction.
+   */
+  confirm(state: GameState, battle: PendingBattle): FightEstimate | null {
+    const setup = this.setupOf(state, battle);
+    if (setup === null || this.resolver === null) return null;
+    const key = setupKey(setup);
+    const hit = this.cache.get(key);
+    if (hit === undefined || hit.simulated || hit.ratio >= EASY_RATIO) {
+      return null;
+    }
+    if (this.budget <= 0 || this.costOf(setup) > this.msBudget) return null;
+    this.cache.delete(key);
+    const est = this.estimateSetup(setup, false);
+    if (!est.waiting) return est;
+    // Half judged (a rival hero or a siege): keep the prediction.
+    this.cache.set(key, hit);
+    return null;
+  }
+
+  estimateSetup(setup: BattleSetup, guess = true): FightEstimate {
     const key = setupKey(setup);
     const hit = this.cache.get(key);
     if (hit !== undefined) return hit;
@@ -392,7 +437,8 @@ export class FightOracle {
     const ratio = theirs <= 0 ? 99 : ours / theirs;
     let est: FightEstimate;
     const hopeless = own <= 0 || ratio < HOPELESS_RATIO;
-    const family = hopeless ? null : this.fromFamily(setup, own, ratio);
+    const family =
+      hopeless || !guess ? null : this.fromFamily(setup, own, ratio);
     if (hopeless) {
       est = {
         win: false,
@@ -437,6 +483,7 @@ export class FightOracle {
         ratio,
         xp: ratio >= 1.2 ? enemyHp(setup.defender) : 0,
         simulated: false,
+        ...(deferred ? { waiting: true } : {}),
       };
       if (deferred) this.deferrals++;
       if (ratio < EASY_RATIO && this.resolver !== null) return fast;
@@ -444,12 +491,16 @@ export class FightOracle {
     } else {
       est = this.half.get(key) ?? this.simulate(setup, own, ratio, "a");
       if (!est.win) this.remember(familyKey(setup), est);
-      // A won fight is fought again with another seed and the worse
-      // outcome counts: outcomes can be all or nothing (a stack the
-      // attacker cannot finish holds out to the round limit), and one
-      // lucky roll must not risk the army. Without the budget for the
-      // second, the first is kept and the fight waits (not won yet).
-      if (est.win) {
+      // Battles have no dice: the seed only lays the field's few obstacles
+      // and aims a siege's catapult. In 96 battles against neutral stacks
+      // four seeds never disagreed on the winner and the loss moved by 4
+      // points (bead bzc.324.1), so one simulation decides those. A rival
+      // hero or a siege is fought again and the worse outcome counts;
+      // without the budget for the second, the first is kept and the
+      // fight waits (not won yet).
+      const sure = setup.defender.hero === null && setup.siege === undefined;
+      if (est.win && sure) this.remember(familyKey(setup), est);
+      else if (est.win) {
         if (this.budget > 0 && this.costOf(setup) <= this.msBudget) {
           this.half.delete(key);
           const again = this.simulate(setup, own, ratio, "b");
@@ -459,7 +510,13 @@ export class FightOracle {
           if (this.half.size > 500) this.half.clear();
           this.half.set(key, est);
           this.deferrals++;
-          return { ...est, win: false, lossFv: own, lossShare: 1 };
+          return {
+            ...est,
+            win: false,
+            lossFv: own,
+            lossShare: 1,
+            waiting: true,
+          };
         }
       }
     }
@@ -511,7 +568,10 @@ export class FightOracle {
     const t0 = nowMs();
     const r = resolver({ ...setup, seed: deriveSeed(setup.seed, "ai", salt) });
     this.simMs += nowMs() - t0;
-    const cost = this.costOf(setup);
+    const cost =
+      this.spent === undefined || r.rounds === undefined
+        ? this.costOf(setup)
+        : this.spent(setup, r.rounds);
     this.simCost += cost;
     this.msBudget -= cost;
     const win = r.winner === "attacker" && r.retreat !== "attacker";

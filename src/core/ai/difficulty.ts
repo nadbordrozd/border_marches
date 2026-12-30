@@ -9,7 +9,7 @@
  *
  * | Parameter                         | Easy | Normal | Hard |
  * | --------------------------------- | ---- | ------ | ---- |
- * | Simulation budget per turn (ms)   | 150  | 400    | 650  |
+ * | Simulation budget per turn (ms)   | 150  | 400    | 550  |
  * | Simulated battles per turn        | 6    | 16     | 24   |
  * | Loss share accepted (x)           | 1.3  | 1      | 1    |
  * | Edge wanted against a player (+)  | 0.3  | 0      | -0.1 |
@@ -106,7 +106,7 @@ export const DIFFICULTY: Readonly<Record<Difficulty, DifficultyParams>> = {
     scentTowns: false,
   },
   hard: {
-    turnSimMs: 650,
+    turnSimMs: 550,
     simsPerTurn: 24,
     simsPerDecision: 6,
     lossScale: 1,

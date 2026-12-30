@@ -35,6 +35,7 @@ import {
   type HeroState,
   type TownState,
 } from "../game/index.ts";
+import { vowBarsCreature } from "../game/hero.ts";
 import { heroByDef } from "../game/players.ts";
 import { builtDefs, slotFor } from "../game/state.ts";
 
@@ -405,6 +406,7 @@ export function chooseRecruit(
       toHero &&
       !keepHome(o.c) &&
       hero !== undefined &&
+      vowBarsCreature(hero, o.c) === null &&
       slotFor(hero.army, o.c) >= 0;
     if (heroFits) {
       return {

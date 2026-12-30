@@ -208,7 +208,7 @@ describe("difficulty (difficulty.ts)", () => {
 });
 
 describe("fight budget (strength.ts)", () => {
-  it("counts the fast battle AI at about a quarter of the full mode", () => {
+  it("counts the fast battle AI at a tenth of the full mode", () => {
     const s = duel(12, []);
     const setup = battleSetup({
       ...s,
@@ -216,8 +216,10 @@ describe("fight budget (strength.ts)", () => {
     });
     expect(setup).not.toBeNull();
     const ratio = predictedMs(setup!) / fastPredictedMs(setup!);
-    expect(ratio).toBeGreaterThan(3.5);
-    expect(ratio).toBeLessThan(5.5);
+    // Measured again with guards of five or six stacks (bead bzc.324.1):
+    // the fast mode was charged 2.4 times what it takes.
+    expect(ratio).toBeGreaterThan(8);
+    expect(ratio).toBeLessThan(12);
   });
 });
 

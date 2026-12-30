@@ -34,6 +34,11 @@
  *   --difficulty easy|normal|hard   the AI's difficulty (default normal;
  *                       hard gives every AI player, not the --idle one,
  *                       its starting bonus)
+ *   --log <file>         write a readable day-by-day log per seed (bead
+ *                        bzc.324.1; day-log.ts: walks, goals, fights taken
+ *                        and turned down, buildings, what lies unused) to
+ *                        <file>-<seed>.txt and print each player's habit
+ *                        counters; the match plays the same
  *   --out <file.json>    save every day's metrics (default
  *                        .orchestration/sim/match-<ai>-<size><players>.json)
  *
@@ -57,6 +62,7 @@ import {
   type PlayerController,
 } from "../../src/core/game/index.ts";
 import { registerSpells } from "../../src/core/magic/index.ts";
+import { DayLog } from "./day-log.ts";
 import { mapToAscii } from "../../src/core/map/ascii.ts";
 import type { MapSize } from "../../src/core/map/generate.ts";
 import type { FactionId } from "../../src/data/types.ts";
@@ -99,6 +105,9 @@ const trace =
         from: Number(traceArg.split(":")[1]?.split("-")[0] ?? 1),
         to: Number(traceArg.split(":")[1]?.split("-")[1] ?? 9999),
       };
+
+const logFile = opt("log", "");
+let log: DayLog | null = null;
 
 registerSpells();
 /**
@@ -185,6 +194,7 @@ function makeController(): (player: number) => PlayerController {
   // The AI's own simulated fights use its default resolver unless
   // --battle-ai picks a mode for both; the match's battles use the game's.
   const ai = new AdventureAi({
+    note: (n) => log?.note(n),
     families: !args.includes("--no-families"),
     openings: !args.includes("--no-openings"),
     ...(battleAi === "" ? {} : { resolver }),
@@ -273,6 +283,7 @@ for (const seed of seeds) {
     `\n== ${aiName} ${difficulty} seed ${seed} ${named !== undefined ? `map ${named}` : `size ${size} players ${players}`} days ${days}`,
   );
   console.log(header);
+  log = logFile === "" ? null : new DayLog();
   const controller = makeController();
   const result = playMatch({
     seed,
@@ -285,12 +296,18 @@ for (const seed of seeds) {
     resolver,
     difficulty,
     ...(idlePlayer === null ? {} : { noBonus: [idlePlayer] }),
-    ...(trace === null && explain === null
+    work: () => [current?.planned() ?? 0, current?.simCost ?? 0],
+    cpu: () => {
+      const c = process.cpuUsage();
+      return (c.user + c.system) / 1000;
+    },
+    ...(trace === null && explain === null && log === null
       ? {}
       : {
           onAction: (before: GameState, step: AiStepResult) => {
             explainStep(before);
             traceStep(before, step);
+            log?.onAction(before, step);
           },
         }),
     onDay: (metrics, _state, guards) => {
@@ -319,6 +336,26 @@ for (const seed of seeds) {
   console.log(
     `SUMMARY seed ${seed} first-player-fight d${result.firstPlayerFight ?? "-"} first-town-loss d${result.firstTownLoss ?? "-"} player-fights ${result.playerFights.length} guards-cleared-d56 ${pct(cleared56)} eliminated ${result.eliminatedOn.map((d) => d ?? "-").join("/")} army-end ${last.map((m) => m.armyFv).join("/")} turn-ms mean ${mean.toFixed(0)} max ${max.toFixed(0)} p95 ${percentile(all, 0.95).toFixed(0)} last-stands ${result.lastStands} capped ${result.cappedTurns} pointless-visits ${result.pointlessVisits} void ${result.battleErrors.length} sims ${current?.simulations ?? 0} inferred ${current?.inferred ?? 0} deferred ${current?.deferrals ?? 0}`,
   );
+  const cpuAll = result.turnCpu.flat();
+  const cpuThink = result.thinkCpu.flat();
+  const meanOf = (xs: number[]): number =>
+    xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length);
+  console.log(
+    `CPU ms per turn: whole mean ${meanOf(cpuAll).toFixed(0)} p95 ${percentile(cpuAll, 0.95).toFixed(0)} max ${Math.max(0, ...cpuAll).toFixed(0)}; deciding mean ${meanOf(cpuThink).toFixed(0)} p95 ${percentile(cpuThink, 0.95).toFixed(0)} max ${Math.max(0, ...cpuThink).toFixed(0)}; simulating ${((current?.simMs ?? 0) / Math.max(1, cpuAll.length)).toFixed(0)} (clock) a turn`,
+  );
+  // What the AI's limits count: the same on every computer.
+  const most = (i: number): string =>
+    Math.max(0, ...result.turnWork.map((w) => w[i] ?? 0)).toFixed(0);
+  console.log(
+    `counted work, most in a turn: planning ${most(0)} ms, simulating ${most(1)} ms`,
+  );
+  if (log !== null) {
+    for (const l of log.summary()) console.log(l);
+    const file = `${logFile}-${seed}.txt`;
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, `${log.lines.join("\n")}\n`);
+    console.log(`day log ${file}`);
+  }
   for (const b of result.battleErrors.slice(0, 5)) {
     console.log(`  void battle d${b.day} p${b.player}: ${b.message}`);
   }

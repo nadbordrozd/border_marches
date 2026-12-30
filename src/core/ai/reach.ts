@@ -75,6 +75,12 @@ export interface ReachOptions {
    * the shore (bead bzc.156).
    */
   moored?: ReadonlyMap<number, string>;
+  /**
+   * Whether the hero may step onto the waystone entered at a cell (bead
+   * bzc.324.1: an army stays off a one-way waystone without a known way
+   * home). All by default.
+   */
+  carried?: (cell: number) => boolean;
 }
 
 /**
@@ -233,7 +239,7 @@ export function reachFor(
       for (const [cell, id] of options.moored) moored.set(cell, id);
       ctx.naval = { ...ctx.naval, moored };
     }
-    return navalReach(state, hero, ctx, ctx.naval, budget, pointless);
+    return navalReach(state, hero, ctx, ctx.naval, budget, pointless, options);
   }
   const { map } = state;
   const w = map.width;
@@ -300,6 +306,9 @@ export function reachFor(
       if (!inBounds(map, nx, ny)) continue;
       const ni = ny * w + nx;
       if (closed.has(ni) || !enterable(ctx, nx, ny)) continue;
+      // Never onto a waystone the hero must not take, not even to attack
+      // from it: standing there carries it off (bead bzc.324.1).
+      if (exits.has(ni) && options.carried?.(ni) === false) continue;
       if (cutsCorner(ctx, cx, cy, nx, ny)) continue;
       const step = stepCost(
         map,
@@ -344,6 +353,7 @@ function navalReach(
   nav: NavalMove,
   budget: number,
   pointless: ReadonlySet<number>,
+  options: ReachOptions,
 ): Reach {
   const { map } = state;
   const w = map.width;
@@ -407,6 +417,7 @@ function navalReach(
       if (!inBounds(map, nx, ny)) continue;
       const ni = ny * w + nx;
       if (ctx.monsterAt.has(ni)) continue;
+      if (exits.has(ni) && options.carried?.(ni) === false) continue;
       // An uncollected pickup is a way through (taken from the cell
       // before it, bead bzc.49), on land or at sea.
       const pickup = ctx.pickupAt.has(ni);

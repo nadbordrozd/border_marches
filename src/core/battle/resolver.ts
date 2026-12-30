@@ -298,7 +298,9 @@ export function gameResultFromEngine(
   const attacker = survivors("a", setup.attacker.stacks.length);
   const defender = survivors("d", setup.defender.stacks.length);
   const withMagic = (r: GameBattleResult): GameBattleResult =>
-    result.magic ? { ...r, magic: result.magic } : r;
+    result.magic
+      ? { ...r, magic: result.magic, rounds: result.rounds }
+      : { ...r, rounds: result.rounds };
   if (result.winner === null) {
     return withMagic({
       winner: "defender",
@@ -339,9 +341,8 @@ export function createBattleResolver(
     ...options,
     ai: options.ai ?? UNWATCHED_BATTLE_AI,
   };
-  return (setup) =>
-    gameResultFromEngine(
-      setup,
-      runAutoBattle(engineSetupFromGame(setup), auto).result,
-    );
+  return (setup) => {
+    const { result } = runAutoBattle(engineSetupFromGame(setup), auto);
+    return gameResultFromEngine(setup, result);
+  };
 }
