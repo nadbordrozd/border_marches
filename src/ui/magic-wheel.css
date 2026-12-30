@@ -616,24 +616,6 @@
   border-radius: 50%;
 }
 
-/* On the hero sheet: after the school ranks, the mark alone when narrow. */
-.hs-ranks .mw-open {
-  align-self: center;
-  margin-left: 4px;
-  padding: 3px 9px 3px 5px;
-  font-size: 12px;
-}
-
-@media (max-width: 1100px) {
-  .hs-ranks .mw-open {
-    padding: 4px;
-  }
-
-  .hs-ranks .mw-open-label {
-    display: none;
-  }
-}
-
 /* Big windows: the stage zooms up; the caption grows with it. */
 @media (min-width: 1600px) and (min-height: 1000px) {
   .mw-aside {

@@ -19,9 +19,10 @@ import {
   moveSteps,
   otherStatViews,
   primaryStatViews,
-  schoolRankRow,
+  schoolRankLines,
   spellbookButton,
   statTile,
+  unspentButton,
 } from "../../src/ui/hero-screen.ts";
 import { field, gameOn } from "../core/game/helpers.ts";
 import { useFakeDocument, type FakeElement } from "./fake-dom.ts";
@@ -174,24 +175,35 @@ describe("hero sheet spellbook button", () => {
 });
 
 describe("hero sheet school ranks", () => {
-  it("shows each ranked school as its emblem with the rank", () => {
+  it("lists each ranked school on the spellbook's card", () => {
     const { h } = game();
     h.skills = [
       { id: "covenant", rank: 2 },
       { id: "stormcalling", rank: 1 },
     ];
-    const row = node(schoolRankRow(h));
-    const chips = row.all("hs-rank");
-    expect(chips.map((c) => c.dataset["school"])).toEqual(["accord", "storm"]);
-    expect(chips.map((c) => c.one("hs-rank-n")?.textContent)).toEqual([
-      "2",
-      "1",
-    ]);
+    const lines = schoolRankLines(h).map(node);
+    expect(lines.map((l) => l.dataset["school"])).toEqual(["accord", "storm"]);
+    expect(lines[0]?.textContent).toContain("Accord 2: pages up to tier 4");
+    expect(lines[1]?.textContent).toContain("Storm 1: pages up to tier 2");
   });
 
   it("is left out without a school skill", () => {
     const { h } = game();
     h.skills = [];
-    expect(schoolRankRow(h)).toBeNull();
+    expect(schoolRankLines(h)).toEqual([]);
+  });
+});
+
+describe("The Unspent Page's bookmark", () => {
+  it("shows the page kept, and nothing to press without one", () => {
+    const { h } = game();
+    h.pages = ["parley", "nettle"];
+    const b = node(unspentButton(h, () => undefined));
+    expect(b.one("gm-icon")?.dataset["kind"]).toBe("spell");
+    expect(b.getAttribute("aria-label")).toMatch(/keeps (Parley|Nettle)/);
+    h.pages = [];
+    const none = node(unspentButton(h, () => undefined));
+    expect(none.one("gm-icon")).toBeUndefined();
+    expect(none["disabled"]).toBe(true);
   });
 });

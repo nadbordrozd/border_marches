@@ -1,0 +1,2031 @@
+[
+ {
+  "size": [
+   996,
+   744
+  ],
+  "output": "public/assets/ui/hero/cabinet.webp",
+  "pieces": {
+   "cornice": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      18,
+      300
+     ],
+     [
+      300,
+      362,
+      310
+     ],
+     [
+      362,
+      766
+     ]
+    ],
+    "rows": [
+     [
+      4,
+      10
+     ],
+     [
+      16,
+      26
+     ],
+     [
+      30,
+      74
+     ]
+    ],
+    "clear": [
+     "#2d1f2c",
+     "#2a1c2d"
+    ],
+    "within": [
+     [
+      0,
+      0,
+      30,
+      60
+     ],
+     [
+      966,
+      0,
+      30,
+      60
+     ]
+    ]
+   },
+   "postL": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      0,
+      14
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      16
+     ],
+     [
+      16,
+      90
+     ],
+     [
+      90,
+      95,
+      15
+     ],
+     [
+      95,
+      170
+     ],
+     [
+      170,
+      176,
+      18
+     ],
+     [
+      176,
+      252
+     ],
+     [
+      252,
+      400
+     ],
+     [
+      400,
+      404,
+      12
+     ],
+     [
+      404,
+      510
+     ]
+    ]
+   },
+   "postR": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      391,
+      404
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      16
+     ],
+     [
+      16,
+      90
+     ],
+     [
+      90,
+      95,
+      15
+     ],
+     [
+      95,
+      170
+     ],
+     [
+      170,
+      176,
+      18
+     ],
+     [
+      176,
+      252
+     ],
+     [
+      252,
+      400
+     ],
+     [
+      400,
+      404,
+      12
+     ],
+     [
+      404,
+      510
+     ]
+    ]
+   },
+   "rail": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      20,
+      120
+     ],
+     [
+      120,
+      380,
+      520
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      16
+     ]
+    ]
+   },
+   "railR": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      20,
+      120
+     ],
+     [
+      120,
+      320
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      16
+     ]
+    ]
+   },
+   "frame": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      14,
+      76
+     ],
+     [
+      76,
+      85,
+      27
+     ],
+     [
+      85,
+      130
+     ],
+     [
+      130,
+      139,
+      27
+     ],
+     [
+      139,
+      203
+     ]
+    ],
+    "rows": [
+     [
+      16,
+      90
+     ],
+     [
+      90,
+      95,
+      15
+     ],
+     [
+      95,
+      170
+     ],
+     [
+      170,
+      176,
+      18
+     ],
+     [
+      176,
+      252
+     ]
+    ]
+   },
+   "planks": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      204,
+      391
+     ],
+     [
+      354,
+      391,
+      37
+     ]
+    ],
+    "rows": [
+     [
+      17,
+      42
+     ],
+     [
+      17,
+      42,
+      75
+     ]
+    ]
+   },
+   "discs": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      204,
+      293
+     ],
+     [
+      293,
+      298,
+      15
+     ],
+     [
+      298,
+      386
+     ],
+     [
+      386,
+      391,
+      15
+     ]
+    ],
+    "rows": [
+     [
+      16,
+      130
+     ],
+     [
+      130,
+      141,
+      33
+     ],
+     [
+      141,
+      252
+     ]
+    ]
+   },
+   "groove": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      14,
+      150
+     ],
+     [
+      150,
+      205,
+      110
+     ],
+     [
+      205,
+      391
+     ],
+     [
+      391,
+      392
+     ]
+    ],
+    "rows": [
+     [
+      252,
+      305
+     ]
+    ]
+   },
+   "drawer": {
+    "from": "hero-screen/drawers-a#0",
+    "cols": [
+     [
+      58,
+      70
+     ],
+     [
+      70,
+      83,
+      39
+     ],
+     [
+      83,
+      104
+     ]
+    ],
+    "rows": [
+     [
+      4,
+      56
+     ]
+    ],
+    "tone": [
+     1.1,
+     0.95,
+     1
+    ]
+   },
+   "cell": {
+    "from": "hero-screen/rack-c#0",
+    "cols": [
+     [
+      145,
+      217
+     ]
+    ],
+    "rows": [
+     [
+      217,
+      291
+     ]
+    ],
+    "tone": [
+     0.85,
+     0.66,
+     0.68
+    ]
+   },
+   "velvetSkill": {
+    "from": "hero-screen/rack-c#0",
+    "cols": [
+     [
+      158,
+      216
+     ]
+    ],
+    "rows": [
+     [
+      231,
+      289
+     ]
+    ],
+    "tone": [
+     0.7,
+     2.6,
+     2
+    ]
+   },
+   "velvetFeat": {
+    "from": "hero-screen/rack-c#0",
+    "cols": [
+     [
+      158,
+      216
+     ]
+    ],
+    "rows": [
+     [
+      231,
+      289
+     ]
+    ],
+    "tone": [
+     0.5,
+     3.6,
+     1.5
+    ]
+   },
+   "niche": {
+    "from": "hero-screen/niche-b#0",
+    "rows": [
+     [
+      0,
+      430
+     ],
+     [
+      426,
+      430,
+      8
+     ],
+     [
+      434,
+      536
+     ]
+    ],
+    "clear": [
+     "#eaa659",
+     "#f6ec8d",
+     "#b77e45",
+     "#5a3135",
+     "#72433a",
+     "#d09050",
+     "#8a5a3c"
+    ],
+    "within": [
+     [
+      0,
+      0,
+      14,
+      70
+     ],
+     [
+      14,
+      0,
+      14,
+      52
+     ],
+     [
+      28,
+      0,
+      16,
+      36
+     ],
+     [
+      44,
+      0,
+      18,
+      26
+     ],
+     [
+      62,
+      0,
+      20,
+      16
+     ],
+     [
+      210,
+      0,
+      14,
+      70
+     ],
+     [
+      196,
+      0,
+      14,
+      52
+     ],
+     [
+      180,
+      0,
+      16,
+      36
+     ],
+     [
+      162,
+      0,
+      18,
+      26
+     ],
+     [
+      142,
+      0,
+      20,
+      16
+     ]
+    ]
+   },
+   "rack": {
+    "from": "hero-screen/rack-c#0",
+    "tone": [
+     0.85,
+     0.66,
+     0.68
+    ],
+    "rows": [
+     [
+      0,
+      520
+     ]
+    ]
+   },
+   "baseRail": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      20,
+      120
+     ],
+     [
+      120,
+      380,
+      896
+     ]
+    ],
+    "rows": [
+     [
+      293,
+      305
+     ]
+    ]
+   },
+   "ledge": {
+    "from": "hero-screen/shelf-b#0",
+    "cols": [
+     [
+      40,
+      284
+     ],
+     [
+      40,
+      284,
+      440
+     ]
+    ],
+    "rows": [
+     [
+      104,
+      122
+     ],
+     [
+      112,
+      122,
+      8
+     ]
+    ]
+   },
+   "ledgeEnd": {
+    "from": "hero-screen/shelf-b#0",
+    "cols": [
+     [
+      40,
+      124
+     ]
+    ],
+    "rows": [
+     [
+      104,
+      122
+     ],
+     [
+      112,
+      122,
+      8
+     ]
+    ]
+   },
+   "plate": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      20,
+      46,
+      52
+     ]
+    ],
+    "rows": [
+     [
+      269,
+      293
+     ]
+    ]
+   },
+   "book": {
+    "from": "hero-screen/book-b#0",
+    "cols": [
+     [
+      1,
+      115
+     ]
+    ]
+   },
+   "wheel": {
+    "from": "hero-screen/wheel-c#0",
+    "cols": [
+     [
+      1,
+      115
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      120
+     ],
+     [
+      108,
+      120,
+      12
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "rail",
+    "at": [
+     14,
+     60
+    ]
+   },
+   {
+    "piece": "frame",
+    "at": [
+     14,
+     76
+    ]
+   },
+   {
+    "piece": "discs",
+    "at": [
+     239,
+     76
+    ]
+   },
+   {
+    "piece": "groove",
+    "at": [
+     14,
+     334
+    ]
+   },
+   {
+    "piece": "drawer",
+    "at": [
+     14,
+     387
+    ],
+    "grid": [
+     6,
+     1,
+     72,
+     0
+    ]
+   },
+   {
+    "piece": "cell",
+    "at": [
+     14,
+     439
+    ],
+    "grid": [
+     6,
+     2,
+     72,
+     74
+    ]
+   },
+   {
+    "piece": "velvetSkill",
+    "at": [
+     27,
+     453
+    ],
+    "grid": [
+     6,
+     1,
+     72,
+     0
+    ]
+   },
+   {
+    "piece": "velvetFeat",
+    "at": [
+     27,
+     527
+    ],
+    "grid": [
+     6,
+     1,
+     72,
+     0
+    ]
+   },
+   {
+    "piece": "rail",
+    "at": [
+     14,
+     587
+    ]
+   },
+   {
+    "piece": "postL",
+    "at": [
+     0,
+     60
+    ]
+   },
+   {
+    "piece": "postR",
+    "at": [
+     446,
+     60
+    ]
+   },
+   {
+    "piece": "planks",
+    "at": [
+     459,
+     60
+    ],
+    "grid": [
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "niche",
+    "at": [
+     459,
+     60
+    ]
+   },
+   {
+    "piece": "rack",
+    "at": [
+     683,
+     80
+    ]
+   },
+   {
+    "piece": "railR",
+    "at": [
+     683,
+     64
+    ]
+   },
+   {
+    "piece": "railR",
+    "at": [
+     683,
+     369
+    ]
+   },
+   {
+    "piece": "postR",
+    "at": [
+     983,
+     60
+    ]
+   },
+   {
+    "piece": "baseRail",
+    "at": [
+     0,
+     600
+    ]
+   },
+   {
+    "piece": "ledge",
+    "at": [
+     114,
+     718
+    ]
+   },
+   {
+    "piece": "ledgeEnd",
+    "at": [
+     798,
+     718
+    ]
+   },
+   {
+    "piece": "book",
+    "at": [
+     0,
+     612
+    ]
+   },
+   {
+    "piece": "wheel",
+    "at": [
+     882,
+     612
+    ]
+   },
+   {
+    "piece": "plate",
+    "at": [
+     142,
+     719
+    ],
+    "grid": [
+     7,
+     1,
+     110,
+     0
+    ]
+   },
+   {
+    "piece": "cornice",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   768,
+   106
+  ],
+  "output": "public/assets/ui/hero/land-humans.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/land-humans-b#0",
+    "rows": [
+     [
+      2,
+      108
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-humans-left.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-humans-left-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-humans-right.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-humans-right-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   768,
+   106
+  ],
+  "output": "public/assets/ui/hero/land-undead.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/land-undead-b#0",
+    "rows": [
+     [
+      2,
+      108
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-undead-left.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-undead-left-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-undead-right.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-undead-right-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   768,
+   106
+  ],
+  "output": "public/assets/ui/hero/land-goblins.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/land-goblins-a#0",
+    "rows": [
+     [
+      2,
+      108
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-goblins-left.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-goblins-left-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-goblins-right.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-goblins-right-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   768,
+   106
+  ],
+  "output": "public/assets/ui/hero/land-lost-world.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/land-lost-world-a#0",
+    "rows": [
+     [
+      2,
+      108
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-lost-world-left.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-lost-world-left-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-lost-world-right.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-lost-world-right-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   768,
+   106
+  ],
+  "output": "public/assets/ui/hero/land-candy.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/land-candy-c#0",
+    "rows": [
+     [
+      2,
+      108
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-candy-left.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-candy-left-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.62,
+     0.56,
+     0.62
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-candy-right.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-candy-right-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.62,
+     0.56,
+     0.62
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   768,
+   106
+  ],
+  "output": "public/assets/ui/hero/land-dwarves.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/land-dwarves-a#0",
+    "rows": [
+     [
+      2,
+      108
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-dwarves-left.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-dwarves-left-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   340,
+   1080
+  ],
+  "output": "public/assets/ui/hero/room-dwarves-right.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/side-dwarves-right-a#0",
+    "rows": [
+     [
+      0,
+      768
+     ],
+     [
+      728,
+      768,
+      312
+     ]
+    ],
+    "tone": [
+     0.82,
+     0.8,
+     0.82
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   64,
+   64
+  ],
+  "output": "public/assets/ui/hero/stat-attack.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/stat-attack-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   64,
+   64
+  ],
+  "output": "public/assets/ui/hero/stat-defense.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/stat-defense-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   64,
+   64
+  ],
+  "output": "public/assets/ui/hero/stat-power.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/stat-power-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   64,
+   64
+  ],
+  "output": "public/assets/ui/hero/stat-lore.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/stat-lore-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   48,
+   48
+  ],
+  "output": "public/assets/ui/hero/close.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/close-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   60,
+   60
+  ],
+  "output": "public/assets/ui/hero/door.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/door-a#0",
+    "cols": [
+     [
+      4,
+      64
+     ]
+    ],
+    "rows": [
+     [
+      4,
+      64
+     ]
+    ],
+    "tone": [
+     0.8,
+     0.7,
+     0.75
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   300,
+   220
+  ],
+  "output": "public/assets/ui/hero/parchment.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/parchment-a#0",
+    "cols": [
+     [
+      60,
+      130
+     ],
+     [
+      90,
+      130,
+      178
+     ],
+     [
+      170,
+      222
+     ]
+    ],
+    "rows": [
+     [
+      16,
+      120
+     ],
+     [
+      100,
+      120,
+      18
+     ],
+     [
+      120,
+      218
+     ]
+    ],
+    "clear": [
+     "#020202"
+    ],
+    "within": [
+     [
+      0,
+      0,
+      300,
+      220
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   228,
+   1080
+  ],
+  "output": "public/assets/ui/hero/wall-humans.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/room-humans-a#0",
+    "cols": [
+     [
+      199,
+      313,
+      228
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      76
+     ],
+     [
+      76,
+      460,
+      594
+     ],
+     [
+      460,
+      512
+     ],
+     [
+      460,
+      512,
+      358
+     ]
+    ],
+    "tone": [
+     0.8,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   580,
+   1080
+  ],
+  "output": "public/assets/ui/hero/wall-undead.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/room-undead-a#0",
+    "cols": [
+     [
+      110,
+      400,
+      580
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      98
+     ],
+     [
+      98,
+      484,
+      572
+     ],
+     [
+      484,
+      512
+     ],
+     [
+      484,
+      512,
+      382
+     ]
+    ],
+    "tone": [
+     0.4,
+     0.37,
+     0.42
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   362,
+   1080
+  ],
+  "output": "public/assets/ui/hero/wall-dwarves.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/room-dwarves-a#0",
+    "cols": [
+     [
+      75,
+      256,
+      362
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      64
+     ],
+     [
+      64,
+      450,
+      606
+     ],
+     [
+      450,
+      512
+     ],
+     [
+      450,
+      512,
+      348
+     ]
+    ],
+    "tone": [
+     0.4,
+     0.37,
+     0.42
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   276,
+   1080
+  ],
+  "output": "public/assets/ui/hero/wall-candy.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/room-candy-a#0",
+    "cols": [
+     [
+      100,
+      238,
+      276
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      84
+     ],
+     [
+      84,
+      424,
+      586
+     ],
+     [
+      424,
+      512
+     ],
+     [
+      424,
+      512,
+      322
+     ]
+    ],
+    "tone": [
+     0.3,
+     0.26,
+     0.32
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   416,
+   1080
+  ],
+  "output": "public/assets/ui/hero/wall-goblins.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/room-goblins-b#0",
+    "cols": [
+     [
+      50,
+      258,
+      416
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      60
+     ],
+     [
+      60,
+      450,
+      610
+     ],
+     [
+      450,
+      512
+     ],
+     [
+      450,
+      512,
+      348
+     ]
+    ],
+    "tone": [
+     0.4,
+     0.37,
+     0.42
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   268,
+   1080
+  ],
+  "output": "public/assets/ui/hero/wall-lost-world.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/room-lost-world-a#0",
+    "cols": [
+     [
+      6,
+      140,
+      268
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      118
+     ],
+     [
+      118,
+      430,
+      552
+     ],
+     [
+      430,
+      512
+     ],
+     [
+      430,
+      512,
+      328
+     ]
+    ],
+    "tone": [
+     0.4,
+     0.37,
+     0.42
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   60,
+   60
+  ],
+  "output": "public/assets/ui/hero/scroll.webp",
+  "pieces": {
+   "it": {
+    "from": "hero-screen/parchment-a#0",
+    "cols": [
+     [
+      60,
+      86
+     ],
+     [
+      92,
+      100
+     ],
+     [
+      196,
+      222
+     ]
+    ],
+    "rows": [
+     [
+      18,
+      34
+     ],
+     [
+      60,
+      92
+     ],
+     [
+      206,
+      218
+     ]
+    ],
+    "clear": [
+     "#020202"
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "it",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+]

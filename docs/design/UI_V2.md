@@ -281,6 +281,11 @@ Changes:
 
 ### Hero sheet
 
+**Now (bead bzc.322.1):** one painted object, the hero's travelling cabinet
+in a room of the faction; see
+[docs/art/classes/ui.md](../art/classes/ui.md). What follows is the history
+of the sheet before it.
+
 Heroes: one screen, no scroll. II shows the army as five landscape cells
 with the full creature sprite standing in it (the user's "full glory");
 III and IV put the doll on a body silhouette, skills as icon tiles with a

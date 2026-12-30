@@ -1,0 +1,499 @@
+{
+  "set": "hero-screen",
+  "bead": "border_marches-bzc.322.1",
+  "class": "ui",
+  "exploration": false,
+  "_doc": "The painted hero screen: the hero's campaign tent. Class contract: docs/art/classes/ui.md. Painterly like the hero portraits and the town panoramas, drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted"
+  },
+  "recipes": [
+    {
+      "id": "concept-tent-a",
+      "concept": "CONCEPT 1: the campaign tent, seen from the front",
+      "width": 640,
+      "height": 400,
+      "seed": 32201,
+      "subject": "Inside a hero's campaign tent, seen straight from the front: a back wall of heavy folded canvas drapes with a scalloped red and gold valance along the top, two carved wooden tent poles, in the middle a wooden armour mannequin on a stand, at the left an empty gilded picture frame hanging on ropes, at the right a big open travel chest with a velvet lining, a patterned carpet on a plank floor across the bottom. Warm lantern light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "concept-table-a",
+      "concept": "CONCEPT 2: the campaign table from above",
+      "width": 640,
+      "height": 400,
+      "seed": 32202,
+      "subject": "A commander's wooden campaign table seen straight from above, filling the picture: at the left an empty gilded oval picture frame and a row of brass medals, in the middle an unrolled dark leather artisan roll with stitched empty pockets, at the right an open wooden box with velvet compartments, along the bottom edge an old parchment map of hills and rivers. Warm candle light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "concept-cabinet-a",
+      "concept": "CONCEPT 3: a carved travelling cabinet with niches",
+      "width": 640,
+      "height": 400,
+      "seed": 32203,
+      "subject": "An ornate carved oak travelling cabinet with its doors open, seen straight from the front and filling the picture: gilded mouldings, dark velvet niches, in the middle a tall arched niche holding a wooden armour mannequin, at the left a gilded empty picture frame and small round brass sockets, at the right rows of small square empty compartments, along the bottom one long wide shelf. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "niche-a",
+      "concept": "MIDDLE BAY: the arched niche with the armour mannequin",
+      "width": 240,
+      "height": 352,
+      "seed": 32211,
+      "subject": "A tall arched niche in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a carved gilded arch moulding on two slim fluted columns, dark plum velvet inside, and in the middle a bare wooden tailor's mannequin with a round wooden head, a linen torso with stitched seams and two jointed wooden arms held a little apart, on a turned wooden stand. No armour, no clothes. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "rack-a",
+      "concept": "RIGHT BAY: compartments, four across and seven down",
+      "width": 288,
+      "height": 480,
+      "seed": 32212,
+      "subject": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of empty square compartments, exactly 4 across and 7 down, thin oak dividers with a fine gilded edge, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "panel-a",
+      "concept": "LEFT BAY: an empty panelled door",
+      "width": 424,
+      "height": 512,
+      "seed": 32213,
+      "subject": "The plain inside of an ornate carved oak travelling cabinet's door, seen straight from the front, filling the whole picture edge to edge: one large flat empty field of dark polished walnut boards with fine grain, framed by a thin gilded moulding with small gilded acanthus leaves only in the four corners. Nothing on it. Warm light from the upper left, darker to the lower right. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "niche-b",
+      "concept": "MIDDLE BAY: a tall velvet niche, no side columns, the mannequin whole",
+      "width": 224,
+      "height": 536,
+      "seed": 32221,
+      "subject": "A tall arched niche in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a gilded carved arch moulding at the very top, below it a tall wide alcove lined with dark plum velvet reaching to both side edges, and in the middle a tall slim jointed wooden artist's mannequin standing upright like a person: round blank wooden head, neck, linen-covered torso, two jointed wooden arms held a little apart, two jointed wooden legs, wooden feet on a low round plinth. No clothes, no armour. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "shelf-b",
+      "concept": "THE ARMY'S SHELF: frame of the long opening",
+      "width": 768,
+      "height": 136,
+      "seed": 32222,
+      "subject": "A long low open shelf in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a thin gilded carved moulding along the top edge, one long dark empty open space, and along the bottom a thick carved oak ledge with gilded acanthus leaves. Empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "cornice-a",
+      "concept": "THE CORNICE with a blank name plaque",
+      "width": 768,
+      "height": 80,
+      "seed": 32223,
+      "subject": "The top cornice of an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: layered oak mouldings with gilded acanthus carving, and in the centre one wide dark blank brass-edged name plaque, long and low. Nothing written. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "left-a",
+      "concept": "LEFT BAY: portrait frame, medal sockets, two rows of compartments",
+      "width": 404,
+      "height": 536,
+      "seed": 32224,
+      "subject": "The left bay of an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: in the upper left a tall gilded carved empty picture frame with a dark blank inside; to the right of it four round empty brass medallion sockets, two by two; below them a long thin brass groove; and across the bottom two long rows of small square empty compartments lined with dark velvet, six in each row, thin oak dividers with gilded edges. Everything empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "rack-b",
+      "concept": "RIGHT BAY: 4 x 7 compartments at a 72 px pitch",
+      "width": 300,
+      "height": 512,
+      "seed": 32231,
+      "subject": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of empty square compartments, exactly 4 across and 7 down, thin oak dividers with small gilded corners, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "frame-a",
+      "concept": "PORTRAIT FRAME around a 160 x 192 opening",
+      "width": 212,
+      "height": 244,
+      "seed": 32232,
+      "subject": "One ornate gilded carved wooden picture frame, empty, seen straight from the front, filling the whole picture edge to edge: a narrow frame, only about one tenth of the picture wide on each side, with small acanthus corners, around one large plain black opening. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "book-a",
+      "concept": "THE SPELLBOOK in its alcove, a button",
+      "width": 120,
+      "height": 136,
+      "seed": 32233,
+      "subject": "A small velvet-lined alcove in an ornate carved oak cabinet, seen straight from the front, filling the whole picture edge to edge; inside it a thick closed purple leather spellbook with gold corners and a big gold star on the cover stands upright on a little carved lectern. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "wheel-a",
+      "concept": "THE MAGIC WHEEL in its alcove, a button",
+      "width": 120,
+      "height": 136,
+      "seed": 32234,
+      "subject": "A small velvet-lined alcove in an ornate carved oak cabinet, seen straight from the front, filling the whole picture edge to edge; inside it hangs a round gilded wheel, divided like a pie into five glossy enamel segments: green, blue, golden yellow, purple and red, with a golden star at its hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "tent-humans-a",
+      "concept": "SURROUNDINGS, the Realm: a royal campaign tent",
+      "width": 512,
+      "height": 512,
+      "seed": 32241,
+      "subject": "The back wall of a knight's royal campaign tent at dusk, seen straight from the front, filling the whole picture: a red scalloped valance with gold fringe along the top edge, below it one plain wall of long straight vertical folds of dark red heavy cloth all the way down, and a narrow plank floor along the bottom edge. Nothing else, no furniture. Dim warm lantern light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "land-humans-a",
+      "concept": "THE ARMY'S GROUND, the Realm",
+      "width": 768,
+      "height": 112,
+      "seed": 32251,
+      "subject": "A long low landscape strip for a parade of small figures, seen straight from the front: the lower half is a flat empty meadow of short green grass with tiny flowers, behind it a low line of dark green woods, blue hills and one small far castle with red roofs, under a golden late afternoon sky. Nothing on the meadow. Classic 1990s fantasy strategy game, richly detailed painterly pixel art, many tones, no people, no frame, no text"
+    },
+    {
+      "id": "rack-c",
+      "concept": "RIGHT BAY: 4 x 7 compartments at a 73 px pitch, as rack-a",
+      "width": 300,
+      "height": 520,
+      "seed": 32235,
+      "subject": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of 28 empty square compartments, exactly 4 columns and 7 rows, very thin oak dividers with a fine gilded edge, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "book-b",
+      "concept": "THE SPELLBOOK close up, on velvet",
+      "width": 116,
+      "height": 132,
+      "seed": 32236,
+      "subject": "Close view of one big thick closed spellbook standing upright on a low carved oak ledge against dark plum velvet, seen from the front and slightly from the left, filling the picture: purple tooled leather cover, gold corners, a big gold star in the middle, a gold clasp, cream page edges. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "wheel-b",
+      "concept": "THE MAGIC WHEEL close up, on velvet",
+      "width": 116,
+      "height": 132,
+      "seed": 32237,
+      "subject": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "land-humans-b",
+      "concept": "THE ARMY'S GROUND, the Realm, empty and calm",
+      "width": 768,
+      "height": 112,
+      "seed": 32252,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty meadow of short soft green grass in the foreground, close to the viewer; behind it, small and far away in pale haze, low rolling hills and woods under a soft golden evening sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "drawers-a",
+      "concept": "SIX SMALL DRAWERS for the lesser numbers",
+      "width": 424,
+      "height": 60,
+      "seed": 32238,
+      "subject": "One single row of six identical small drawer fronts side by side in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: each drawer a plain dark polished walnut panel with a thin gilded edge, nothing on it, no knobs; thin oak dividers between them. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "stat-attack-a",
+      "concept": "EMBLEM Attack",
+      "width": 64,
+      "height": 64,
+      "seed": 32261,
+      "subject": "One steel longsword with a red leather grip and a gold crossguard, standing diagonally, point to the upper right. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "stat-defense-a",
+      "concept": "EMBLEM Defense",
+      "width": 64,
+      "height": 64,
+      "seed": 32262,
+      "subject": "One round steel shield with a deep blue field, a gold boss in the middle and a riveted rim, seen from the front. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "stat-power-a",
+      "concept": "EMBLEM Power",
+      "width": 64,
+      "height": 64,
+      "seed": 32263,
+      "subject": "One magic wand with a big glowing pink-violet star at its tip, standing diagonally, the star at the upper right, a few sparks. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "stat-lore-a",
+      "concept": "EMBLEM Lore",
+      "width": 64,
+      "height": 64,
+      "seed": 32264,
+      "subject": "One thick closed blue leather book with gold corners and a gold eye emblem, seen from the front and slightly from the side. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "close-a",
+      "concept": "THE WAY OUT: a round button",
+      "width": 48,
+      "height": 48,
+      "seed": 32265,
+      "subject": "One round glossy red enamel button in a thick carved gold ring, with a plain gold diagonal cross X in the middle, seen straight from the front, filling the picture. Classic 1990s fantasy strategy game button, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "door-a",
+      "concept": "A CLOSED COMPARTMENT, shut until the hero is a Packrat",
+      "width": 68,
+      "height": 68,
+      "seed": 32266,
+      "subject": "One small square closed cabinet door of carved oak with a thin gilded edge and one small brass keyhole plate in the middle, seen straight from the front, filling the whole picture edge to edge. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "parchment-a",
+      "concept": "THE NOTE about a picked item",
+      "width": 288,
+      "height": 232,
+      "seed": 32267,
+      "subject": "One plain sheet of old cream parchment, blank, seen straight from above, filling almost the whole picture, slightly torn and curled edges, a small brass pin at the top centre, on a black background. Nothing written on it. Classic 1990s fantasy strategy game screen, painterly pixel art, calm even paper, no text"
+    },
+    {
+      "id": "room-humans-a",
+      "concept": "SURROUNDINGS, the Realm: a royal tent",
+      "width": 512,
+      "height": 512,
+      "seed": 32271,
+      "subject": "Inside, seen straight from the front, filling the whole picture: the back wall of a knight's royal campaign tent, long straight even vertical folds of dark crimson cloth from side to side, a scalloped red valance with gold fringe along the top edge, a plank floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "room-undead-a",
+      "concept": "SURROUNDINGS, the Restless: a crypt",
+      "width": 512,
+      "height": 512,
+      "seed": 32272,
+      "subject": "Inside, seen straight from the front, filling the whole picture: the back wall of an old cosy crypt, large even courses of violet-grey stone blocks from side to side, a carved frieze of little pointed arches along the top edge with a few cobwebs, a flagstone floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "room-goblins-a",
+      "concept": "SURROUNDINGS, the Horde: a hide tent",
+      "width": 512,
+      "height": 512,
+      "seed": 32273,
+      "subject": "Inside, seen straight from the front, filling the whole picture: the back wall of a goblin war tent, big patched spotted hides and moss-green canvas sewn together with thick rope stitches from side to side, a row of ropes and small bone hooks along the top edge, a trampled earth floor with straw along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "room-lost-world-a",
+      "concept": "SURROUNDINGS, the Lost World: a reed hut",
+      "width": 512,
+      "height": 512,
+      "seed": 32274,
+      "subject": "Inside, seen straight from the front, filling the whole picture: the back wall of a jungle chief's hut, tall even bamboo poles tied with vines from side to side, a thatched fringe of dry palm leaves along the top edge, a woven reed mat floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "room-candy-a",
+      "concept": "SURROUNDINGS, Candy: a gingerbread parlour",
+      "width": 512,
+      "height": 512,
+      "seed": 32275,
+      "subject": "Inside, seen straight from the front, filling the whole picture: the back wall of a gingerbread house, wide muted pink and cream striped sugar wallpaper from side to side, a scalloped white icing drip along the top edge with small gumdrops, a biscuit tile floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "room-dwarves-a",
+      "concept": "SURROUNDINGS, the Dwarves: a forge hall",
+      "width": 512,
+      "height": 512,
+      "seed": 32276,
+      "subject": "Inside, seen straight from the front, filling the whole picture: the back wall of a dwarven engine hall, large riveted dark iron plates with brass seams from side to side, a row of brass pipes and small valves along the top edge, a steel grating floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "land-undead-a",
+      "concept": "THE ARMY'S GROUND, the Restless",
+      "width": 768,
+      "height": 112,
+      "seed": 32281,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty old churchyard lawn of short grey-green grass in the foreground, close to the viewer; behind it, small and far away in pale violet haze, a few leaning headstones, bare trees and low hills under a dusky lilac sky with a big pale moon. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "land-goblins-a",
+      "concept": "THE ARMY'S GROUND, the Horde",
+      "width": 768,
+      "height": 112,
+      "seed": 32282,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty steppe of short dry straw-coloured grass in the foreground, close to the viewer; behind it, small and far away in pale haze, low tawny hills and a few wind-bent trees under a warm dusty yellow sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "land-lost-world-a",
+      "concept": "THE ARMY'S GROUND, the Lost World",
+      "width": 768,
+      "height": 112,
+      "seed": 32283,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty jungle clearing of short mossy grass in the foreground, close to the viewer; behind it, small and far away in green haze, giant ferns, palms and one smoking volcano under a pale turquoise morning sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "land-candy-a",
+      "concept": "THE ARMY'S GROUND, Candy",
+      "width": 768,
+      "height": 112,
+      "seed": 32284,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty field of milk chocolate soil with a few tiny sprinkles in the foreground, close to the viewer; behind it, small and far away in pale pink haze, gumdrop hills, lollipop trees and icing-capped mountains under a cream and pink sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "land-dwarves-a",
+      "concept": "THE ARMY'S GROUND, the Dwarves",
+      "width": 768,
+      "height": 112,
+      "seed": 32285,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty field of trodden snow and grey gravel in the foreground, close to the viewer; behind it, small and far away in pale blue haze, dark firs, snowy crags and a few thin columns of chimney smoke under a cold blue evening sky with an orange glow on the horizon. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "land-undead-b",
+      "concept": "THE ARMY'S GROUND, the Restless, no tree in the middle",
+      "width": 768,
+      "height": 112,
+      "seed": 32286,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty old churchyard lawn of short grey-green grass in the foreground, close to the viewer; behind it, small and far away in pale violet haze, a low row of leaning headstones, an iron fence and low rolling hills under a dusky lilac sky with one pale moon at the left. Bare trees only at the far left and far right edges, the whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "land-candy-b",
+      "concept": "THE ARMY'S GROUND, Candy, seen along the ground",
+      "width": 768,
+      "height": 112,
+      "seed": 32287,
+      "subject": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty flat field of soft brown cocoa earth with sugar dust and a few tiny coloured sprinkles, stretching away from the viewer to the horizon; behind it, small and far away in pale pink haze, rounded gumdrop hills, small lollipop trees and icing-capped mountains under a cream and pink sky. The whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "side-humans-left-a",
+      "concept": "SURROUNDINGS, humans: the left side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32301,
+      "subject": "The left side of the inside of a knight's royal campaign tent: a dark crimson curtain tied back with a gold cord, a red scalloped valance with gold fringe along the top, a plank floor with a red carpet edge along the bottom. In front of the wall near the left edge stands a tall steel halberd and a blue kite shield with a gold lion leaning against the curtain. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-humans-right-a",
+      "concept": "SURROUNDINGS, humans: the right side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32302,
+      "subject": "The right side of the inside of a knight's royal campaign tent: a dark crimson curtain tied back with a gold cord, a red scalloped valance with gold fringe along the top, a plank floor with a red carpet edge along the bottom. In front of the wall near the right edge stands a hanging brass lantern with a warm flame. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-undead-left-a",
+      "concept": "SURROUNDINGS, undead: the left side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32303,
+      "subject": "The left side of the inside of an old cosy crypt: a carved stone column and a wall of violet-grey stone blocks, little pointed arches with a few cobwebs along the top, a flagstone floor along the bottom. In front of the wall near the left edge stands a tall black iron candelabrum with five lit candles. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-undead-right-a",
+      "concept": "SURROUNDINGS, undead: the right side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32304,
+      "subject": "The right side of the inside of an old cosy crypt: a carved stone column and a wall of violet-grey stone blocks, little pointed arches with a few cobwebs along the top, a flagstone floor along the bottom. In front of the wall near the right edge stands a carved stone angel statue holding a small green glowing lantern. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-goblins-left-a",
+      "concept": "SURROUNDINGS, goblins: the left side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32305,
+      "subject": "The left side of the inside of a goblin war tent: patched spotted hides and moss-green canvas sewn together with thick rope, a roof pole with ropes and small bones along the top, a trampled earth floor with straw along the bottom. In front of the wall near the left edge stands a big hide war drum with bone sticks. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-goblins-right-a",
+      "concept": "SURROUNDINGS, goblins: the right side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32306,
+      "subject": "The right side of the inside of a goblin war tent: patched spotted hides and moss-green canvas sewn together with thick rope, a roof pole with ropes and small bones along the top, a trampled earth floor with straw along the bottom. In front of the wall near the right edge stands a wooden post with a horned ox skull and a burning torch. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-lost-world-left-a",
+      "concept": "SURROUNDINGS, lost-world: the left side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32307,
+      "subject": "The left side of the inside of a jungle chief's hut: tall bamboo poles tied with green vines, a thatched fringe of dry palm leaves along the top, a woven reed mat floor along the bottom. In front of the wall near the left edge stands a tall carved and painted wooden totem with a lizard face. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-lost-world-right-a",
+      "concept": "SURROUNDINGS, lost-world: the right side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32308,
+      "subject": "The right side of the inside of a jungle chief's hut: tall bamboo poles tied with green vines, a thatched fringe of dry palm leaves along the top, a woven reed mat floor along the bottom. In front of the wall near the right edge stands a big fern in a clay pot and a stone bowl with a small fire. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-candy-left-a",
+      "concept": "SURROUNDINGS, candy: the left side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32309,
+      "subject": "The left side of the inside of a gingerbread parlour: muted pink and cream striped wallpaper, a dripping white icing edge with gumdrops along the top, a biscuit tile floor along the bottom. In front of the wall near the left edge stands a tall glass jar full of coloured sweets on a gingerbread stool. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-candy-right-a",
+      "concept": "SURROUNDINGS, candy: the right side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32310,
+      "subject": "The right side of the inside of a gingerbread parlour: muted pink and cream striped wallpaper, a dripping white icing edge with gumdrops along the top, a biscuit tile floor along the bottom. In front of the wall near the right edge stands two big striped candy canes and a pink lollipop standing in a white icing pot. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-dwarves-left-a",
+      "concept": "SURROUNDINGS, dwarves: the left side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32311,
+      "subject": "The left side of the inside of a dwarven engine hall: large riveted dark iron plates with brass seams, brass pipes and valves along the top, a steel grating floor along the bottom. In front of the wall near the left edge stands a small round iron furnace with an orange glow and a brass pressure gauge. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "side-dwarves-right-a",
+      "concept": "SURROUNDINGS, dwarves: the right side of the room",
+      "width": 340,
+      "height": 768,
+      "seed": 32312,
+      "subject": "The right side of the inside of a dwarven engine hall: large riveted dark iron plates with brass seams, brass pipes and valves along the top, a steel grating floor along the bottom. In front of the wall near the right edge stands a big brass cogwheel and a rack of hammers. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "land-candy-c",
+      "concept": "THE ARMY'S GROUND, Candy: a meadow, not a cut through the ground",
+      "width": 768,
+      "height": 112,
+      "seed": 32288,
+      "subject": "A wide misty meadow seen from eye level, very wide and low: the whole lower half is a soft open field of pale mint-green sugar grass with tiny pink and white candy flowers, receding smoothly to the horizon. Behind it, small and far away in pale pink haze, rounded gumdrop hills, small lollipop trees and icing-capped mountains under a cream and pink morning sky. The whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    {
+      "id": "room-goblins-b",
+      "concept": "SURROUNDINGS, the Horde: the tent's back wall",
+      "width": 512,
+      "height": 512,
+      "seed": 32341,
+      "subject": "A flat closed back wall inside a goblin war tent, seen straight from the front, filling the whole picture edge to edge: large patched spotted brown hides and moss-green canvas pieces sewn together with thick rope stitches, hanging straight down in soft vertical folds, no opening, no window. A wooden pole with ropes and small bones along the top edge, a trampled earth floor with straw along the bottom edge. Dim and quiet, evenly lit. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "room-lost-world-b",
+      "concept": "SURROUNDINGS, the Lost World: the hut's back wall",
+      "width": 512,
+      "height": 512,
+      "seed": 32342,
+      "subject": "A flat closed back wall inside a jungle hut, seen straight from the front, filling the whole picture edge to edge: one row of tall upright bamboo poles side by side from the left edge to the right edge, tied with vines, no opening, no window, no door. A thatched fringe of dry palm leaves along the top edge, a woven reed mat floor along the bottom edge. Dim and quiet, evenly lit. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "wheel-c",
+      "concept": "THE MAGIC WHEEL close up, on velvet",
+      "width": 116,
+      "height": 132,
+      "seed": 32351,
+      "subject": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+    },
+    {
+      "id": "wheel-d",
+      "concept": "THE MAGIC WHEEL close up, on velvet",
+      "width": 116,
+      "height": 132,
+      "seed": 32352,
+      "subject": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+    },
+    {
+      "id": "wheel-e",
+      "concept": "THE MAGIC WHEEL close up, on velvet",
+      "width": 116,
+      "height": 132,
+      "seed": 32353,
+      "subject": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+    }
+  ],
+  "outputs": []
+}

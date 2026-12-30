@@ -1142,11 +1142,17 @@ async function heroSheetFits() {
       const box = document.querySelector('.hs-dialog');
       if (!box) { out.add('no sheet'); break; }
       for (const why of whole(box,
-        '.hs-mini, .hs-pstat, .hs-tile, .hp-special, .hp-bio, .hs-story, .gm-btn, .hs-book-btn, .gm-modal-title',
-        '.gm-modal-buttons .gm-btn, .hs-name, .hs-class, .hp-frame, .hp-special, .hp-bio, .hs-pstat, .hs-mini, .hs-col, .hs-army-box, .hs-army-section'))
-        out.add(heroes[i].id + ': ' + why + (why.startsWith('scrolls') ? ' with ' + [...h.skills.map((x) => x.id), ...h.feats].join(' ') + '; ' + [...box.querySelectorAll('.hs-top, .hs-top > *, .hs-col')].map((n) => n.className.split(' ').at(-1) + ' ' + n.offsetHeight).join(' ') : ''));
-      const box2 = box.querySelector('.hs-story');
-      if (!box2.textContent.includes(heroes[i].bio) || !box2.textContent.includes(heroes[i].special)) out.add(heroes[i].id + ': no story');
+        '.hs-mini, .hs-pstat, .hs-xp, .gm-btn, .hs-book-btn, .gm-modal-title',
+        '.gm-modal-buttons .gm-btn, .hs-name, .hs-class, .hs-story, .hs-pstat, .hs-mini, .hs-xp, .hs-tile, .hs-slot, .hs-grid, .hs-book-btn, .mw-open, .hs-army'))
+        out.add(heroes[i].id + ': ' + why + (why.startsWith('scrolls') ? ' with ' + [...h.skills.map((x) => x.id), ...h.feats].join(' ')  : ''));
+      // The special stands under the portrait; a tap opens the whole story.
+      const story = box.querySelector('.hs-story');
+      story.click();
+      const card = [...document.querySelectorAll('.gm-tip')].map((n) => n.textContent).join(' ');
+      if (!card.includes(heroes[i].bio) || !story.textContent.includes(heroes[i].special)) out.add(heroes[i].id + ': no story');
+      // The first Escape closes the card, the next one the sheet.
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await wait(60);
       if (i > 0) {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         await wait(180);
@@ -1156,7 +1162,7 @@ async function heroSheetFits() {
   })()`);
   check(
     bad.bad.length === 0,
-    `hero sheet: every text whole on ${bad.rounds} heroes, special and story included${bad.bad.length > 0 ? `; ${bad.bad.slice(0, 8).join(" | ")}` : ""}`,
+    `hero sheet: every text whole on ${bad.rounds} heroes, the special under the portrait, the story on its card${bad.bad.length > 0 ? `; ${bad.bad.slice(0, 8).join(" | ")}` : ""}`,
   );
   await shot("hero-sheet-large");
   await scriptKey("Escape");

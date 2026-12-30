@@ -9,6 +9,7 @@
  * week transitions, auto-save and the victory and defeat screens.
  */
 import { CELL_PX } from "../assets/manifest.ts";
+import { heroScenePictures } from "../assets/painted-ui.ts";
 import {
   aiStep,
   applyBattleResult,
@@ -173,6 +174,7 @@ import {
   heroPortraitFrame,
   preloadHeroPortraits,
 } from "./hero-portrait.ts";
+import { preloadPainted } from "./painted-scene.ts";
 import { openMeeting } from "./meeting.ts";
 import {
   heroCard,
@@ -539,8 +541,14 @@ class GameScreen {
     }, 120);
     // The paintings of the hero sheet are no part of the first load.
     window.setTimeout(() => {
-      if (!this.finished)
-        preloadHeroPortraits(heroesOf(this.state, this.human));
+      if (this.finished) return;
+      const own = heroesOf(this.state, this.human);
+      preloadHeroPortraits(own);
+      preloadPainted(
+        heroScenePictures(
+          new Set(own.map((h) => getHeroClass(h.heroClass).faction)),
+        ),
+      );
     }, PORTRAITS_AFTER_MS);
     // The computer players before the human's seat move first; their banner
     // stands where the toast would.

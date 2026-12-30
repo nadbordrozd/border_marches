@@ -1,0 +1,177 @@
+# Painted screens (UI) asset contract
+
+Status: draft (2026-12-30, bead `border_marches-bzc.322.1`; studio call, the
+user may overrule). The first screen built on it is the hero screen. The
+other screens of epic `border_marches-bzc.322` follow it.
+
+## The idea
+
+**A screen is one painted object in a place, not a window with panels.**
+The hero screen is the hero's oak travelling cabinet, standing in a room of
+the hero's faction. Everything the player can use is a thing that belongs in
+that object: the portrait hangs in a gilded frame, artifacts are on a
+tailor's figure, the backpack is a rack, locked shelves have doors, the
+spellbook is a book, the army stands on grass.
+
+Before drawing, answer four questions:
+
+1. What object holds all of this in the world of the game? (A guild: a
+   lectern and shelves. A tavern: its bar. A market: a stall and scales.)
+2. Where does it stand? One place per faction when the screen belongs to a
+   faction.
+3. What does each number, button and list become? A thing seen at a glance
+   needs no caption; a thing that must be read stays text.
+4. What does a newcomer click first? That thing is the brightest or the
+   largest, and it is the only one that moves by itself.
+
+Do not frame every group in a box, do not put a heading over what its
+picture already says, and do not make a button where the thing itself can be
+clicked.
+
+## Pixel size and scale
+
+| Rule | Detail |
+| --- | --- |
+| One pixel size | One picture pixel is one CSS pixel, everywhere on the stage: cabinet, portrait (160 x 192), icons (64 x 64), creatures. Never put a scaled picture beside an unscaled one. |
+| The stage | A fixed size, **996 x 744** for a full screen: it fits a 1024 x 768 tablet and a 1280 x 800 window at 1:1. |
+| Larger windows | The whole stage is scaled at once, room and text included, by a whole number of *screen* pixels per picture pixel (`stageScale`): 2x at 2560 x 1600, 1.5x on a 1728 x 1117 Retina window. |
+| Smaller windows | The whole stage shrinks to fit, smoothed (uneven pixels look worse than soft ones). Text shrinks with it. |
+| The room | 1080 px tall, never scaled below 1. Its sides keep to the window's edges; past 1920 px they stay near the object. |
+
+## Materials
+
+Read the pictures in `public/assets/ui/hero/` before planning a new object.
+
+| Material | Used for |
+| --- | --- |
+| Red-brown carved oak | the object itself, shelves, dividers |
+| Gilded carving, sparingly | cornice, picture frame, arch, corner mounts |
+| Velvet: plum (things to wear and carry), blue (skills), green (feats) | behind things that lie in the object |
+| Brass plate with dark engraved letters | names of shelves, the special, buttons on parchment |
+| Dark plaque with cream figures | numbers |
+| Parchment | explanations that stay open, scrolls |
+| A painted strip of land, 768 x 106, per faction | under anything that lives |
+| The room, per faction, darker and cooler than the object | behind it |
+
+Light is warm and comes from the upper left, as in the portraits and the
+town panoramas. The object is always lighter than its room.
+
+## Painted or drawn by code
+
+- **Painted** (PixelLab, masters in `art/masters/`): every surface, frame,
+  emblem and object.
+- **Drawn by code**: all text and figures, fill of meters, rank studs, light
+  on what is chosen, brass plates (they must be as long as their word),
+  shadows, and the empty shape of a slot (the slot's own icon, darkened, with
+  a gold edge).
+- Never paint letters, numbers, or a state that can change.
+
+## Type
+
+Georgia (the game's face) throughout the stage, so it does not look like a
+form. Names 21 px bold gold `#ffdf8e` with a dark shadow; large numbers 21 px
+bold cream; engraved labels 14-15 px bold, dark on brass; running text on
+parchment 15/19 px in dark brown; a long rule 14/16 px. Nothing that must be
+read is under 12 px on a stage at 1:1, except a drawer's longest figures
+(11 px). Text is real text, never part of a picture.
+
+## Hover, tap, chosen
+
+| State | Looks like |
+| --- | --- |
+| Can be used | the thing itself; the pointer, and its shape stands free of the shelf |
+| Hover, focus | the thing lifts by 1-2 px and is lit; its card opens after a moment. Focus also has the game's 2 px outline |
+| Chosen | a cream edge and light in its compartment; a creature gets a thin gold outline |
+| Where it may go | green light on a slot, a slowly breathing ring on the ground |
+| Not possible | red light on the slot, and the card says why |
+| Locked | a painted door with a keyhole; its card says what opens it |
+| Empty | the dark shape of what belongs there, or bare velvet. No "empty" captions |
+| Something waits for the player | one gold star or light that moves; only one per screen |
+
+What a thing is and does is in its card (`setTip`, `setInspect`): hover with
+a mouse, tap on a tablet. Every such thing also has an `aria-label`, is
+reached by the Tab key, and answers Enter. The way out is the round red
+button at the top right corner of the object, on every screen; Escape and
+Enter work too. Movement is short (about 140 ms) and stops under reduced
+motion.
+
+## Building one
+
+1. Generate the parts (below), accept them, and write a layout
+   `art/ui/<name>.json`: spans cut out of masters and set side by side, 1:1
+   (`tools/art/painted-ui.mjs`, its header explains the format). This is how
+   a 996 x 744 picture is made of takes of at most 768 px a side, and how
+   parts sit on exact pixels.
+2. `node tools/art/painted-ui.mjs bake <name>`; `studio-art.mjs validate`
+   re-derives the files.
+3. List the pictures with their sizes in `src/assets/painted-ui.ts`.
+4. Open the screen with `dialog()` and call `enterScene()`
+   (`src/ui/painted-scene.ts`) in its `onOpen`: room, scale, red button, Tab
+   order.
+5. Place everything by picture pixel in the screen's own stylesheet, as
+   `src/ui/hero-cabinet.css` does. No flex or grid that moves with its
+   content on the painted surface: a list with a varying length needs a
+   painted place for its longest state.
+6. Try the states first that break it: empty, everything full, the longest
+   name, the longest rule.
+
+## Recipe
+
+Set `art/sets/hero-screen` (59 calls, US$0.415). Endpoint
+`create-image-pixen`, `outline: lineless`, `detail: highly detailed`, opaque,
+no fragments (the bold chibi style layer does not belong here). Each subject
+says the material, "seen straight from the front, filling the whole picture
+edge to edge", "Warm light from the upper left", and ends with:
+
+> Classic 1990s fantasy strategy game screen, richly detailed painterly
+> pixel art, many tones, no people, no text
+
+What worked:
+
+- Asking for one bay of the object at a time, at its final size, then
+  joining them. A whole screen in one picture has the right mood and nothing
+  in a usable place; use one as the concept to follow.
+- Real materials by name (carved oak, gilded moulding, plum velvet).
+- Rooms: one wide picture for the middle, and a tall one for each side with
+  its own large things (curtain and halberd, candles and angel).
+- Repeating a short stretch forth and back (`[a, b, n]`) to make a wall, a
+  rail or a floor longer. Keep stretches free of a single large feature.
+- `tone` to pull parts made by different takes to one wood.
+
+What did not:
+
+- "Exactly 4 across and 7 down": the model does not count. Take one good
+  cell and repeat it in the layout.
+- Transparent canvases for parts of furniture: they come back with an outline
+  and a shadow of their own. Ask for a full picture and cut.
+- Flat colours with thick outlines at a large size: they look cheap.
+- Colours in a fixed order (the magic wheel): several seeds, or an edit.
+
+## Acceptance
+
+- At 1440 x 900, 1920 x 1080 and 1024 x 768 touch, for at least three
+  factions: every part has the same pixel size, and no seam shows.
+- With every caption covered, a player still finds the spellbook, the army,
+  the backpack and the way out.
+- `npm run ui:gate` passes; the screen's longest texts are whole.
+- Everything can be done by mouse, touch and key.
+
+## The hero screen
+
+| File in `public/assets/ui/hero/` | Size | What |
+| --- | --- | --- |
+| `cabinet` | 996 x 744 | the cabinet with all its bays, book and wheel |
+| `land-<faction>` | 768 x 106 | under the army |
+| `room-<faction>-left`, `-right` | 340 x 1080 | the sides of the room |
+| `wall-<faction>` | 228-580 x 1080 | the wall and floor between them, repeated |
+| `stat-<stat>` | 64 x 64 | the four emblems |
+| `door`, `parchment`, `scroll`, `close` | 60 x 60, 300 x 220, 60 x 60, 48 x 48 | shut shelf, a picked thing's card, a scroll's sheet, the red button |
+
+Two other concepts were tried and rejected: a campaign tent (no place for 28
+compartments that looked natural) and a table seen from above (the figure
+and the army could not stand on it).
+
+The meeting of two heroes still has the old look. It uses the same slots and
+army band but not the cabinet: two sets of worn things, backpacks and scroll
+cases are up to 78 icons, more than fit on one stage at 64 px, so it needs a
+layout of its own.

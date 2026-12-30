@@ -1,0 +1,2067 @@
+{
+  "concept-tent-a": {
+    "id": "concept-tent-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f9357e93-277d-4d9f-884d-38baf89b3b3b",
+    "submittedAt": "2026-12-30T18:02:13.981Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Inside a hero's campaign tent, seen straight from the front: a back wall of heavy folded canvas drapes with a scalloped red and gold valance along the top, two carved wooden tent poles, in the middle a wooden armour mannequin on a stand, at the left an empty gilded picture frame hanging on ropes, at the right a big open travel chest with a velvet lining, a patterned carpet on a plank floor across the bottom. Warm lantern light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 640,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32201,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Inside a hero's campaign tent, seen straight from the front: a back wall of heavy folded canvas drapes with a scalloped red and gold valance along the top, two carved wooden tent poles, in the middle a wooden armour mannequin on a stand, at the left an empty gilded picture frame hanging on ropes, at the right a big open travel chest with a velvet lining, a patterned carpet on a plank floor across the bottom. Warm lantern light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:02:13.985Z",
+    "usageUsd": 0.008201622777514989,
+    "candidates": [
+      {
+        "file": "concept-tent-a-0.png",
+        "sha256": "7dbccfa77b8bcaaf66f2f720b514cdd4a67392cebc9a7cf380e99d8f02bf436f",
+        "width": 640,
+        "height": 400
+      }
+    ]
+  },
+  "concept-table-a": {
+    "id": "concept-table-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c072778c-7761-4443-90b5-4e38527ea92e",
+    "submittedAt": "2026-12-30T18:02:45.013Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A commander's wooden campaign table seen straight from above, filling the picture: at the left an empty gilded oval picture frame and a row of brass medals, in the middle an unrolled dark leather artisan roll with stitched empty pockets, at the right an open wooden box with velvet compartments, along the bottom edge an old parchment map of hills and rivers. Warm candle light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 640,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32202,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A commander's wooden campaign table seen straight from above, filling the picture: at the left an empty gilded oval picture frame and a row of brass medals, in the middle an unrolled dark leather artisan roll with stitched empty pockets, at the right an open wooden box with velvet compartments, along the bottom edge an old parchment map of hills and rivers. Warm candle light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:02:45.014Z",
+    "usageUsd": 0.008264382865693835,
+    "candidates": [
+      {
+        "file": "concept-table-a-0.png",
+        "sha256": "7a4a62e1fffcd8c186ea3bcf598646ab7f1c87c1c77ba3104d2c94284cfd0c77",
+        "width": 640,
+        "height": 400
+      }
+    ]
+  },
+  "concept-cabinet-a": {
+    "id": "concept-cabinet-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f95ae007-38b5-4bdc-a93e-6ba6ceedfa3e",
+    "submittedAt": "2026-12-30T18:03:21.881Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "An ornate carved oak travelling cabinet with its doors open, seen straight from the front and filling the picture: gilded mouldings, dark velvet niches, in the middle a tall arched niche holding a wooden armour mannequin, at the left a gilded empty picture frame and small round brass sockets, at the right rows of small square empty compartments, along the bottom one long wide shelf. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 640,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32203,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "An ornate carved oak travelling cabinet with its doors open, seen straight from the front and filling the picture: gilded mouldings, dark velvet niches, in the middle a tall arched niche holding a wooden armour mannequin, at the left a gilded empty picture frame and small round brass sockets, at the right rows of small square empty compartments, along the bottom one long wide shelf. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:03:21.883Z",
+    "usageUsd": 0.00892121164004008,
+    "candidates": [
+      {
+        "file": "concept-cabinet-a-0.png",
+        "sha256": "5cac486edf998c39b0a00f366f4b0b3c5eb8a9232f95977e2ce1efe5656b32dc",
+        "width": 640,
+        "height": 400
+      }
+    ]
+  },
+  "niche-a": {
+    "id": "niche-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7bd173a5-2bae-4449-823b-f7b838034483",
+    "submittedAt": "2026-12-30T18:05:23.874Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A tall arched niche in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a carved gilded arch moulding on two slim fluted columns, dark plum velvet inside, and in the middle a bare wooden tailor's mannequin with a round wooden head, a linen torso with stitched seams and two jointed wooden arms held a little apart, on a turned wooden stand. No armour, no clothes. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 240,
+        "height": 352
+      },
+      "no_background": false,
+      "seed": 32211,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A tall arched niche in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a carved gilded arch moulding on two slim fluted columns, dark plum velvet inside, and in the middle a bare wooden tailor's mannequin with a round wooden head, a linen torso with stitched seams and two jointed wooden arms held a little apart, on a turned wooden stand. No armour, no clothes. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:05:23.879Z",
+    "usageUsd": 0.005902799102995131,
+    "candidates": [
+      {
+        "file": "niche-a-0.png",
+        "sha256": "67378a8ab5c46343d1352c22e01d8f20a1244be1b3acf5da99d9fb1c10d3738f",
+        "width": 240,
+        "height": 352
+      }
+    ]
+  },
+  "rack-a": {
+    "id": "rack-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-86cdec30-2dfb-4a4a-b29d-6876965cd4bb",
+    "submittedAt": "2026-12-30T18:05:38.808Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of empty square compartments, exactly 4 across and 7 down, thin oak dividers with a fine gilded edge, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 288,
+        "height": 480
+      },
+      "no_background": false,
+      "seed": 32212,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of empty square compartments, exactly 4 across and 7 down, thin oak dividers with a fine gilded edge, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:05:38.812Z",
+    "usageUsd": 0.006487821393542819,
+    "candidates": [
+      {
+        "file": "rack-a-0.png",
+        "sha256": "f9388f5376e47aaa00c08271f0c52d6fe5991790246a445ed0d1c55ffb95fd9c",
+        "width": 288,
+        "height": 480
+      }
+    ]
+  },
+  "panel-a": {
+    "id": "panel-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a925fe8c-c1c4-412f-b1ca-85fca3a4e40d",
+    "submittedAt": "2026-12-30T18:06:04.817Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The plain inside of an ornate carved oak travelling cabinet's door, seen straight from the front, filling the whole picture edge to edge: one large flat empty field of dark polished walnut boards with fine grain, framed by a thin gilded moulding with small gilded acanthus leaves only in the four corners. Nothing on it. Warm light from the upper left, darker to the lower right. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 424,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32213,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The plain inside of an ornate carved oak travelling cabinet's door, seen straight from the front, filling the whole picture edge to edge: one large flat empty field of dark polished walnut boards with fine grain, framed by a thin gilded moulding with small gilded acanthus leaves only in the four corners. Nothing on it. Warm light from the upper left, darker to the lower right. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:06:04.819Z",
+    "usageUsd": 0.007691019482082791,
+    "candidates": [
+      {
+        "file": "panel-a-0.png",
+        "sha256": "dc8d187250c22c9c8dd71b60742360a973b06b36660dbfcba21b47e76cdbc2f5",
+        "width": 424,
+        "height": 512
+      }
+    ]
+  },
+  "niche-b": {
+    "id": "niche-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-fe2928ba-8577-4a54-981c-37f2efbc1c8b",
+    "submittedAt": "2026-12-30T18:07:31.938Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A tall arched niche in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a gilded carved arch moulding at the very top, below it a tall wide alcove lined with dark plum velvet reaching to both side edges, and in the middle a tall slim jointed wooden artist's mannequin standing upright like a person: round blank wooden head, neck, linen-covered torso, two jointed wooden arms held a little apart, two jointed wooden legs, wooden feet on a low round plinth. No clothes, no armour. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 224,
+        "height": 536
+      },
+      "no_background": false,
+      "seed": 32221,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A tall arched niche in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a gilded carved arch moulding at the very top, below it a tall wide alcove lined with dark plum velvet reaching to both side edges, and in the middle a tall slim jointed wooden artist's mannequin standing upright like a person: round blank wooden head, neck, linen-covered torso, two jointed wooden arms held a little apart, two jointed wooden legs, wooden feet on a low round plinth. No clothes, no armour. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:07:31.942Z",
+    "usageUsd": 0.006238927470313178,
+    "candidates": [
+      {
+        "file": "niche-b-0.png",
+        "sha256": "20000ba7b4552c2c501b06a5859c2eeb40d92aec1485a325b08e913c1a4054d3",
+        "width": 224,
+        "height": 536
+      }
+    ]
+  },
+  "shelf-b": {
+    "id": "shelf-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2d42c9cb-52b1-4de2-9dd4-8ffb8d4cbe07",
+    "submittedAt": "2026-12-30T18:07:42.536Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A long low open shelf in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a thin gilded carved moulding along the top edge, one long dark empty open space, and along the bottom a thick carved oak ledge with gilded acanthus leaves. Empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 136
+      },
+      "no_background": false,
+      "seed": 32222,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A long low open shelf in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: a thin gilded carved moulding along the top edge, one long dark empty open space, and along the bottom a thick carved oak ledge with gilded acanthus leaves. Empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:07:42.538Z",
+    "usageUsd": 0.006059106402926975,
+    "candidates": [
+      {
+        "file": "shelf-b-0.png",
+        "sha256": "0c1372d4a4b7beeda33684aa714aeaf2b6d217fd6f2dffad0b42fda4749724f7",
+        "width": 768,
+        "height": 136
+      }
+    ]
+  },
+  "cornice-a": {
+    "id": "cornice-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4fcf688b-4a5a-4f59-9f2d-f5483dc61af2",
+    "submittedAt": "2026-12-30T18:07:51.525Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The top cornice of an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: layered oak mouldings with gilded acanthus carving, and in the centre one wide dark blank brass-edged name plaque, long and low. Nothing written. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 80
+      },
+      "no_background": false,
+      "seed": 32223,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The top cornice of an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: layered oak mouldings with gilded acanthus carving, and in the centre one wide dark blank brass-edged name plaque, long and low. Nothing written. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:07:51.526Z",
+    "usageUsd": 0.005874386999342177,
+    "candidates": [
+      {
+        "file": "cornice-a-0.png",
+        "sha256": "271b4d8bfefbede4050db63d7250763e54ef52b527e5fa19db108902bebed679",
+        "width": 768,
+        "height": 80
+      }
+    ]
+  },
+  "left-a": {
+    "id": "left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f1bd5fa6-700b-4761-8385-1d98153a7533",
+    "submittedAt": "2026-12-30T18:08:16.928Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left bay of an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: in the upper left a tall gilded carved empty picture frame with a dark blank inside; to the right of it four round empty brass medallion sockets, two by two; below them a long thin brass groove; and across the bottom two long rows of small square empty compartments lined with dark velvet, six in each row, thin oak dividers with gilded edges. Everything empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 404,
+        "height": 536
+      },
+      "no_background": false,
+      "seed": 32224,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left bay of an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: in the upper left a tall gilded carved empty picture frame with a dark blank inside; to the right of it four round empty brass medallion sockets, two by two; below them a long thin brass groove; and across the bottom two long rows of small square empty compartments lined with dark velvet, six in each row, thin oak dividers with gilded edges. Everything empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:08:16.930Z",
+    "usageUsd": 0.007650529543558757,
+    "candidates": [
+      {
+        "file": "left-a-0.png",
+        "sha256": "228a4db7748cb0a362edf7a658d127a049765bea15c203239bbb8a98b6c8b0df",
+        "width": 404,
+        "height": 536
+      }
+    ]
+  },
+  "rack-b": {
+    "id": "rack-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-887c8431-7fb2-4f76-981a-857e327ad942",
+    "submittedAt": "2026-12-30T18:09:24.060Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of empty square compartments, exactly 4 across and 7 down, thin oak dividers with small gilded corners, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 300,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32231,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of empty square compartments, exactly 4 across and 7 down, thin oak dividers with small gilded corners, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:09:24.063Z",
+    "usageUsd": 0.006444388998879327,
+    "candidates": [
+      {
+        "file": "rack-b-0.png",
+        "sha256": "9d325495660b401f6910062873c2cf7578532bed300cee60ef4b53c6547b5792",
+        "width": 300,
+        "height": 512
+      }
+    ]
+  },
+  "frame-a": {
+    "id": "frame-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d1c17a9c-c7ab-477e-870d-99da2bdd2796",
+    "submittedAt": "2026-12-30T18:09:31.468Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One ornate gilded carved wooden picture frame, empty, seen straight from the front, filling the whole picture edge to edge: a narrow frame, only about one tenth of the picture wide on each side, with small acanthus corners, around one large plain black opening. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 212,
+        "height": 244
+      },
+      "no_background": false,
+      "seed": 32232,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One ornate gilded carved wooden picture frame, empty, seen straight from the front, filling the whole picture edge to edge: a narrow frame, only about one tenth of the picture wide on each side, with small acanthus corners, around one large plain black opening. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:09:31.470Z",
+    "usageUsd": 0.0055868866708543565,
+    "candidates": [
+      {
+        "file": "frame-a-0.png",
+        "sha256": "b21568f0945d07b42cde4717c27170456f6a4baeca6cb8c0a24cb37122883857",
+        "width": 212,
+        "height": 244
+      }
+    ]
+  },
+  "book-a": {
+    "id": "book-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-cbaf0232-6db5-41e2-904f-1325b47ec372",
+    "submittedAt": "2026-12-30T18:09:38.478Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A small velvet-lined alcove in an ornate carved oak cabinet, seen straight from the front, filling the whole picture edge to edge; inside it a thick closed purple leather spellbook with gold corners and a big gold star on the cover stands upright on a little carved lectern. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 120,
+        "height": 136
+      },
+      "no_background": false,
+      "seed": 32233,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A small velvet-lined alcove in an ornate carved oak cabinet, seen straight from the front, filling the whole picture edge to edge; inside it a thick closed purple leather spellbook with gold corners and a big gold star on the cover stands upright on a little carved lectern. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:09:38.483Z",
+    "usageUsd": 0.00563854800330268,
+    "candidates": [
+      {
+        "file": "book-a-0.png",
+        "sha256": "37ca16288e2d7ddfb1854c87f859f6570e2bc715a113c5ef3a4516e50d9c4460",
+        "width": 120,
+        "height": 136
+      }
+    ]
+  },
+  "wheel-a": {
+    "id": "wheel-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-984c7918-52ea-4a81-89af-5da34d7732d5",
+    "submittedAt": "2026-12-30T18:09:46.321Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A small velvet-lined alcove in an ornate carved oak cabinet, seen straight from the front, filling the whole picture edge to edge; inside it hangs a round gilded wheel, divided like a pie into five glossy enamel segments: green, blue, golden yellow, purple and red, with a golden star at its hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 120,
+        "height": 136
+      },
+      "no_background": false,
+      "seed": 32234,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A small velvet-lined alcove in an ornate carved oak cabinet, seen straight from the front, filling the whole picture edge to edge; inside it hangs a round gilded wheel, divided like a pie into five glossy enamel segments: green, blue, golden yellow, purple and red, with a golden star at its hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:09:46.328Z",
+    "usageUsd": 0.005665242539511787,
+    "candidates": [
+      {
+        "file": "wheel-a-0.png",
+        "sha256": "01266a9df6706662617378a92db8abfcc1c5164a24cab5140fa8b253abf0fc02",
+        "width": 120,
+        "height": 136
+      }
+    ]
+  },
+  "tent-humans-a": {
+    "id": "tent-humans-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-5ff5fbaa-5f35-4b26-85b2-18337265d7c8",
+    "submittedAt": "2026-12-30T18:10:20.170Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The back wall of a knight's royal campaign tent at dusk, seen straight from the front, filling the whole picture: a red scalloped valance with gold fringe along the top edge, below it one plain wall of long straight vertical folds of dark red heavy cloth all the way down, and a narrow plank floor along the bottom edge. Nothing else, no furniture. Dim warm lantern light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32241,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The back wall of a knight's royal campaign tent at dusk, seen straight from the front, filling the whole picture: a red scalloped valance with gold fringe along the top edge, below it one plain wall of long straight vertical folds of dark red heavy cloth all the way down, and a narrow plank floor along the bottom edge. Nothing else, no furniture. Dim warm lantern light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:10:20.172Z",
+    "usageUsd": 0.008567608462439643,
+    "candidates": [
+      {
+        "file": "tent-humans-a-0.png",
+        "sha256": "4a85489ff28d57cd5b8424a8e9b9ae19696fea9e007b3cf42922891d4270f20f",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "land-humans-a": {
+    "id": "land-humans-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-138094f1-7c0c-4c72-a8ab-1bdea572b9cb",
+    "submittedAt": "2026-12-30T18:10:29.286Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A long low landscape strip for a parade of small figures, seen straight from the front: the lower half is a flat empty meadow of short green grass with tiny flowers, behind it a low line of dark green woods, blue hills and one small far castle with red roofs, under a golden late afternoon sky. Nothing on the meadow. Classic 1990s fantasy strategy game, richly detailed painterly pixel art, many tones, no people, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32251,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A long low landscape strip for a parade of small figures, seen straight from the front: the lower half is a flat empty meadow of short green grass with tiny flowers, behind it a low line of dark green woods, blue hills and one small far castle with red roofs, under a golden late afternoon sky. Nothing on the meadow. Classic 1990s fantasy strategy game, richly detailed painterly pixel art, many tones, no people, no frame, no text"
+    },
+    "at": "2026-12-30T18:10:29.288Z",
+    "usageUsd": 0.005880017307069566,
+    "candidates": [
+      {
+        "file": "land-humans-a-0.png",
+        "sha256": "1deacbb9348bfd91a24c5dfbe923094c9e0262fe1dbffc794d81019ab9fe6d0a",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "rack-c": {
+    "id": "rack-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-38ab627e-3521-4aca-96b3-d7a3a23ce370",
+    "submittedAt": "2026-12-30T18:11:33.282Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of 28 empty square compartments, exactly 4 columns and 7 rows, very thin oak dividers with a fine gilded edge, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 300,
+        "height": 520
+      },
+      "no_background": false,
+      "seed": 32235,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A carved oak cabinet rack seen straight from the front, filling the whole picture edge to edge: a perfectly regular grid of 28 empty square compartments, exactly 4 columns and 7 rows, very thin oak dividers with a fine gilded edge, each compartment lined with dark plum velvet and softly shaded inside. All compartments empty and the same size. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:11:33.284Z",
+    "usageUsd": 0.006724833514955309,
+    "candidates": [
+      {
+        "file": "rack-c-0.png",
+        "sha256": "fb82ff98bd95003179be92ca659789c426da20bf2947a15bbb03af974c39b774",
+        "width": 300,
+        "height": 520
+      }
+    ]
+  },
+  "book-b": {
+    "id": "book-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ac7aec59-ad22-4bdd-a9dc-c1bce29cd61a",
+    "submittedAt": "2026-12-30T18:11:42.244Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of one big thick closed spellbook standing upright on a low carved oak ledge against dark plum velvet, seen from the front and slightly from the left, filling the picture: purple tooled leather cover, gold corners, a big gold star in the middle, a gold clasp, cream page edges. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 116,
+        "height": 132
+      },
+      "no_background": false,
+      "seed": 32236,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of one big thick closed spellbook standing upright on a low carved oak ledge against dark plum velvet, seen from the front and slightly from the left, filling the picture: purple tooled leather cover, gold corners, a big gold star in the middle, a gold clasp, cream page edges. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:11:42.246Z",
+    "usageUsd": 0.005827808751000299,
+    "candidates": [
+      {
+        "file": "book-b-0.png",
+        "sha256": "1d67f7256890e4c10d5fc34016c3f19ff0c4511ca13321f14a568f8463353609",
+        "width": 116,
+        "height": 132
+      }
+    ]
+  },
+  "wheel-b": {
+    "id": "wheel-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-6f6cae8b-29c9-4716-a75e-f436cf82c6e8",
+    "submittedAt": "2026-12-30T18:11:51.581Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 116,
+        "height": 132
+      },
+      "no_background": false,
+      "seed": 32237,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:11:51.582Z",
+    "usageUsd": 0.005714015271928575,
+    "candidates": [
+      {
+        "file": "wheel-b-0.png",
+        "sha256": "f8be3c734add8928ac2a38a552edbb7aeb5109fbc20aafeb72b0f0b45061515d",
+        "width": 116,
+        "height": 132
+      }
+    ]
+  },
+  "land-humans-b": {
+    "id": "land-humans-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-be44d4ad-874d-4b09-8969-bb93fd34adcb",
+    "submittedAt": "2026-12-30T18:12:00.187Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty meadow of short soft green grass in the foreground, close to the viewer; behind it, small and far away in pale haze, low rolling hills and woods under a soft golden evening sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32252,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty meadow of short soft green grass in the foreground, close to the viewer; behind it, small and far away in pale haze, low rolling hills and woods under a soft golden evening sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:12:00.190Z",
+    "usageUsd": 0.005801215039359198,
+    "candidates": [
+      {
+        "file": "land-humans-b-0.png",
+        "sha256": "a057ea995c134bf1952659e6c66cc39647c89de24d99a1dd723581061c8242b6",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "drawers-a": {
+    "id": "drawers-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4740ffe2-de75-44a2-84e9-1fc491f0c100",
+    "submittedAt": "2026-12-30T18:12:11.522Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One single row of six identical small drawer fronts side by side in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: each drawer a plain dark polished walnut panel with a thin gilded edge, nothing on it, no knobs; thin oak dividers between them. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 424,
+        "height": 60
+      },
+      "no_background": false,
+      "seed": 32238,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One single row of six identical small drawer fronts side by side in an ornate carved oak travelling cabinet, seen straight from the front, filling the whole picture edge to edge: each drawer a plain dark polished walnut panel with a thin gilded edge, nothing on it, no knobs; thin oak dividers between them. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T18:12:11.524Z",
+    "usageUsd": 0.006036815245946249,
+    "candidates": [
+      {
+        "file": "drawers-a-0.png",
+        "sha256": "a7d3c27071cf750e383ef7dd122b62fc901245f38f056ba255e14504d9d4da39",
+        "width": 424,
+        "height": 60
+      }
+    ]
+  },
+  "stat-attack-a": {
+    "id": "stat-attack-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b63c3774-4037-4bf9-8798-166236d9f67f",
+    "submittedAt": "2026-12-30T18:15:54.556Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One steel longsword with a red leather grip and a gold crossguard, standing diagonally, point to the upper right. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 32261,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One steel longsword with a red leather grip and a gold crossguard, standing diagonally, point to the upper right. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2026-12-30T18:15:54.567Z",
+    "usageUsd": 0.00567867382367452,
+    "candidates": [
+      {
+        "file": "stat-attack-a-0.png",
+        "sha256": "98a91e3ad5b318a38601e807c1619520b92031fcba192d67336a646f3e5909d8",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "stat-defense-a": {
+    "id": "stat-defense-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2f923034-03d4-49b0-839e-d61836a3714d",
+    "submittedAt": "2026-12-30T18:16:01.237Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One round steel shield with a deep blue field, a gold boss in the middle and a riveted rim, seen from the front. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 32262,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One round steel shield with a deep blue field, a gold boss in the middle and a riveted rim, seen from the front. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2026-12-30T18:16:01.242Z",
+    "usageUsd": 0.0056264531347486706,
+    "candidates": [
+      {
+        "file": "stat-defense-a-0.png",
+        "sha256": "864860d781c735d21bdda6243fd0d8db79227675ebedcbcb36f8421392b51e28",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "stat-power-a": {
+    "id": "stat-power-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4d4caf6d-9e9d-43c0-92a2-2d36aff1a2ae",
+    "submittedAt": "2026-12-30T18:16:08.613Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One magic wand with a big glowing pink-violet star at its tip, standing diagonally, the star at the upper right, a few sparks. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 32263,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One magic wand with a big glowing pink-violet star at its tip, standing diagonally, the star at the upper right, a few sparks. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2026-12-30T18:16:08.616Z",
+    "usageUsd": 0.00572181781133016,
+    "candidates": [
+      {
+        "file": "stat-power-a-0.png",
+        "sha256": "4d225f67693519c39fcd03d11d95a931c56ad52a2d568c2f7238923812bcaa4d",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "stat-lore-a": {
+    "id": "stat-lore-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-879f58a2-e46e-4a26-824e-c5258311c928",
+    "submittedAt": "2026-12-30T18:16:15.903Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One thick closed blue leather book with gold corners and a gold eye emblem, seen from the front and slightly from the side. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 32264,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One thick closed blue leather book with gold corners and a gold eye emblem, seen from the front and slightly from the side. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2026-12-30T18:16:15.908Z",
+    "usageUsd": 0.00563091606563992,
+    "candidates": [
+      {
+        "file": "stat-lore-a-0.png",
+        "sha256": "4a89e7c4aaca40a2c8da6bf99cacf6f66058efb9b54645058176a56852339756",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "close-a": {
+    "id": "close-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-fd92b192-80ef-4af6-8714-d6e955c530a4",
+    "submittedAt": "2026-12-30T18:16:22.513Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One round glossy red enamel button in a thick carved gold ring, with a plain gold diagonal cross X in the middle, seen straight from the front, filling the picture. Classic 1990s fantasy strategy game button, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 32265,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One round glossy red enamel button in a thick carved gold ring, with a plain gold diagonal cross X in the middle, seen straight from the front, filling the picture. Classic 1990s fantasy strategy game button, detailed painterly pixel art, no text"
+    },
+    "at": "2026-12-30T18:16:22.517Z",
+    "usageUsd": 0.005587318632337782,
+    "candidates": [
+      {
+        "file": "close-a-0.png",
+        "sha256": "e9ee9159464d52551b431b8cee01e1fe4bbe4735f32e130885c7eb48bb0abe7d",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "door-a": {
+    "id": "door-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7cfcc5eb-860e-4351-8ce8-a14c32196356",
+    "submittedAt": "2026-12-30T18:16:31.742Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One small square closed cabinet door of carved oak with a thin gilded edge and one small brass keyhole plate in the middle, seen straight from the front, filling the whole picture edge to edge. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 68,
+        "height": 68
+      },
+      "no_background": false,
+      "seed": 32266,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One small square closed cabinet door of carved oak with a thin gilded edge and one small brass keyhole plate in the middle, seen straight from the front, filling the whole picture edge to edge. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:16:31.923Z",
+    "usageUsd": 0.005888026475906373,
+    "candidates": [
+      {
+        "file": "door-a-0.png",
+        "sha256": "150f68f41b3d01a7e57b40b96f0ac41955029bf120b0b11c4c3afcc896ac1a8d",
+        "width": 68,
+        "height": 68
+      }
+    ]
+  },
+  "parchment-a": {
+    "id": "parchment-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-1a1b3b3d-bdd6-48f6-8c4d-d9e0af50b947",
+    "submittedAt": "2026-12-30T18:16:38.431Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One plain sheet of old cream parchment, blank, seen straight from above, filling almost the whole picture, slightly torn and curled edges, a small brass pin at the top centre, on a black background. Nothing written on it. Classic 1990s fantasy strategy game screen, painterly pixel art, calm even paper, no text"
+        }
+      ],
+      "image_size": {
+        "width": 288,
+        "height": 232
+      },
+      "no_background": false,
+      "seed": 32267,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One plain sheet of old cream parchment, blank, seen straight from above, filling almost the whole picture, slightly torn and curled edges, a small brass pin at the top centre, on a black background. Nothing written on it. Classic 1990s fantasy strategy game screen, painterly pixel art, calm even paper, no text"
+    },
+    "at": "2026-12-30T18:16:38.442Z",
+    "usageUsd": 0.0055939522849188916,
+    "candidates": [
+      {
+        "file": "parchment-a-0.png",
+        "sha256": "9777457047989b87cd3d3a9bc7751d929473c9ccd8fc6c2ced94b00afd65b0cf",
+        "width": 288,
+        "height": 232
+      }
+    ]
+  },
+  "room-humans-a": {
+    "id": "room-humans-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-fd9f5e8f-b60b-44c7-9dca-4630d2f82e78",
+    "submittedAt": "2026-12-30T18:17:39.093Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Inside, seen straight from the front, filling the whole picture: the back wall of a knight's royal campaign tent, long straight even vertical folds of dark crimson cloth from side to side, a scalloped red valance with gold fringe along the top edge, a plank floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32271,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Inside, seen straight from the front, filling the whole picture: the back wall of a knight's royal campaign tent, long straight even vertical folds of dark crimson cloth from side to side, a scalloped red valance with gold fringe along the top edge, a plank floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:17:39.101Z",
+    "usageUsd": 0.00815400677257114,
+    "candidates": [
+      {
+        "file": "room-humans-a-0.png",
+        "sha256": "399a4d539f9e2f7d2086738adebaba5037247d769c9349655c9be4f215cfb798",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "room-undead-a": {
+    "id": "room-undead-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-180b437f-251f-4be3-b0a4-c8d3946e1b83",
+    "submittedAt": "2026-12-30T18:18:13.480Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Inside, seen straight from the front, filling the whole picture: the back wall of an old cosy crypt, large even courses of violet-grey stone blocks from side to side, a carved frieze of little pointed arches along the top edge with a few cobwebs, a flagstone floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32272,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Inside, seen straight from the front, filling the whole picture: the back wall of an old cosy crypt, large even courses of violet-grey stone blocks from side to side, a carved frieze of little pointed arches along the top edge with a few cobwebs, a flagstone floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:18:13.511Z",
+    "usageUsd": 0.008666540278328791,
+    "candidates": [
+      {
+        "file": "room-undead-a-0.png",
+        "sha256": "2e1098f36721ff770d798cb56d3da49cdca6ac8bd84e4f8dc8b4e7badac7815c",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "room-goblins-a": {
+    "id": "room-goblins-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0cb850a2-79c7-4f5c-b9ad-c567635f4ab5",
+    "submittedAt": "2026-12-30T18:18:46.779Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Inside, seen straight from the front, filling the whole picture: the back wall of a goblin war tent, big patched spotted hides and moss-green canvas sewn together with thick rope stitches from side to side, a row of ropes and small bone hooks along the top edge, a trampled earth floor with straw along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32273,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Inside, seen straight from the front, filling the whole picture: the back wall of a goblin war tent, big patched spotted hides and moss-green canvas sewn together with thick rope stitches from side to side, a row of ropes and small bone hooks along the top edge, a trampled earth floor with straw along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:18:46.786Z",
+    "usageUsd": 0.008566080835130479,
+    "candidates": [
+      {
+        "file": "room-goblins-a-0.png",
+        "sha256": "20b55f076883d6822d518dd7d1aa16beabe9f052e6bc7aa1930fcf90247ed9ea",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "room-lost-world-a": {
+    "id": "room-lost-world-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8e2771a0-149f-450a-acd1-8d3b03a710fd",
+    "submittedAt": "2026-12-30T18:19:19.902Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Inside, seen straight from the front, filling the whole picture: the back wall of a jungle chief's hut, tall even bamboo poles tied with vines from side to side, a thatched fringe of dry palm leaves along the top edge, a woven reed mat floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32274,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Inside, seen straight from the front, filling the whole picture: the back wall of a jungle chief's hut, tall even bamboo poles tied with vines from side to side, a thatched fringe of dry palm leaves along the top edge, a woven reed mat floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:19:19.905Z",
+    "usageUsd": 0.008440106603834364,
+    "candidates": [
+      {
+        "file": "room-lost-world-a-0.png",
+        "sha256": "b971ccb63932ac1ae068048295f40955079390467464dd2468eefe03657158da",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "room-candy-a": {
+    "id": "room-candy-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b9492118-6519-444d-9c16-d61f2adec05b",
+    "submittedAt": "2026-12-30T18:19:50.382Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Inside, seen straight from the front, filling the whole picture: the back wall of a gingerbread house, wide muted pink and cream striped sugar wallpaper from side to side, a scalloped white icing drip along the top edge with small gumdrops, a biscuit tile floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32275,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Inside, seen straight from the front, filling the whole picture: the back wall of a gingerbread house, wide muted pink and cream striped sugar wallpaper from side to side, a scalloped white icing drip along the top edge with small gumdrops, a biscuit tile floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:19:50.387Z",
+    "usageUsd": 0.008235648738013374,
+    "candidates": [
+      {
+        "file": "room-candy-a-0.png",
+        "sha256": "05b51c0db597ff5a066042202033ea86a8d40b396a36ad96f63e63a14a32582d",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "room-dwarves-a": {
+    "id": "room-dwarves-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-5df21f86-af4f-4526-b1ad-bcddf5b993fe",
+    "submittedAt": "2026-12-30T18:20:23.225Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Inside, seen straight from the front, filling the whole picture: the back wall of a dwarven engine hall, large riveted dark iron plates with brass seams from side to side, a row of brass pipes and small valves along the top edge, a steel grating floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32276,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Inside, seen straight from the front, filling the whole picture: the back wall of a dwarven engine hall, large riveted dark iron plates with brass seams from side to side, a row of brass pipes and small valves along the top edge, a steel grating floor along the bottom edge. Nothing else, no furniture, no lamps. Dim, quiet, evenly lit, darker towards the bottom. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:20:23.229Z",
+    "usageUsd": 0.00853172845310635,
+    "candidates": [
+      {
+        "file": "room-dwarves-a-0.png",
+        "sha256": "f5565af92bfbe8bfc23b3a111a83043eb210c423db977c8750abb6cda5bc1119",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "land-undead-a": {
+    "id": "land-undead-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-aecdf3d0-45b5-427b-b43b-b726b9a3aeb7",
+    "submittedAt": "2026-12-30T18:20:33.235Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty old churchyard lawn of short grey-green grass in the foreground, close to the viewer; behind it, small and far away in pale violet haze, a few leaning headstones, bare trees and low hills under a dusky lilac sky with a big pale moon. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32281,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty old churchyard lawn of short grey-green grass in the foreground, close to the viewer; behind it, small and far away in pale violet haze, a few leaning headstones, bare trees and low hills under a dusky lilac sky with a big pale moon. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:20:33.237Z",
+    "usageUsd": 0.005973842435412937,
+    "candidates": [
+      {
+        "file": "land-undead-a-0.png",
+        "sha256": "45dc062089f4a63cc6695a6ae2451422b23a99b28b9e3c13b8ca8269f3305539",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "land-goblins-a": {
+    "id": "land-goblins-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d4cea078-9acc-4f47-ba89-06663ab407dd",
+    "submittedAt": "2026-12-30T18:20:43.065Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty steppe of short dry straw-coloured grass in the foreground, close to the viewer; behind it, small and far away in pale haze, low tawny hills and a few wind-bent trees under a warm dusty yellow sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32282,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty steppe of short dry straw-coloured grass in the foreground, close to the viewer; behind it, small and far away in pale haze, low tawny hills and a few wind-bent trees under a warm dusty yellow sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:20:43.070Z",
+    "usageUsd": 0.005933869414859348,
+    "candidates": [
+      {
+        "file": "land-goblins-a-0.png",
+        "sha256": "eb84ee5a08c98394ffac8a6de7fa873bf15b8ae1984da9a81e293f626abeb81c",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "land-lost-world-a": {
+    "id": "land-lost-world-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-9768d88d-b2ad-4b41-ae27-cb055e6abc31",
+    "submittedAt": "2026-12-30T18:20:53.588Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty jungle clearing of short mossy grass in the foreground, close to the viewer; behind it, small and far away in green haze, giant ferns, palms and one smoking volcano under a pale turquoise morning sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32283,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty jungle clearing of short mossy grass in the foreground, close to the viewer; behind it, small and far away in green haze, giant ferns, palms and one smoking volcano under a pale turquoise morning sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:20:53.593Z",
+    "usageUsd": 0.006001106686062283,
+    "candidates": [
+      {
+        "file": "land-lost-world-a-0.png",
+        "sha256": "4f43a6a894f1d4b33b6e5ffe0d44f64f21ea717d944895f59959f9a8c6a46f96",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "land-candy-a": {
+    "id": "land-candy-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-909bef4c-30b3-4fa3-9a16-5b4b02689437",
+    "submittedAt": "2026-12-30T18:21:04.538Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty field of milk chocolate soil with a few tiny sprinkles in the foreground, close to the viewer; behind it, small and far away in pale pink haze, gumdrop hills, lollipop trees and icing-capped mountains under a cream and pink sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32284,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty field of milk chocolate soil with a few tiny sprinkles in the foreground, close to the viewer; behind it, small and far away in pale pink haze, gumdrop hills, lollipop trees and icing-capped mountains under a cream and pink sky. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:21:04.540Z",
+    "usageUsd": 0.006072493367724949,
+    "candidates": [
+      {
+        "file": "land-candy-a-0.png",
+        "sha256": "3af829d444d60f95ee53eb2c3eac17ab4426ac716d4a418a134cb56a31dfacd9",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "land-dwarves-a": {
+    "id": "land-dwarves-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-bbc96ef0-d4b4-45a8-8580-4d9344ab8aef",
+    "submittedAt": "2026-12-30T18:21:14.250Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty field of trodden snow and grey gravel in the foreground, close to the viewer; behind it, small and far away in pale blue haze, dark firs, snowy crags and a few thin columns of chimney smoke under a cold blue evening sky with an orange glow on the horizon. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32285,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty field of trodden snow and grey gravel in the foreground, close to the viewer; behind it, small and far away in pale blue haze, dark firs, snowy crags and a few thin columns of chimney smoke under a cold blue evening sky with an orange glow on the horizon. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:21:14.252Z",
+    "usageUsd": 0.00593422818183899,
+    "candidates": [
+      {
+        "file": "land-dwarves-a-0.png",
+        "sha256": "ebde74ba360fc7a4a16d88c064099f753ab06a1c8bcb8069231c250f66550436",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "land-undead-b": {
+    "id": "land-undead-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-40315f31-96cc-425f-aca9-9551392725e6",
+    "submittedAt": "2026-12-30T18:22:20.530Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty old churchyard lawn of short grey-green grass in the foreground, close to the viewer; behind it, small and far away in pale violet haze, a low row of leaning headstones, an iron fence and low rolling hills under a dusky lilac sky with one pale moon at the left. Bare trees only at the far left and far right edges, the whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32286,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty old churchyard lawn of short grey-green grass in the foreground, close to the viewer; behind it, small and far away in pale violet haze, a low row of leaning headstones, an iron fence and low rolling hills under a dusky lilac sky with one pale moon at the left. Bare trees only at the far left and far right edges, the whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:22:20.536Z",
+    "usageUsd": 0.006089353349473741,
+    "candidates": [
+      {
+        "file": "land-undead-b-0.png",
+        "sha256": "f9c549e448295c26ceef6adbfebbd528cd65499995d592be76e76c23da073abb",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "land-candy-b": {
+    "id": "land-candy-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-48000d1e-a620-4791-ae8a-3e188cea25a4",
+    "submittedAt": "2026-12-30T18:22:30.454Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty flat field of soft brown cocoa earth with sugar dust and a few tiny coloured sprinkles, stretching away from the viewer to the horizon; behind it, small and far away in pale pink haze, rounded gumdrop hills, small lollipop trees and icing-capped mountains under a cream and pink sky. The whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32287,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A calm empty landscape, very wide and low, seen straight from the front: the whole lower half is one plain empty flat field of soft brown cocoa earth with sugar dust and a few tiny coloured sprinkles, stretching away from the viewer to the horizon; behind it, small and far away in pale pink haze, rounded gumdrop hills, small lollipop trees and icing-capped mountains under a cream and pink sky. The whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:22:30.456Z",
+    "usageUsd": 0.005939090198940701,
+    "candidates": [
+      {
+        "file": "land-candy-b-0.png",
+        "sha256": "a74e6f6405c719e98f9de118f26e969cd3f9f4c99e4d4709a585db53f807df15",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "side-humans-left-a": {
+    "id": "side-humans-left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-08337878-1165-45ed-86aa-b1d7ce074586",
+    "submittedAt": "2026-12-30T18:23:04.278Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left side of the inside of a knight's royal campaign tent: a dark crimson curtain tied back with a gold cord, a red scalloped valance with gold fringe along the top, a plank floor with a red carpet edge along the bottom. In front of the wall near the left edge stands a tall steel halberd and a blue kite shield with a gold lion leaning against the curtain. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32301,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left side of the inside of a knight's royal campaign tent: a dark crimson curtain tied back with a gold cord, a red scalloped valance with gold fringe along the top, a plank floor with a red carpet edge along the bottom. In front of the wall near the left edge stands a tall steel halberd and a blue kite shield with a gold lion leaning against the curtain. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:23:04.281Z",
+    "usageUsd": 0.008478679339090984,
+    "candidates": [
+      {
+        "file": "side-humans-left-a-0.png",
+        "sha256": "7458b3fcad4556106c994ed0051e89ea14b5105f565b4b266283bfa76354a9a2",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-humans-right-a": {
+    "id": "side-humans-right-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d80bf330-e982-4959-bc29-bf419364c66f",
+    "submittedAt": "2026-12-30T18:23:40.421Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right side of the inside of a knight's royal campaign tent: a dark crimson curtain tied back with a gold cord, a red scalloped valance with gold fringe along the top, a plank floor with a red carpet edge along the bottom. In front of the wall near the right edge stands a hanging brass lantern with a warm flame. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32302,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right side of the inside of a knight's royal campaign tent: a dark crimson curtain tied back with a gold cord, a red scalloped valance with gold fringe along the top, a plank floor with a red carpet edge along the bottom. In front of the wall near the right edge stands a hanging brass lantern with a warm flame. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:23:40.423Z",
+    "usageUsd": 0.00883132947815789,
+    "candidates": [
+      {
+        "file": "side-humans-right-a-0.png",
+        "sha256": "badb37127104ea4ef12f828dac17593e3a21ef10cf588a9f8b1f245a79e27d1e",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-undead-left-a": {
+    "id": "side-undead-left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-628180c2-f79d-4b9e-9022-fbf0292fde0d",
+    "submittedAt": "2026-12-30T18:24:11.639Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left side of the inside of an old cosy crypt: a carved stone column and a wall of violet-grey stone blocks, little pointed arches with a few cobwebs along the top, a flagstone floor along the bottom. In front of the wall near the left edge stands a tall black iron candelabrum with five lit candles. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32303,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left side of the inside of an old cosy crypt: a carved stone column and a wall of violet-grey stone blocks, little pointed arches with a few cobwebs along the top, a flagstone floor along the bottom. In front of the wall near the left edge stands a tall black iron candelabrum with five lit candles. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:24:11.642Z",
+    "usageUsd": 0.008278603156407674,
+    "candidates": [
+      {
+        "file": "side-undead-left-a-0.png",
+        "sha256": "8fc68acb9703d384afa8003f91f5a76712e5b1c6ee67170803290b68696f3b4d",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-undead-right-a": {
+    "id": "side-undead-right-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-cff47449-c057-4eed-ae1d-d63c4fa17af0",
+    "submittedAt": "2026-12-30T18:24:43.007Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right side of the inside of an old cosy crypt: a carved stone column and a wall of violet-grey stone blocks, little pointed arches with a few cobwebs along the top, a flagstone floor along the bottom. In front of the wall near the right edge stands a carved stone angel statue holding a small green glowing lantern. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32304,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right side of the inside of an old cosy crypt: a carved stone column and a wall of violet-grey stone blocks, little pointed arches with a few cobwebs along the top, a flagstone floor along the bottom. In front of the wall near the right edge stands a carved stone angel statue holding a small green glowing lantern. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:24:43.010Z",
+    "usageUsd": 0.008326272196239895,
+    "candidates": [
+      {
+        "file": "side-undead-right-a-0.png",
+        "sha256": "dbbe36f378741ff87bbf07811d34effdb7794150dae8d7774ffa076249cd0d97",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-goblins-left-a": {
+    "id": "side-goblins-left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-fb1de79e-d747-464a-9e54-a454bc2d6811",
+    "submittedAt": "2026-12-30T18:25:19.761Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left side of the inside of a goblin war tent: patched spotted hides and moss-green canvas sewn together with thick rope, a roof pole with ropes and small bones along the top, a trampled earth floor with straw along the bottom. In front of the wall near the left edge stands a big hide war drum with bone sticks. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32305,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left side of the inside of a goblin war tent: patched spotted hides and moss-green canvas sewn together with thick rope, a roof pole with ropes and small bones along the top, a trampled earth floor with straw along the bottom. In front of the wall near the left edge stands a big hide war drum with bone sticks. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:25:19.766Z",
+    "usageUsd": 0.008893552488750883,
+    "candidates": [
+      {
+        "file": "side-goblins-left-a-0.png",
+        "sha256": "1a9082f83d73b2f1e27edb316930fd29f400185770f903457ab6d9e9f4025bd6",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-goblins-right-a": {
+    "id": "side-goblins-right-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d487307a-0bcd-4aee-a442-ea54a0e7e242",
+    "submittedAt": "2026-12-30T18:25:56.424Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right side of the inside of a goblin war tent: patched spotted hides and moss-green canvas sewn together with thick rope, a roof pole with ropes and small bones along the top, a trampled earth floor with straw along the bottom. In front of the wall near the right edge stands a wooden post with a horned ox skull and a burning torch. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32306,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right side of the inside of a goblin war tent: patched spotted hides and moss-green canvas sewn together with thick rope, a roof pole with ropes and small bones along the top, a trampled earth floor with straw along the bottom. In front of the wall near the right edge stands a wooden post with a horned ox skull and a burning torch. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:25:56.427Z",
+    "usageUsd": 0.00890372657775879,
+    "candidates": [
+      {
+        "file": "side-goblins-right-a-0.png",
+        "sha256": "5075235a8aff0e2362e9fb1e67a8622185f1fdd176f79f9ef3d4f1150be1c9c3",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-lost-world-left-a": {
+    "id": "side-lost-world-left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-955a5174-bca4-40db-a769-5756f7d0be01",
+    "submittedAt": "2026-12-30T18:26:29.261Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left side of the inside of a jungle chief's hut: tall bamboo poles tied with green vines, a thatched fringe of dry palm leaves along the top, a woven reed mat floor along the bottom. In front of the wall near the left edge stands a tall carved and painted wooden totem with a lizard face. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32307,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left side of the inside of a jungle chief's hut: tall bamboo poles tied with green vines, a thatched fringe of dry palm leaves along the top, a woven reed mat floor along the bottom. In front of the wall near the left edge stands a tall carved and painted wooden totem with a lizard face. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:26:29.263Z",
+    "usageUsd": 0.008464695109261407,
+    "candidates": [
+      {
+        "file": "side-lost-world-left-a-0.png",
+        "sha256": "0b798ba3a9616326c06a51d7739a9972ee1d3d2b63374fdb031bc09e6d7bc61d",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-lost-world-right-a": {
+    "id": "side-lost-world-right-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-633b45e9-5d60-4fa0-bdcf-92a3e0dcbb14",
+    "submittedAt": "2026-12-30T18:27:02.126Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right side of the inside of a jungle chief's hut: tall bamboo poles tied with green vines, a thatched fringe of dry palm leaves along the top, a woven reed mat floor along the bottom. In front of the wall near the right edge stands a big fern in a clay pot and a stone bowl with a small fire. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32308,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right side of the inside of a jungle chief's hut: tall bamboo poles tied with green vines, a thatched fringe of dry palm leaves along the top, a woven reed mat floor along the bottom. In front of the wall near the right edge stands a big fern in a clay pot and a stone bowl with a small fire. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:27:02.130Z",
+    "usageUsd": 0.008492223978042602,
+    "candidates": [
+      {
+        "file": "side-lost-world-right-a-0.png",
+        "sha256": "0a0e022a2afa6c25e58a59ed66dcad0021b5364c9b8550f6d20539caae644429",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-candy-left-a": {
+    "id": "side-candy-left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-793187e0-d92d-4e91-ae53-2cf5b0e4ebb0",
+    "submittedAt": "2026-12-30T18:27:35.148Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left side of the inside of a gingerbread parlour: muted pink and cream striped wallpaper, a dripping white icing edge with gumdrops along the top, a biscuit tile floor along the bottom. In front of the wall near the left edge stands a tall glass jar full of coloured sweets on a gingerbread stool. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32309,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left side of the inside of a gingerbread parlour: muted pink and cream striped wallpaper, a dripping white icing edge with gumdrops along the top, a biscuit tile floor along the bottom. In front of the wall near the left edge stands a tall glass jar full of coloured sweets on a gingerbread stool. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:27:35.151Z",
+    "usageUsd": 0.008564510610368517,
+    "candidates": [
+      {
+        "file": "side-candy-left-a-0.png",
+        "sha256": "fce63854cce390087978c0e59dde9cdb2550b33bc53dbb2709b77be6f5490cf3",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-candy-right-a": {
+    "id": "side-candy-right-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-14f59294-fab9-4f42-8391-ca81d246d4ba",
+    "submittedAt": "2026-12-30T18:28:05.563Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right side of the inside of a gingerbread parlour: muted pink and cream striped wallpaper, a dripping white icing edge with gumdrops along the top, a biscuit tile floor along the bottom. In front of the wall near the right edge stands two big striped candy canes and a pink lollipop standing in a white icing pot. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32310,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right side of the inside of a gingerbread parlour: muted pink and cream striped wallpaper, a dripping white icing edge with gumdrops along the top, a biscuit tile floor along the bottom. In front of the wall near the right edge stands two big striped candy canes and a pink lollipop standing in a white icing pot. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:28:05.566Z",
+    "usageUsd": 0.008208993646833633,
+    "candidates": [
+      {
+        "file": "side-candy-right-a-0.png",
+        "sha256": "6c28f41db1cebb3709437bae0d4112032869d92a4c15d2c9c5d38e7e0ecfd064",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-dwarves-left-a": {
+    "id": "side-dwarves-left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-59015402-24c6-484c-a139-d58df996acc2",
+    "submittedAt": "2026-12-30T18:28:38.238Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left side of the inside of a dwarven engine hall: large riveted dark iron plates with brass seams, brass pipes and valves along the top, a steel grating floor along the bottom. In front of the wall near the left edge stands a small round iron furnace with an orange glow and a brass pressure gauge. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32311,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left side of the inside of a dwarven engine hall: large riveted dark iron plates with brass seams, brass pipes and valves along the top, a steel grating floor along the bottom. In front of the wall near the left edge stands a small round iron furnace with an orange glow and a brass pressure gauge. The right half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:28:38.247Z",
+    "usageUsd": 0.008492309861712986,
+    "candidates": [
+      {
+        "file": "side-dwarves-left-a-0.png",
+        "sha256": "e04dec9e2c2c029f6ef730a2298327e775122cc20b1c2390e29c3a9eeff683d6",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "side-dwarves-right-a": {
+    "id": "side-dwarves-right-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b87d062f-2782-4b3a-b198-81619e226a1d",
+    "submittedAt": "2026-12-30T18:29:13.361Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right side of the inside of a dwarven engine hall: large riveted dark iron plates with brass seams, brass pipes and valves along the top, a steel grating floor along the bottom. In front of the wall near the right edge stands a big brass cogwheel and a rack of hammers. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 340,
+        "height": 768
+      },
+      "no_background": false,
+      "seed": 32312,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right side of the inside of a dwarven engine hall: large riveted dark iron plates with brass seams, brass pipes and valves along the top, a steel grating floor along the bottom. In front of the wall near the right edge stands a big brass cogwheel and a rack of hammers. The left half of the picture fades into deep quiet shadow, nothing there. Seen straight from the front, filling the whole picture, tall. Dim warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:29:13.365Z",
+    "usageUsd": 0.008729732672373454,
+    "candidates": [
+      {
+        "file": "side-dwarves-right-a-0.png",
+        "sha256": "321b81c8217e63c535b90991eb9b95ff2a9b8e06079245842f575b473d5078cf",
+        "width": 340,
+        "height": 768
+      }
+    ]
+  },
+  "land-candy-c": {
+    "id": "land-candy-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-98f0bf08-22f2-4a59-a554-7bd621f31036",
+    "submittedAt": "2026-12-30T18:31:07.108Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wide misty meadow seen from eye level, very wide and low: the whole lower half is a soft open field of pale mint-green sugar grass with tiny pink and white candy flowers, receding smoothly to the horizon. Behind it, small and far away in pale pink haze, rounded gumdrop hills, small lollipop trees and icing-capped mountains under a cream and pink morning sky. The whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32288,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A wide misty meadow seen from eye level, very wide and low: the whole lower half is a soft open field of pale mint-green sugar grass with tiny pink and white candy flowers, receding smoothly to the horizon. Behind it, small and far away in pale pink haze, rounded gumdrop hills, small lollipop trees and icing-capped mountains under a cream and pink morning sky. The whole middle is open. Low contrast, misty, quiet. Classic 1990s fantasy strategy game, painterly pixel art, many tones, no figures, no animals, no buildings, no frame, no text"
+    },
+    "at": "2026-12-30T18:31:07.113Z",
+    "usageUsd": 0.006023890256881714,
+    "candidates": [
+      {
+        "file": "land-candy-c-0.png",
+        "sha256": "d3d360133d22d187a680ebc8f677506a2631c47afb65c6c0ff466eb1f2abb666",
+        "width": 768,
+        "height": 112
+      }
+    ]
+  },
+  "room-goblins-b": {
+    "id": "room-goblins-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-9498d9fc-d1c9-4b49-8138-5502caa83fa3",
+    "submittedAt": "2026-12-30T18:42:48.315Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A flat closed back wall inside a goblin war tent, seen straight from the front, filling the whole picture edge to edge: large patched spotted brown hides and moss-green canvas pieces sewn together with thick rope stitches, hanging straight down in soft vertical folds, no opening, no window. A wooden pole with ropes and small bones along the top edge, a trampled earth floor with straw along the bottom edge. Dim and quiet, evenly lit. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32341,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A flat closed back wall inside a goblin war tent, seen straight from the front, filling the whole picture edge to edge: large patched spotted brown hides and moss-green canvas pieces sewn together with thick rope stitches, hanging straight down in soft vertical folds, no opening, no window. A wooden pole with ropes and small bones along the top edge, a trampled earth floor with straw along the bottom edge. Dim and quiet, evenly lit. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:42:48.321Z",
+    "usageUsd": 0.008415871302286784,
+    "candidates": [
+      {
+        "file": "room-goblins-b-0.png",
+        "sha256": "10f5b234a3b4a1b0cb8f18f5bd984fb5e453f286783481edc149c9b51037f3d1",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "room-lost-world-b": {
+    "id": "room-lost-world-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-10f57f2b-b280-4c02-a9b7-cc36a384ad21",
+    "submittedAt": "2026-12-30T18:43:26.104Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A flat closed back wall inside a jungle hut, seen straight from the front, filling the whole picture edge to edge: one row of tall upright bamboo poles side by side from the left edge to the right edge, tied with vines, no opening, no window, no door. A thatched fringe of dry palm leaves along the top edge, a woven reed mat floor along the bottom edge. Dim and quiet, evenly lit. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "no_background": false,
+      "seed": 32342,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A flat closed back wall inside a jungle hut, seen straight from the front, filling the whole picture edge to edge: one row of tall upright bamboo poles side by side from the left edge to the right edge, tied with vines, no opening, no window, no door. A thatched fringe of dry palm leaves along the top edge, a woven reed mat floor along the bottom edge. Dim and quiet, evenly lit. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T18:43:26.107Z",
+    "usageUsd": 0.009054245365990532,
+    "candidates": [
+      {
+        "file": "room-lost-world-b-0.png",
+        "sha256": "d31fe45f7d73345279d2bf3458668a8388cf7e1ef70a1d67cb1a1302e1097e0a",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "wheel-c": {
+    "id": "wheel-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f129e73f-e89a-4e3a-937a-60690a5d6884",
+    "submittedAt": "2026-12-30T18:48:06.515Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+        }
+      ],
+      "image_size": {
+        "width": 116,
+        "height": 132
+      },
+      "no_background": false,
+      "seed": 32351,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+    },
+    "at": "2026-12-30T18:48:06.520Z",
+    "usageUsd": 0.005824425458908081,
+    "candidates": [
+      {
+        "file": "wheel-c-0.png",
+        "sha256": "ae9271f6f569aaace6ca9f4b9ec5dd67a6736c096fc545c24345bfe0790ce006",
+        "width": 116,
+        "height": 132
+      }
+    ]
+  },
+  "wheel-d": {
+    "id": "wheel-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d4ffb739-4c8f-4031-bb71-55683b7583a6",
+    "submittedAt": "2026-12-30T18:48:13.638Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+        }
+      ],
+      "image_size": {
+        "width": 116,
+        "height": 132
+      },
+      "no_background": false,
+      "seed": 32352,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+    },
+    "at": "2026-12-30T18:48:13.641Z",
+    "usageUsd": 0.005645356999503242,
+    "candidates": [
+      {
+        "file": "wheel-d-0.png",
+        "sha256": "1d49823b549521352e0a0b4b8f4898ea63411e1a185b0d09d61ecb8058492aa3",
+        "width": 116,
+        "height": 132
+      }
+    ]
+  },
+  "wheel-e": {
+    "id": "wheel-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-66b1049c-5cd2-4de9-ab09-35ae95b62d94",
+    "submittedAt": "2026-12-30T18:48:20.463Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+        }
+      ],
+      "image_size": {
+        "width": 116,
+        "height": 132
+      },
+      "no_background": false,
+      "seed": 32353,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of one big round gilded medallion wheel hanging against dark plum velvet, seen straight from the front, filling the picture: a carved gold rim, five equal glossy enamel segments like a pie, one green, one blue, one golden yellow, one purple, one red, and a gold star at the hub. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text The five wedges clockwise from the top: green at the top, blue at the upper right, golden yellow at the lower right, violet at the lower left, red at the upper left."
+    },
+    "at": "2026-12-30T18:48:20.485Z",
+    "usageUsd": 0.005623274432288276,
+    "candidates": [
+      {
+        "file": "wheel-e-0.png",
+        "sha256": "ef9b464d7a2f64478a2638be34f36db27303d6a5944d1124b5abb7e98f217691",
+        "width": 116,
+        "height": 132
+      }
+    ]
+  }
+}

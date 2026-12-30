@@ -1,0 +1,297 @@
+{
+  "niche-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The figure in its niche: body slots fit it, reads at a glance",
+    "at": "2026-12-30T18:47:22.529Z"
+  },
+  "rack-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Even 4 x 7 rack; cells take a 64 px icon 1:1; toned darker in the layout",
+    "at": "2026-12-30T18:47:22.949Z"
+  },
+  "shelf-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The ledge under the army, cut below its ornament",
+    "at": "2026-12-30T18:47:23.335Z"
+  },
+  "cornice-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The cornice with a blank plaque for the name",
+    "at": "2026-12-30T18:47:23.647Z"
+  },
+  "left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Gilded frame, four brass discs, brass groove and posts: the left bay is cut from it",
+    "at": "2026-12-30T18:47:23.785Z"
+  },
+  "book-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The spellbook alcove",
+    "at": "2026-12-30T18:47:23.944Z"
+  },
+  "wheel-b#0": {
+    "verdict": "REJECTED",
+    "notes": "The colours do not follow the order of the game's wheel",
+    "at": "2026-12-30T18:48:31.135Z"
+  },
+  "drawers-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "One drawer of it, repeated six times",
+    "at": "2026-12-30T18:47:24.269Z"
+  },
+  "land-humans-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Misty meadow, open middle, no figures",
+    "at": "2026-12-30T18:47:24.395Z"
+  },
+  "land-undead-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Churchyard with an open middle",
+    "at": "2026-12-30T18:47:24.538Z"
+  },
+  "land-goblins-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Dry steppe, open middle",
+    "at": "2026-12-30T18:47:24.667Z"
+  },
+  "land-lost-world-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Jungle clearing, open middle",
+    "at": "2026-12-30T18:47:25.017Z"
+  },
+  "land-candy-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A meadow seen along the ground, as the other lands",
+    "at": "2026-12-30T18:47:25.174Z"
+  },
+  "land-dwarves-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Snow field, open middle",
+    "at": "2026-12-30T18:47:25.316Z"
+  },
+  "stat-attack-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clear emblem of the stat at 64 px on the brass disc",
+    "at": "2026-12-30T18:47:25.577Z"
+  },
+  "stat-defense-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clear emblem of the stat at 64 px on the brass disc",
+    "at": "2026-12-30T18:47:25.843Z"
+  },
+  "stat-power-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clear emblem of the stat at 64 px on the brass disc",
+    "at": "2026-12-30T18:47:26.149Z"
+  },
+  "stat-lore-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clear emblem of the stat at 64 px on the brass disc",
+    "at": "2026-12-30T18:47:26.498Z"
+  },
+  "close-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The way out: reads as close at once",
+    "at": "2026-12-30T18:47:26.707Z"
+  },
+  "door-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A shut compartment for the Packrat's rows",
+    "at": "2026-12-30T18:47:27.020Z"
+  },
+  "parchment-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Blank sheet; stretched by spans for the picked item's card and cut down under scrolls",
+    "at": "2026-12-30T18:47:27.578Z"
+  },
+  "side-humans-left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The left side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:27.831Z"
+  },
+  "side-humans-right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The right side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:28.234Z"
+  },
+  "side-undead-left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The left side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:28.850Z"
+  },
+  "side-undead-right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The right side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:29.321Z"
+  },
+  "side-goblins-left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The left side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:30.034Z"
+  },
+  "side-goblins-right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The right side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:30.435Z"
+  },
+  "side-lost-world-left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The left side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:30.982Z"
+  },
+  "side-lost-world-right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The right side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:31.230Z"
+  },
+  "side-candy-left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The left side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:31.726Z"
+  },
+  "side-candy-right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The right side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:32.152Z"
+  },
+  "side-dwarves-left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The left side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:32.731Z"
+  },
+  "side-dwarves-right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The right side of the room, fades into the dark behind the cabinet",
+    "at": "2026-12-30T18:47:33.137Z"
+  },
+  "room-humans-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A stretch of it repeats as the back wall, darkened",
+    "at": "2026-12-30T18:47:33.420Z"
+  },
+  "room-undead-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A stretch of it repeats as the back wall, darkened",
+    "at": "2026-12-30T18:47:33.624Z"
+  },
+  "room-dwarves-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A stretch of it repeats as the back wall, darkened",
+    "at": "2026-12-30T18:47:33.797Z"
+  },
+  "room-candy-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A stretch of it repeats as the back wall, darkened",
+    "at": "2026-12-30T18:47:34.043Z"
+  },
+  "room-goblins-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A stretch of it repeats as the back wall, darkened",
+    "at": "2026-12-30T18:47:34.368Z"
+  },
+  "room-lost-world-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A stretch of it repeats as the back wall, darkened",
+    "at": "2026-12-30T18:47:34.740Z"
+  },
+  "concept-tent-a#0": {
+    "verdict": "REJECTED",
+    "notes": "First concept, the hero's camp: lovely, but nothing in it has places for 28 items and 12 skills; its idea lives on as the room",
+    "at": "2026-12-30T18:47:35.158Z"
+  },
+  "concept-table-a#0": {
+    "verdict": "REJECTED",
+    "notes": "First concept, things laid on a table: everything at one level, no order for the eye",
+    "at": "2026-12-30T18:47:35.581Z"
+  },
+  "concept-cabinet-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The concept chosen: rebuilt from parts at the right sizes, the picture itself is not used",
+    "at": "2026-12-30T18:47:36.134Z"
+  },
+  "niche-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Two side columns of holes squeeze the figure; slots on the body read better",
+    "at": "2026-12-30T18:47:36.318Z"
+  },
+  "rack-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Cells 6 px too narrow for a 64 px icon with its edge",
+    "at": "2026-12-30T18:47:36.438Z"
+  },
+  "rack-b#0": {
+    "verdict": "REJECTED",
+    "notes": "3 x 5: too few compartments",
+    "at": "2026-12-30T18:47:36.796Z"
+  },
+  "panel-a#0": {
+    "verdict": "REJECTED",
+    "notes": "A panel for the stats that left no room for the frame",
+    "at": "2026-12-30T18:47:37.012Z"
+  },
+  "frame-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The frame of left-a sits in one piece with the discs",
+    "at": "2026-12-30T18:47:37.149Z"
+  },
+  "book-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The book is half out of the picture",
+    "at": "2026-12-30T18:47:37.285Z"
+  },
+  "wheel-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The wheel is too small in its alcove",
+    "at": "2026-12-30T18:47:37.503Z"
+  },
+  "tent-humans-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The sides and the back wall do its work with more to see",
+    "at": "2026-12-30T18:47:37.789Z"
+  },
+  "land-humans-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Tiny figures stand on it",
+    "at": "2026-12-30T18:47:37.959Z"
+  },
+  "land-undead-a#0": {
+    "verdict": "REJECTED",
+    "notes": "A big tree in the middle, where the army stands",
+    "at": "2026-12-30T18:47:38.233Z"
+  },
+  "land-candy-a#0": {
+    "verdict": "REJECTED",
+    "notes": "A cut through the ground, not a place to stand on",
+    "at": "2026-12-30T18:47:38.402Z"
+  },
+  "land-candy-b#0": {
+    "verdict": "REJECTED",
+    "notes": "A cut through the ground again",
+    "at": "2026-12-30T18:47:38.669Z"
+  },
+  "room-goblins-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The middle is an opening",
+    "at": "2026-12-30T18:47:38.872Z"
+  },
+  "room-lost-world-b#0": {
+    "verdict": "REJECTED",
+    "notes": "The wall is an opening again",
+    "at": "2026-12-30T18:47:39.278Z"
+  },
+  "wheel-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Five wedges in the order of the game's wheel (green, blue, gold, violet, red); its foot is cut off, two stray marks stand there",
+    "at": "2026-12-30T18:48:30.648Z"
+  },
+  "wheel-d#0": {
+    "verdict": "REJECTED",
+    "notes": "Six wedges",
+    "at": "2026-12-30T18:48:30.829Z"
+  },
+  "wheel-e#0": {
+    "verdict": "REJECTED",
+    "notes": "Six wedges",
+    "at": "2026-12-30T18:48:30.984Z"
+  }
+}

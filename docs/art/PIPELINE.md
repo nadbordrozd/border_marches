@@ -23,6 +23,7 @@ never add packages to the project. Keys come from the environment only:
 | `art/costs.jsonl` | one line per provider call with its US$ cost | yes |
 | `~/.studio-raw/<repo> (or $STUDIO_RAW_DIR)/<set>/` | every raw take, lossless | **no** (outside the repo) |
 | `art/refs/`, `art/town-sites/` | images sent to PixelLab that are not takes (layout sketches, sprite sheets) and the data they are drawn from; `validate` checks an accepted take's inputs against its record | yes |
+| `art/ui/<name>.json` | layouts of painted screens: pieces of masters set side by side, see [classes/ui.md](classes/ui.md) | yes |
 | the game's own paths (`outputs[].path`) | files derived from masters by `bake` | yes |
 
 ## Commands
@@ -37,6 +38,7 @@ node tools/art/studio-art.mjs accept hero hero-b 0 --notes "clearest silhouette"
 node tools/art/studio-art.mjs reject hero hero-a 0 --notes "ground plate under the feet"
 node tools/art/studio-art.mjs bake hero                            # derive outputs[] into the game
 node tools/art/studio-art.mjs validate                             # hashes, verdicts, derivations, no keys
+node tools/art/painted-ui.mjs bake [<name>]                # a painted screen put together from masters (art/ui/<name>.json)
 node tools/art/map-packs.mjs pack                          # after changing a map sprite or ground: the packed files the map loads
 node tools/art/town-painted.mjs sketch|pack|outputs|check <faction> # inputs of a painted town panorama
 node tools/art/town-style.mjs [<faction>]                          # its style image in another light

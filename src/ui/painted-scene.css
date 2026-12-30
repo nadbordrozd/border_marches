@@ -1,0 +1,160 @@
+/*
+ * Painted screens (src/ui/painted-scene.ts, docs/art/classes/ui.md): one
+ * painted object in a painted room. What is on the object is placed by its
+ * screen's own stylesheet, in picture pixels.
+ */
+.gm-backdrop.ps-backdrop {
+  overflow: hidden;
+  background: #08050a;
+}
+
+.ps-img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* A window smaller than the stage: uneven pixels look worse than soft ones. */
+.ps-shrunk .ps-img,
+.ps-shrunk .gm-dialog img {
+  image-rendering: auto;
+}
+
+/* The room: a painted wall on each side, the middle lost in the dark. */
+.ps-room {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The back wall, in the dark behind the object. */
+.ps-wall {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(100vw / max(1, var(--ps-scale, 1)));
+  height: 1080px;
+  background-position: 50% 0;
+  background-repeat: repeat-x;
+  image-rendering: pixelated;
+  scale: max(1, var(--ps-scale, 1));
+  transform-origin: 0 0;
+  margin-left: -50vw;
+}
+
+.ps-side {
+  position: absolute;
+  top: 0;
+  scale: max(1, var(--ps-scale, 1));
+}
+
+/* At the window's edges, their inner halves lost in the dark. */
+.ps-left {
+  left: 0;
+  transform-origin: 0 0;
+  mask-image: linear-gradient(to right, #000 200px, transparent 335px);
+}
+
+.ps-right {
+  right: 0;
+  transform-origin: 100% 0;
+  mask-image: linear-gradient(to left, #000 200px, transparent 335px);
+}
+
+/* A very wide window: they come no further away from the object. */
+.ps-wide .ps-left {
+  left: calc(50% - 960px * max(1, var(--ps-scale, 1)));
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 80px 200px,
+    transparent 335px
+  );
+}
+
+.ps-wide .ps-right {
+  right: calc(50% - 960px * max(1, var(--ps-scale, 1)));
+  mask-image: linear-gradient(
+    to left,
+    transparent,
+    #000 80px 200px,
+    transparent 335px
+  );
+}
+
+/* Dusk in the corners and over the floor nearest to us. */
+.ps-room::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 640px, rgb(8 5 10 / 80%) 1080px),
+    radial-gradient(ellipse at center, transparent 55%, rgb(8 5 10 / 55%));
+  content: "";
+}
+
+/* The object itself. */
+.gm-modal.ps-stage {
+  position: relative;
+  flex: none;
+  width: var(--ps-w);
+  min-width: 0;
+  max-width: none;
+  height: var(--ps-h);
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  scale: var(--ps-scale, 1);
+  animation: none;
+}
+
+.ps-stage > .gm-modal-body {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+.ps-stage > .gm-modal-buttons {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The way out: the round red button, in the same place on every screen. */
+.gm-btn.ps-close {
+  position: relative;
+  display: block;
+  width: 48px;
+  min-width: 0;
+  height: 48px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 60%));
+}
+
+.gm-btn.ps-close:hover {
+  background: none;
+  filter: brightness(1.25) drop-shadow(0 3px 2px rgb(0 0 0 / 60%));
+}
+
+.gm-btn.ps-close:active {
+  translate: 0 1px;
+}
+
+.ps-word {
+  display: none;
+}

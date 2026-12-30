@@ -4,5 +4,5 @@
   "sfxDir": "audio/sfx",
   "maxCallsPerRun": 4,
   "defaultEndpoint": "create-image-pixen",
-  "validators": ["tools/art/map-packs.mjs"]
+  "validators": ["tools/art/map-packs.mjs", "tools/art/painted-ui.mjs"]
 }

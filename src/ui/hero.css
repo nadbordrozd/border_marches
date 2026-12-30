@@ -1,18 +1,7 @@
-/* Hero sheet, level-up draft and meeting items (src/ui/hero-screen.ts). */
-
-/* Bead bzc.45: four columns over the army band, the Close button in the
-   title bar, so the sheet fits a 1280x800 window without scrolling. */
-.gm-modal.hs-dialog {
-  position: relative;
-  max-width: min(1220px, calc(100vw - 32px));
-  width: 1220px;
-  max-height: calc(100vh - 16px);
-  padding-top: 11px;
-  padding-bottom: 9px;
-}
+/* The level-up draft, the meeting, and what they share with the hero screen
+   (src/ui/hero-screen.ts; the hero screen itself: hero-cabinet.css). */
 
 /* In the title's band, clear of its line and of what is under it. */
-.hs-dialog > .gm-modal-buttons,
 .gm-tavern-dialog > .gm-modal-buttons,
 .hs-meet-dialog > .gm-modal-buttons {
   position: absolute;
@@ -22,7 +11,6 @@
   border: 0;
 }
 
-.hs-dialog > .gm-modal-title,
 .gm-tavern-dialog > .gm-modal-title,
 .hs-meet-dialog > .gm-modal-title {
   min-height: 33px;
@@ -31,20 +19,7 @@
   box-sizing: border-box;
 }
 
-/* The title says who it is: the name, then level and class. */
-.hs-dialog > .gm-modal-title {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 14px;
-  align-items: baseline;
-  justify-content: center;
-  /* Clear of Close, and centred. */
-  padding-right: 130px;
-  padding-left: 130px;
-}
-
 @media (hover: none) and (pointer: coarse) {
-  .hs-dialog > .gm-modal-title,
   .gm-tavern-dialog > .gm-modal-title,
   .hs-meet-dialog > .gm-modal-title {
     min-height: 41px;
@@ -52,7 +27,6 @@
   }
 }
 
-.hs-dialog > .gm-modal-body,
 .gm-tavern-dialog > .gm-modal-body {
   margin-bottom: 0;
 }
@@ -60,56 +34,6 @@
 .gm-modal.hs-draft-dialog {
   max-width: min(980px, calc(100vw - 32px));
   width: 980px;
-}
-
-/* Bead bzc.82 (Heroes II hero screen), bzc.297: the top band holds the
-   large portrait, who the hero is (the special and the life story) and the
-   numbers: the four primary stats as big icons over the others as small
-   ones; skills, feats, doll, backpack and scroll case in three columns
-   under it; the army band at the bottom. The band is as tall as the framed
-   portrait, whoever the hero is. */
-.hs-top {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 540px;
-  gap: 20px;
-  align-items: stretch;
-  padding: 1px 1px 6px;
-  border-bottom: 1px solid var(--gm-edge);
-}
-
-.hs-story {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  justify-content: center;
-  min-width: 0;
-}
-
-.hs-numbers {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 6px;
-  min-width: 0;
-}
-
-.hs-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 212px 313px;
-  gap: 20px;
-  align-items: start;
-}
-
-.hs-col h3 {
-  margin: 10px 0 5px;
-  font:
-    bold 14px Georgia,
-    serif;
-  color: var(--gm-gold-dim);
-  border-bottom: 1px solid var(--gm-edge);
-}
-
-.hs-col > h3 {
-  margin-top: 5px;
 }
 
 .hs-name {
@@ -129,294 +53,14 @@
   font-size: 14px;
 }
 
-.hs-dialog .hs-class,
-.hs-dialog .hs-pending {
-  font:
-    bold 14px Georgia,
-    serif;
-  text-shadow: 0 1px 0 #000;
-}
-
-.hs-dialog .hs-class {
-  color: var(--gm-parchment);
-}
-
-.hs-pending,
 .hs-tip-pending {
   margin-top: 4px;
   color: var(--gm-gold);
   font-size: 13px;
 }
 
-/* The four primary stats: caption, the icon at 2x, the number. */
-.hs-primaries {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.hs-pstat,
-.hs-mini {
-  background:
-    radial-gradient(ellipse at 50% 40%, rgb(255 214 92 / 7%), transparent 70%),
-    var(--gm-wood-dark);
-  border: 1px solid var(--gm-edge);
-  cursor: help;
-  transition: border-color 0.12s;
-}
-
-.hs-pstat:hover,
-.hs-pstat:focus-visible,
-.hs-mini:hover,
-.hs-mini:focus-visible {
-  border-color: var(--gm-gold-dim);
-  outline: none;
-}
-
-.hs-pstat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  padding: 2px 4px;
-}
-
-.hs-pstat-name {
-  font:
-    bold 11px Georgia,
-    serif;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--gm-gold-dim);
-}
-
-.hs-pstat-value {
-  font:
-    bold 24px/1 Georgia,
-    serif;
-  color: var(--gm-text);
-  font-variant-numeric: tabular-nums;
-}
-
-.hs-pstat > .gm-icon,
-.hs-mini > .gm-icon {
-  display: block;
-  line-height: 0;
-}
-
-/* A number raised (green) or lowered (red) by skills and items. */
-.hs-pstat-value.hs-good,
-.hs-mini-value.hs-good {
-  color: #9be07a;
-}
-
-.hs-pstat-value.hs-bad,
-.hs-mini-value.hs-bad {
-  color: #ff8a73;
-}
-
-/* The other numbers: a 32 px icon, the number beside it, a bar under it
-   for mana, movement and experience. */
-.hs-minis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px 6px;
-}
-
-.hs-mini {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  min-width: 0;
-  height: 40px;
-  padding: 0 4px 0 3px;
-}
-
-.hs-mini > :first-child {
-  flex: none;
-}
-
-.hs-mini-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-/* What a Command's number belongs to: "Heave-Ho" over "3 pushes". */
-.hs-mini-caption {
-  overflow: hidden;
-  font-size: 11px;
-  line-height: 13px;
-  color: var(--gm-dim);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.hs-mini-value {
-  overflow: hidden;
-  font:
-    bold 14px/18px Georgia,
-    serif;
-  color: var(--gm-text);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-variant-numeric: tabular-nums;
-}
-
-.hs-bar {
-  display: block;
-  height: 5px;
-  margin-top: 2px;
-  overflow: hidden;
-  background: rgb(0 0 0 / 50%);
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
-}
-
-.hs-bar-fill {
-  display: block;
-  height: 100%;
-  background: var(--gm-gold);
-}
-
-.hs-bar-mana .hs-bar-fill {
-  background: #4f9be8;
-}
-
-.hs-bar-movement .hs-bar-fill {
-  background: #6cc24a;
-}
-
-.hs-bar-experience .hs-bar-fill {
-  background: #e8b923;
-}
-
-/* The schools the hero has a rank in, beside the spellbook button. */
-.hs-ranks {
-  display: flex;
-  gap: 6px;
-}
-
-.hs-rank {
-  position: relative;
-  line-height: 0;
-  cursor: help;
-}
-
-.hs-rank-n {
-  position: absolute;
-  right: -3px;
-  bottom: -3px;
-  min-width: 13px;
-  padding: 0 2px;
-  font: bold 11px/13px sans-serif;
-  text-align: center;
-  color: #fff8e0;
-  background: rgb(20 14 8 / 90%);
-  border: 1px solid var(--gm-gold-dim);
-  border-radius: 3px;
-}
-
-.hs-left .hs-tiles {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-/* The spellbook button (bead bzc.82): the spells live in the book; the
-   Unspent Page's chooser, when held, beside it. */
-.hs-book-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  align-items: center;
-  margin-top: 6px;
-}
-
-.hs-book-row .hs-unspent-row {
-  margin-top: 0;
-}
-
-.hs-book-btn {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 0 14px 0 6px;
-  font: inherit;
-  color: var(--gm-text);
-  text-align: left;
-  background:
-    radial-gradient(ellipse at 30% 50%, rgb(168 85 247 / 16%), transparent 70%),
-    var(--gm-wood-dark);
-  border: 1px solid var(--gm-gold-dim);
-  border-radius: 4px;
-  cursor: pointer;
-  transition:
-    border-color 0.12s,
-    transform 0.12s;
-}
-
-.hs-book-btn:hover,
-.hs-book-btn:focus-visible {
-  border-color: var(--gm-gold);
-  outline: none;
-  transform: translateY(-1px);
-}
-
-.hs-book-btn > .gm-icon {
-  line-height: 0;
-}
-
-.hs-book-text {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 2px 10px;
-  align-items: center;
-}
-
-.hs-book-title {
-  font:
-    bold 17px Georgia,
-    serif;
-  color: var(--gm-gold);
-}
-
-.hs-book-n {
-  grid-column: 1;
-  font-size: 13px;
-  color: var(--gm-dim);
-}
-
-.hs-book-kbd {
-  grid-row: 1;
-  grid-column: 2;
-}
-
-.hs-icon-head {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.hs-icon-head > .gm-icon {
-  line-height: 0;
-}
-
-/* Paper doll: three columns, four rows of slots (bead bzc.45), 66 px since
-   bead bzc.236 so a 64 px artifact icon sits 1:1 inside the 1 px edge. */
-.hs-doll {
-  display: grid;
-  grid-template-columns: repeat(3, 66px);
-  grid-template-rows: repeat(4, 66px);
-  gap: 5px;
-  justify-content: center;
-  padding: 8px 0;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgb(255 214 92 / 8%), transparent 65%),
-    var(--gm-wood-dark);
-  border: 1px solid var(--gm-edge);
-}
+/* Slots of worn things and of the backpack: the meeting's; the hero screen's
+   are places on its painting (hero-cabinet.css). */
 
 .hs-slot,
 .hs-cell {
@@ -538,28 +182,6 @@
   height: 44px;
 }
 
-/* A 64 px artifact on the doll (bead bzc.236): 1:1 and unframed, filling
-   the slot; its grade colour is a 2 px edge inside the slot, where the
-   32 px icons have their code frame. */
-.hs-slot .hs-item.hs-item-big {
-  width: 64px;
-  height: 64px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--hs-grade, var(--gm-edge));
-}
-
-.hs-slot .hs-item.hs-item-big.hs-cursed {
-  box-shadow:
-    inset 0 0 0 2px var(--hs-grade, var(--gm-edge)),
-    inset 0 0 0 3px var(--gm-red);
-}
-
-.hs-item-big > .gm-icon {
-  line-height: 0;
-}
-
 .hs-trinket {
   background: linear-gradient(160deg, #6f7f8f, #3e4954);
 }
@@ -613,119 +235,18 @@
   font: bold 11px sans-serif;
 }
 
-/* Skills, feats and vows as icon tiles (bead bzc.69, Heroes III style):
-   the icon, the name under it and a rank or kind word; the rules are in
-   the hover card. */
-.hs-tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.hs-tiles > .gm-dim {
-  grid-column: 1 / -1;
-  font-size: 13px;
-}
-
-.hs-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  min-height: 68px;
-  padding: 5px 4px 4px;
-  background: var(--gm-wood-dark);
-  border: 1px solid var(--gm-edge);
-  border-top: 2px solid var(--gm-edge);
-  cursor: help;
-  transition: border-color 0.12s;
-}
-
-.hs-tile:hover,
-.hs-tile:focus-visible {
-  border-color: var(--gm-gold-dim);
-  outline: none;
-}
-
-.hs-tile-icon {
-  flex: none;
-  margin-bottom: 3px;
-}
-
-/* A 64 px redraw (bead bzc.237) is drawn 1:1 in a 64 px box, the tile a
-   little tighter so the sheet still fits 1280x800; where six such tiles
-   would not fit a row, at exactly half in a 32 px box. */
-.hs-tile:has(> .hs-tile-icon-big) {
-  padding: 3px 0 2px;
-}
-
-.hs-tile-icon-big {
-  margin-bottom: 0;
-}
-
-.hs-tile:has(> .hs-tile-icon-big) .hs-tile-name {
-  line-height: 13px;
-}
-
-.hs-tile:has(> .hs-tile-icon-big) .hs-tile-sub {
-  line-height: 12px;
-}
-
-.hs-left:has(.hs-tile-icon-big) > h3 {
-  margin-bottom: 4px;
-}
-
-.hs-left:has(.hs-tile-icon-big) > h3:not(:first-child) {
-  margin-top: 5px;
-}
-
-.hs-left:has(.hs-tile-icon-big) > .hs-book-row {
-  margin-top: 6px;
-}
-
-/* A long name wraps rather than losing its end. */
-.hs-tile-name {
-  display: -webkit-box;
-  max-width: 100%;
-  overflow: hidden;
-  font:
-    bold 12px/14px Georgia,
-    serif;
-  color: var(--gm-text);
-  text-align: center;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-}
-
-.hs-tile-sub {
-  font-size: 11px;
-  line-height: 13px;
-  color: var(--gm-gold-dim);
-}
-
-/* An empty skill slot: a dashed socket, nothing written in it. */
-.hs-tile-empty {
-  background: rgb(0 0 0 / 22%);
-  border: 1px dashed rgb(255 255 255 / 14%);
-  cursor: default;
-}
-
-.hs-feat .hs-tile-sub {
-  color: var(--gm-dim);
-}
-
-.hs-tile.hs-vow {
-  border-top-color: #b06ee0;
-}
-
-.hs-vow .hs-tile-sub {
-  color: #d9a8ff;
-}
-
+/* What a vow forbids, on its level-up card. */
 .hs-restriction {
   color: #d9a8ff;
   font-size: 12px;
+}
+
+/* A school of magic on the spellbook's card. */
+.hs-school {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
 }
 
 /* The click hint at the foot of a hero-sheet hover card (bead bzc.69). */
@@ -758,31 +279,6 @@
 
 .hs-item > .gm-icon {
   pointer-events: none;
-}
-
-.hs-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  min-height: 60px;
-  margin-top: 12px;
-  padding: 8px 10px;
-  background: var(--gm-wood-dark);
-  border: 1px solid var(--gm-edge);
-}
-
-.hs-text {
-  margin: 0;
-  font:
-    13px Georgia,
-    serif;
-  white-space: pre-wrap;
-}
-
-.hs-actions {
-  display: flex;
-  gap: 6px;
 }
 
 /* Level-up draft: who levels up at the left (bead bzc.297), the news and
@@ -1286,131 +782,6 @@
   }
 }
 
-/* Bead bzc.34: which page The Unspent Page keeps (beside the book). */
-.hs-unspent-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 13px;
-}
-
-.hs-unspent-select {
-  font: inherit;
-  min-width: 0;
-  max-width: 150px;
-}
-
-.hs-far .hs-grid {
-  grid-template-columns: repeat(6, 48px);
-}
-
-.hs-details {
-  /* Under the scroll case in the far column (beads bzc.45, bzc.82). */
-  min-height: 32px;
-  margin-top: 10px;
-}
-
-/* A picked item's card, in the scroll case's place (bead bzc.312): as low
-   as that is, so the army stays in the window; its buttons beside where the
-   item goes. */
-.hs-picked {
-  display: block;
-  padding: 7px 10px 8px;
-}
-
-.hs-picked-name {
-  font:
-    bold 14px/18px Georgia,
-    serif;
-  color: var(--gm-gold);
-}
-
-.hs-picked > .hs-dim {
-  font-size: 12px;
-  line-height: 15px;
-}
-
-.hs-picked > .hs-text {
-  margin: 3px 0 6px;
-  line-height: 15px;
-}
-
-.hs-picked > .hs-actions {
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.hs-picked .gm-btn {
-  padding: 4px 10px;
-}
-
-.hs-picked .hs-fit-note {
-  flex: 1 1 120px;
-  font-size: 11px;
-  line-height: 13px;
-}
-
-/* One line, cut short with the whole of it in its tip. */
-.hs-news {
-  flex-wrap: nowrap;
-  gap: 8px;
-  margin-top: 6px;
-  padding: 3px 8px;
-}
-
-.hs-news > * {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.hs-news > .gm-btn {
-  padding: 3px 8px;
-}
-
-/* Bead tez: the army travelling with the hero, one cell per slot; bead
-   bzc.45: each stack as it stands in battle, no captions. */
-.hs-army-section {
-  margin-top: 6px;
-}
-
-.hs-army-head {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--gm-edge);
-}
-
-.hs-army-head h3 {
-  margin: 0;
-  font:
-    bold 14px Georgia,
-    serif;
-  color: var(--gm-gold-dim);
-}
-
-/* The picked stack's strip (bead bzc.288), up from the head's line under
-   the scroll case. */
-.hs-army-head .gm-split {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 2px;
-  width: 313px;
-}
-
-.hs-army-value {
-  font-size: 13px;
-  font-weight: bold;
-  color: var(--gm-gold);
-  cursor: help;
-}
-
 .hs-army {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1627,13 +998,6 @@
   outline-offset: 1px;
 }
 
-.hs-fit-note {
-  flex-basis: 100%;
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--gm-good);
-}
-
 /* Level-up cards (bead bzc.108): every rank of the skill, the offered one
    bright; a details button opens the hero sheet's card. */
 .hs-card {
@@ -1673,278 +1037,6 @@
 .hs-card-details:focus-visible {
   color: var(--gm-ink);
   background: var(--gm-gold);
-}
-
-/*
- * Narrower than the full sheet (bead bzc.288): every number and name still
- * in full. The numbers' tiles get the room of a smaller head; skills and
- * feats stand three in a row, the icon beside its name, as tall as the one
- * row of six they replace; the bags' cells are 44 px.
- */
-@media (max-width: 1251px) {
-  .hs-top {
-    grid-template-columns: auto minmax(0, 1fr) 398px;
-    gap: 14px;
-  }
-
-  .hs-story {
-    gap: 6px;
-  }
-
-  .hs-story .hp-special-rule {
-    font-size: 12px;
-    line-height: 15px;
-  }
-
-  .hs-story .hp-bio {
-    font-size: 13px;
-    line-height: 16px;
-  }
-
-  .hs-numbers {
-    gap: 4px;
-  }
-
-  .hs-primaries {
-    gap: 4px;
-  }
-
-  /* The caption over the icon, the number beside it. */
-  .hs-pstat {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1px 0;
-    align-content: center;
-    padding: 1px 2px;
-  }
-
-  .hs-pstat-name {
-    grid-column: 1 / -1;
-    font-size: 10px;
-    letter-spacing: 0.5px;
-    text-align: center;
-  }
-
-  .hs-pstat-value {
-    font-size: 21px;
-    text-align: center;
-  }
-
-  .hs-minis {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .hs-mini {
-    gap: 5px;
-    height: 34px;
-    box-sizing: border-box;
-    padding: 0 3px 0 2px;
-  }
-
-  /* The book gives way to five schools and the wheel in one row; more
-     stand in two rows beside it, not under it. */
-  .hs-book-row {
-    column-gap: 10px;
-  }
-
-  .hs-ranks {
-    gap: 4px;
-  }
-
-  .hs-book-btn {
-    gap: 6px;
-    padding: 0 8px 0 2px;
-  }
-
-  .hs-book-title {
-    font-size: 15px;
-  }
-
-  .hs-doll {
-    gap: 3px;
-    padding: 3px 0;
-  }
-
-  .hs-ranks {
-    flex: 1 1 130px;
-    flex-wrap: wrap;
-  }
-
-  .hs-columns {
-    grid-template-columns: minmax(0, 1fr) 212px 284px;
-    gap: 14px;
-  }
-
-  .hs-far .hs-grid {
-    grid-template-columns: repeat(6, 44px);
-    gap: 4px;
-  }
-
-  .hs-picked {
-    margin-top: 6px;
-    padding: 4px 8px 6px;
-  }
-
-  .hs-picked > .hs-text {
-    margin: 1px 0 4px;
-    line-height: 14px;
-  }
-
-  .hs-news {
-    margin-top: 0;
-  }
-
-  .hs-far .hs-cell {
-    width: 44px;
-    height: 44px;
-  }
-
-  .hs-far .hs-item {
-    width: 38px;
-    height: 38px;
-  }
-
-  .hs-army-head .gm-split {
-    width: 284px;
-  }
-
-  .hs-left .hs-tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .hs-left .hs-tile,
-  .hs-left .hs-tile:has(> .hs-tile-icon-big) {
-    display: grid;
-    grid-template-rows: auto auto;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 4px;
-    align-content: center;
-    align-items: center;
-    min-height: 42px;
-    padding: 1px 1px 1px 2px;
-  }
-
-  .hs-left .hs-tile-icon {
-    grid-row: 1 / -1;
-    margin: 0;
-  }
-
-  .hs-left .hs-tile-name {
-    align-self: end;
-    line-height: 12px;
-    text-align: left;
-  }
-
-  .hs-left .hs-tile-sub {
-    align-self: start;
-    line-height: 12px;
-  }
-
-  /* A vow's name says what it is and takes three lines. */
-  .hs-left .hs-vow .hs-tile-name {
-    grid-row: 1 / -1;
-    align-self: center;
-    color: #d9a8ff;
-  }
-
-  .hs-left .hs-vow .hs-tile-sub {
-    display: none;
-  }
-
-  /* From the seventh feat on: lower tiles and book, so that the army still
-     shows (bead bzc.299). */
-  .hs-left:has(.hs-feats > :nth-child(7)) {
-    .hs-tiles {
-      gap: 3px 4px;
-    }
-
-    .hs-tile {
-      min-height: 0;
-      padding: 0 1px 0 2px;
-    }
-
-    .hs-tile-icon {
-      border-width: 0;
-      padding: 0;
-    }
-
-    /* Room for the tails of the last line's letters. */
-    .hs-tile-name {
-      padding-bottom: 2px;
-      margin-bottom: -2px;
-      line-height: 11px;
-    }
-
-    .hs-book-btn {
-      min-height: 40px;
-      height: 40px;
-    }
-
-    .hs-book-btn .gm-icon,
-    .hs-book-btn .gm-icon > img {
-      width: 32px;
-      height: 32px;
-    }
-  }
-
-  /* A 64 px icon at exactly half. */
-  .hs-tile-icon-big {
-    --icon-px: 1px !important;
-  }
-
-  .hs-tile-icon-big > img {
-    width: 32px;
-    height: 32px;
-  }
-}
-
-/* The same on a wide but low screen: seven feats or more stand four
-   abreast, each name beside its icon. */
-@media (min-width: 1252px) and (max-height: 880px) {
-  .hs-left .hs-feats:has(> :nth-child(7)) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .hs-feats:has(> :nth-child(7)) > .hs-tile {
-    display: grid;
-    grid-template-rows: auto auto;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 6px;
-    align-content: center;
-    min-height: 0;
-    padding: 1px 2px;
-
-    .hs-tile-icon {
-      grid-row: 1 / -1;
-      margin: 0;
-    }
-
-    .hs-tile-name {
-      align-self: end;
-      padding-bottom: 2px;
-      margin-bottom: -2px;
-      line-height: 12px;
-      text-align: left;
-    }
-
-    .hs-tile-sub {
-      align-self: start;
-      line-height: 12px;
-    }
-
-    &.hs-vow .hs-tile-name {
-      grid-row: 1 / -1;
-      align-self: center;
-      color: #d9a8ff;
-    }
-
-    &.hs-vow .hs-tile-sub {
-      display: none;
-    }
-  }
 }
 
 /* The meeting on a tablet: worn items in two rows of six, the backpack
@@ -2025,113 +1117,7 @@
   }
 }
 
-/* As .gm-icon-fine: a lower-density screen smooths the half size. */
-@media (max-width: 1251px) and (max-resolution: 1.99dppx) {
-  .hs-tile-icon-big > img {
-    image-rendering: auto;
-  }
-}
-
-/* The smallest tablet: the story needs the width of the special's
-   picture, which is in its card. */
-@media (min-width: 1000px) and (max-width: 1100px) {
-  .hs-story .hp-special {
-    display: block;
-  }
-
-  .hs-story .hp-special-pic {
-    display: none;
-  }
-}
-
-/* A small window held upright: the numbers under the portrait, the bags
-   side by side under the doll. */
 @media (max-width: 999px) {
-  .hs-top {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .hs-portrait {
-    grid-row: 1 / span 2;
-  }
-
-  /* The four stats under the story, small as the other numbers. */
-  .hs-numbers {
-    display: contents;
-  }
-
-  .hs-top {
-    row-gap: 6px;
-  }
-
-  .hs-pstat {
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
-    height: 34px;
-  }
-
-  .hs-pstat-name {
-    display: none;
-  }
-
-  .hs-pstat > .gm-icon > img {
-    width: 32px;
-    height: 32px;
-  }
-
-  .hs-minis {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .hs-columns {
-    grid-template-columns: minmax(0, 1fr) 212px;
-  }
-
-  .hs-far {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-rows: auto 1fr;
-    grid-template-columns: 380px minmax(0, 1fr);
-    column-gap: 14px;
-    align-items: end;
-    margin-top: -10px;
-  }
-
-  /* A Packrat's 16 slots and 12 scrolls in two rows each. */
-  .hs-far > .hs-grid {
-    grid-template-columns: repeat(8, 44px);
-  }
-
-  .hs-far > .hs-scrolls {
-    grid-template-columns: repeat(6, 44px);
-  }
-
-  .hs-far > :is(.hs-icon-head, .hs-scrolls) {
-    grid-column: 2;
-  }
-
-  .hs-far > :is(h3:first-child, .hs-icon-head) {
-    grid-row: 1;
-  }
-
-  .hs-far > .hs-grid {
-    grid-row: 2;
-    align-self: start;
-  }
-
-  .hs-far > .hs-details {
-    grid-column: 1 / -1;
-  }
-
-  .hs-far > .hs-picked {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    align-self: start;
-    margin-top: 5px;
-  }
-
   /* The meeting: the hero's numbers in two rows, the army in two, the
      scroll case under the backpack. */
   .hs-meet {
@@ -2192,9 +1178,5 @@
   /* The narrow column's strip takes its whole head, over "Army". */
   .hs-meet-army-head .gm-split {
     width: 100%;
-  }
-
-  .hs-army-section {
-    margin-top: 32px;
   }
 }

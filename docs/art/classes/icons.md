@@ -384,7 +384,7 @@ and read from the code for the canvas.
 | Learned-spell results, long-press and right-click inspect cards (`inspect.ts`) | spell, artifact, skill | 64 | x2 |
 | Map card of a loose artifact | artifact | 64 | x2 |
 | Gallery | all | 32 and 128 | x1, x4 |
-| Hero sheet: paper doll, backpack, scroll case, skill tiles, specialty | artifact, spell, skill | 32 | x1 |
+| Hero sheet: figure, backpack, scroll case, skills and feats, all unframed 1:1 (bead bzc.322.1, [ui.md](ui.md)) | artifact, spell, skill, feat | 64 | x1 of a 64 px icon |
 | Meeting and trade, magic guild and its pane, site dialogs | artifact, spell, skill | 32 | x1 |
 | Tooltip heads | all | 32 | x1 |
 | Battle action bar, battle spellbook list, cast head | artifact, spell, skill | 32 | x1 |
@@ -562,7 +562,7 @@ spell beads touch other files), files under
   blue with a gold crown). Rejected too: a lightning bolt drawn as a letter
   Z, sickles crossed over wheat (an emblem look), black braziers, dark
   pouches and pots that sink on a dark panel, round jars like the potion.
-- Hero sheet (`src/ui/hero-screen.ts`, `hero.css`): the skill tiles and the
+- Hero sheet until bead bzc.322.1 ([ui.md](ui.md) since): the skill tiles and the
   feat and vow tiles draw a 64 px icon 1:1 in a 64 px framed box (the tile
   a little tighter, so the sheet still fits 1280 x 800 without scrolling);
   feats drop to the 32 px box (exact half) once there are more than six (a

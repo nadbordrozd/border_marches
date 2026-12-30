@@ -1,12 +1,17 @@
 /**
- * Hero screens (RULES_V2 3 and 4): the hero sheet (bead bzc.82, Heroes II
- * style: every number an icon with its sources in the hover card, skills
- * and feats as icon rows, the paper doll of eleven worn slots with the
- * spellbook button under it, the backpack and the scroll case; click or
- * drag to equip; the army travelling with the hero, rearranged by clicks)
- * and the level-up draft dialog; the meeting screen (meeting.ts) reuses its pieces. Icons are
- * content icons (src/ui/icons.ts), with initials on a grade colour as the
- * fallback for content without an icon.
+ * Hero screens (RULES_V2 3 and 4). The hero sheet is one painted object
+ * (bead bzc.322.1, docs/art/classes/ui.md): the hero's travelling cabinet
+ * in a room of the faction. The portrait hangs in it with the special on a
+ * brass plate; the four stats are emblems on discs, the smaller numbers
+ * drawers; skills and feats lie on velvet, with a stud for each rank; the
+ * eleven worn slots are on a tailor's figure, an empty one as its shadow;
+ * the backpack and scroll case are a rack whose locked doors the Packrat
+ * skill opens; a picked thing is explained on a parchment. Below stand the
+ * spellbook, the army on the faction's land, and the magic wheel. Words are
+ * in the hover cards (a tap on a tablet).
+ *
+ * Also the level-up draft dialog, and the pieces the meeting of heroes
+ * (meeting.ts) and the town share: the army band, slots and item icons.
  */
 import {
   armyLuck,
@@ -65,6 +70,15 @@ import {
   type SlotKind,
 } from "../data/artifacts.ts";
 import { artMissing } from "../assets/missing-art.ts";
+import {
+  armyLand,
+  CABINET_DOOR,
+  HERO_CABINET,
+  PARCHMENT,
+  SCROLL_SHEET,
+  STAT_EMBLEMS,
+  type PaintedPicture,
+} from "../assets/painted-ui.ts";
 import { unitArt } from "../assets/unit-art.ts";
 import { COMMANDS, getHeroClass } from "../data/classes.ts";
 import {
@@ -102,13 +116,14 @@ import {
 } from "./tooltip.ts";
 import { standInHome } from "./creature-backdrop.ts";
 import {
-  bioText,
   heroPortraitFrame,
   heroStory,
-  specialBlock,
+  heroStoryCard,
   specialCard,
 } from "./hero-portrait.ts";
+import { enterScene, painted } from "./painted-scene.ts";
 import "./hero.css";
+import "./hero-cabinet.css";
 
 /** What the hero screens need from the game screen. */
 export interface HeroScreenHost {
@@ -230,14 +245,25 @@ function bigItemIcon(id: string): HTMLElement {
   return icon;
 }
 
-/** A spell scroll icon: the spell's icon on parchment, or its initials. */
-export function scrollIcon(spell: string): HTMLElement {
+/**
+ * A spell scroll icon: the spell's icon on parchment, or its initials.
+ * `big` (the hero's cabinet): the 64 px icon at 1:1, unframed.
+ */
+export function scrollIcon(spell: string, big = false): HTMLElement {
   const name = isSpell(spell) ? spellInfo(spell).name : spell;
-  const icon = ownIcon("spell", spell);
+  const large = big && !iconFor("spell", spell).fallback;
+  const icon = large
+    ? iconElement("spell", spell, { scale: 2, framed: false })
+    : ownIcon("spell", spell);
+  icon?.removeAttribute("title");
   const node =
     icon === null
       ? el("div.hs-item.hs-scroll", initials(name.replace(/-/g, " ")))
       : el("div.hs-item.hs-scroll.hs-has-icon", icon);
+  if (large) {
+    node.classList.add("hs-item-big");
+    node.prepend(painted(SCROLL_SHEET, "hs-scroll-sheet"));
+  }
   node.title = `Scroll: ${name}. Any hero may cast it once, at no mana.`;
   return node;
 }
@@ -370,8 +396,8 @@ export function fitNote(hero: HeroState, id: string): string {
     return `Worn on the ${where} slot, but ${why.charAt(0).toLowerCase()}${why.slice(1)}`;
   }
   return open.length > 1
-    ? "Or click a lit slot on the doll."
-    : "Or click the lit slot on the doll.";
+    ? "Or click a lit slot on the figure."
+    : "Or click the lit slot on the figure.";
 }
 
 /** What a double-click or drag does with a worn or carried item. */
@@ -398,19 +424,13 @@ const FAMILY_WORDS: Readonly<Record<string, string>> = {
 
 /**
  * The content icon of a tile, or null when it has none: a 64 px redraw
- * (bead bzc.237) 1:1 in a 64 px box while its row is the only one (`roomy`),
- * else at exactly half in a 32 px box; the CSS halves it too on a sheet too
- * narrow for six 64 px tiles.
+ * (bead bzc.237) 1:1 in a 64 px box.
  */
-function tileIcon(
-  kind: IconKind,
-  id: string,
-  roomy = true,
-): HTMLElement | null {
+function tileIcon(kind: IconKind, id: string): HTMLElement | null {
   const ref = iconFor(kind, id);
   if (ref.fallback) return null;
-  const big = roomy && ref.asset.w >= 64;
-  const icon = iconElement(kind, id, big ? { scale: 2 } : {});
+  const big = ref.asset.w >= 64;
+  const icon = iconElement(kind, id, big ? { scale: 2, framed: false } : {});
   icon.removeAttribute("title");
   icon.classList.add("hs-tile-icon");
   if (big) icon.classList.add("hs-tile-icon-big");
@@ -493,6 +513,11 @@ export function skillTiles(h: HeroState): HTMLElement {
       el("span.hs-tile-sub", RANK_WORDS[s.rank - 1] ?? ""),
     );
     tile.tabIndex = 0;
+    tile.dataset["rank"] = String(s.rank);
+    tile.setAttribute(
+      "aria-label",
+      `${RANK_WORDS[s.rank - 1] ?? ""} ${def?.name ?? s.id}`.trim(),
+    );
     if (def !== undefined) tile.classList.add(`hs-family-${def.family}`);
     setTip(tile, () => skillTipCard(s.id, s.rank));
     box.append(tile);
@@ -509,17 +534,22 @@ export function featTiles(h: HeroState): HTMLElement {
   if (h.feats.length === 0) {
     box.append(el("div.gm-dim", "No feats yet: one every third level."));
   }
+  // More than a row holds: they overlap like medals on a ribbon.
+  if (h.feats.length > MAX_SKILLS) {
+    box.classList.add("hs-feats-many");
+    box.style.setProperty("--feats", String(h.feats.length));
+  }
   for (const id of h.feats) {
     const def = findFeat(id);
     const vowed = def?.restriction !== undefined;
     const tile = el(
       "div.hs-tile.hs-feat",
-      // The sheet fits 1280x800 with one row (six, as the skills) at 64 px.
-      tileIcon(vowed ? "vow" : "feat", id, h.feats.length <= MAX_SKILLS),
+      tileIcon(vowed ? "vow" : "feat", id),
       el("span.hs-tile-name", def?.name ?? id),
       el("span.hs-tile-sub", vowed ? "Vow" : "Feat"),
     );
     tile.tabIndex = 0;
+    tile.setAttribute("aria-label", def?.name ?? id);
     if (vowed) tile.classList.add("hs-vow");
     setTip(tile, () => featTipCard(id));
     box.append(tile);
@@ -548,28 +578,42 @@ export function backpackSlots(
 }
 
 /**
- * Paper-doll grid positions of the eleven worn slots (column, row): four
- * rows of three, the middle of the third row left open (bead bzc.45 keeps
- * the sheet within a 1280x800 window).
+ * Where the eleven worn slots sit on the cabinet's wooden figure (the
+ * middle of each, from the niche's top left corner, in picture pixels):
+ * the head on the head, the armour on the chest, the boots at its foot,
+ * what goes over a shoulder or in a hand beside it.
  */
-const DOLL: ReadonlyArray<[number, number]> = [
-  [2, 1], // head
-  [3, 1], // neck
-  [2, 2], // torso
-  [1, 1], // cloak
-  [1, 2], // weapon
-  [3, 2], // shield
-  [1, 3], // ring
-  [3, 3], // ring
-  [2, 4], // feet
-  [1, 4], // pocket
-  [3, 4], // pocket
+export const DOLL: ReadonlyArray<readonly [number, number]> = [
+  [112, 136], // head
+  [176, 158], // neck
+  [112, 236], // torso
+  [48, 158], // cloak
+  [48, 234], // weapon
+  [176, 234], // shield
+  [48, 310], // ring
+  [176, 310], // ring
+  [112, 474], // feet
+  [48, 386], // pocket
+  [176, 386], // pocket
 ];
+
+/** Whose picture an empty slot shows the shadow of. */
+const SLOT_SHADOWS: Readonly<Record<SlotKind, string>> = {
+  head: "captains-tricorne",
+  neck: "sprig-pendant",
+  torso: "second-best-breastplate",
+  cloak: "bailiffs-greatcoat",
+  weapon: "parade-sword",
+  shield: "pot-lid",
+  ring: "bloodstone-ring",
+  feet: "seven-furlong-boots",
+  pocket: "spyglass",
+};
 
 /**
  * One paper-doll slot (bead bzc.69): an empty slot shows a faint outline
  * of what goes there (helmet, amulet, ring, boots; drawn in hero.css from
- * `data-outline`) and no caption; a filled one shows the item. The slot's
+ * `data-outline`, or, `big`, the shadow of such an item) and no caption; a filled one shows the item. The slot's
  * name and what clicks do are in the hover card.
  */
 export function dollSlot(
@@ -581,6 +625,7 @@ export function dollSlot(
   cell.dataset["outline"] = kind;
   if (id === null) {
     cell.classList.add("hs-slot-empty");
+    if (big) cell.append(el("span.hs-shadow", bigItemIcon(SLOT_SHADOWS[kind])));
     cell.setAttribute("aria-label", `${SLOT_NAMES[kind]} (empty)`);
     setTip(cell, () =>
       tipCard(
@@ -884,14 +929,27 @@ export function otherStatViews(h: HeroState): StatTileView[] {
   return views;
 }
 
-/** One number as a tile: `big` for the primary stats (2x icon, caption). */
+/** A primary stat's painted emblem, 64 px at 1:1. */
+function statEmblem(id: string): HTMLElement {
+  const picture = STAT_EMBLEMS[id as PrimaryStat] as PaintedPicture | undefined;
+  if (picture === undefined) return statIcon(id);
+  const icon = el("span.gm-icon.hs-emblem", painted(picture));
+  icon.dataset["kind"] = "stat";
+  icon.dataset["id"] = id;
+  return icon;
+}
+
+/** One number as a tile: `big` for the primary stats (an emblem, a name). */
 export function statTile(view: StatTileView, big = false): HTMLElement {
-  const picture = statIcon(view.icon, big ? 2 : 1);
+  const picture = big ? statEmblem(view.icon) : statIcon(view.icon);
   const value = el(
     big ? "span.hs-pstat-value" : "span.hs-mini-value",
     view.value,
   );
   if (view.tone !== undefined) value.classList.add(`hs-${view.tone}`);
+  // A word is wider than figures of the same length.
+  if (!big && view.value.length > (/[a-z]/.test(view.value) ? 7 : 8))
+    value.classList.add("hs-mini-long");
   const text = big
     ? null
     : el(
@@ -925,31 +983,24 @@ export function statTile(view: StatTileView, big = false): HTMLElement {
 /** Rank n opens pages up to this tier (RULES_V2 2.2). */
 const RANK_TIERS: readonly number[] = [0, 2, 4, 5];
 
-/** The schools the hero has a rank in, as emblems with the rank. */
-export function schoolRankRow(h: HeroState): HTMLElement | null {
-  const ranked = SCHOOLS.filter((sc) => schoolRank(h, sc) > 0);
-  if (ranked.length === 0) return null;
-  const row = el("div.hs-ranks");
-  for (const sc of ranked) {
+/** The hero's ranks in the schools of magic, as lines of the book's card. */
+export function schoolRankLines(h: HeroState): HTMLElement[] {
+  return SCHOOLS.filter((sc) => schoolRank(h, sc) > 0).map((sc) => {
     const rank = schoolRank(h, sc);
     const icon = iconElement("school", sc);
     icon.removeAttribute("title");
-    const chip = el("div.hs-rank", icon, el("span.hs-rank-n", String(rank)));
-    chip.tabIndex = 0;
-    chip.dataset["school"] = sc;
-    chip.setAttribute("aria-label", `${SCHOOL_NAMES[sc]} rank ${rank}`);
-    setTip(chip, () =>
-      tipCard(
-        `${SCHOOL_NAMES[sc]} rank ${rank}`,
-        [
-          `Learns ${SCHOOL_NAMES[sc]} pages up to tier ${RANK_TIERS[rank] ?? 5}; they are cast at ${signed(SCHOOL_RANK_POWER[rank] ?? 0)} Power.`,
-        ],
-        { icon: iconElement("school", sc), subtitle: "School rank" },
+    const line = el(
+      "div.gm-tip-line.hs-school",
+      icon,
+      el(
+        "span",
+        el("b", `${SCHOOL_NAMES[sc]} ${rank}: `),
+        `pages up to tier ${RANK_TIERS[rank] ?? 5}, cast at ${signed(SCHOOL_RANK_POWER[rank] ?? 0)} Power.`,
       ),
     );
-    row.append(chip);
-  }
-  return row;
+    line.dataset["school"] = sc;
+    return line;
+  });
 }
 
 /** Pages and scrolls in the hero's book: the spellbook button's count. */
@@ -985,6 +1036,7 @@ export function spellbookButton(
         pages === 0
           ? "No pages yet: a Magic Guild in a town or a shrine on the map teaches spells."
           : `${pages} page${pages === 1 ? "" : "s"}${scrolls > 0 ? ` and ${scrolls} scroll${scrolls === 1 ? "" : "s"}` : ""}, by school. Adventure spells are cast from the book; battle pages in battle.`,
+        ...schoolRankLines(h),
         el(
           "div.gm-tip-line.gm-tip-dim.hs-tip-hint",
           "Click or press M to open it.",
@@ -1000,21 +1052,51 @@ export function spellbookButton(
   return b;
 }
 
-/** A section head with a stat icon: "[icon] Scroll case 5 / 8". */
-function iconHead(icon: string, text: string): HTMLElement {
-  return el("h3.hs-icon-head", statIcon(icon), el("span", text));
+/** The experience in its brass groove, filled as far as the next level. */
+function xpGroove(view: StatTileView, h: HeroState): HTMLElement {
+  const fill = el("span.hs-xp-fill");
+  fill.style.width = `${Math.round(view.pct ?? 0)}%`;
+  const bar = el(
+    "div.hs-xp",
+    fill,
+    el("span.hs-xp-text", `Experience ${h.xp} / ${xpForLevel(h.level + 1)}`),
+  );
+  bar.tabIndex = 0;
+  bar.dataset["stat"] = view.icon;
+  bar.setAttribute("aria-label", `${view.label} ${view.value}`);
+  setTip(bar, view.card);
+  return bar;
+}
+
+/** The cabinet's size: the stage of the hero screen. */
+export const HERO_STAGE = { w: HERO_CABINET.w, h: HERO_CABINET.h } as const;
+
+/** Rows of the rack the backpack and the scroll case may open, by four. */
+const PACK_ROWS = 4;
+const SCROLL_ROWS = 3;
+
+/** The doors before the compartments a hero has no use of yet. */
+function shutDoors(open: number, rows: number): HTMLElement[] {
+  return Array.from({ length: Math.max(0, rows * 4 - open) }, () => {
+    const door = el("div.hs-door", painted(CABINET_DOOR));
+    setTip(door, "Shut: the Packrat skill opens it.");
+    return door;
+  });
 }
 
 /**
- * The hero sheet (bead bzc.82, laid out like the Heroes II hero screen):
- * the name and class as its title; the large framed portrait at the top
- * left with the hero's special and bio beside it (bead bzc.297), the four
- * primary stats as big icons and the other numbers as small ones; then the
- * skills and feats as icon rows, the paper doll with the spellbook button
- * under it, the backpack and scroll case; the army band at the bottom.
+ * The hero screen (bead bzc.322.1, docs/art/classes/ui.md): the hero's oak
+ * travelling cabinet, standing open in the room the faction would put it
+ * in. Its cornice carries the name; the portrait hangs in a gilded frame
+ * beside four brass discs (the primary stats); under them the experience in
+ * a brass groove, six drawers (the other numbers), the skills on blue
+ * velvet and the feats on green; the worn things hang on a wooden figure,
+ * the backpack and the scrolls lie in the rack; the army stands along the
+ * foot between the spellbook and the magic wheel. Words are on the cards.
+ *
  * Click an item to select it (its details and actions show), double-click
- * to wear, take off or use it, or drag it between the backpack and the
- * doll. The army rearranges on the owner's turn like the town screen's.
+ * to wear, take off or use it, or drag it between the rack and the figure.
+ * The army rearranges on the owner's turn like the town screen's.
  *
  * Resolves with the adventure spell picked in the spellbook (the sheet
  * closes for it, and the game casts or aims it), else null.
@@ -1090,60 +1172,88 @@ export async function openHeroScreen(
     });
   };
 
-  /** The framed portrait, one node for as long as the sheet is open. */
-  let frame: HTMLElement | null = null;
-  const portrait = (h: HeroState): HTMLElement =>
-    (frame ??= heroPortraitFrame(h.defId, h.heroClass, "hs-portrait"));
+  /** What never changes while the sheet is open: one node each. */
+  let fixed: { faction: string; portrait: HTMLElement } | null = null;
+  const parts = el("div.hs-parts");
+  const stand = (h: HeroState): HTMLElement => {
+    if (fixed === null) {
+      const { faction } = getHeroClass(h.heroClass);
+      fixed = {
+        faction,
+        portrait: heroPortraitFrame(h.defId, h.heroClass, "hs-portrait"),
+      };
+      body.append(
+        painted(HERO_CABINET, "hs-cabinet"),
+        painted(armyLand(faction), "hs-land"),
+        parts,
+      );
+    }
+    return fixed.portrait;
+  };
 
   /** The dialog's title: name, level and class, and a level-up waiting. */
   const titled = (h: HeroState): void => {
-    body
-      .closest(".gm-dialog")
-      ?.querySelector(".gm-modal-title")
-      ?.replaceChildren(
-        el("span.hs-name", h.name),
-        el(
-          "span.hs-class",
+    const title = body.closest(".gm-dialog")?.querySelector(".gm-modal-title");
+    if (!(title instanceof HTMLElement)) return;
+    title.replaceChildren(
+      el("span.hs-name", h.name),
+      el("span.hs-class", `Level ${h.level} ${getHeroClass(h.heroClass).name}`),
+    );
+    title.classList.toggle("hs-pending", h.pendingLevelUps > 0);
+    title.tabIndex = 0;
+    const level = otherStatViews(h).find((v) => v.icon === "level");
+    if (level !== undefined) setTip(title, level.card);
+  };
+
+  /** The portrait, and the special on the plate under it: the story's card. */
+  const storyOf = (h: HeroState): HTMLElement => {
+    const picture = stand(h);
+    const story = heroStory(h.defId);
+    const box = el("div.hs-story", picture);
+    if (story !== null) {
+      const plate = el("span.hs-special", story.special);
+      box.append(plate);
+      box.tabIndex = 0;
+      box.setAttribute("aria-label", `${story.special}: ${story.rule}`);
+      setInspect(box, () =>
+        heroStoryCard(
+          h.defId,
           `Level ${h.level} ${getHeroClass(h.heroClass).name}`,
         ),
-        ...(h.pendingLevelUps > 0
-          ? [
-              el(
-                "span.hs-pending",
-                `Level ${pendingLevel(h)}: a ${h.levelUpStep === "feat" ? "feat" : "skill"} choice is waiting.`,
-              ),
-            ]
-          : []),
       );
+    }
+    return box;
   };
 
   const render = (): void => {
     const h = hero();
     if (h === undefined) return;
     const cls = getHeroClass(h.heroClass);
-
-    // ---- top: who the hero is, the four primary stats, the other numbers
     titled(h);
-    const story = heroStory(h.defId);
-    const top = el(
-      "div.hs-top",
-      portrait(h),
-      story === null
-        ? el("div.hs-story")
-        : el("div.hs-story", specialBlock(story), bioText(story)),
-      el(
-        "div.hs-numbers",
-        el(
-          "div.hs-primaries",
-          ...primaryStatViews(h).map((v) => statTile(v, true)),
-        ),
-        el("div.hs-minis", ...otherStatViews(h).map((v) => statTile(v))),
-      ),
-    );
 
-    // ---- left: skills and feats as icon rows; the book and school ranks
-    // The magic wheel (bead bzc.100), the hero's schools gilded on it, at
-    // the end of the school ranks so it wraps with them.
+    // ---- left: who the hero is, and every number as a picture
+    const numbers = otherStatViews(h);
+    const xp = numbers.find((v) => v.icon === "experience");
+    const left = [
+      storyOf(h),
+      el(
+        "div.hs-primaries",
+        ...primaryStatViews(h).map((v) => statTile(v, true)),
+      ),
+      ...(xp === undefined ? [] : [xpGroove(xp, h)]),
+      el(
+        "div.hs-minis",
+        ...numbers
+          .filter((v) => v.icon !== "level" && v.icon !== "experience")
+          .map((v) => statTile(v)),
+      ),
+      skillTiles(h),
+      featTiles(h),
+    ];
+
+    // ---- foot: the book and the magic wheel at the ends of the army
+    const book = spellbookButton(h, () => void openBook());
+    // The magic wheel (bead bzc.100), the hero's schools gilded on it.
     const wheel = magicWheelButton(() => ({
       ranks: Object.fromEntries(
         SCHOOLS.map((sc) => [sc, schoolRank(h, sc)]),
@@ -1151,28 +1261,12 @@ export async function openHeroScreen(
       faction: cls.faction,
       who: h.name,
     }));
-    const ranks = schoolRankRow(h);
-    ranks?.append(wheel);
-    const book = el(
-      "div.hs-book-row",
-      spellbookButton(h, () => void openBook()),
-      ranks ?? wheel,
-    );
-    if (holdsUnspentPage(h)) {
-      book.append(
-        unspentChooser(h, (page) =>
+    const kept = holdsUnspentPage(h)
+      ? unspentButton(h, (page) =>
           act(chooseUnspentPage(host.state(), heroId, page)),
-        ),
-      );
-    }
-    const left = el(
-      "div.hs-col.hs-left",
-      el("h3", `Skills ${h.skills.length} / ${MAX_SKILLS}`),
-      skillTiles(h),
-      el("h3", "Feats and vows"),
-      featTiles(h),
-      book,
-    );
+        )
+      : null;
+    if (kept !== null) book.classList.add("hs-book-marked");
 
     // ---- middle: the paper doll
     const doll = el("div.hs-doll");
@@ -1187,9 +1281,9 @@ export async function openHeroScreen(
       const worn = h.worn[i] ?? null;
       // The sheet's doll draws 64 px artifacts 1:1 (bead bzc.236).
       const cell = dollSlot(kind, worn, true);
-      const [col, row] = DOLL[i] as [number, number];
-      cell.style.gridColumn = String(col);
-      cell.style.gridRow = String(row);
+      const [x, y] = DOLL[i] as readonly [number, number];
+      cell.style.left = `${x - 32}px`;
+      cell.style.top = `${y - 32}px`;
       keyed(cell, `doll:${i}`);
       if (selected?.place === "worn" && selected.index === i) {
         cell.classList.add("hs-selected");
@@ -1245,7 +1339,6 @@ export async function openHeroScreen(
       doll.append(cell);
     });
     paintSlotFits(doll, cells, fits, "pick");
-    const middle = el("div.hs-col.hs-middle", el("h3", "Worn"), doll);
     /** A lighter hint while a backpack item is hovered or focused. */
     const hint = (id: string | null): void =>
       paintSlotFits(doll, cells, id === null ? null : slotFits(h, id), "hint");
@@ -1257,7 +1350,7 @@ export async function openHeroScreen(
       const entry = slots[i];
       const cell = el("div.hs-cell");
       if (entry !== undefined) {
-        const icon = itemIcon(entry.id, entry.count);
+        const icon = itemIcon(entry.id, entry.count, true);
         setTip(icon, () => itemCard(entry.id, itemHint("backpack", entry.id)));
         drag(icon, { place: "backpack", index: entry.index });
         // Dragging lights the doll as picking does.
@@ -1267,6 +1360,10 @@ export async function openHeroScreen(
         icon.addEventListener("dragend", () => render());
         cell.append(icon);
         keyed(cell, `pack:${entry.index}`);
+        cell.setAttribute(
+          "aria-label",
+          findArtifact(entry.id)?.name ?? entry.id,
+        );
         if (selected?.place === "backpack" && selected.index === entry.index) {
           cell.classList.add("hs-selected");
         }
@@ -1306,40 +1403,43 @@ export async function openHeroScreen(
       // A scroll's card is the spell's, as in the spellbook (bead bzc.108).
       if (spell !== undefined)
         cell.append(
-          setTip(scrollIcon(spell), () =>
+          setTip(scrollIcon(spell, true), () =>
             spellTip(spell, { hero: h, scroll: true }),
           ),
         );
       scrolls.append(cell);
     }
-    const scrollHead = iconHead(
-      "scroll-case",
-      `Scroll case ${h.scrolls.length} / ${scrollCaseSize(h)}`,
+    pack.append(...shutDoors(backpackSize(h), PACK_ROWS));
+    scrolls.append(...shutDoors(scrollCaseSize(h), SCROLL_ROWS));
+    const scrollHead = el(
+      "h3.hs-shelf.hs-shelf-scrolls",
+      `Scrolls ${h.scrolls.length} / ${scrollCaseSize(h)}`,
     );
     setTip(
       scrollHead,
       "Scroll case: spells on paper. Any hero may cast a scroll once, at no mana; it is listed in the spellbook too.",
     );
     const right = el(
-      "div.hs-col.hs-far",
-      el("h3", `Backpack ${backpackSlots(h).length} / ${backpackSize(h)}`),
+      "div.hs-far",
+      el("h3.hs-shelf", `Backpack ${slots.length} / ${backpackSize(h)}`),
       pack,
+      scrollHead,
+      scrolls,
     );
-    // A picked item's card stands in the scroll case's place, so the army
-    // under it stays in the window (bead bzc.312); put down, the case is back.
-    const card = pickedCard(h);
+    // A picked item's card is a sheet of parchment over the scrolls, so the
+    // army under it stays free (bead bzc.312); put down, they are back.
+    const card = pickedCard(h) ?? newsLine(h);
     if (card !== null) right.append(card);
-    else {
-      right.append(scrollHead, scrolls);
-      const line = newsLine(h);
-      if (line !== null) right.append(line);
-    }
 
     // Own stacks rearrange on the owner's turn, as in the town screen.
     const editable = h.owner === host.state().currentPlayer;
-    body.replaceChildren(
-      top,
-      el("div.hs-columns", left, middle, right),
+    parts.replaceChildren(
+      ...left,
+      doll,
+      right,
+      book,
+      ...(kept === null ? [] : [kept]),
+      wheel,
       heroArmySection(
         h.army,
         editable
@@ -1347,11 +1447,20 @@ export async function openHeroScreen(
               selected: armyPick.slotOf("hero"),
               onSlot: onArmySlot,
               part: (count) => armyPick.partOf(count),
+              land: false,
             }
-          : {},
+          : { land: false },
         editable ? armyPick.strip({ hero: h.army }) : null,
       ),
     );
+    // The army is reached by the Tab key too, and a button that has the
+    // focus answers Enter itself (else Enter would close the sheet).
+    for (const cell of parts.querySelectorAll<HTMLElement>(
+      ".hs-army-clickable",
+    ))
+      keyed(cell, `army:${cell.getAttribute("data-slot") ?? ""}`);
+    for (const b of parts.querySelectorAll<HTMLElement>("button"))
+      b.dataset["ownEnter"] = "";
     if (focusKey !== null) {
       body.querySelector<HTMLElement>(`[data-key="${focusKey}"]`)?.focus();
       focusKey = null;
@@ -1414,12 +1523,13 @@ export async function openHeroScreen(
   };
 
   /**
-   * One line under the scroll case: Marvels whose pieces are all here, and
+   * A slip of parchment at the foot of the rack: Marvels whose pieces are all here, and
    * what was drunk for the next battle; null when there is neither.
    */
   const newsLine = (h: HeroState): HTMLElement | null => {
     const box = el(
       "div.hs-details.hs-news",
+      painted(PARCHMENT),
       ...assemblable(h).map(assembleButton),
     );
     if (h.nextBattle.length > 0) {
@@ -1430,7 +1540,7 @@ export async function openHeroScreen(
       line.title = text;
       box.append(line);
     }
-    return box.childElementCount === 0 ? null : box;
+    return box.childElementCount === 1 ? null : box;
   };
 
   /**
@@ -1447,10 +1557,13 @@ export async function openHeroScreen(
     const { name, kind, text, value } = itemFacts(id);
     const box = el(
       "div.hs-details.hs-picked",
+      painted(PARCHMENT),
       el("div.hs-picked-name", name),
       el("div.hs-dim", [...kind, value].join(" · ")),
       el("div.hs-text", text),
     );
+    // The sheet does not grow: a long rule is written smaller.
+    if (name.length > 24 || text.length > 130) box.classList.add("hs-long");
     const marvel =
       def?.kind === "worn" && def.pieceOf !== undefined ? def.pieceOf : null;
     const whole = marvel !== null && assemblable(h).includes(marvel);
@@ -1490,6 +1603,8 @@ export async function openHeroScreen(
         ),
       );
     }
+    if (whole || h.worn[sel.index] === "the-town-bell")
+      box.classList.add("hs-long");
     if (note !== null) actions.append(note);
     box.append(actions);
     return box;
@@ -1513,6 +1628,7 @@ export async function openHeroScreen(
     void openBook();
   };
 
+  let leave = (): void => undefined;
   render();
   window.addEventListener("keydown", onKey);
   try {
@@ -1525,10 +1641,18 @@ export async function openHeroScreen(
       onOpen: (buttons) => {
         close = () => buttons[0]?.click();
         const h = hero();
-        if (h !== undefined) titled(h);
+        if (h === undefined) return;
+        titled(h);
+        leave = enterScene(
+          body,
+          buttons[0],
+          HERO_STAGE,
+          getHeroClass(h.heroClass).faction,
+        );
       },
     });
   } finally {
+    leave();
     window.removeEventListener("keydown", onKey);
   }
   return picked;
@@ -1566,6 +1690,11 @@ export interface HeroArmyOptions {
   onSlot?: (slot: number, e: MouseEvent) => void;
   /** How many of the picked stack of `count` go; null: all of it. */
   part?: (count: number) => number | null;
+  /**
+   * False where the whole army stands on one painted land (the hero
+   * screen): no home land behind each creature.
+   */
+  land?: boolean;
 }
 
 /**
@@ -1618,7 +1747,9 @@ export function heroArmySection(
     value,
     strip,
   );
-  return el("section.hs-army-section", head, armyBand(army, options));
+  const section = el("section.hs-army-section", head, armyBand(army, options));
+  section.setAttribute("aria-label", `Army, ${filled} of ${views.length}`);
+  return section;
 }
 
 export interface ArmyBandOptions extends HeroArmyOptions {
@@ -1688,7 +1819,7 @@ export function armyBand(
           : armyFigure(creature, v.count)),
       );
       // The creature's home land behind it (bead bzc.248).
-      standInHome(cell, creature, v.slot);
+      if (options.land !== false) standInHome(cell, creature, v.slot);
       cell.setAttribute("aria-label", `${v.count} ${v.name}`);
       setTip(cell, () =>
         withHint(creatureTip(creature, v.count, options.drills), hint()),
@@ -1757,36 +1888,53 @@ function withHint(card: TipBody, hint: string | null): TipBody {
 }
 
 /**
- * The Unspent Page chooser: which battle page the Marvel keeps (chosen on
- * the map; without a choice the highest-tier page).
+ * The Unspent Page's bookmark in the spellbook: the battle page the Marvel
+ * keeps, as its icon; a click chooses another (without a choice it is the
+ * highest-tier page).
  */
-export function unspentChooser(
+export function unspentButton(
   h: HeroState,
   onPick: (page: string) => void,
-): HTMLElement {
+): HTMLButtonElement {
   const choices = unspentPageChoices(h);
-  const kept = unspentPageOf(h);
-  const row = el("label.hs-unspent-row", el("b", "Unspent Page keeps: "));
-  if (choices.length === 0) {
-    row.append(el("span.hs-dim", "no battle page in the book"));
-    return row;
-  }
-  const select = el("select.hs-unspent-select");
-  select.setAttribute("aria-label", "Page The Unspent Page keeps");
-  for (const id of choices) {
-    const o = el("option", isSpell(id) ? spellInfo(id).name : id);
-    o.value = id;
-    o.selected = id === kept;
-    select.append(o);
-  }
-  select.addEventListener("change", () => onPick(select.value));
-  row.append(select);
-  setTip(
-    row,
-    () =>
-      "The Unspent Page: this page is never spent in battle; it still costs mana and the round's cast. Without a choice the highest-tier page is kept.",
+  const kept = unspentPageOf(h) ?? null;
+  const nameOf = (id: string): string =>
+    isSpell(id) ? spellInfo(id).name : id;
+  const b = el(
+    "button.hs-unspent",
+    kept === null ? null : iconElement("spell", kept, { framed: false }),
   );
-  return row;
+  b.type = "button";
+  const says =
+    kept === null ? "no battle page in the book" : `keeps ${nameOf(kept)}`;
+  b.setAttribute("aria-label", `The Unspent Page: ${says}`);
+  setTip(b, () =>
+    tipCard("The Unspent Page", [
+      kept === null
+        ? "It keeps one battle page, and there is none in the book yet."
+        : `It keeps ${nameOf(kept)}: that page is never spent in battle. It still costs mana and the round's cast.`,
+      choices.length > 1 ? "Click to choose another page." : null,
+    ]),
+  );
+  b.disabled = choices.length === 0;
+  b.addEventListener("click", () => {
+    void modal<string | null>({
+      title: "The Unspent Page",
+      sentence: "Which page is never spent in battle?",
+      choices: choices.map((id) => ({
+        label: nameOf(id),
+        value: id,
+        picture: iconElement("spell", id, { framed: false }),
+        primary: id === kept,
+        note: id === kept ? "Kept now" : null,
+      })),
+      buttons: [{ label: "Cancel", value: null }],
+      cancel: null,
+    }).then((page) => {
+      if (page !== null && page !== kept) onPick(page);
+    });
+  });
+  return b;
 }
 
 // ------------------------------------------------------------------ level-up
