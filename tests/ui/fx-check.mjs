@@ -1,80 +1,44 @@
-/* global Buffer, URL, WebSocket, console, fetch, process, setTimeout */
+/* global Buffer */
 // Animation evidence (bead border_marches-bzc.26): frame strips of battle
 // effects drawn by the `strip=` debug route (deterministic, manual clock),
 // and timed screenshots of map and interface motion from a hand-built save.
 // Not a simulation: no turn is ended and no AI plays.
 //
-//   npx vite --port 6297 --strictPort &
-//   node tests/ui/fx-check.mjs [url] [out-dir] [only,names]
+//   node tests/ui/fx-check.mjs [--url=] [--out=] [--size=] [--only=names] [--battle]
 //
-// Headless system Chrome, muted (--mute-audio, ?mute=1).
-import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+// --only takes names, and "208-*" for every strip that starts so. --battle
+// also plays a whole battle by the computer, a simulation: only when the user
+// has authorised one.
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  H,
+  OUT,
+  W,
+  check,
+  editSave,
+  evaluate,
+  fail,
+  flags,
+  game,
+  go,
+  idle,
+  note,
+  openMenu,
+  pressContinue,
+  run,
+  shot,
+  shots,
+  sleep,
+  waitFor,
+} from "./harness.mjs";
 
-const BASE = process.argv[2] ?? "http://localhost:6297/";
-const OUT = process.argv[3] ?? ".orchestration/screens/bzc26";
-const ONLY = process.argv[4] ? new Set(process.argv[4].split(",")) : null;
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 9361;
-const W = 1440;
-const H = 900;
+const ONLY = flags.only ? new Set(flags.only.split(",")) : null;
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-mkdirSync(OUT, { recursive: true });
-const profile = mkdtempSync(join(tmpdir(), "bm-fx-"));
-const chrome = spawn(
-  CHROME,
-  [
-    "--headless=new",
-    "--mute-audio",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--hide-scrollbars",
-    `--remote-debugging-port=${PORT}`,
-    `--user-data-dir=${profile}`,
-    `--window-size=${W},${H}`,
-    "about:blank",
-  ],
-  { stdio: "ignore" },
-);
-
-let ws;
-let nextId = 1;
-const pending = new Map();
-const errors = [];
-
-function send(method, params = {}) {
-  const id = nextId++;
-  ws.send(JSON.stringify({ id, method, params }));
-  return new Promise((resolve, reject) =>
-    pending.set(id, { resolve, reject, method }),
-  );
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails)
-    throw new Error(
-      `${expression.slice(0, 80)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
-    );
-  return r.result.value;
-}
-
-async function waitFor(expression, what, timeout = 30000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await evaluate(`Boolean(${expression})`)) return;
-    await sleep(100);
-  }
-  throw new Error(`timed out waiting for ${what}`);
+/** The saved game, open. */
+async function continueSaved() {
+  await openMenu();
+  await pressContinue();
 }
 
 // A name ending in "*" picks every strip that starts with it ("208-*").
@@ -82,23 +46,6 @@ const want = (name) =>
   ONLY === null ||
   ONLY.has(name) ||
   [...ONLY].some((o) => o.endsWith("*") && name.startsWith(o.slice(0, -1)));
-
-async function shot(name, clip) {
-  const r = await send("Page.captureScreenshot", {
-    format: "png",
-    ...(clip ? { clip: { ...clip, scale: 1 } } : {}),
-  });
-  const file = join(OUT, `${name}.png`);
-  writeFileSync(file, Buffer.from(r.data, "base64"));
-  console.log(`- ${file}`);
-}
-
-async function go(search) {
-  const url = new URL(BASE);
-  url.search = search;
-  await send("Page.navigate", { url: url.href });
-  await sleep(300);
-}
 
 /** A frame strip: the page draws it, then the strip canvas is captured. */
 async function strip(name, query) {
@@ -111,12 +58,14 @@ async function strip(name, query) {
     const pre = document.querySelector('pre');
     return { note: pre ? pre.textContent : '', png: c ? c.toDataURL('image/png') : null };
   })()`);
-  console.log(`  ${info.note}`);
+  note(info.note);
+  // The page says so when the strip's action was refused.
+  check(!/strip failed/.test(info.note), `${name}: ${info.note}`);
   if (info.png) {
     const file = join(OUT, `${name}.png`);
     writeFileSync(file, Buffer.from(info.png.split(",")[1], "base64"));
-    console.log(`- ${file}`);
-  } else await shot(name);
+    shots.push(file);
+  } else fail(`${name}: no strip was drawn`);
 }
 
 const REALM = "scenario=realm&magic=1&items=1";
@@ -191,7 +140,7 @@ async function battleStrips() {
   );
   await strip(
     "push-gust",
-    `${REALM}&strip=cast&spell=gust&targets=d0,hex:8.4&frames=8&t1=1000&${ENEMY}&label=Storm: Gust (a push)`,
+    `${REALM}&strip=cast&spell=gust&targets=d0&frames=8&t1=1000&${ENEMY}&label=Storm: Gust (a push)`,
   );
   await strip(
     "death-jolt",
@@ -366,52 +315,16 @@ async function bzc208Strips() {
 }
 
 async function main() {
-  let target;
-  for (let i = 0; i < 50 && !target; i++) {
-    await sleep(200);
-    try {
-      const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
-      target = list.find((t) => t.type === "page");
-    } catch {
-      // Chrome is still starting.
-    }
-  }
-  if (!target) throw new Error("Chrome did not start");
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-  });
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    if (msg.id && pending.has(msg.id)) {
-      const p = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
-      else p.resolve(msg.result);
-    }
-    if (msg.method === "Runtime.exceptionThrown")
-      errors.push(
-        msg.params.exceptionDetails.exception?.description ??
-          msg.params.exceptionDetails.text,
-      );
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: W,
-    height: H,
-    deviceScaleFactor: 1,
-    mobile: false,
-  });
   await battleStrips();
   if (want("battle-live")) {
-    // The live screen: turn glow, link pulses, idle sparkles; then auto
-    // (instant, a quick battle) must reach its result with no page error.
+    // The live screen: turn glow, link pulses, idle sparkles.
     await go(`?mute=1&view=battle&${REALM}`);
     await waitFor("document.querySelector('.bm-canvas')", "battle");
     await sleep(1500);
     await shot("battle-live");
+  }
+  if (flags.battle !== undefined) {
+    // Auto (instant, a quick battle) must reach its result.
     await go(`?mute=1&view=battle&${REALM}&auto=1`);
     await waitFor(
       "document.querySelector('.bm-debug-result, .bm-result')",
@@ -423,28 +336,6 @@ async function main() {
   await mapAndUi();
 }
 
-const game = (expr) => evaluate(`window.__bmGame.${expr}`);
-const idle = () =>
-  waitFor("window.__bmGame && !window.__bmGame.busy()", "idle");
-
-const editSave = (body) =>
-  evaluate(`(async () => {
-    const raw = JSON.parse(localStorage.getItem('border-marches.save'));
-    const s = raw.state;
-    ${body}
-    localStorage.setItem('border-marches.save', JSON.stringify(raw));
-  })()`);
-
-async function continueSaved() {
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
-  await evaluate(`(() => {
-    const b = [...document.querySelectorAll('.gm-menu-main')].find((n) => n.textContent.trim().startsWith('Continue'));
-    if (b) b.click();
-  })()`);
-  await waitFor("window.__bmGame", "adventure screen");
-}
-
 /**
  * Freezes every CSS and Web Animation on the page at `t` ms and takes a
  * clipped screenshot: a deterministic frame of interface motion.
@@ -454,13 +345,16 @@ async function frameAt(name, t, clip) {
     for (const a of document.getAnimations()) { a.pause(); a.currentTime = ${t}; }
   })()`);
   await sleep(60);
-  await shot(name, clip);
+  await shot(name, { clip, audit: false });
 }
 
 /** Timed screenshots of canvas motion (it runs on the real clock). */
 async function burstShots(prefix, n, gap, clip) {
   for (let i = 0; i < n; i++) {
-    await shot(`${prefix}-${String(i + 1).padStart(2, "0")}`, clip);
+    await shot(`${prefix}-${String(i + 1).padStart(2, "0")}`, {
+      clip,
+      audit: false,
+    });
     await sleep(gap);
   }
 }
@@ -477,8 +371,7 @@ async function mapAndUi() {
     ].some(want)
   )
     return;
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
+  await openMenu();
   await evaluate("localStorage.clear()");
   await go("?mute=1&seed=4242&size=S&players=3&faction=humans&autostart=1");
   await waitFor("window.__bmGame", "adventure screen");
@@ -499,7 +392,7 @@ async function mapAndUi() {
       await burstShots("map-pickup", 10, 70, clip);
       await idle();
       await shot("map-pickup-after");
-    } else console.log("  no pickup in reach today");
+    } else note("  no pickup in reach today");
   }
 
   if (want("map-flag")) {
@@ -609,20 +502,4 @@ async function mapAndUi() {
   }
 }
 
-let code = 0;
-try {
-  await main();
-} catch (err) {
-  console.error(err);
-  code = 1;
-} finally {
-  if (errors.length > 0) {
-    console.error("page errors:", errors);
-    code = 1;
-  }
-  ws?.close();
-  chrome.kill();
-  await sleep(300);
-  rmSync(profile, { recursive: true, force: true });
-  process.exit(code);
-}
+await run("fx", main, { sizes: "1440x900", limit: 900 });

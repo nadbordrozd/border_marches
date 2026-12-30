@@ -15,6 +15,7 @@ import type {
   Hex,
   StackId,
 } from "../../core/battle/index.ts";
+import { findFaction } from "../../data/factions.ts";
 import type {
   BattleSetup as GameBattleSetup,
   BattleStack as GameBattleStack,
@@ -393,6 +394,9 @@ function gameSide(
             attack: 3,
             defense: 2,
             name: army.heroName,
+            heroClass:
+              findFaction(army.faction ?? "humans")?.heroClasses[0] ??
+              "knight-errant",
           },
     stacks,
     defenseBonus: 0,

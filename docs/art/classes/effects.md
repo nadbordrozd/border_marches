@@ -172,6 +172,6 @@ keep these as the reduced fallback.
   effect; buffs rise and debuffs sink; playback draws the shooter's
   projectile, the area's hexes and the striker's blow, and nothing under
   reduced motion.
-- Frame strips (`node tests/ui/fx-check.mjs <url> <out> "208-*"`, muted
+- Frame strips (`node tests/ui/fx-check.mjs --only="208-*"`, muted
   headless Chrome, deterministic manual clock): one per effect, plus 3x
   close-ups of every projectile in flight and every blow as it lands.

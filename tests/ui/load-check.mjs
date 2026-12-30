@@ -1,4 +1,4 @@
-/* global Buffer, URLSearchParams, WebSocket, clearTimeout, console, fetch, process, setTimeout */
+/* global Buffer, URLSearchParams, WebSocket, console, fetch, process, setTimeout */
 // What a player's first load costs (bead border_marches-bzc.284): one cold
 // load of a production build in headless Chrome, from the click on New game
 // (or Continue) to the playable map, on a slowed connection. Not a
@@ -23,7 +23,8 @@
 // The server speaks HTTP/2 over TLS with a throwaway certificate and gzips
 // text, as GitHub Pages does: over HTTP/1.1 Chrome opens six connections and
 // a run would measure queueing that no player of the live site sees.
-// Prints one JSON line. Muted (--mute-audio, ?mute=1), its own profile.
+// Prints one JSON line and fails on a page error: a file the published build
+// lacks shows here and nowhere else (the dev server has them all). Muted (--mute-audio, ?mute=1), its own profile.
 import { execFileSync, spawn } from "node:child_process";
 import {
   existsSync,
@@ -37,6 +38,7 @@ import { createSecureServer } from "node:http2";
 import { tmpdir } from "node:os";
 import { extname, join, resolve, sep } from "node:path";
 import { gzipSync } from "node:zlib";
+import { awakeTimeout } from "./awake-timer.mjs";
 
 const flags = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -68,11 +70,17 @@ function cleanup() {
     // Chrome may still hold a file for a moment.
   }
 }
-const deadline = setTimeout(() => {
+// Limits count only the time the computer is awake.
+const stopDeadline = awakeTimeout(120_000, () => {
   console.error("FAIL: load-check passed its 120 s limit");
   cleanup();
   process.exit(2);
-}, 120_000);
+});
+for (const signal of ["SIGINT", "SIGTERM"])
+  process.on(signal, () => {
+    cleanup();
+    process.exit(130);
+  });
 
 // -------------------------------------------------------------- server
 const TYPES = {
@@ -164,10 +172,15 @@ async function evaluate(expression) {
   return r.result.value;
 }
 async function waitFor(expression, what, ms = 90_000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < ms) {
-    if (await evaluate(`Boolean(${expression})`)) return;
-    await sleep(25);
+  let late = false;
+  const cancel = awakeTimeout(ms, () => (late = true));
+  try {
+    while (!late) {
+      if (await evaluate(`Boolean(${expression})`)) return;
+      await sleep(25);
+    }
+  } finally {
+    cancel();
   }
   throw new Error(`${what}: not within ${ms} ms`);
 }
@@ -186,6 +199,8 @@ function onEvent({ method, params: p }) {
     if (r === undefined) return;
     r.protocol = p.response.protocol;
     r.cached = p.response.fromDiskCache === true;
+    if (p.response.status >= 400)
+      pageErrors.push(`${p.response.status} for ${p.response.url}`);
     // ms from the request's start to its being sent and to its headers.
     const t = p.response.timing;
     if (t) {
@@ -419,11 +434,13 @@ async function main() {
       .map(([at, ms]) => [Math.round(at - t.click), ms])
       .filter(([at, ms]) => at + ms > 0 && at < t.playable - t.click),
     ...(retried === null ? {} : { failedText: retried }),
-    pageErrors,
+    ok: pageErrors.length === 0,
+    failures: pageErrors,
   };
   if (SHOTS !== null)
     writeFileSync(join(SHOTS, "requests.json"), JSON.stringify(all, null, 1));
   console.log(JSON.stringify(report));
+  if (!report.ok) process.exitCode = 1;
 }
 
 try {
@@ -432,6 +449,6 @@ try {
   console.error(error);
   process.exitCode = 1;
 } finally {
-  clearTimeout(deadline);
+  stopDeadline();
   cleanup();
 }

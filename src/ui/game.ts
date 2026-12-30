@@ -864,7 +864,7 @@ class GameScreen {
       this.plan !== null && hero !== undefined
         ? pathSummary(this.plan.path, hero)
         : null;
-    if (this.aiming !== null) return aimHint(this.aiming.spell);
+    if (this.aiming !== null) return aimHint(this.aiming.spell, true);
     return nextActionHint(this.state, this.human, hero, planned);
   }
 

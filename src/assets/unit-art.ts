@@ -14,6 +14,7 @@
 import { findHeroDef } from "../data/players.ts";
 import { assetByKey, HERO_ASSETS, UNIT_ASSETS } from "./manifest";
 import type { PortraitAsset, UnitAsset } from "./manifest";
+import { artMissing } from "./missing-art.ts";
 import {
   NAMED_HERO_FACE_PORTRAITS,
   NAMED_HERO_LARGE_PORTRAITS,
@@ -168,19 +169,19 @@ export function hasHeroArt(classId: string): boolean {
 /** The battle and map sprite of a creature; the placeholder when unknown. */
 export function unitArt(creatureId: string): UnitAsset {
   const key = lookup(CREATURE_ART, creatureId);
-  return (
-    (key === undefined ? undefined : UNITS.get(key)) ??
-    (UNITS.get(PLACEHOLDER_UNIT) as UnitAsset)
-  );
+  const own = key === undefined ? undefined : UNITS.get(key);
+  if (own !== undefined) return own;
+  artMissing(`creature ${creatureId}`);
+  return UNITS.get(PLACEHOLDER_UNIT) as UnitAsset;
 }
 
 /** The adventure-map sprite of a hero class; the placeholder when unknown. */
 export function heroArt(classId: string): UnitAsset {
   const key = lookup(HERO_CLASS_ART, classId);
-  return (
-    (key === undefined ? undefined : HEROES.get(key)) ??
-    (HEROES.get(PLACEHOLDER_HERO) as UnitAsset)
-  );
+  const own = key === undefined ? undefined : HEROES.get(key);
+  if (own !== undefined) return own;
+  artMissing(`hero class "${classId}"`);
+  return HEROES.get(PLACEHOLDER_HERO) as UnitAsset;
 }
 
 /** The 48x48 portrait of a creature (the placeholder's when unknown). */

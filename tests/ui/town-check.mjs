@@ -1,4 +1,4 @@
-/* global Buffer, URL, WebSocket, clearTimeout, console, fetch, process, setTimeout */
+/* global Buffer, console */
 // The town screen in its real states (bead border_marches-bzc.275), on
 // hand-built saves. Not a simulation: no turn ends and no battles; one
 // building is built, one creature recruited and one ship bought.
@@ -29,19 +29,27 @@
 // also 8 frames of each half a second apart (life-<id>.png, a strip of the
 // places in LIFE_CROPS) and the whole town (life-<id>-full).
 // Prints one JSON line; exits non-zero on a page error or a failed check.
-import { spawn } from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { createServer } from "node:net";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+  H,
+  OUT,
+  W,
+  check,
+  evaluate,
+  flags,
+  idle,
+  key as gameKey,
+  openMenu,
+  pressContinue,
+  run,
+  send,
+  setSize,
+  shot as look,
+  shots,
+  sleep,
+  waitFor,
+} from "./harness.mjs";
 import {
   blank,
   composite,
@@ -49,210 +57,13 @@ import {
   encodePng,
 } from "../../tools/art/lib/png.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const flags = {};
-for (const a of process.argv.slice(2)) {
-  const m = /^--([a-z]+)=(.*)$/.exec(a);
-  if (m) flags[m[1]] = m[2];
-}
-const OUT = resolve(flags.out ?? join(ROOT, ".orchestration/screens/town"));
-const SIZES = (flags.size ?? "1280x800,1440x900,1920x1080")
-  .split(",")
-  .map((s) => s.split("x").map(Number));
-let [W, H] = SIZES[0];
 const ONLY = flags.only === undefined ? null : flags.only.split(",");
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-let server = null;
-let chrome = null;
-let profile = null;
-let ws = null;
-let nextId = 1;
-const pending = new Map();
-const errors = [];
-const shots = [];
-const failures = [];
-
-function cleanup() {
-  try {
-    ws?.close();
-  } catch {
-    // closed
-  }
-  chrome?.kill("SIGKILL");
-  server?.kill("SIGTERM");
-  if (profile !== null) rmSync(profile, { recursive: true, force: true });
-}
-const deadline = setTimeout(() => {
-  console.log(JSON.stringify({ ok: false, timeout: true }));
-  cleanup();
-  process.exit(2);
-}, 540000);
-
-function freePort() {
-  return new Promise((ok, no) => {
-    const s = createServer();
-    s.on("error", no);
-    s.listen(0, "127.0.0.1", () => {
-      const { port } = s.address();
-      s.close(() => ok(port));
-    });
-  });
-}
-
-async function startServer() {
-  const port = await freePort();
-  const vite = join(ROOT, "node_modules", "vite", "bin", "vite.js");
-  if (!existsSync(vite)) throw new Error(`no ${vite}: run npm ci first`);
-  server = spawn(
-    process.execPath,
-    [vite, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
-    { cwd: ROOT, stdio: "ignore" },
-  );
-  const url = `http://127.0.0.1:${port}/`;
-  for (let i = 0; i < 300; i++) {
-    try {
-      if ((await fetch(url)).ok) return url;
-    } catch {
-      // not yet
-    }
-    await sleep(200);
-  }
-  throw new Error("Vite did not start");
-}
-
-async function startChrome() {
-  profile = mkdtempSync(join(tmpdir(), "bm-town-"));
-  chrome = spawn(
-    CHROME,
-    [
-      "--headless=new",
-      "--mute-audio",
-      "--no-first-run",
-      "--no-default-browser-check",
-      "--hide-scrollbars",
-      "--remote-debugging-port=0",
-      `--user-data-dir=${profile}`,
-      `--window-size=${W},${H}`,
-      "about:blank",
-    ],
-    { stdio: "ignore" },
-  );
-  const portFile = join(profile, "DevToolsActivePort");
-  let target;
-  for (let i = 0; i < 100 && !target; i++) {
-    await sleep(200);
-    try {
-      const port = Number(readFileSync(portFile, "utf8").split("\n")[0]);
-      const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
-      target = list.find((t) => t.type === "page");
-    } catch {
-      // starting
-    }
-  }
-  if (!target) throw new Error("Chrome did not start");
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((ok, no) => {
-    ws.onopen = ok;
-    ws.onerror = no;
-  });
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    if (msg.id && pending.has(msg.id)) {
-      const p = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) p.reject(new Error(msg.error.message));
-      else p.resolve(msg.result);
-    }
-    if (msg.method === "Runtime.exceptionThrown") {
-      errors.push(
-        msg.params.exceptionDetails.exception?.description ??
-          msg.params.exceptionDetails.text,
-      );
-    }
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-}
-
-async function resize(w, h) {
-  [W, H] = [w, h];
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: w,
-    height: h,
-    deviceScaleFactor: 1,
-    mobile: false,
-  });
-}
-
-function send(method, params = {}) {
-  const id = nextId++;
-  return new Promise((ok, no) => {
-    const timer = setTimeout(() => no(new Error(`${method}: timeout`)), 30000);
-    pending.set(id, {
-      resolve: (v) => {
-        clearTimeout(timer);
-        ok(v);
-      },
-      reject: (e) => {
-        clearTimeout(timer);
-        no(e);
-      },
-    });
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) {
-    throw new Error(
-      `${expression.slice(0, 60)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
-    );
-  }
-  return r.result.value;
-}
-
-async function waitFor(expression, what, timeout = 20000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await evaluate(`Boolean(${expression})`)) return;
-    await sleep(100);
-  }
-  throw new Error(`timed out waiting for ${what}`);
-}
 async function shot(name) {
   if (ONLY !== null && !ONLY.some((o) => name.startsWith(o))) return;
   await sleep(350);
-  const r = await send("Page.captureScreenshot", { format: "png" });
-  const file = join(OUT, `${name}-${W}x${H}.png`);
-  writeFileSync(file, Buffer.from(r.data, "base64"));
-  shots.push(file);
-  console.log(`- ${file}`);
+  await look(name);
 }
-
-const check = (ok, what) => {
-  if (!ok) {
-    failures.push(what);
-    console.log(`- FAIL ${what}`);
-  }
-};
-
-async function go(search) {
-  const url = new URL(BASE);
-  url.search = search;
-  await send("Page.navigate", { url: url.href });
-  await sleep(300);
-}
-
-let BASE = "";
 
 const FACTIONS = [
   "humans",
@@ -312,23 +123,18 @@ const save = (naval) => `(async () => {
 
 /** Loads a save into the game. */
 async function load(naval) {
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
+  await openMenu();
   const made = await evaluate(save(naval));
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu again");
-  await evaluate(
-    "[...document.querySelectorAll('.gm-menu button')].find((n) => n.textContent.trim().startsWith('Continue')).click()",
-  );
-  await waitFor("window.__bmGame && !window.__bmGame.busy()", "the map");
+  await openMenu();
+  await pressContinue();
+  await idle();
   // The state as it starts, put back before each step.
   await evaluate("window.__start = structuredClone(window.__bmGame.state())");
   return made;
 }
 
-const KEYS = `(k) => window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }))`;
 const key = async (k) => {
-  await evaluate(`(${KEYS})(${JSON.stringify(k)})`);
+  await gameKey(k);
   await sleep(250);
 };
 const has = (sel) =>
@@ -810,23 +616,19 @@ async function navalTowns() {
   await closeTown();
 }
 
-async function main() {
-  mkdirSync(OUT, { recursive: true });
-  BASE = await startServer();
-  await startChrome();
-  await resize(...SIZES[0]);
+async function main(sizes) {
   if (flags.part === "life") {
     // On the coast: every building, the harbour too.
     await load(true);
-    for (const size of SIZES) {
-      await resize(...size);
+    for (const size of sizes) {
+      await setSize(size);
       await movingTowns();
     }
     return;
   }
   await load(false);
-  for (const size of SIZES) {
-    await resize(...size);
+  for (const size of sizes) {
+    await setSize(size);
     if (flags.part !== "towns") await dryTowns();
     await paintedTowns(false);
   }
@@ -836,21 +638,12 @@ async function main() {
       !made.docks.includes("inland"),
     `towns with a dock: ${made.docks.join(", ")}`,
   );
-  for (const size of SIZES) {
-    await resize(...size);
+  for (const size of sizes) {
+    await setSize(size);
     if (flags.part !== "towns") await navalTowns();
     await paintedTowns(true);
     if (flags.part !== "towns") await movingTowns();
   }
 }
 
-try {
-  await main();
-} catch (error) {
-  failures.push(String(error));
-}
-clearTimeout(deadline);
-cleanup();
-const ok = failures.length === 0 && errors.length === 0;
-console.log(JSON.stringify({ ok, shots: shots.length, failures, errors }));
-process.exit(ok ? 0 : 1);
+await run("town", main, { sizes: "1280x800,1440x900,1920x1080", limit: 900 });

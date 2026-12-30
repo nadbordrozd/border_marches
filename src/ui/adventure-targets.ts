@@ -275,16 +275,24 @@ function sentence(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-/** The line under the map while a spell is aimed. */
-export function aimHint(spellId: string): string {
+/**
+ * What to do while a spell is aimed: whole in the message at the top, and
+ * `short`, without the reach, in the line under the map, which has room for
+ * two or three short lines on a tablet.
+ */
+export function aimHint(spellId: string, short = false): string {
   const s = adventureSpell(spellId);
   const what =
     s.target === "nearbyMonster"
       ? "a glowing neutral stack"
       : s.target === "sealed"
-        ? "a glowing enemy hero, Sealed Box or Mystery Bag"
+        ? short
+          ? "a glowing target"
+          : "a glowing enemy hero, Sealed Box or Mystery Bag"
         : s.target === "exploredCell"
-          ? `a glowing cell (explored, within ${ASK_RANGE} cells)`
+          ? short
+            ? "a glowing cell"
+            : `a glowing cell (explored, within ${ASK_RANGE} cells)`
           : s.target === "ship"
             ? "a glowing empty ship"
             : "a glowing target";

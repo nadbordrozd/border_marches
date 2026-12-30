@@ -937,6 +937,15 @@
     inset 0 0 26px rgb(120 78 24 / 45%);
 }
 
+/* The words' light colours are for dark wood; on parchment they are ink. */
+.gm-build-detail .gm-kw {
+  filter: brightness(0.5);
+}
+
+.gm-build-detail .gm-guild-owner {
+  color: var(--gm-gold-dim);
+}
+
 .gm-build-text {
   flex: 1;
   min-height: 0;
@@ -1444,7 +1453,7 @@
 }
 
 .gm-tavern-army {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--gm-dim);
 }
 

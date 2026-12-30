@@ -1,4 +1,3 @@
-/* global WebSocket, console, fetch, process, setTimeout */
 // A crowded battle stays readable (bead border_marches-bzc.321.6). Not a
 // simulation: hand-built battles from the debug route, one attack previewed,
 // one stack moved. About a minute.
@@ -19,40 +18,21 @@
 // move of a Heartened stack leaves the extra turn alone; with the switch on
 // it acts again. Every ground's horizon pieces end low at both sides.
 //
-// Headless system Chrome, muted, its own profile and Vite server.
-import { spawn } from "node:child_process";
+// The harness's own look at every picture comes on top (harness.mjs).
 import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { createServer } from "node:net";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { awakeTimeout } from "./awake-timer.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const flags = {};
-for (const a of process.argv.slice(2)) {
-  const m = /^--([a-z]+)=(.*)$/.exec(a);
-  if (m) flags[m[1]] = m[2];
-}
-const OUT = resolve(flags.out ?? ".orchestration/crowded-battle");
-const SIZES = (flags.size ?? "1280x800,1920x1080,1024x768t")
-  .split(",")
-  .map((s) => {
-    const m = /^(\d+)x(\d+)(t?)$/.exec(s);
-    if (!m) throw new Error(`--size: ${s}?`);
-    return { name: s, w: Number(m[1]), h: Number(m[2]), touch: m[3] === "t" };
-  });
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  TAG,
+  TOUCH,
+  evaluate,
+  fail,
+  go,
+  note,
+  run,
+  send,
+  setSize,
+  shot,
+  sleep,
+  waitFor,
+} from "./harness.mjs";
 
 /** Two ranks of three against each other, every hex touching the next. */
 const AT =
@@ -80,89 +60,9 @@ const CORNER_OUT = 9;
 const HEX_SIZE = 32;
 const HEX_W = Math.sqrt(3) * HEX_SIZE;
 
-let server = null;
-let chrome = null;
-let profile = null;
-let ws = null;
-let nextId = 1;
-const pending = new Map();
-const errors = [];
-const failures = [];
-let passed = 0;
-
-function cleanup() {
-  ws?.close();
-  chrome?.kill("SIGKILL");
-  server?.kill("SIGTERM");
-  if (profile !== null)
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {
-      // Chrome may still hold a file.
-    }
-}
-for (const signal of ["SIGINT", "SIGTERM"])
-  process.on(signal, () => {
-    cleanup();
-    process.exit(2);
-  });
-
 function check(ok, what) {
-  console.log(`${ok ? "ok  " : "FAIL"} ${what}`);
-  if (ok) passed++;
-  else failures.push(what);
-}
-
-const freePort = () =>
-  new Promise((ok, no) => {
-    const s = createServer();
-    s.on("error", no);
-    s.listen(0, "127.0.0.1", () => {
-      const { port } = s.address();
-      s.close(() => ok(port));
-    });
-  });
-
-/** Tries `fn` until it gives something, about `tries` times 200 ms. */
-async function until(what, fn, tries = 200) {
-  for (let i = 0; i < tries; i++) {
-    try {
-      const v = await fn();
-      if (v) return v;
-    } catch {
-      // not yet
-    }
-    await sleep(200);
-  }
-  throw new Error(`timed out waiting for ${what}`);
-}
-
-function send(method, params = {}) {
-  const id = nextId++;
-  return new Promise((ok, no) => {
-    const stop = awakeTimeout(60000, () => {
-      pending.delete(id);
-      no(new Error(`${method}: no answer in 60 s`));
-    });
-    const then = (f) => (v) => {
-      stop();
-      f(v);
-    };
-    pending.set(id, { ok: then(ok), no: then(no) });
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-}
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails)
-    throw new Error(
-      r.exceptionDetails.exception?.description ?? r.exceptionDetails.text,
-    );
-  return r.result.value;
+  if (ok) note(`ok ${what}`);
+  else fail(what);
 }
 
 /**
@@ -187,90 +87,19 @@ const HOOK = `(() => {
   };
 })()`;
 
-async function start() {
-  const port = await freePort();
-  const vite = join(ROOT, "node_modules", "vite", "bin", "vite.js");
-  if (!existsSync(vite)) throw new Error(`no ${vite}: run npm ci first`);
-  server = spawn(
-    process.execPath,
-    [vite, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
-    { cwd: ROOT, stdio: "ignore" },
+async function open(search) {
+  await go(search);
+  await waitFor(
+    "window.__bmBattle && window.__bmBattle.marks().stacks.length",
+    "the battle",
+    40000,
   );
-  const base = `http://127.0.0.1:${port}/`;
-  await until("Vite", async () => (await fetch(base)).ok);
-  profile = mkdtempSync(join(tmpdir(), "bm-crowd-"));
-  chrome = spawn(
-    CHROME,
-    [
-      "--headless=new",
-      "--mute-audio",
-      "--no-first-run",
-      "--no-default-browser-check",
-      "--hide-scrollbars",
-      "--remote-debugging-port=0",
-      `--user-data-dir=${profile}`,
-      "about:blank",
-    ],
-    { stdio: "ignore" },
-  );
-  const target = await until("Chrome", async () => {
-    const file = join(profile, "DevToolsActivePort");
-    const cdp = Number(readFileSync(file, "utf8").split("\n")[0]);
-    const list = await (await fetch(`http://127.0.0.1:${cdp}/json`)).json();
-    return list.find((t) => t.type === "page");
-  });
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((ok, no) => {
-    ws.onopen = ok;
-    ws.onerror = no;
-  });
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    const p = pending.get(msg.id);
-    if (p) {
-      pending.delete(msg.id);
-      if (msg.error) p.no(new Error(msg.error.message));
-      else p.ok(msg.result);
-    }
-    if (msg.method === "Runtime.exceptionThrown")
-      errors.push(
-        msg.params.exceptionDetails.exception?.description ??
-          msg.params.exceptionDetails.text,
-      );
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-  await send("Page.addScriptToEvaluateOnNewDocument", { source: HOOK });
-  return base;
-}
-
-async function open(url, size) {
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: size.w,
-    height: size.h,
-    deviceScaleFactor: 1,
-    mobile: size.touch,
-  });
-  await send("Emulation.setTouchEmulationEnabled", {
-    enabled: size.touch,
-    maxTouchPoints: size.touch ? 5 : 1,
-  });
-  await send("Page.navigate", { url: "about:blank" });
-  await send("Page.navigate", { url });
-  await until("the battle", () =>
-    evaluate("!!window.__bmBattle && window.__bmBattle.marks().stacks.length"),
-  );
-  await until("the pictures", () =>
-    evaluate(
-      "document.fonts.status === 'loaded' && !window.__bmBattle.animating()",
-    ),
+  await waitFor(
+    "document.fonts.status === 'loaded' && !window.__bmBattle.animating()",
+    "the pictures",
+    40000,
   );
   await sleep(700);
-}
-
-async function shot(name) {
-  const r = await send("Page.captureScreenshot", { format: "png" });
-  writeFileSync(join(OUT, `${name}.png`), r.data, "base64");
 }
 
 /** Points at a place; `press` clicks it too. */
@@ -377,9 +206,9 @@ async function readable(label) {
   return stacks;
 }
 
-async function crowd(base, size, scene) {
-  const label = `${size.name} ${scene.name}`;
-  await open(base + scene.url, size);
+async function crowd(size, scene) {
+  const label = `${TAG} ${scene.name}`;
+  await open(scene.url);
   await mouse({ x: 2, y: size.h - 2 });
   const stacks = await readable(label);
   const queue = await evaluate(`(() => {
@@ -397,15 +226,15 @@ async function crowd(base, size, scene) {
     queue.tiles >= 12 && !queue.spills && all.length === 0,
     `${label}: every stack is in the turn order (${queue.tiles} tiles${queue.spills ? ", overflowing" : ""}) ${all.join(" ")}`,
   );
-  await shot(`${size.name}-${scene.name}`);
+  await shot(scene.name);
   // An attack looked at, not made.
   const target = stacks.find((s) => s.id === scene.aim);
   const before = JSON.stringify(await battle("state()"));
-  if (size.touch) await tap(target.hex);
+  if (TOUCH) await tap(target.hex);
   else await mouse(target.hex);
   check(
     JSON.stringify(await battle("state()")) === before,
-    `${label}: ${size.touch ? "the first tap on" : "pointing at"} ${scene.aim} attacks nothing`,
+    `${label}: ${TOUCH ? "the first tap on" : "pointing at"} ${scene.aim} attacks nothing`,
   );
   const [tip, ...more] = await tips();
   check(
@@ -416,7 +245,7 @@ async function crowd(base, size, scene) {
     .filter((s) => tip !== undefined && shared(tip, s.head) > 0)
     .map((s) => s.id);
   check(hidden.length === 0, `${label}: it covers no head ${hidden.join(" ")}`);
-  if (size.touch) {
+  if (TOUCH) {
     const says = await evaluate(
       "document.querySelector('.bm-status-text')?.textContent ?? ''",
     );
@@ -427,21 +256,21 @@ async function crowd(base, size, scene) {
       `${label}: the forecast and the status line say what a second tap does ("${says}")`,
     );
   }
-  await shot(`${size.name}-${scene.name}-aim`);
+  await shot(`${scene.name}-aim`);
 }
 
-async function corpse(base, size) {
-  await open(base + CORPSE, size);
+async function corpse() {
+  await open(CORPSE);
   const dead = await battle("state().stacks.find((s) => s.count === 0)?.hex");
   const near = (await battle("marks()")).stacks.find((s) => s.id === "d0");
   const { scale } = await battle("marks()");
-  if (!dead) return check(false, `${size.name}: no corpse on the board`);
+  if (!dead) return check(false, `${TAG}: no corpse on the board`);
   const p = { x: near.hex.x + HEX_W * scale, y: near.hex.y };
   await mouse(p);
   const idle = await tips();
   check(
     idle.some((t) => /Remains/.test(t.text)),
-    `${size.name}: the corpse has its card while nothing is chosen`,
+    `${TAG}: the corpse has its card while nothing is chosen`,
   );
   await evaluate(
     `void window.dispatchEvent(new KeyboardEvent("keydown", { key: "b", bubbles: true }))`,
@@ -453,14 +282,14 @@ async function corpse(base, size) {
   const cards = await tips();
   check(
     cast?.spell === "hot-rock" && cards.length === 0,
-    `${size.name}: no card over the corpse while Hot Rock looks for its target ${cards.map((t) => t.text).join(" | ")}`,
+    `${TAG}: no card over the corpse while Hot Rock looks for its target ${cards.map((t) => t.text).join(" | ")}`,
   );
-  await shot(`${size.name}-corpse`);
+  await shot("corpse");
 }
 
-async function extraTurn(base, size, on) {
-  await open(base + HEARTENED, size);
-  const label = `${size.name} Heartened, the switch ${on ? "on" : "left alone"}`;
+async function extraTurn(on) {
+  await open(HEARTENED);
+  const label = `${TAG} Heartened, the switch ${on ? "on" : "left alone"}`;
   const said = await evaluate(
     `document.querySelector('.bm-act[data-key="hearten"]')?.innerText ?? ''`,
   );
@@ -469,7 +298,7 @@ async function extraTurn(base, size, on) {
       /extra turn/i.test(said) && /off/i.test(said),
       `${label}: it is off and named Extra turn ("${said.replace(/\s+/g, " ")}")`,
     );
-  const press = size.touch ? tap : (p) => mouse(p, true);
+  const press = TOUCH ? tap : (p) => mouse(p, true);
   if (on) await press(await centre('.bm-act[data-key="hearten"]'));
   // A step to a free hex beside it, a plain move.
   const step = await evaluate(`(async () => {
@@ -487,11 +316,11 @@ async function extraTurn(base, size, on) {
     y: me.hex.y,
   };
   await press(p);
-  if (size.touch) await press(p);
-  await until("the move", () =>
-    battle(
-      `state().stacks.find((x) => x.id === 'a4').hex.col === ${step.col} && !window.__bmBattle.animating()`,
-    ),
+  if (TOUCH) await press(p);
+  await waitFor(
+    `window.__bmBattle.state().stacks.find((x) => x.id === 'a4').hex.col === ${step.col} && !window.__bmBattle.animating()`,
+    "the move",
+    40000,
   );
   const after = await evaluate(`(() => {
     const s = window.__bmBattle.state();
@@ -536,29 +365,16 @@ async function horizons() {
   );
 }
 
-try {
-  mkdirSync(OUT, { recursive: true });
-  const base = await start();
-  for (const size of SIZES) {
-    for (const scene of CROWDS) await crowd(base, size, scene);
-    if (!size.touch) await corpse(base, size);
-    await extraTurn(base, size, false);
-    await extraTurn(base, size, true);
+async function main(sizes) {
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: HOOK });
+  for (const size of sizes) {
+    await setSize(size);
+    for (const scene of CROWDS) await crowd(size, scene);
+    if (!TOUCH) await corpse();
+    await extraTurn(false);
+    await extraTurn(true);
   }
   await horizons();
-  check(
-    errors.length === 0,
-    `no page errors ${errors.slice(0, 3).join(" | ")}`,
-  );
-} catch (e) {
-  failures.push(String(e));
-  console.log(`FAIL ${e.stack ?? e}`);
-} finally {
-  cleanup();
 }
-console.log(
-  failures.length === 0
-    ? `crowded battle: ${passed} checks passed; pictures in ${OUT}`
-    : `crowded battle: ${failures.length} FAILED, ${passed} passed; pictures in ${OUT}`,
-);
-process.exit(failures.length === 0 ? 0 : 1);
+
+await run("crowded-battle", main, { sizes: "1280x800,1920x1080,1024x768t" });

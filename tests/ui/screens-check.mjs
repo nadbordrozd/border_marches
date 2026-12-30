@@ -1,4 +1,3 @@
-/* global AbortSignal, Buffer, URL, WebSocket, clearTimeout, console, fetch, process, setTimeout */
 // Screenshot tour of every screen (beads border_marches-bzc.25, bzc.52 UI2-01).
 // Not a simulation: hand-built saves and debug routes. The tour never ends a
 // turn (the end-turn warning is answered with Escape, "Keep playing", and the
@@ -7,28 +6,23 @@
 //
 //   node tests/ui/screens-check.mjs [options]          (npm run screens -- ...)
 //
-//   --url=http://127.0.0.1:6400/   a running dev server; default (or "auto"):
-//                                  the tour starts its own Vite on a free port
-//   --out=<dir>                    default .orchestration/screens/tour
-//   --size=1280x800,1920x1080      one run per size (default both)
+//   --size=1280x800,1024x768t      one run per size, a "t" for a touch
+//                                  tablet (no hovers and no right-clicks:
+//                                  tablet-check.mjs has the fingers' own);
+//                                  default 1280x800,1920x1080
+//   --part=menu,world              some parts (PARTS at the end), each of
+//                                  which stands alone
 //   --only=menu,gallery,hero       some screens: a name or a family prefix
-//   --timeout=900                  whole-run limit in seconds, then exit 2
-//   --dpr=2                        device pixel ratio (default 1)
-//   --icons                        also write icons-<W>x<H>.json: per shot,
+//   --dpr=2                        device pixel ratio (1, by touch 2)
+//   --icons                        also write icons-<size>.json: per shot,
 //                                  each content icon's kind, id, file size
 //                                  and drawn CSS size (bead bzc.233 audit),
 //                                  and seed the rich hero with the content
 //                                  that has 64 px icons (ICON_SEED)
+//   --url, --out, --timeout        harness.mjs, which also looks at every
+//                                  screen for cut text and the like
 //
-// Environment: SCREENS_URL (as --url), CDP_PORT (the Chrome DevTools port;
-// default a free port chosen by Chrome), SCREENS_TIMEOUT (as --timeout),
-// CHROME (the Chrome binary). The old positional form still works:
-// [url|auto] [out] [WxH[,WxH]] [only,names].
-//
-// Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile,
-// server and DevTools port, so parallel workers never collide. Prints one
-// JSON summary line; exits non-zero on a page error, a failed check or the
-// timeout. Screens (file <name>-<W>x<H>.png):
+// Screens (file <name>-<size>.png):
 //   menu, menu-named, menu-options, menu-continue,
 //   gallery-<tab> (every tab), gallery-hover, gallery-keyword,
 //   gallery-filter (the creature tier 4 chip on),
@@ -62,6 +56,7 @@
 //   magic-rumour, magic-rumour-map (bead bzc.81: learning made visible,
 //   site results as dialogs),
 //   levelup, levelup-hover, end-won, end-lost, battle, battle-hover,
+//   battle-late,
 //   battle-info, battle-book, battle-spell, battle-spell-hover,
 //   battle-spell-noeffect, [battle-result], [battle-result-split],
 //   prebattle-retreat (the retreat warning, bead bzc.92),
@@ -69,67 +64,44 @@
 //   wheel-hover-lost, wheel-hero, wheel-book (the magic wheel from the
 //   faction column, the hero sheet and the spellbook, bead bzc.100: checks
 //   it fits and that Escape closes the wheel only).
-import { spawn } from "node:child_process";
+
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { createServer } from "node:net";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+  H,
+  OUT,
+  TAG,
+  TOUCH,
+  W,
+  clickText,
+  editSave,
+  evaluate,
+  fail as failed,
+  flags,
+  game,
+  go,
+  idle,
+  key,
+  note,
+  quiet,
+  openMenu,
+  pressContinue,
+  run,
+  send,
+  setSize,
+  shot as look,
+  skip as skipped,
+  sleep,
+  waitFor,
+  waitMaybe,
+} from "./harness.mjs";
 
-// ------------------------------------------------------------- options
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const flags = {};
-const positional = [];
-for (const a of process.argv.slice(2)) {
-  const m = /^--([a-z]+)=(.*)$/.exec(a);
-  if (m) flags[m[1]] = m[2];
-  else if (a === "--icons") flags.icons = "";
-  else positional.push(a);
-}
-const urlArg = flags.url ?? positional[0] ?? process.env.SCREENS_URL ?? "auto";
-const OUT = resolve(
-  flags.out ?? positional[1] ?? ".orchestration/screens/tour",
-);
-const SIZES = (flags.size ?? positional[2] ?? "1280x800,1920x1080")
-  .split(",")
-  .map((s) => s.split("x").map(Number));
-const onlyArg = flags.only ?? positional[3] ?? "";
-const ONLY = onlyArg === "" ? null : onlyArg.split(",");
+const ONLY = flags.only ? flags.only.split(",") : null;
 const ICON_AUDIT = flags.icons !== undefined;
-const DPR = Number(flags.dpr ?? 1);
-if (!(DPR > 0)) throw new Error(`bad --dpr ${flags.dpr}`);
-const TIMEOUT_S = Number(flags.timeout ?? process.env.SCREENS_TIMEOUT ?? 900);
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const CDP_WANTED = process.env.CDP_PORT ? Number(process.env.CDP_PORT) : 0;
-for (const [w, h] of SIZES) {
-  if (!(w > 0 && h > 0)) throw new Error(`bad size in ${SIZES}`);
-}
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let W = 0;
-let H = 0;
-let BASE = "";
-let cdpPort = 0;
-let server = null;
-let chrome = null;
-let profile = null;
-let ws = null;
-let nextId = 1;
-const pending = new Map();
-const errors = [];
-const shots = [];
-const failures = [];
-const skipped = [];
-const notes = [];
+const fail = (name, why) => failed(`${name} ${TAG}: ${why}`);
+const skip = (name, why) => skipped(`${name} ${TAG}`, why);
+const escape = () => key("Escape");
 
 /** True when the screen is wanted: no --only, its name, or a prefix family. */
 const want = (name) =>
@@ -140,269 +112,49 @@ const wantFamily = (prefix) =>
 /** Battle result auto-resolves a battle: only when named exactly. */
 const named = (name) => ONLY !== null && ONLY.includes(name);
 
-const skip = (name, why) => {
-  skipped.push(`${name}-${W}x${H}: ${why}`);
-  console.log(`- skipped ${name}: ${why}`);
-};
-const fail = (name, why) => {
-  failures.push(`${name}-${W}x${H}: ${why}`);
-  console.log(`- FAIL ${name}: ${why}`);
-};
-const note = (text) => {
-  notes.push(`${W}x${H} ${text}`);
-  console.log(`- ${text}`);
-};
-
-// ---------------------------------------------------- cleanup, timeout
-function cleanup() {
-  try {
-    ws?.close();
-  } catch {
-    // already closed
-  }
-  chrome?.kill("SIGKILL");
-  server?.kill("SIGTERM");
-  if (profile !== null) {
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {
-      // Chrome may still hold a file for a moment.
-    }
-  }
-}
-const deadline = setTimeout(() => {
-  console.error(`FAIL: the tour passed its ${TIMEOUT_S} s limit`);
-  console.log(
-    JSON.stringify({ ok: false, timeout: true, shots: shots.length, failures }),
-  );
-  cleanup();
-  process.exit(2);
-}, TIMEOUT_S * 1000);
-for (const sig of ["SIGINT", "SIGTERM"]) {
-  process.on(sig, () => {
-    cleanup();
-    process.exit(130);
-  });
-}
-
-// -------------------------------------------------------------- server
-function freePort() {
-  return new Promise((ok, no) => {
-    const s = createServer();
-    s.on("error", no);
-    s.listen(0, "127.0.0.1", () => {
-      const { port } = s.address();
-      s.close(() => ok(port));
-    });
-  });
-}
-
-async function startServer() {
-  const port = await freePort();
-  const vite = join(ROOT, "node_modules", "vite", "bin", "vite.js");
-  if (!existsSync(vite)) throw new Error(`no ${vite}: run npm ci first`);
-  let log = "";
-  server = spawn(
-    process.execPath,
-    [vite, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
-    { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] },
-  );
-  server.stdout.on("data", (d) => (log += d));
-  server.stderr.on("data", (d) => (log += d));
-  let exited = false;
-  server.on("exit", () => (exited = true));
-  const url = `http://127.0.0.1:${port}/`;
-  const t0 = Date.now();
-  while (Date.now() - t0 < 60000) {
-    if (exited) throw new Error(`Vite exited:\n${log.slice(-2000)}`);
-    try {
-      if ((await fetch(url)).ok) return url;
-    } catch {
-      // not listening yet
-    }
-    await sleep(200);
-  }
-  throw new Error(`Vite did not answer on ${url}:\n${log.slice(-2000)}`);
-}
-
-// -------------------------------------------------------------- chrome
-async function startChrome() {
-  profile = mkdtempSync(join(tmpdir(), "bm-screens-"));
-  const [w, h] = SIZES[0];
-  chrome = spawn(
-    CHROME,
-    [
-      "--headless=new",
-      "--mute-audio",
-      "--no-first-run",
-      "--no-default-browser-check",
-      "--hide-scrollbars",
-      `--remote-debugging-port=${CDP_WANTED}`,
-      `--user-data-dir=${profile}`,
-      `--window-size=${w},${h}`,
-      "about:blank",
-    ],
-    { stdio: "ignore" },
-  );
-  // Port 0: Chrome picks a free port and writes it to DevToolsActivePort.
-  const portFile = join(profile, "DevToolsActivePort");
-  let target;
-  for (let i = 0; i < 100 && !target; i++) {
-    await sleep(200);
-    try {
-      cdpPort =
-        CDP_WANTED || Number(readFileSync(portFile, "utf8").split("\n")[0]);
-      if (!cdpPort) continue;
-      const list = await (
-        await fetch(`http://127.0.0.1:${cdpPort}/json`)
-      ).json();
-      target = list.find((t) => t.type === "page");
-    } catch {
-      // Chrome is still starting.
-    }
-  }
-  if (!target) throw new Error(`Chrome did not start (DevTools ${cdpPort})`);
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((ok, no) => {
-    ws.onopen = ok;
-    ws.onerror = no;
-  });
-  ws.onclose = () => {
-    for (const p of pending.values()) p.reject(new Error("DevTools closed"));
-    pending.clear();
-  };
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    if (msg.id && pending.has(msg.id)) {
-      const p = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
-      else p.resolve(msg.result);
-    }
-    if (msg.method === "Runtime.exceptionThrown") {
-      errors.push(
-        msg.params.exceptionDetails.exception?.description ??
-          msg.params.exceptionDetails.text,
-      );
-    }
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-}
-
-/** One DevTools call; rejects after `ms` so a stale page cannot hang us. */
-function send(method, params = {}, ms = 30000) {
-  const id = nextId++;
-  return new Promise((ok, no) => {
-    const timer = setTimeout(() => {
-      pending.delete(id);
-      no(new Error(`${method}: no answer in ${ms} ms`));
-    }, ms);
-    pending.set(id, {
-      method,
-      resolve: (v) => {
-        clearTimeout(timer);
-        ok(v);
-      },
-      reject: (e) => {
-        clearTimeout(timer);
-        no(e);
-      },
-    });
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) {
-    throw new Error(
-      `${expression.slice(0, 80)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
-    );
-  }
-  return r.result.value;
-}
-
-async function waitFor(expression, what, timeout = 20000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await evaluate(`Boolean(${expression})`)) return true;
-    await sleep(100);
-  }
-  throw new Error(`timed out waiting for ${what}`);
-}
-
-/** Like waitFor, but answers false instead of throwing. */
-async function waitMaybe(expression, timeout) {
-  try {
-    return await waitFor(expression, "", timeout);
-  } catch {
-    return false;
-  }
-}
-
 const iconAudit = {};
 
 async function shot(name) {
-  const r = await send("Page.captureScreenshot", { format: "png" });
-  const file = join(OUT, `${name}-${W}x${H}.png`);
-  writeFileSync(file, Buffer.from(r.data, "base64"));
-  shots.push(file);
-  console.log(`- ${file}`);
-  if (ICON_AUDIT) {
-    // Every visible content icon: kind, id, the file's own size and the
-    // size it is drawn at (CSS px), deduplicated per screen.
-    iconAudit[name] = await evaluate(`(() => {
-      const seen = new Map();
-      for (const box of document.querySelectorAll(".gm-icon")) {
-        const img = box.querySelector("img");
-        if (!img) continue;
-        const r = img.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) continue;
-        const row = {
-          kind: box.dataset.kind ?? "?",
-          native: img.naturalWidth,
-          drawn: Math.round(r.width * 10) / 10,
-          where: (box.parentElement?.className || box.parentElement?.tagName || "").toString().slice(0, 40),
-        };
-        const k = row.kind + "|" + row.native + "|" + row.drawn + "|" + row.where;
-        const prev = seen.get(k);
-        if (prev) prev.count += 1;
-        else seen.set(k, { ...row, id: box.dataset.id, count: 1 });
-      }
-      return [...seen.values()];
-    })()`);
-    writeFileSync(
-      join(OUT, `icons-${W}x${H}.json`),
-      `${JSON.stringify(iconAudit, null, 1)}\n`,
-    );
-  }
-}
-
-async function go(search) {
-  const url = new URL(BASE);
-  url.search = search;
-  await send("Page.navigate", { url: url.href });
-  await sleep(300);
-}
-
-const key = (k) =>
-  evaluate(
-    `window.dispatchEvent(new KeyboardEvent('keydown', {key: ${JSON.stringify(k)}, bubbles: true}))`,
-  );
-const escape = () => key("Escape");
-const clickText = (selector, text) =>
-  evaluate(`(() => {
-    const b = [...document.querySelectorAll(${JSON.stringify(selector)})]
-      .find((n) => n.textContent.trim().startsWith(${JSON.stringify(text)}) && !n.disabled);
-    if (!b) return false;
-    b.click();
-    return true;
+  await look(name);
+  if (!ICON_AUDIT) return;
+  // Every visible content icon: kind, id, the file's own size and the size
+  // it is drawn at (CSS px), deduplicated per screen.
+  iconAudit[name] = await evaluate(`(() => {
+    const seen = new Map();
+    for (const box of document.querySelectorAll(".gm-icon")) {
+      const img = box.querySelector("img");
+      if (!img) continue;
+      const r = img.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      const row = {
+        kind: box.dataset.kind ?? "?",
+        native: img.naturalWidth,
+        drawn: Math.round(r.width * 10) / 10,
+        where: (box.parentElement?.className || box.parentElement?.tagName || "").toString().slice(0, 40),
+      };
+      const k = row.kind + "|" + row.native + "|" + row.drawn + "|" + row.where;
+      const prev = seen.get(k);
+      if (prev) prev.count += 1;
+      else seen.set(k, { ...row, id: box.dataset.id, count: 1 });
+    }
+    return [...seen.values()];
   })()`);
+  writeFileSync(
+    join(OUT, `icons-${TAG}.json`),
+    `${JSON.stringify(iconAudit, null, 1)}\n`,
+  );
+}
+
+async function continueSaved(shotName = null) {
+  await openMenu();
+  if (shotName !== null && want(shotName)) {
+    await sleep(500);
+    await shot(shotName);
+  }
+  await pressContinue();
+  await sleep(400);
+}
+
 /** Clicks the first enabled element of `selector`; false when none. */
 const clickFirst = (selector) =>
   evaluate(`(() => {
@@ -411,10 +163,9 @@ const clickFirst = (selector) =>
     b.click();
     return true;
   })()`);
-const game = (expr) => evaluate(`window.__bmGame.${expr}`);
-const idle = () =>
-  waitFor("window.__bmGame && !window.__bmGame.busy()", "idle");
+/** Moves the mouse; by touch there is none. */
 const mouse = async (x, y, ms = 250) => {
+  if (TOUCH) return;
   await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
   await sleep(ms);
 };
@@ -429,7 +180,7 @@ const pointIn = (selector, dx = 10, dy = 8, n = 0) =>
   })()`);
 /** Hovers the first element of `selector` and shoots `name`. */
 async function hoverShot(name, selector, dx, dy) {
-  if (!want(name)) return;
+  if (!want(name) || TOUCH) return;
   const p = await pointIn(selector, dx, dy);
   if (!p) return skip(name, `nothing matches ${selector}`);
   await mouse(p.x, p.y, 600);
@@ -439,24 +190,16 @@ async function hoverShot(name, selector, dx, dy) {
 const park = () => mouse(2, H - 2, 150);
 /** A real mouse press and release with `button` ("left" or "right"). */
 const press = async (x, y, button, ms = 400) => {
-  const buttons = button === "right" ? 2 : 1;
-  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
-  await send("Input.dispatchMouseEvent", {
-    type: "mousePressed",
-    x,
-    y,
-    button,
-    buttons,
-    clickCount: 1,
-  });
-  await send("Input.dispatchMouseEvent", {
-    type: "mouseReleased",
-    x,
-    y,
-    button,
-    buttons: 0,
-    clickCount: 1,
-  });
+  const at = { x, y };
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...at });
+  for (const type of ["mousePressed", "mouseReleased"])
+    await send("Input.dispatchMouseEvent", {
+      type,
+      ...at,
+      button,
+      buttons: type === "mouseReleased" ? 0 : button === "right" ? 2 : 1,
+      clickCount: 1,
+    });
   await sleep(ms);
 };
 const rightClick = (x, y, ms) => press(x, y, "right", ms);
@@ -523,29 +266,6 @@ const unstamp = () =>
   evaluate(
     "document.querySelectorAll('.tour-cursor').forEach((n) => n.remove())",
   );
-
-/** Edits the stored save in the page (a function body over `s`). */
-const editSave = (body) =>
-  evaluate(`(async () => {
-    const raw = JSON.parse(localStorage.getItem('border-marches.save'));
-    const s = raw.state;
-    ${body}
-    localStorage.setItem('border-marches.save', JSON.stringify(raw));
-  })()`);
-
-async function continueSaved(shotName = null) {
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
-  if (shotName !== null && want(shotName)) {
-    await sleep(500);
-    await shot(shotName);
-  }
-  if (!(await clickText(".gm-menu button", "Continue"))) {
-    throw new Error("no Continue button on the menu");
-  }
-  await waitFor("window.__bmGame", "adventure screen");
-  await sleep(400);
-}
 
 /** The rich hand-built state: a full hero, all towns ours, a second hero. */
 const RICH = `
@@ -716,7 +436,7 @@ async function meetingWalkScreens() {
   const p = await game(`cellToClient(${ox}, ${oy})`);
   if (p) await mouse(p.x, p.y, 700);
   note(`meeting-path-hover status: ${await status()}`);
-  if (want("meeting-path-hover")) await shot("meeting-path-hover");
+  if (want("meeting-path-hover") && !TOUCH) await shot("meeting-path-hover");
   await park();
   await game(`click(${ox}, ${oy})`);
   const opened = await waitMaybe("document.querySelector('.hs-meet')", 8000);
@@ -831,7 +551,7 @@ async function wheelScreen(name, opener, hovers = false) {
   if (fit.l < 0 || fit.t < 0 || fit.r > fit.w || fit.b > fit.h || fit.scrolls)
     fail(name, `the wheel does not fit: ${JSON.stringify(fit)}`);
   if (want(name)) await shot(name);
-  if (hovers) {
+  if (hovers && !TOUCH) {
     await hoverShot(
       "wheel-hover-school",
       ".mw-school[data-school='storm']",
@@ -1018,19 +738,23 @@ async function galleryScreens() {
   }
 }
 
-async function adventureScreens() {
+/** A new game, its first day on the screen. */
+async function newGame() {
   await go("?mute=1&seed=4242&size=S&players=3&faction=humans&autostart=1");
-  await waitFor("window.__bmGame", "adventure screen");
+  await waitFor("window.__bmGame", "adventure screen", 60000);
   await idle();
-  await sleep(2400); // toasts fade
+}
+
+async function adventureScreens() {
   if (!wantFamily("adventure")) return;
+  await quiet();
   const targets = await game("targets()");
   const t = targets.find((x) => x.kind === "monster");
   if (want("adventure")) {
     // A path plan to the farthest target, then the first monster hovered.
     const goal = targets.at(-1) ?? t;
     if (goal) await game(`click(${goal.x}, ${goal.y})`);
-    await sleep(2400);
+    await quiet();
     if (t) {
       const pos = await game(`cellToClient(${t.x}, ${t.y})`);
       if (pos) await mouse(pos.x, pos.y);
@@ -1038,14 +762,14 @@ async function adventureScreens() {
     await shot("adventure");
   }
   const object = targets.find((x) => x.kind !== "monster");
-  if (object && want("adventure-hover-object")) {
+  if (object && want("adventure-hover-object") && !TOUCH) {
     const pos = await game(`cellToClient(${object.x}, ${object.y})`);
     if (pos) {
       await mouse(pos.x, pos.y);
       await shot("adventure-hover-object");
     } else skip("adventure-hover-object", "object off screen");
   }
-  if (want("adventure-pickup")) await pickupHover(targets);
+  if (want("adventure-pickup") && !TOUCH) await pickupHover(targets);
   // Hover a side-panel resource for the income tooltip.
   await hoverShot("adventure-hover-resource", ".gm-res", 10, 8);
 }
@@ -1706,9 +1430,10 @@ async function kingdomChecks() {
       scroll: m.scrollHeight - m.clientHeight };
   })()`);
   note(`kingdom: ${JSON.stringify(fit)}`);
-  if (fit.heroes <= 2 && fit.towns <= 5 && fit.scroll > 1)
+  // On a small tablet a garrison of five wraps and the list scrolls by touch.
+  if (!TOUCH && fit.heroes <= 2 && fit.towns <= 5 && fit.scroll > 1)
     fail("kingdom", `scrolls by ${fit.scroll} px`);
-  if (want("kingdom-hover")) {
+  if (want("kingdom-hover") && !TOUCH) {
     const p = await pointIn(".kd-res", 12, 12);
     if (p === null) skip("kingdom-hover", "no income row");
     else {
@@ -1788,12 +1513,17 @@ async function menuDev() {
   await sleep(200);
 }
 
-async function richScreens() {
+/** The rich save in place of the new game's, and open. */
+async function richSave() {
   await editSave(ICON_AUDIT ? RICH + ICON_SEED : RICH);
   note(`rich save: ${JSON.stringify(await evaluate("window.__rich"))}`);
   await continueSaved("menu-continue");
   await idle();
-  await sleep(2400);
+}
+
+/** The dialogs over the map. */
+async function heroDialogs() {
+  await quiet();
   if (want("adventure-rich")) await shot("adventure-rich");
   await endTurnWarning();
   await heroScreens();
@@ -1839,6 +1569,10 @@ async function richScreens() {
     } else skip("menu-dialog", "no Menu button");
   }
   if (want("menu-dev")) await menuDev();
+}
+
+/** Heroes meeting, the towns and the dialog before a battle. */
+async function meetingsAndTowns() {
   if (wantFamily("meeting")) await meetingScreens();
   if (
     want("meeting-path") ||
@@ -1910,7 +1644,7 @@ async function richScreens() {
  * own menu never opens.
  */
 async function pinScreens() {
-  if (!wantFamily("pin")) return;
+  if (!wantFamily("pin") || TOUCH) return;
   await idle();
   await park();
   await watchMenus();
@@ -2021,7 +1755,7 @@ async function pinScreens() {
           // Battle pages speak of boons and banes: right-click page after
           // page (each right-click pins the next card in place of the
           // last) until a pinned card has a keyword.
-          await openBookTab("Battle");
+          await openBookTab("Combat");
           await sleep(300);
           let kw = null;
           for (let n = 0; n < 16 && kw === null; n++) {
@@ -2050,7 +1784,7 @@ async function pinScreens() {
               return k.dataset.kw;
             })()`);
             const at = more ? await pointIn("[data-tour-kw]", 6, 6) : null;
-            if (!at) skip("pin-keyword-more", "every keyword's box is shown");
+            if (!at) note("pin-keyword-more: every keyword's box is shown");
             else {
               await mouse(at.x, at.y, 600);
               const beside = await evaluate(`(() => {
@@ -2216,8 +1950,7 @@ async function magicScreens() {
   const at = await evaluate("window.__magic");
   note(`magic town: ${JSON.stringify(at)}`);
   await continueSaved();
-  await idle();
-  await sleep(1200);
+  await quiet();
   await game(`click(${at.x}, ${at.y})`);
   await sleep(700); // past the double-click window: a walk, not "open"
   await game(`click(${at.x}, ${at.y})`);
@@ -2257,18 +1990,21 @@ async function magicScreens() {
   await escape();
   await waitFor("!document.querySelector('.gm-town')", "town closed");
 
-  // A hero with no school: the one-time explanation.
+  // A hero with no school: the one-time explanation. A hero of another
+  // faction than the town's, since every hero learns its own faction's
+  // spells by level alone (bead bzc.303).
   if (want("magic-noschool")) {
     await editSave(`${MAGIC_SETUP}
       const t = s.towns[${JSON.stringify(at.town)}];
+      const { NAMED_HEROES } = await import('/src/data/classes.ts');
+      const other = Object.values(NAMED_HEROES).find((d) => d.faction === 'goblins');
+      h.defId = other.id; h.heroClass = other.heroClass; h.name = other.name;
       h.skills = [];
-      h.pages = [];
       const spot = near(${at.x}, ${at.y});
       h.x = spot[0]; h.y = spot[1];
     `);
     await continueSaved();
-    await idle();
-    await sleep(1200);
+    await quiet();
     await game(`click(${at.x}, ${at.y})`);
     await sleep(700);
     await game(`click(${at.x}, ${at.y})`);
@@ -2300,8 +2036,7 @@ async function magicScreens() {
   const inn = await evaluate("window.__inn");
   note(`rumour inn: ${JSON.stringify(inn)}`);
   await continueSaved();
-  await idle();
-  await sleep(1200);
+  await quiet();
   await game(`click(${inn.x}, ${inn.y})`);
   await sleep(200);
   await game(`click(${inn.x}, ${inn.y})`);
@@ -2342,22 +2077,18 @@ async function laterScreens() {
   }
 }
 
-/** Hex centres of the battlefield in page pixels (debug route's pointAt). */
+/** Centres of the hexes with a stack on them, in page pixels. */
 const hexPoints = () =>
   evaluate(`(async () => {
     const g = await import('/src/render/battle/geometry.ts');
-    const hx = await import('/src/core/battle/hex.ts');
     const canvas = document.querySelector('.bm-battle canvas');
     const rect = canvas.getBoundingClientRect();
     const v = canvas.dataset;
     const view = { zoom: Number(v.zoom ?? rect.width / g.STAGE_W), x: Number(v.x ?? 0), y: Number(v.y ?? 0) };
-    const out = [];
-    for (let row = 0; row < hx.BATTLE_HEIGHT; row++)
-      for (let col = 0; col < hx.BATTLE_WIDTH; col++) {
-        const p = g.stageToView(g.hexToStage({ col, row }), view);
-        out.push({ col, row, x: Math.round(rect.left + p.x), y: Math.round(rect.top + p.y) });
-      }
-    return out;
+    return window.__bmBattle.state().stacks.filter((s) => s.count > 0).map(({ hex }) => {
+      const p = g.stageToView(g.hexToStage(hex), view);
+      return { ...hex, x: Math.round(rect.left + p.x), y: Math.round(rect.top + p.y) };
+    });
   })()`);
 
 /**
@@ -2378,7 +2109,7 @@ const castHover = () =>
 
 /**
  * Battle with a spell chosen: the first ready pages in turn, each swept over
- * the field (pointer moves only, never a click) for a valid target and a
+ * the stacks (pointer moves only, never a click) for a valid target and a
  * target that would have no effect. Escape cancels each cast.
  */
 async function battleSpell() {
@@ -2388,9 +2119,9 @@ async function battleSpell() {
   if (ready === 0) return skip("battle-spell", "no ready page in the book");
   const points = await hexPoints();
   let first = true;
-  let valid = !want("battle-spell-hover");
-  let none = !want("battle-spell-noeffect");
-  for (let i = 0; i < Math.min(ready, 8) && !(valid && none); i++) {
+  let valid = !want("battle-spell-hover") || TOUCH;
+  let none = !want("battle-spell-noeffect") || TOUCH;
+  for (let i = 0; i < Math.min(ready, 8) && (first || !(valid && none)); i++) {
     if (!(await evaluate("Boolean(document.querySelector('button.bm-spell'))")))
       await key("b");
     await sleep(200);
@@ -2459,7 +2190,12 @@ async function pinBattle() {
 async function battleScreens() {
   const battles = [
     ["battle", "view=battle&scenario=realm&steps=0"],
-    ["battle-hover", "view=battle&scenario=realm&steps=2&hover=melee"],
+    [
+      "battle-hover",
+      "view=battle&scenario=touch&steps=0&active=a0&hover=melee",
+    ],
+    // The top bar at its longest: who wins if time runs out.
+    ["battle-late", "view=battle&scenario=realm&steps=0&round=13"],
     ["battle-info", "view=battle&scenario=horde&steps=0&info=d1"],
     [
       "battle-book",
@@ -2471,7 +2207,7 @@ async function battleScreens() {
   ];
   for (const [name, q] of battles) {
     const spell = name === "battle-book" && wantFamily("battle-spell");
-    const pinBook = name === "battle-book" && want("pin-battle");
+    const pinBook = name === "battle-book" && want("pin-battle") && !TOUCH;
     if (
       name.startsWith("battle-result")
         ? !named(name)
@@ -2492,6 +2228,17 @@ async function battleScreens() {
       );
     }
     await sleep(2500);
+    // Each picture is of what its name says.
+    const shows = {
+      "battle-late": "document.querySelector('.bm-round-warning')",
+      battle: "!document.querySelector('.bm-ok')",
+      "battle-hover":
+        "!document.querySelector('.bm-ok') && !(document.querySelector('.bm-tip')?.hidden ?? true)",
+      "battle-info": "document.querySelector('.bm-info')?.checkVisibility()",
+      "battle-book": "document.querySelector('button.bm-spell')",
+    }[name];
+    if (shows && !(await evaluate(`Boolean(${shows})`)))
+      fail(name, "the screen does not show it");
     if (want(name)) await shot(name);
     // UI2-05: with a full hero (items=1&magic=1) every action label shows
     // whole and the bar row does not overflow.
@@ -2522,70 +2269,24 @@ async function battleScreens() {
   }
 }
 
-async function tour() {
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: W,
-    height: H,
-    deviceScaleFactor: DPR,
-    mobile: false,
-  });
-  await menuScreens();
-  await galleryScreens();
-  await adventureScreens();
-  await richScreens();
-  await siteScreen();
-  await magicScreens();
-  await laterScreens();
-  await battleScreens();
-}
+/** The parts of the tour; each starts from nothing. */
+const PARTS = {
+  menu: [menuScreens, galleryScreens],
+  hero: [newGame, adventureScreens, richSave, heroDialogs],
+  towns: [newGame, richSave, meetingsAndTowns],
+  visits: [newGame, richSave, siteScreen, magicScreens, laterScreens],
+  battle: [battleScreens],
+};
 
-// ---------------------------------------------------------------- main
-let failed = false;
-try {
-  mkdirSync(OUT, { recursive: true });
-  BASE = urlArg === "auto" || urlArg === "-" ? await startServer() : urlArg;
-  if (urlArg !== "auto" && urlArg !== "-") {
-    // A given server must answer now: a stale one fails fast.
-    const r = await fetch(BASE, { signal: AbortSignal.timeout(10000) });
-    if (!r.ok) throw new Error(`${BASE} answered ${r.status}`);
-  }
-  await startChrome();
-  console.log(`- server ${BASE}, DevTools port ${cdpPort}, out ${OUT}`);
-  for (const [w, h] of SIZES) {
-    W = w;
-    H = h;
-    console.log(`- size ${W}x${H}`);
-    try {
-      await tour();
-    } catch (error) {
-      failed = true;
-      console.error(`FAIL at ${W}x${H}: ${error.message}`);
-      try {
-        await shot("failure");
-      } catch {
-        // no page
-      }
+async function main(sizes) {
+  const parts = flags.part ? flags.part.split(",") : Object.keys(PARTS);
+  for (const size of sizes) {
+    await setSize(size, flags.dpr ? Number(flags.dpr) : undefined);
+    for (const part of parts) {
+      if (PARTS[part] === undefined) throw new Error(`no part ${part}`);
+      for (const step of PARTS[part]) await step();
     }
   }
-} catch (error) {
-  failed = true;
-  console.error(`FAIL: ${error.message}`);
 }
-const ok = !failed && errors.length === 0 && failures.length === 0;
-console.log(
-  JSON.stringify({
-    ok,
-    url: BASE,
-    cdpPort,
-    out: OUT,
-    sizes: SIZES.map(([w, h]) => `${w}x${h}`),
-    shots: shots.length,
-    failures,
-    skipped,
-    errors,
-  }),
-);
-clearTimeout(deadline);
-cleanup();
-await sleep(300);
-process.exit(ok ? 0 : 1);
+
+await run("screens", main, { sizes: "1280x800,1920x1080", limit: 900 });

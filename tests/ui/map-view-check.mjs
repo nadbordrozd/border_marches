@@ -1,108 +1,49 @@
-/* global Buffer, URL, WebSocket, console, fetch, process, setTimeout */
+/* global console */
 // Map view polish check (bead border_marches-xaj.18): the input switch, the
 // camera glides, the floating lines at the hero and the debug page.
 //
-//   npx vite --port 6302 --strictPort &
-//   node tests/ui/map-view-check.mjs [url] [screens-dir] [ai]
+//   node tests/ui/map-view-check.mjs [--url=] [--out=] [--size=] [--ai] [--battle]
 //
-// Headless system Chrome, muted (--mute-audio, ?mute=1), hand-built saves.
-// Pass `ai` as the third argument to also end ONE turn and watch one AI turn
-// (the AI walk glide and the input switch during it); without it no turn is
-// ended and no AI plays. Prints each check and its numbers; exits non-zero
-// when one fails or the page throws.
-import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+// Hand-built saves; no turn is ended and no battle is fought, unless asked:
+// --ai ends ONE turn and watches one AI turn (the AI walk glide and the input
+// switch during it), --battle resolves a last battle with Quick combat and
+// checks that its level-up comes before the victory screen. Both are
+// simulations and run only when the user has authorised them. Prints each
+// check and its numbers.
+import {
+  editSave,
+  evaluate,
+  fail,
+  flags,
+  game,
+  go,
+  idle,
+  note,
+  openMenu,
+  pressContinue,
+  run,
+  send,
+  shot,
+  sleep,
+  waitFor,
+} from "./harness.mjs";
 import { xpForLevel } from "../../src/core/game/progression.ts";
 
-const BASE = process.argv[2] ?? "http://localhost:6302/";
-const OUT = process.argv[3] ?? ".orchestration/screens/xaj18";
-const WITH_AI = process.argv[4] === "ai";
-const [W, H] = [1440, 900];
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 9371;
+const WITH_AI = flags.ai !== undefined;
+const WITH_BATTLE = flags.battle !== undefined;
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-mkdirSync(OUT, { recursive: true });
-const profile = mkdtempSync(join(tmpdir(), "bm-mapview-"));
-const chrome = spawn(
-  CHROME,
-  [
-    "--headless=new",
-    "--mute-audio",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--hide-scrollbars",
-    `--remote-debugging-port=${PORT}`,
-    `--user-data-dir=${profile}`,
-    `--window-size=${W},${H}`,
-    "about:blank",
-  ],
-  { stdio: "ignore" },
-);
-
-let ws;
-let nextId = 1;
-const pending = new Map();
-const errors = [];
-const failures = [];
-
-function send(method, params = {}) {
-  const id = nextId++;
-  ws.send(JSON.stringify({ id, method, params }));
-  return new Promise((resolve, reject) =>
-    pending.set(id, { resolve, reject, method }),
-  );
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) {
-    throw new Error(
-      `${expression.slice(0, 80)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
-    );
-  }
-  return r.result.value;
-}
-
-async function waitFor(expression, what, timeout = 20000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await evaluate(`Boolean(${expression})`)) return;
-    await sleep(50);
-  }
-  throw new Error(`timed out waiting for ${what}`);
-}
-
-async function shot(name) {
-  const r = await send("Page.captureScreenshot", { format: "png" });
-  const file = join(OUT, `${name}.png`);
-  writeFileSync(file, Buffer.from(r.data, "base64"));
-  console.log(`  shot ${file}`);
-}
-
+/** One line per check, with its numbers. */
 function check(name, ok, detail) {
-  console.log(`${ok ? "ok  " : "FAIL"} ${name}: ${JSON.stringify(detail)}`);
-  if (!ok) failures.push(name);
+  note(`${ok ? "ok  " : "FAIL"} ${name}: ${JSON.stringify(detail)}`);
+  if (!ok) fail(`${name}: ${JSON.stringify(detail)}`);
 }
-
-async function go(search) {
-  const url = new URL(BASE);
-  url.search = search;
-  await send("Page.navigate", { url: url.href });
-  await sleep(300);
+/** The saved game, open, its day toast gone. */
+async function continueSaved() {
+  await openMenu();
+  await pressContinue();
+  await idle();
+  await sleep(2600);
 }
-
-const game = (expr) => evaluate(`window.__bmGame.${expr}`);
-const idle = () =>
-  waitFor("window.__bmGame && !window.__bmGame.busy()", "idle", 60000);
 
 const KEYS = {
   ArrowRight: 39,
@@ -156,28 +97,6 @@ const same = (a, b) =>
   b !== null &&
   Math.abs(a.x - b.x) < 1 &&
   Math.abs(a.y - b.y) < 1;
-
-/** Edits the stored save in the page (a function body over `s`). */
-const editSave = (body) =>
-  evaluate(`(async () => {
-    const raw = JSON.parse(localStorage.getItem('border-marches.save'));
-    const s = raw.state;
-    ${body}
-    localStorage.setItem('border-marches.save', JSON.stringify(raw));
-  })()`);
-
-async function continueSaved() {
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
-  await evaluate(`(() => {
-    const b = [...document.querySelectorAll('.gm-menu-main')]
-      .find((n) => n.textContent.trim().startsWith('Continue'));
-    b.click();
-  })()`);
-  await waitFor("window.__bmGame", "adventure screen");
-  await idle();
-  await sleep(2600); // the day toast fades
-}
 
 /**
  * The hand-built save: the human hero with a big army and full movement, a
@@ -243,49 +162,8 @@ const HAND_BUILT = `
 `;
 
 async function main() {
-  let target;
-  for (let i = 0; i < 50 && !target; i++) {
-    await sleep(200);
-    try {
-      const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
-      target = list.find((t) => t.type === "page");
-    } catch {
-      // Chrome is still starting.
-    }
-  }
-  if (!target) throw new Error("Chrome did not start");
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-  });
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    if (msg.id && pending.has(msg.id)) {
-      const p = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
-      else p.resolve(msg.result);
-    }
-    if (msg.method === "Runtime.exceptionThrown") {
-      errors.push(
-        msg.params.exceptionDetails.exception?.description ??
-          msg.params.exceptionDetails.text,
-      );
-    }
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: W,
-    height: H,
-    deviceScaleFactor: 1,
-    mobile: false,
-  });
-
   // ------------------------------------------------ a new game, centred
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
+  await openMenu();
   await evaluate("localStorage.clear()");
   await go("?mute=1&seed=4242&size=S&players=3&faction=humans&autostart=1");
   await waitFor("window.__bmGame", "adventure screen");
@@ -628,7 +506,25 @@ async function main() {
   await pressKey("Escape");
   await waitFor("!document.querySelector('.gm-town')", "town closed");
 
-  // ------------------------------------------------ final battle level-up
+  if (WITH_BATTLE) await lastBattle();
+
+  // ------------------------------------------------ debug page, no fixture
+  await go("?view=map&mute=1");
+  await waitFor("window.__mapReady", "map debug page");
+  await sleep(500);
+  const label = await evaluate(
+    "document.getElementById('ui')?.innerText ?? ''",
+  );
+  check(
+    "the debug page shows a generated map",
+    /seed 1 \(default\)/.test(label),
+    { label },
+  );
+  await shot("12-debug-page-default");
+}
+
+/** The level-up of a won last battle (opt-in: it plays the battle). */
+async function lastBattle() {
   await editSave(`
     const h = s.heroes.find((x) => x.owner === 0 && x.alive);
     h.pendingLevelUps = 0; h.level = 1; h.xp = ${xpForLevel(2) - 1}; h.mp = 3000;
@@ -694,36 +590,6 @@ async function main() {
     await sleep(400);
     await shot("15-victory-after-levelup");
   }
-
-  // ------------------------------------------------ debug page, no fixture
-  await go("?view=map&mute=1");
-  await waitFor("window.__mapReady", "map debug page");
-  await sleep(500);
-  const label = await evaluate(
-    "document.getElementById('ui')?.innerText ?? ''",
-  );
-  check(
-    "the debug page shows a generated map",
-    /seed 1 \(default\)/.test(label),
-    { label },
-  );
-  await shot("12-debug-page-default");
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    failures.push(String(e));
-  })
-  .finally(() => {
-    if (errors.length > 0)
-      console.log(`page errors: ${JSON.stringify(errors)}`);
-    ws?.close();
-    chrome.kill();
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {
-      // Chrome may still hold the profile.
-    }
-    process.exit(failures.length + errors.length > 0 ? 1 : 0);
-  });
+await run("map-view", main, { sizes: "1440x900" });

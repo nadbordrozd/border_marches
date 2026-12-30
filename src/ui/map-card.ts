@@ -13,6 +13,7 @@
 import { decorationById, decorationLook } from "../assets/decorations.ts";
 import { assetByKey } from "../assets/manifest.ts";
 import { heroPicture } from "../assets/unit-art.ts";
+import { artMissing } from "../assets/missing-art.ts";
 import { artFor } from "../assets/object-art.ts";
 import type { MapObjectArt } from "../assets/object-art.ts";
 import {
@@ -645,6 +646,7 @@ function mineCard(
 }
 
 function artPicture(art: MapObjectArt | null): CardPicture | null {
+  if (art?.placeholder === true) artMissing(`object ${art.type}`);
   return art === null ? null : picture(art.asset.key);
 }
 

@@ -10,6 +10,7 @@
  * rising; `wave` every friendly stack; `tool` a small flourish on a stack
  * whose condition the spell changes.
  */
+import { artMissing } from "../../assets/missing-art.ts";
 import type { SpellShape } from "../../audio/fx.ts";
 import type { School } from "../../core/battle/types.ts";
 import type { Element } from "./emit.ts";
@@ -168,5 +169,7 @@ export function spellFx(
 ): ResolvedSpellFx {
   if (school === undefined) return NEUTRAL_FX;
   const own = SPELL_FX[id];
-  return own ? { ...own, school, fallback: false } : schoolFallback(school);
+  if (own) return { ...own, school, fallback: false };
+  artMissing(`effect of ${id}`);
+  return schoolFallback(school);
 }

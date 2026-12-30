@@ -14,6 +14,7 @@ import {
   type LifeLayer,
   type LifePixels,
 } from "../assets/panorama-life.ts";
+import { frameLoop } from "../render/frames.ts";
 import { modalOpen, onModalChange } from "./dialog.ts";
 import { onMotionChange, reducedMotion, terrainAnimated } from "./motion.ts";
 
@@ -89,7 +90,8 @@ export function startTownLife(opts: TownLifeOptions): {
   let dust = opts.dust ?? null;
   let landed: number | null = null;
   let last = 0;
-  let loop = 0;
+  /** Ends the loop under way; null while nothing moves. */
+  let loop: (() => void) | null = null;
   /** Whether the canvases show a frame. */
   let shown = false;
 
@@ -122,13 +124,22 @@ export function startTownLife(opts: TownLifeOptions): {
     !document.hidden &&
     (terrainAnimated() || (dust !== null && !reducedMotion()));
 
+  const halt = (): void => {
+    loop?.();
+    loop = null;
+  };
+  // A frame that fails to draw is reported and the next one drawn all the
+  // same (bead bzc.315).
+  const start = (): void => {
+    loop ??= frameLoop("The town's moving parts", step);
+  };
   const step = (now: number): void => {
-    loop = 0;
     if (!view.isConnected) {
       stop();
       return;
     }
     if (!runs()) {
+      halt();
       // Drawn again behind a dialog: one frame, standing still.
       if (!shown) draw();
       return;
@@ -142,7 +153,6 @@ export function startTownLife(opts: TownLifeOptions): {
       lifeStats.lastMs = performance.now() - from;
       lifeStats.totalMs += lifeStats.lastMs;
     }
-    loop = requestAnimationFrame(step);
   };
   /** Something it obeys has changed: stop, rest or go on. */
   const heed = (): void => {
@@ -153,18 +163,17 @@ export function startTownLife(opts: TownLifeOptions): {
     if (!terrainAnimated()) rest();
     // Dust that a dialog covers has settled when the dialog closes.
     if (modalOpen() || reducedMotion()) endDust();
-    if (runs() && loop === 0) loop = requestAnimationFrame(step);
+    if (runs()) start();
   };
   const off = [onMotionChange(heed), onModalChange(heed)];
   document.addEventListener("visibilitychange", heed);
   const stop = (): void => {
-    cancelAnimationFrame(loop);
-    loop = 0;
+    halt();
     for (const f of off) f();
     document.removeEventListener("visibilitychange", heed);
   };
   // The view is built before it is put on the page: look a frame later.
-  loop = requestAnimationFrame(step);
+  start();
   return {
     redraw: () => {
       if (shown) draw();

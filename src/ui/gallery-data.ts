@@ -46,6 +46,7 @@ import { STRAY_CREATURE_IDS } from "../data/strays.ts";
 import type { CreatureDef, FactionId } from "../data/types.ts";
 import { SPELL_ICON_ALIASES, iconFor, type IconKind } from "../assets/icons.ts";
 import { RESOURCE_ITEMS, RESOURCE_PICKUPS } from "../assets/manifest.ts";
+import { BATTLE_TOWNS } from "../assets/battle-towns.ts";
 import { DECORATIONS } from "../assets/decorations.ts";
 import { artFor, artVariants } from "../assets/object-art.ts";
 import {
@@ -726,6 +727,13 @@ function townSections(): GallerySection[] {
 
 // ------------------------------------------------------------ other
 
+/** Ground that battle draws as a piece of its own and not by an icon. */
+const GROUND_PIECES: Readonly<Record<string, string | undefined>> = {
+  sea: "water-deep-1",
+  mast: "battle-mast",
+  "iron-wall": BATTLE_TOWNS.dwarves?.fort?.walls[0]?.key,
+};
+
 function otherSections(): GallerySection[] {
   registerSpells(); // magic's condition and ground kinds (idempotent)
   const conditions = conditionKindIds().map((id): GalleryEntry => ({
@@ -735,13 +743,18 @@ function otherSections(): GallerySection[] {
     art: [icon("condition", id)],
     artNote: iconNote("condition", id),
   }));
-  const ground = groundKindIds().map((id): GalleryEntry => ({
-    kind: "ground",
-    id,
-    name: groundKind(id).name,
-    art: [icon("ground", id)],
-    artNote: iconNote("ground", id),
-  }));
+  const ground = groundKindIds().map((id): GalleryEntry => {
+    const piece = GROUND_PIECES[id];
+    return {
+      kind: "ground",
+      id,
+      name: groundKind(id).name,
+      art: [
+        piece === undefined ? icon("ground", id) : asset(piece, "In battle"),
+      ],
+      artNote: piece === undefined ? iconNote("ground", id) : null,
+    };
+  });
   const resources = RESOURCE_IDS.map((r): GalleryEntry => ({
     kind: "resource",
     id: r,

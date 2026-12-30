@@ -433,6 +433,16 @@
   color: #f0e6c8;
 }
 
+/* A small window: a long forecast takes a second line, its end is what a
+   second tap does. */
+@media (max-width: 1100px) {
+  .bm-status-text {
+    font-size: 13px;
+    line-height: 14px;
+    white-space: normal;
+  }
+}
+
 .bm-status-log {
   flex: 1 1 0;
   min-width: 0;
@@ -1090,6 +1100,12 @@
   box-shadow: 0 3px 0 #000;
 }
 
+/* Away from targets on the left half of the field (refreshAim). */
+.bm-cast.bm-cast-right {
+  left: auto;
+  right: 8px;
+}
+
 .bm-cast-prompt {
   margin: 4px 0;
   color: #ffd65c;
@@ -1718,6 +1734,14 @@
   .bm-act-group {
     gap: 9px;
     padding-left: 6px;
+  }
+}
+
+/* A small tablet with a full hero: every item, page and Command on the bar
+   (bead bzc.321.2; the row was 5 px too long). */
+@media (max-width: 1100px) {
+  .bm-act-group {
+    gap: 7px;
   }
 }
 

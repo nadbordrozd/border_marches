@@ -1,6 +1,6 @@
 #!/bin/bash
-# studio-managed: installed by the /studio skill; rerunning /studio updates this file.
-# Remove this line to keep local edits.
+# Installed by the /studio skill, with this repository's own ui step since
+# (bead bzc.321.2): no longer updated by /studio.
 #
 # integrate.sh <worktree> <branch> <bead-id|none> <commit message> [focused test files...]
 #
@@ -78,6 +78,13 @@ if [ "${SKIP_CHECKS:-0}" != 1 ]; then
       typecheck) run_step typecheck "$CHECK_TYPECHECK" ;;
       unit) run_step unit "$CHECK_UNIT" ;;
       build) run_step build "$CHECK_BUILD" ;;
+      # The browser gate, when the branch (main is merged in) changes what shows.
+      ui)
+        if git diff --name-only --no-renames "$MAIN_BRANCH...HEAD" | grep -qE "${CHECK_UI_PATHS:-.}"; then
+          run_step ui "${CHECK_UI:-}"
+        else
+          echo "$BR ui step skipped: nothing that shows has changed"
+        fi ;;
       art) [ -f tools/art/studio-art.mjs ] && run_step art "$CHECK_ART" ;;
       focused)
         if [ "$#" -gt 0 ] && [ -n "$FOCUSED_TEST_CMD" ]; then

@@ -64,6 +64,7 @@ import {
   type ArtifactDef,
   type SlotKind,
 } from "../data/artifacts.ts";
+import { artMissing } from "../assets/missing-art.ts";
 import { unitArt } from "../assets/unit-art.ts";
 import { COMMANDS, getHeroClass } from "../data/classes.ts";
 import {
@@ -184,7 +185,10 @@ function itemFacts(id: string): {
  * its own, else null so the caller keeps its initials fallback.
  */
 function ownIcon(kind: IconKind, id: string): HTMLElement | null {
-  if (iconFor(kind, id).fallback) return null;
+  if (iconFor(kind, id).fallback) {
+    artMissing(`${kind} ${id}`);
+    return null;
+  }
   const icon = iconElement(kind, id);
   icon.removeAttribute("title");
   return icon;
@@ -1851,7 +1855,10 @@ export function offerCard(o: SkillOffer, hero: HeroState): HTMLElement {
 
 /** The big icon of a level-up card (2x), or nothing when it has none. */
 function cardIcon(kind: IconKind, id: string): HTMLElement[] {
-  if (iconFor(kind, id).fallback) return [];
+  if (iconFor(kind, id).fallback) {
+    artMissing(`${kind} ${id}`);
+    return [];
+  }
   const icon = iconElement(kind, id, { scale: 2 });
   icon.removeAttribute("title");
   return [el("div.hs-card-icon", icon)];

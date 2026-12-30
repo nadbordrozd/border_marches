@@ -1774,6 +1774,15 @@
   color: #cdbd94;
 }
 
+/* A small window: "long-press" is a long word, and a spell names its target. */
+@media (max-width: 1100px) {
+  .gm-hint-line .gm-hint-text,
+  .gm-hint-line.gm-hint-none .gm-hint-text {
+    font-size: 11px;
+    -webkit-line-clamp: 3;
+  }
+}
+
 .gm-hint-attack .gm-hint-text {
   color: #ffc2a8;
 }

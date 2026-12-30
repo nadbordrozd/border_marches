@@ -20,6 +20,7 @@ import {
   FALLBACK_TOWN_FAMILY,
   townArt,
 } from "../assets/town-art.ts";
+import { artMissing } from "../assets/missing-art.ts";
 import { panoramaLayout } from "../assets/town-panorama.ts";
 import {
   build,
@@ -509,6 +510,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         const a =
           buildingArt(town.faction, id) ??
           buildingArt(FALLBACK_TOWN_FAMILY, id);
+        if (a === null) artMissing(`building ${id}`);
         return a === null ? null : img(a.key);
       };
       const big: BarAction[] = [];

@@ -24,7 +24,9 @@
     "menu:posters": "node tools/menu-posters.mjs",
     "map:packs": "node tools/art/map-packs.mjs pack",
     "review:grounds": "node tools/ground-review.mjs",
-    "screens": "node tests/ui/screens-check.mjs"
+    "screens": "node tests/ui/screens-check.mjs",
+    "ui:gate": "node tests/ui/run.mjs gate",
+    "ui:all": "node tests/ui/run.mjs all"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -48,6 +48,7 @@ import {
 } from "../../assets/object-art";
 import type { MapObjectArt } from "../../assets/object-art";
 import { iconFor } from "../../assets/icons";
+import { artMissing } from "../../assets/missing-art";
 import { ARTIFACT_OPAQUE_BOTTOM } from "../../assets/artifact-bounds";
 import { ARTIFACT_CLOTH, isMineBiome } from "../../assets/map-objects";
 import type { MineBiome } from "../../assets/map-objects";
@@ -776,11 +777,12 @@ export function creatureAsset(creature: unknown): UnitAsset {
   const id = typeof creature === "string" ? creature : "";
   // The creature's own sprite (src/data), else a unit named like it.
   const sprite = isCreatureId(id) ? CREATURES[id].sprite : id;
-  return (
+  const own =
     UNIT_ASSETS.find((unit) => unit.key === sprite) ??
-    UNIT_ASSETS.find((unit) => unit.key.endsWith(`-${id}`)) ??
-    (UNIT_ASSETS.find((unit) => unit.key === "goblin-goblin") as UnitAsset)
-  );
+    UNIT_ASSETS.find((unit) => unit.key.endsWith(`-${id}`));
+  if (own !== undefined) return own;
+  artMissing(`creature ${id} on the map`);
+  return UNIT_ASSETS.find((unit) => unit.key === "goblin-goblin") as UnitAsset;
 }
 
 /** The art of a resource pile, or of a treasure chest. */
@@ -824,7 +826,9 @@ export function shownArtifact(obj: MapObject): string | null {
  * every artifact has one, bead bzc.236), else the fallback.
  */
 export function artifactIconKey(id: string): string {
-  return iconFor("artifact", id).asset.key;
+  const icon = iconFor("artifact", id);
+  if (icon.fallback) artMissing(`artifact ${id}`);
+  return icon.asset.key;
 }
 
 /**
@@ -1228,6 +1232,7 @@ export function objectEntries(
           ? mineArt(obj, groundAt)
           : artFor(type, artVariantOf(obj));
       if (art === null) continue;
+      if (art.placeholder) artMissing(`object ${type}`);
       const p = placeArt(art, box.x, box.y, box.w, box.h);
       const pickup = art.seat === "pickup";
       const lift = pickup ? PICKUP_LIFT : 0;

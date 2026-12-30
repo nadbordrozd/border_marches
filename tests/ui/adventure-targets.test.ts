@@ -58,6 +58,11 @@ describe("adventure target types", () => {
     expect(aimHint("parley")).toBe(
       "Parley: click a glowing neutral stack to cast. Esc cancels.",
     );
+    // The line under the map leaves out the reach (bead bzc.321.2).
+    expect(aimHint("ask-the-dead")).toMatch(/\(explored, within \d+ cells\)/);
+    expect(aimHint("ask-the-dead", true)).toBe(
+      "Ask the Dead: click a glowing cell to cast. Esc cancels.",
+    );
   });
 });
 

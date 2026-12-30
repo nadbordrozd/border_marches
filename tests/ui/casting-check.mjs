@@ -1,4 +1,3 @@
-/* global AbortController, Buffer, URL, WebSocket, console, fetch, process, setTimeout */
 // Casting walkthrough (bead border_marches-bzc.234): every kind of cast
 // played as a player would, with the mouse at 1280x800 and by touch at
 // 1024x768, counting each click, tap and key from "I want to cast" to "it
@@ -6,7 +5,8 @@
 // battles from the debug route (one cast each) and one new game whose
 // hero is handed two adventure pages.
 //
-//   node tests/ui/casting-check.mjs [--out=<dir>] [--size=1280x800,1024x768t]
+//   node tests/ui/casting-check.mjs [--url=] [--out=<dir>]
+//                                   [--size=1280x800,1024x768t]
 //                                   [--only=damage,area,...]
 //                                   [--faction=humans|shared]
 //
@@ -26,47 +26,29 @@
 // Whatever confirmation the UI asks for (a Cast or Use button, a second
 // tap) is taken and counted.
 //
-// Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
-// and Vite server. Prints a table of the counts and one JSON summary line;
-// exits non-zero on a page error or a cast that did not happen.
-//
-// Every wait has a limit, counted in time the computer is awake
-// (awake-timer.mjs): the stalls of bead border_marches-bzc.311 were a
-// sleeping Mac. A wait that runs out names the flow, its last step and the
-// page, and says whether the page still answers; the next flow gets a new
-// browser. A reload in the middle of a flow (a source file was edited while
-// the check ran) fails that flow by name.
-import { spawn } from "node:child_process";
+// Headless system Chrome, muted (--mute-audio, ?mute=1). Prints a table of
+// the counts; fails on a cast that did not happen. A flow that breaks off is
+// named with its last step, and the next one gets a new tab.
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { createServer } from "node:net";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { awakeTimeout } from "./awake-timer.mjs";
-
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const flags = {};
-for (const a of process.argv.slice(2)) {
-  const m = /^--([a-z]+)=(.*)$/.exec(a);
-  if (m) flags[m[1]] = m[2];
-}
-const OUT = resolve(flags.out ?? ".orchestration/casting/after");
-const SIZES = (flags.size ?? "1280x800,1024x768t").split(",").map((s) => {
-  const m = /^(\d+)x(\d+)(t?)$/.exec(s);
-  if (!m) throw new Error(`bad size ${s}`);
-  return { w: Number(m[1]), h: Number(m[2]), touch: m[3] === "t" };
-});
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  OUT,
+  TAG,
+  evaluate,
+  fail,
+  flags,
+  freshTab,
+  go as open,
+  key as press,
+  note,
+  quiet,
+  run,
+  send,
+  shot as look,
+  skip as skipped,
+  sleep,
+  waitFor,
+} from "./harness.mjs";
 
 const BATTLE = "?mute=1&view=battle&scenario=realm&steps=0";
 const OWN = `?mute=1&view=battle&armies=${flags.faction === "shared" ? "humans" : flags.faction},undead&magic=${flags.faction}&seed=7&steps=0&active=a0&hurt=a0:40,a1:60,a2:999`;
@@ -101,315 +83,14 @@ let FLOWS = [
   { name: "map-box", spell: "read-the-seal", map: true, near: "box" },
 ];
 
-let server = null;
-let chrome = null;
-let profile = null;
-let ws = null;
-let nextId = 1;
-let BASE = "";
-let TAG = "";
-let cdpPort = 0;
-let pageId = "";
-const pending = new Map();
-const errors = [];
-const shots = [];
-const failures = [];
 const rows = [];
-/** What the check is doing, for the message of a wait that runs out. */
+/** What the flow under way is doing, for the message of a broken one. */
 let doing = "starting";
-/** Page loads of the current tab, and how many of them the check asked for. */
-let loads = 0;
-let asked = 0;
-/** The top of the page's call stack, once the debugger has paused it. */
-let pausedAt = null;
-
-function stopChrome() {
-  try {
-    ws?.close();
-  } catch {
-    // closed
-  }
-  for (const p of pending.values()) p.reject(new Error("browser stopped"));
-  pending.clear();
-  chrome?.kill("SIGKILL");
-  if (profile !== null) {
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {
-      // Chrome may still hold a file.
-    }
-  }
-}
-function cleanup() {
-  stopChrome();
-  server?.kill("SIGTERM");
-}
-const where = () =>
-  `${flow ? `${TAG} ${flow.name}, ` : ""}${doing}${flow?.url ? `, page ${flow.url}` : ""}`;
-const stopDeadline = awakeTimeout(
-  600000,
-  () => {
-    console.error(`FAIL: the check passed its 600 s limit (${where()})`);
-    console.error(JSON.stringify({ failures, errors }));
-    cleanup();
-    process.exit(2);
-  },
-  (ms) =>
-    console.log(
-      `- the computer slept (or stood still) for ${Math.round(ms / 1000)} s: ${where()}`,
-    ),
-);
-for (const signal of ["SIGINT", "SIGTERM"])
-  process.on(signal, () => {
-    console.error(`FAIL: stopped by ${signal} (${where()})`);
-    cleanup();
-    process.exit(2);
-  });
-
-/** `promise`, or an error once `ms` of awake time have passed. */
-function within(promise, ms, what) {
-  return new Promise((ok, no) => {
-    const stop = awakeTimeout(ms, () =>
-      no(new Error(`${what}: no answer in ${ms} ms`)),
-    );
-    promise.then(ok, no).finally(stop);
-  });
-}
-/** A request to the browser's own DevTools address. */
-async function browserAsk(path, method = "GET") {
-  const abort = new AbortController();
-  const ask = fetch(`http://127.0.0.1:${cdpPort}${path}`, {
-    method,
-    signal: abort.signal,
-  }).then((r) => r.text());
-  try {
-    return await within(ask, 20000, `browser ${path}`);
-  } finally {
-    abort.abort();
-  }
-}
-
-function freePort() {
-  return new Promise((ok, no) => {
-    const s = createServer();
-    s.on("error", no);
-    s.listen(0, "127.0.0.1", () => {
-      const { port } = s.address();
-      s.close(() => ok(port));
-    });
-  });
-}
-
-async function startServer() {
-  const port = await freePort();
-  const vite = join(ROOT, "node_modules", "vite", "bin", "vite.js");
-  if (!existsSync(vite)) throw new Error(`no ${vite}: run npm ci first`);
-  let log = "";
-  server = spawn(
-    process.execPath,
-    [vite, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
-    { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] },
-  );
-  server.stdout.on("data", (d) => (log += d));
-  server.stderr.on("data", (d) => (log += d));
-  const url = `http://127.0.0.1:${port}/`;
-  let late = false;
-  const stop = awakeTimeout(60000, () => (late = true));
-  try {
-    while (!late) {
-      try {
-        if ((await within(fetch(url), 20000, "Vite")).ok) return url;
-      } catch {
-        // not yet
-      }
-      await sleep(200);
-    }
-  } finally {
-    stop();
-  }
-  throw new Error(`Vite did not answer on ${url}:\n${log.slice(-2000)}`);
-}
-
-async function startChrome() {
-  profile = mkdtempSync(join(tmpdir(), "bm-casting-"));
-  chrome = spawn(
-    CHROME,
-    [
-      "--headless=new",
-      "--mute-audio",
-      "--no-first-run",
-      "--no-default-browser-check",
-      "--hide-scrollbars",
-      "--remote-debugging-port=0",
-      `--user-data-dir=${profile}`,
-      "--window-size=1280,1024",
-      "about:blank",
-    ],
-    { stdio: "ignore" },
-  );
-  const portFile = join(profile, "DevToolsActivePort");
-  let target;
-  for (let i = 0; i < 100 && !target; i++) {
-    await sleep(200);
-    try {
-      cdpPort = Number(readFileSync(portFile, "utf8").split("\n")[0]);
-      if (!cdpPort) continue;
-      const list = JSON.parse(await browserAsk("/json"));
-      target = list.find((t) => t.type === "page");
-    } catch {
-      // starting
-    }
-  }
-  if (!target) throw new Error("Chrome did not start");
-  await attach(target);
-}
-
-async function attach(target) {
-  pageId = target.id;
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  loads = 0;
-  asked = 0;
-  await within(
-    new Promise((ok, no) => {
-      ws.onopen = ok;
-      ws.onerror = () => no(new Error("no connection to the page"));
-    }),
-    20000,
-    "connection to the page",
-  );
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    if (msg.id && pending.has(msg.id)) {
-      const p = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
-      else p.resolve(msg.result);
-    }
-    if (msg.method === "Page.frameNavigated" && !msg.params.frame.parentId)
-      loads++;
-    if (msg.method === "Debugger.paused")
-      pausedAt = msg.params.callFrames
-        .slice(0, 6)
-        .map((c) => `${c.functionName || "(anonymous)"} ${c.url}`)
-        .join(" < ");
-    if (msg.method === "Runtime.exceptionThrown") {
-      errors.push(
-        msg.params.exceptionDetails.exception?.description ??
-          msg.params.exceptionDetails.text,
-      );
-    }
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-  await send("Debugger.enable");
-}
-
-/** What the page does after a wait on it ran out. */
-async function pageState() {
-  try {
-    await send("Runtime.evaluate", { expression: "1" }, 5000);
-    return "the page still answers scripts";
-  } catch {
-    // Its main thread is busy, or the whole browser stands still.
-  }
-  pausedAt = null;
-  // This one is heard even in the middle of a busy script.
-  send("Debugger.pause", {}, 5000).catch(() => {});
-  await sleep(3000);
-  return pausedAt === null
-    ? "the page answers nothing and runs no script (the browser stands still)"
-    : `the page is busy in ${pausedAt}`;
-}
-
-/** A fresh tab for each flow (touch emulation survives in it). */
-async function freshTab(size) {
-  const old = pageId;
-  const target = JSON.parse(await browserAsk("/json/new?about:blank", "PUT"));
-  try {
-    ws.close();
-  } catch {
-    // closed
-  }
-  await attach(target);
-  await browserAsk(`/json/close/${old}`).catch(() => {});
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: size.w,
-    height: size.h,
-    deviceScaleFactor: 1,
-    mobile: size.touch,
-    ...(size.touch
-      ? { screenOrientation: { type: "landscapePrimary", angle: 90 } }
-      : {}),
-  });
-  await send("Emulation.setTouchEmulationEnabled", {
-    enabled: size.touch,
-    maxTouchPoints: size.touch ? 5 : 1,
-  });
-  await sleep(300);
-}
-
-function send(method, params = {}, ms = 30000) {
-  const id = nextId++;
-  return new Promise((ok, no) => {
-    const stop = awakeTimeout(ms, () => {
-      pending.delete(id);
-      const error = new Error(`${method}: no answer in ${ms} ms`);
-      error.unanswered = true;
-      no(error);
-    });
-    pending.set(id, {
-      method,
-      resolve: (v) => {
-        stop();
-        ok(v);
-      },
-      reject: (e) => {
-        stop();
-        no(e);
-      },
-    });
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) {
-    throw new Error(
-      `${expression.slice(0, 80)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
-    );
-  }
-  return r.result.value;
-}
-
-async function waitFor(expression, what, timeout = 20000) {
-  doing = `waiting for ${what}`;
-  let late = false;
-  const stop = awakeTimeout(timeout, () => (late = true));
-  try {
-    while (!late) {
-      if (await evaluate(`Boolean(${expression})`)) return true;
-      await sleep(100);
-    }
-  } finally {
-    stop();
-  }
-  throw new Error(`timed out waiting for ${what}`);
-}
-
-async function go(search) {
-  const url = new URL(BASE);
-  url.search = search;
+const go = async (search) => {
   doing = "opening the page";
-  if (flow) flow.url = url.href;
-  asked++;
-  await send("Page.navigate", { url: url.href });
+  await open(search);
   await sleep(400);
-}
+};
 
 // ------------------------------------------------------------- input
 const touchAt = (type, points) =>
@@ -448,9 +129,7 @@ async function mouseClick(x, y, ms = 450) {
   await sleep(ms);
 }
 async function key(k, ms = 450) {
-  await evaluate(
-    `window.dispatchEvent(new KeyboardEvent('keydown', {key: ${JSON.stringify(k)}, bubbles: true}))`,
-  );
+  await press(k);
   await sleep(ms);
 }
 
@@ -480,16 +159,11 @@ const hexPoint = (h) =>
 // ------------------------------------------------------------ a flow
 let flow = null;
 async function shot(label) {
-  doing = `screenshot "${label}"`;
-  const r = await send("Page.captureScreenshot", { format: "png" });
   const n = String(flow.shots + 1).padStart(2, "0");
   flow.shots++;
-  const file = join(
-    OUT,
-    `${flow.name}-${TAG}-${n}-${label.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.png`,
+  await look(
+    `${flow.name}-${n}-${label.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`,
   );
-  writeFileSync(file, Buffer.from(r.data, "base64"));
-  shots.push(file);
 }
 /** One player input: a click, tap or key, with what it was for. */
 async function input(label, how, point, size) {
@@ -571,7 +245,7 @@ async function battleFlow(f, size) {
       return { over: b.scrollHeight - b.clientHeight, top: dr.top, bottom: br.bottom };
     })()`);
     if (fit && (fit.over > 1 || fit.top >= fit.bottom - 40))
-      failures.push(
+      fail(
         `${TAG} ${f.name}: the book's detail is not in view (${JSON.stringify(fit)})`,
       );
     // The spell's page: turn pages until it shows.
@@ -671,12 +345,13 @@ async function battleFlow(f, size) {
   }
   await sleep(1500);
   const ok = await battleChanged();
-  if (!ok) failures.push(`${TAG} ${f.name}: the cast did not happen`);
+  if (!ok) fail(`${TAG} ${f.name}: the cast did not happen`);
   await shot(ok ? "done" : "stuck");
   return ok;
 }
 
 function skip(why) {
+  skipped(`${TAG} ${flow.name}`, why);
   flow.skipped = why;
   return false;
 }
@@ -688,7 +363,7 @@ async function guildFlow(size) {
   );
   await waitFor("window.__bmGame", "adventure map", 30000);
   await waitFor("!window.__bmGame.busy()", "idle", 30000);
-  await sleep(2600);
+  await quiet();
   await evaluate(`(async () => {
     const g = window.__bmGame;
     const s = g.state();
@@ -722,7 +397,7 @@ async function guildFlow(size) {
     }
     return [...new Set(out)].slice(0, 8);
   })()`);
-  if (bad.length > 0) failures.push(`${TAG} guild: ${bad.join("; ")}`);
+  if (bad.length > 0) fail(`${TAG} guild: ${bad.join("; ")}`);
   const late = await centre(".gm-guild-dialog [data-state='needs-level']");
   if (late) await input("a spell for a higher level", "click", late, size);
   await key("Escape");
@@ -746,7 +421,7 @@ async function mapFlow(f, size) {
   await go("?mute=1&seed=4242&size=S&players=2&faction=humans&autostart=1");
   await waitFor("window.__bmGame", "adventure map", 30000);
   await waitFor("!window.__bmGame.busy()", "idle", 30000);
-  await sleep(2600);
+  await quiet();
   // The hero learns the page (and has the mana) for the walkthrough.
   await evaluate(`(() => {
     const g = window.__bmGame;
@@ -840,18 +515,12 @@ async function mapFlow(f, size) {
   }
   await sleep(900);
   const ok = await spent();
-  if (!ok) failures.push(`${TAG} ${f.name}: the map cast did not happen`);
+  if (!ok) fail(`${TAG} ${f.name}: the map cast did not happen`);
   await shot(ok ? "done" : "stuck");
   return ok;
 }
 
-// -------------------------------------------------------------- main
-let failed = false;
-try {
-  mkdirSync(OUT, { recursive: true });
-  BASE = await startServer();
-  await startChrome();
-  console.log(`- server ${BASE}, out ${OUT}`);
+async function main(sizes) {
   if (flags.faction) {
     await go("?mute=1&view=gallery");
     const book = await evaluate(
@@ -867,25 +536,19 @@ try {
       FLOWS.push({ name: "guild", spell: "guild", guild: true });
   }
   const only = flags.only ? flags.only.split(",") : null;
-  for (const size of SIZES) {
-    TAG = `${size.w}x${size.h}${size.touch ? "-touch" : "-mouse"}`;
+  for (const size of sizes)
     for (const f of FLOWS) {
       if (only && !only.includes(f.name)) continue;
       flow = { name: f.name, steps: [], shots: 0, skipped: null };
       const spec = { ...f };
+      // A tab of its own: touch emulation survives in it.
+      await freshTab(size);
       try {
-        await freshTab(size);
-        let ok = await (f.guild
+        const ok = await (f.guild
           ? guildFlow(size)
           : f.map
             ? mapFlow(spec, size)
             : battleFlow(spec, size));
-        if (loads > asked) {
-          ok = false;
-          failures.push(
-            `${TAG} ${f.name}: the page reloaded by itself (was a source file edited during the check?)`,
-          );
-        }
         rows.push({
           size: TAG,
           flow: f.name,
@@ -895,31 +558,15 @@ try {
           ok,
           skipped: flow.skipped,
         });
-        console.log(
-          `- ${TAG} ${f.name}: ${flow.skipped ? `skipped (${flow.skipped})` : `${flow.steps.length} inputs: ${flow.steps.join(" → ")}${ok ? "" : " (FAILED)"}`}`,
+        note(
+          `${TAG} ${f.name}: ${flow.skipped ? `skipped (${flow.skipped})` : `${flow.steps.length} inputs: ${flow.steps.join(" → ")}${ok ? "" : " (FAILED)"}`}`,
         );
       } catch (error) {
-        failed = true;
-        const reloaded = loads > asked ? "; the page reloaded by itself" : "";
-        console.error(`FAIL at ${where()}: ${error.message}${reloaded}`);
-        if (error.unanswered) console.error(`  ${await pageState()}`);
-        else await shot("failure").catch(() => {});
-        // Whatever hung must not reach the next flow.
-        stopChrome();
-        await startChrome();
+        fail(`${TAG} ${f.name}, ${doing}: ${error.message}`);
+        await shot("failure");
       }
     }
-  }
-} catch (error) {
-  failed = true;
-  console.error(`FAIL: ${error.message}`);
+  writeFileSync(join(OUT, "counts.json"), JSON.stringify(rows, null, 2));
 }
-writeFileSync(join(OUT, "counts.json"), JSON.stringify(rows, null, 2));
-const ok = !failed && errors.length === 0 && failures.length === 0;
-console.log(
-  JSON.stringify({ ok, out: OUT, shots: shots.length, failures, errors }),
-);
-stopDeadline();
-cleanup();
-await sleep(300);
-process.exit(ok ? 0 : 1);
+
+await run("casting", main, { sizes: "1280x800,1024x768t", limit: 900 });

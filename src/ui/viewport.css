@@ -89,14 +89,6 @@
     }
   }
 
-  /* A small tablet's status line: "long-press" is a long word. */
-  @media (max-width: 1100px) {
-    .gm-hint-line.gm-hint-none .gm-hint-text {
-      font-size: 11px;
-      -webkit-line-clamp: 3;
-    }
-  }
-
   /* No keyboard until a real key is pressed (touch.ts, bead bzc.286): no
      key badges, no key lists. */
   html:not(.bm-keyboard)

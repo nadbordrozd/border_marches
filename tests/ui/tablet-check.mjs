@@ -1,11 +1,11 @@
-/* global Buffer, URL, WebSocket, console, fetch, process, setTimeout, clearTimeout */
 // Tablet check (bead border_marches-bzc.223): touch emulation at tablet
 // sizes in both orientations, and a plain desktop, on the setup screen, the
 // adventure map, a town and a battle. Not a simulation: one new game on a
 // small seeded map and the battle debug route's hand-built battles; one hero
 // step and three battle actions, all by scripted taps.
 //
-//   node tests/ui/tablet-check.mjs [--out=<dir>] [--size=1024x768t,...]
+//   node tests/ui/tablet-check.mjs [--url=] [--out=<dir>]
+//     [--size=1024x768t,...] [--only=setup,map,town,hero,battle]
 //
 // A size ending in "t" is a touch tablet (hasTouch, mobile, coarse
 // pointer, device pixel ratio 2); without it a desktop with a mouse.
@@ -51,292 +51,39 @@
 // special, rule and name: every text whole, no part over another, nothing
 // scrolls, the large portrait at 160x192.
 //
-// Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
-// and Vite server. Prints one JSON summary line; exits non-zero on a
-// failed check or a page error.
-import { spawn } from "node:child_process";
+// Headless system Chrome, muted (--mute-audio, ?mute=1).
 import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { createServer } from "node:net";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+  TAG,
+  evaluate,
+  fail as failed,
+  flags,
+  freshTab,
+  game,
+  go as open,
+  idle,
+  note,
+  quiet,
+  run,
+  send,
+  setSize,
+  shot,
+  sleep,
+  waitFor,
+} from "./harness.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const flags = {};
-for (const a of process.argv.slice(2)) {
-  const m = /^--([a-z]+)=(.*)$/.exec(a);
-  if (m) flags[m[1]] = m[2];
-}
-const OUT = resolve(flags.out ?? ".orchestration/tablet");
-const SIZES = (
-  flags.size ??
-  "1024x768t,768x1024t,1180x820t,820x1180t,1024x768,1280x800,1440x900"
-)
-  .split(",")
-  .map((s) => {
-    const m = /^(\d+)x(\d+)(t?)$/.exec(s);
-    if (!m) throw new Error(`bad size ${s}`);
-    return { w: Number(m[1]), h: Number(m[2]), touch: m[3] === "t" };
-  });
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-let server = null;
-let chrome = null;
-let profile = null;
-let ws = null;
-let nextId = 1;
-let BASE = "";
-let TAG = "";
-let cdpPort = 0;
-let pageId = "";
-const pending = new Map();
-const errors = [];
-const shots = [];
-const failures = [];
-const notes = [];
-
-const fail = (why) => {
-  failures.push(`${TAG}: ${why}`);
-  console.log(`- FAIL ${why}`);
+const fresh = async (size) => {
+  await freshTab(size);
+  await sleep(700);
 };
-const note = (text) => {
-  notes.push(`${TAG} ${text}`);
-  console.log(`- ${text}`);
-};
+const fail = (why) => failed(`${TAG}: ${why}`);
 const check = (ok, what) => (ok ? note(`ok: ${what}`) : fail(what));
-
-function cleanup() {
-  try {
-    ws?.close();
-  } catch {
-    // closed
-  }
-  chrome?.kill("SIGKILL");
-  server?.kill("SIGTERM");
-  if (profile !== null) {
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {
-      // Chrome may still hold a file.
-    }
-  }
-}
-const deadline = setTimeout(() => {
-  console.error("FAIL: the check passed its 900 s limit");
-  cleanup();
-  process.exit(2);
-}, 900000);
-
-function freePort() {
-  return new Promise((ok, no) => {
-    const s = createServer();
-    s.on("error", no);
-    s.listen(0, "127.0.0.1", () => {
-      const { port } = s.address();
-      s.close(() => ok(port));
-    });
-  });
-}
-
-async function startServer() {
-  const port = await freePort();
-  const vite = join(ROOT, "node_modules", "vite", "bin", "vite.js");
-  if (!existsSync(vite)) throw new Error(`no ${vite}: run npm ci first`);
-  let log = "";
-  server = spawn(
-    process.execPath,
-    [vite, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
-    { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] },
-  );
-  server.stdout.on("data", (d) => (log += d));
-  server.stderr.on("data", (d) => (log += d));
-  const url = `http://127.0.0.1:${port}/`;
-  const t0 = Date.now();
-  while (Date.now() - t0 < 60000) {
-    try {
-      if ((await fetch(url)).ok) return url;
-    } catch {
-      // not yet
-    }
-    await sleep(200);
-  }
-  throw new Error(`Vite did not answer on ${url}:\n${log.slice(-2000)}`);
-}
-
-async function startChrome() {
-  profile = mkdtempSync(join(tmpdir(), "bm-tablet-"));
-  chrome = spawn(
-    CHROME,
-    [
-      "--headless=new",
-      "--mute-audio",
-      "--no-first-run",
-      "--no-default-browser-check",
-      "--hide-scrollbars",
-      "--remote-debugging-port=0",
-      `--user-data-dir=${profile}`,
-      "--window-size=1280,1024",
-      "about:blank",
-    ],
-    { stdio: "ignore" },
-  );
-  const portFile = join(profile, "DevToolsActivePort");
-  let target;
-  for (let i = 0; i < 100 && !target; i++) {
-    await sleep(200);
-    try {
-      const port = Number(readFileSync(portFile, "utf8").split("\n")[0]);
-      if (!port) continue;
-      const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
-      target = list.find((t) => t.type === "page");
-    } catch {
-      // starting
-    }
-  }
-  if (!target) throw new Error("Chrome did not start");
-  cdpPort = Number(readFileSync(portFile, "utf8").split("\n")[0]);
-  await attach(target);
-}
-
-async function attach(target) {
-  pageId = target.id;
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((ok, no) => {
-    ws.onopen = ok;
-    ws.onerror = no;
-  });
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    if (msg.id && pending.has(msg.id)) {
-      const p = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
-      else p.resolve(msg.result);
-    }
-    if (msg.method === "Runtime.exceptionThrown") {
-      errors.push(
-        msg.params.exceptionDetails.exception?.description ??
-          msg.params.exceptionDetails.text,
-      );
-    }
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-}
-
-/**
- * A new tab in place of the old one. Headless Chrome's touch emulator
- * drops the next page's touch pointer events after a two-finger pinch
- * (a tab-level quirk: the pinched page itself keeps working), so every
- * size and the battle start in a fresh tab.
- */
-async function freshTab(size) {
-  const old = pageId;
-  const target = await (
-    await fetch(`http://127.0.0.1:${cdpPort}/json/new?about:blank`, {
-      method: "PUT",
-    })
-  ).json();
-  try {
-    ws.close();
-  } catch {
-    // closed
-  }
-  await attach(target);
-  await fetch(`http://127.0.0.1:${cdpPort}/json/close/${old}`).catch(() => {});
-  await emulate(size.w, size.h, size.touch);
-}
-
-function send(method, params = {}, ms = 30000) {
-  const id = nextId++;
-  return new Promise((ok, no) => {
-    const timer = setTimeout(() => {
-      pending.delete(id);
-      no(new Error(`${method}: no answer in ${ms} ms`));
-    }, ms);
-    pending.set(id, {
-      method,
-      resolve: (v) => {
-        clearTimeout(timer);
-        ok(v);
-      },
-      reject: (e) => {
-        clearTimeout(timer);
-        no(e);
-      },
-    });
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) {
-    throw new Error(
-      `${expression.slice(0, 80)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
-    );
-  }
-  return r.result.value;
-}
-
-async function waitFor(expression, what, timeout = 20000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await evaluate(`Boolean(${expression})`)) return true;
-    await sleep(100);
-  }
-  throw new Error(`timed out waiting for ${what}`);
-}
-
-async function shot(name) {
-  const r = await send("Page.captureScreenshot", { format: "png" });
-  const file = join(OUT, `${name}-${TAG}.png`);
-  writeFileSync(file, Buffer.from(r.data, "base64"));
-  shots.push(file);
-  console.log(`- ${file}`);
-}
-
-async function go(search) {
-  const url = new URL(BASE);
-  url.search = search;
-  await send("Page.navigate", { url: url.href });
+const go = async (search) => {
+  await open(search);
   await sleep(400);
-}
-
+};
 /** Device size, orientation and touch; the page re-lays out. */
 async function emulate(w, h, touch) {
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: w,
-    height: h,
-    deviceScaleFactor: touch ? 2 : 1,
-    mobile: touch,
-    ...(touch
-      ? {
-          screenOrientation:
-            w > h
-              ? { type: "landscapePrimary", angle: 90 }
-              : { type: "portraitPrimary", angle: 0 },
-        }
-      : {}),
-  });
-  await send("Emulation.setTouchEmulationEnabled", {
-    enabled: touch,
-    maxTouchPoints: touch ? 5 : 1,
-  });
+  await setSize({ w, h, touch });
   await sleep(700);
 }
 
@@ -544,9 +291,6 @@ const pinned = () =>
   evaluate(
     "(() => { const p = document.querySelector('#gm-tip-pin.gm-tip-on'); return p ? p.innerText.trim().slice(0, 60) : null; })()",
   );
-const game = (expr) => evaluate(`window.__bmGame.${expr}`);
-const idle = () =>
-  waitFor("window.__bmGame && !window.__bmGame.busy()", "idle", 30000);
 
 // ------------------------------------------------------------- steps
 const SETUP = "?mute=1&seed=4242&size=S&players=2&faction=humans";
@@ -914,7 +658,7 @@ async function mapScreen(size) {
   await go("?mute=1&seed=4242&size=S&players=2&faction=humans&autostart=1");
   await waitFor("window.__bmGame", "adventure map", 30000);
   await idle();
-  await sleep(2600); // toasts fade
+  await quiet();
   check(
     (await canvasMismatch(".gm-map")) === "",
     `map canvas fits: ${await canvasMismatch(".gm-map")}`,
@@ -1702,7 +1446,7 @@ async function battleScreen(size) {
   }
   if (!size.touch) {
     check((await badges()).length >= 3, "the battle shows its key badges");
-    // Desktop unchanged: a mouse click on a shaded hex moves at once.
+    // Desktop unchanged: a mouse click on a lit hex moves at once.
     const acts = await legal();
     const mv = acts.find((a) => a.type === "move");
     if (!mv) return note("skipped: no move");
@@ -1907,7 +1651,7 @@ async function skipScene(size, how) {
         : text === "Wait for the animation (click or Space skips it)",
       `the hint during an animation: "${text}"`,
     );
-    await shot("battle-animation");
+    await shot("battle-animation", { audit: false });
     return;
   }
   const mv = (await legal()).find((a) => a.type === "move");
@@ -2043,57 +1787,33 @@ async function narrowDesktop() {
   check(!(await rotateShown()), "narrow desktop window: no rotate card");
 }
 
-// -------------------------------------------------------------- main
-let failed = false;
-try {
-  mkdirSync(OUT, { recursive: true });
-  BASE = await startServer();
-  await startChrome();
-  console.log(`- server ${BASE}, out ${OUT}`);
-  for (const size of SIZES) {
-    TAG = `${size.w}x${size.h}${size.touch ? "-touch" : ""}`;
-    console.log(`- size ${TAG}`);
-    try {
-      await freshTab(size);
-      const only = (flags.only ?? "setup,map,town,hero,battle").split(",");
-      if (only.includes("setup")) await setupScreen(size);
-      if (only.includes("map")) await mapScreen(size);
-      if (only.includes("town")) await townScreen(size);
-      if (only.includes("hero")) {
-        await freshTab(size);
-        await splitScreens(size);
-        await heroSheetFits();
-        await storyScreens();
-        await aimCancel(size);
-      }
-      if (only.includes("battle")) {
-        await freshTab(size);
-        await battleScreen(size);
-        await freshTab(size);
-        await skipScreen(size);
-        await battleAimCancel(size);
-        await resultScreen(size);
-      }
-      if (!size.touch) await narrowDesktop();
-    } catch (error) {
-      failed = true;
-      console.error(`FAIL at ${TAG}: ${error.message}`);
-      try {
-        await shot("failure");
-      } catch {
-        // no page
-      }
+async function main(sizes) {
+  const only = (flags.only ?? "setup,map,town,hero,battle").split(",");
+  for (const size of sizes) {
+    await fresh(size);
+    if (only.includes("setup")) await setupScreen(size);
+    if (only.includes("map")) await mapScreen(size);
+    if (only.includes("town")) await townScreen(size);
+    if (only.includes("hero")) {
+      await fresh(size);
+      await splitScreens(size);
+      await heroSheetFits();
+      await storyScreens();
+      await aimCancel(size);
     }
+    if (only.includes("battle")) {
+      await fresh(size);
+      await battleScreen(size);
+      await fresh(size);
+      await skipScreen(size);
+      await battleAimCancel(size);
+      await resultScreen(size);
+    }
+    if (!size.touch) await narrowDesktop();
   }
-} catch (error) {
-  failed = true;
-  console.error(`FAIL: ${error.message}`);
 }
-const ok = !failed && errors.length === 0 && failures.length === 0;
-console.log(
-  JSON.stringify({ ok, out: OUT, shots: shots.length, failures, errors }),
-);
-clearTimeout(deadline);
-cleanup();
-await sleep(300);
-process.exit(ok ? 0 : 1);
+
+await run("tablet", main, {
+  sizes: "1024x768t,768x1024t,1180x820t,820x1180t,1024x768,1280x800,1440x900",
+  limit: 1800,
+});

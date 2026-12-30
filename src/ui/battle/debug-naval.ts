@@ -76,7 +76,13 @@ export function navalSampleBattle(
   const attacker: GameBattleSide = {
     ...(heroes?.attacker ?? {
       owner: 0,
-      hero: { id: "debug-captain", attack: 2, defense: 2, name: "Captain" },
+      hero: {
+        id: "debug-captain",
+        attack: 2,
+        defense: 2,
+        name: "Captain",
+        heroClass: "knight-errant",
+      },
       stacks: REALM,
       defenseBonus: 0,
       faction: "humans",

@@ -45,6 +45,7 @@ import {
   UNIT_ASSETS,
 } from "../../assets/manifest";
 import type { UnitAsset } from "../../assets/manifest";
+import { artMissing } from "../../assets/missing-art";
 import { objectCells } from "../../core/map/types";
 import type { GameMap, MapObject } from "../../core/map/types";
 import type { MapAssets, Surface } from "./assets";
@@ -993,6 +994,7 @@ export function createMapView(
     const look = shipLook(ship.heroId !== undefined);
     for (const art of [shipArt(look, ship.facing), SHIP_ART[look]])
       if (images.has(art.asset.key)) return artSprite(art);
+    artMissing(`ship (${look})`);
     const drawn = placeholderShip(look === "sailing");
     if (!images.has(drawn.key)) images.set(drawn.key, drawn.surface);
     if (!images.has(drawn.frontKey)) images.set(drawn.frontKey, drawn.front);
@@ -1141,7 +1143,10 @@ export function createMapView(
     flag: NonNullable<SpriteOp["flag"]>,
   ): void => {
     const frames = flagFramesOf(flag.colour);
-    if (frames === null) return;
+    if (frames === null) {
+      artMissing(s.key);
+      return;
+    }
     flagInView = true;
     const t = motionOn ? performance.now() - motionEpoch : 0;
     const frame = frames[Math.floor(t / FLAG_FRAME_MS) % FLAG_FRAMES];
@@ -1228,7 +1233,10 @@ export function createMapView(
         continue;
       }
       const image = s.sea === undefined ? images.get(s.key) : seaImage(s);
-      if (image === undefined) continue;
+      if (image === undefined) {
+        artMissing(s.key);
+        continue;
+      }
       ctx.drawImage(
         image,
         s.sx,

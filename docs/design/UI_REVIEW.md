@@ -15,15 +15,37 @@ plays. It starts its own Vite server on a free port and lets Chrome pick a
 free DevTools port, so parallel workers never collide (bead bzc.52, UI2-01).
 
 ```text
-npm run screens -- --out=.orchestration/screens/<bead> --size=1280x800,1920x1080
+npm run ui:gate          # before a change that shows is published
+npm run ui:all           # every browser check, about ten minutes and more
+npm run screens -- --out=.orchestration/screens/<bead> --size=1280x800,1024x768t
 npm run screens -- --only=hero,town --size=1280x800
 npm run screens -- --url=http://127.0.0.1:6400/ --timeout=600
-CDP_PORT=9555 node tests/ui/screens-check.mjs --only=battle
 ```
 
+`npm run ui:gate` (bead bzc.321.2, `tests/ui/run.mjs`) is what
+`integrate.sh` runs when a branch changes what the player sees. It runs
+this tour at 1280x800, 1920x1080 and on a 1024x768 touch tablet, the
+tablet's own checks, the gallery (every picture there is), a few casts, a
+crowded battle, a naval battle, a first walk and building, and one load of a production
+build, three browsers at a time. Each check prints one line; its log and
+screenshots are in `.orchestration/ui/gate/`. On every screen, besides its
+own steps, it fails on (`tests/ui/screen-audit.mjs`):
+
+- an exception or `console.error`, a request that failed;
+- a picture that did not load, or something drawn without art of its own
+  (the game lists those in `window.__bmMissingArt`, `src/assets/missing-art.ts`);
+- visible text cut off, an ellipsis included, or past the window;
+- a button past the window or cut by its box, and two buttons over one
+  another.
+
+What is drawn that way on purpose is in `tests/ui/screen-exceptions.mjs`,
+each with its reason. A check that plays days or whole battles is a
+simulation and stays behind an option named at the top of
+`tests/ui/run.mjs`; neither list runs those.
+
 `--only` takes screen names or families (`gallery` is every `gallery-*`
-shot). `--url` uses a running server instead of starting one; `CDP_PORT`
-fixes the DevTools port; `--timeout` (default 900 s) stops a stuck run.
+shot). `--url` uses a running server instead of starting one; `--timeout`
+(default 900 s) stops a stuck run.
 `battle-result` auto-resolves a battle and runs only when named in
 `--only`. The hand-built save gives the hero levels,
 artifacts, pages and scrolls (adventure spells included) and skills, makes
@@ -31,7 +53,7 @@ every town the player's and puts a second hero next to the first for the
 meeting. The site step clears the neutral guards, reveals the map and walks
 to a site with a choice within today's reach. The end screens use the
 `previewEnd` page hook. A JSON line ends the run: `ok`, `failures`,
-`skipped` and page `errors`.
+and `skipped`.
 
 Screens: `menu`, `menu-named`, `menu-options`, `menu-continue`,
 `gallery-<tab>` (every tab), `gallery-hover`, `gallery-keyword`,
@@ -278,8 +300,7 @@ outline, a small palette per school, stepped fades, no blur or glow.
   start of its turn; reduced motion snaps. Visit outcomes, experience and
   mine claims float up from the hero (`floatText`) instead of toasting at
   the top; a flying pickup is its own toast, and under reduced motion its
-  line floats in place. Evidence: `node tests/ui/map-view-check.mjs [url]
-[dir] [ai]`.
-- Evidence: `node tests/ui/fx-check.mjs [url] [dir] [only]` draws frame
+  line floats in place. Evidence: `node tests/ui/map-view-check.mjs`.
+- Evidence: `node tests/ui/fx-check.mjs [--only=names]` draws frame
   strips with the battle route `strip=` (a manual clock, so frames repeat
   exactly) and timed map and interface frames.

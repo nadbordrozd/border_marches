@@ -155,6 +155,23 @@ describe("startTownLife", () => {
     expect(t.sprites).toEqual([]);
   });
 
+  it("goes on after a frame that failed to draw, and says so once", () => {
+    const said = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const t = town();
+    run(500);
+    const push = t.sprites.push.bind(t.sprites);
+    t.sprites.push = () => {
+      throw new Error("no context");
+    };
+    run(1000);
+    expect(said).toHaveBeenCalledTimes(1);
+    t.sprites.push = push;
+    const n = t.sprites.length;
+    run(1000);
+    expect(t.sprites.length).toBeGreaterThan(n + 4);
+    said.mockRestore();
+  });
+
   it("stops for good, and stops listening, once the town is left", () => {
     const t = town();
     run(500);

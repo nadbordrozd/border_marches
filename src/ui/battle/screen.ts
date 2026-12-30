@@ -27,6 +27,7 @@ import {
   engineSetupFromGame,
   gameResultFromEngine,
   getStack,
+  BATTLE_WIDTH,
   hexIndex,
   isAlive,
   legalActions,
@@ -2199,7 +2200,7 @@ class BattleScreen {
     pointed: SiegePieceId | null,
   ): void {
     const box = this.castBox;
-    box.classList.remove("bm-cast-strip");
+    box.classList.remove("bm-cast-strip", "bm-cast-right");
     box.replaceChildren();
     box.style.setProperty("--school", "#d8a24a");
     const head = el("div", "bm-act-head");
@@ -2472,6 +2473,15 @@ class BattleScreen {
             : `· ${who}' ability${abilityDef(mode.id).everyTurn ? ", every turn" : ", once per battle"}`;
     const usePreview = a.hover?.preview ?? preview;
     this.castBox.classList.remove("bm-cast-strip");
+    // The panel grows with its forecast: it stands on the side away from the
+    // targets, or a second tap on your own stack would press its Cancel.
+    this.castBox.classList.toggle(
+      "bm-cast-right",
+      a.choices.length > 0 &&
+        a.choices.length < ANYWHERE &&
+        a.choices.reduce((n, c) => n + c.hex.col, 0) / a.choices.length <
+          BATTLE_WIDTH / 2,
+    );
     renderActPanel(
       this.castBox,
       {
@@ -2582,7 +2592,7 @@ class BattleScreen {
     );
     const def = id ? abilityDef(id) : null;
     const icon: ActionIcon = { icon: "stat", id: "movement" };
-    this.castBox.classList.remove("bm-cast-strip");
+    this.castBox.classList.remove("bm-cast-strip", "bm-cast-right");
     renderActPanel(
       this.castBox,
       {
@@ -3844,6 +3854,7 @@ class BattleScreen {
         onCancel: () => this.cancelCast(),
       },
     );
+    this.castBox.classList.remove("bm-cast-right");
     this.castBox.classList.add("bm-cast-strip");
     this.updateOverlay();
     this.refreshButtons();

@@ -39,6 +39,7 @@ import { SUMMONED_CREATURES } from "../../core/magic/index.ts";
 import type { Hex } from "../../core/battle/index.ts";
 import { hashInts } from "../../core/rng.ts";
 import { MARKER_ICONS, iconFor } from "../../assets/icons.ts";
+import { artMissing } from "../../assets/missing-art.ts";
 import {
   NAVAL_PIECE_ART,
   dressNaval,
@@ -62,6 +63,7 @@ export function groundIcon(kind: string): HTMLImageElement | null {
   const have = groundIcons.get(kind);
   if (have) return have;
   if (typeof Image === "undefined") return null;
+  if (iconFor("ground", kind).fallback) artMissing(`ground ${kind}`);
   void loadImage(iconFor("ground", kind).asset).then(
     (img) => groundIcons.set(kind, img),
     () => {},
@@ -156,6 +158,7 @@ async function loadConditionIcon(kind: string): Promise<void> {
   if (conditionIconsAsked.has(kind)) return;
   conditionIconsAsked.add(kind);
   const ref = iconFor("condition", kind, 16);
+  if (ref.fallback) artMissing(`condition ${kind}`);
   try {
     const img = await loadImage(ref.asset);
     conditionIcons.set(kind, img);
@@ -199,6 +202,7 @@ export function loadImage(
       img.onerror = () => {
         // A failed file may be asked for again.
         cache.delete(url);
+        artMissing(asset.path);
         reject(new Error(`cannot load ${url}`));
       };
       img.src = url;

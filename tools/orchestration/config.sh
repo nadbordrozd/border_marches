@@ -25,6 +25,14 @@ FOCUSED_TEST_CMD="npx vitest run"
 # then the ground bake's derivations (bead bzc.138, art/bake/grounds.json).
 CHECK_ART="node tools/art/studio-art.mjs validate && node tools/art/ground-bake.mjs validate"
 
+# The browser gate (bead bzc.321.2): the game's screens in headless Chrome,
+# looked at for errors, missing pictures, cut text and buttons out of place.
+# It runs only when the branch changes something that can show: a path that
+# matches CHECK_UI_PATHS (extended regular expression). Docs, tests and tools
+# alone skip it, and so does SKIP_CHECKS=1, as every other step.
+CHECK_UI="npm run ui:gate"
+CHECK_UI_PATHS='^(src/|public/|index\.html$|vite\.config\.ts$|package(-lock)?\.json$)|\.css$'
+
 # What integrate.sh runs before publishing, in order (names of the checks above
 # plus "focused"). Add "unit" for risky work; the whole unit tier otherwise
 # runs as a deliberate batch gate.
@@ -35,7 +43,7 @@ CHECK_ART="node tools/art/studio-art.mjs validate && node tools/art/ground-bake.
 # the heavy tests (many generated maps, whole games, many battles) carry a
 # 300 s limit, HEAVY_TIMEOUT from tests/timeouts.ts; others keep the 30 s
 # default from vite.config.ts. A new heavy test should use HEAVY_TIMEOUT.
-INTEGRATE_STEPS="format lint typecheck focused unit art build"
+INTEGRATE_STEPS="format lint typecheck focused unit art build ui"
 
 # Where Claude Code's Agent tool puts worktrees (isolation: "worktree").
 WORKTREE_ROOT=".claude/worktrees"

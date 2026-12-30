@@ -1,163 +1,44 @@
-/* global Buffer, URL, WebSocket, console, fetch, process, setTimeout */
 // Scripted (not AI) browser check of the game loop, bead border_marches-xaj.10.
 //
-//   npx vite --port 6291 --strictPort &   (or any running dev/preview server)
-//   node tests/ui/browser-check.mjs [url] [screens-dir] [town]
+//   node tests/ui/browser-check.mjs [--url=] [--out=] [--size=] [--play]
 //
-// Runs headless system Chrome (muted) through the Chrome DevTools Protocol:
-// new game (seed 4242, size S) -> walk to a pickup -> town: build, recruit ->
-// a hand-built save (hero 5 XP short of level 2, RULES_V2 3.2) -> battle (opened, then
-// auto-combat) -> level-up dialog. Saves 1440x900 screenshots of the
-// adventure, town, battle and level-up screens and prints a JSON summary.
-// Exits non-zero when a step fails.
+// New game (seed 4242, size S) -> walk to a pickup -> town: build, recruit;
+// no day ends, no AI plays and no battle is fought. Screenshots of the
+// adventure and the town.
 //
-// Pass `town` as the third argument to stop after the town: a new game, one
-// walk, one building, one recruit; no day ends, no AI plays and no battle is
-// fought. Without it the check plays on (AI turns for up to six days and a
-// whole auto-combat), so it is a play-through and runs only when authorised.
-import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+// With --play it plays on: AI turns for up to six days to a hand-built save
+// (the hero 5 XP short of level 2, RULES_V2 3.2) -> battle (opened, then
+// auto-combat) -> level-up dialog. That is a simulation, so it runs only when
+// the user has authorised one.
+import {
+  clickText,
+  evaluate,
+  flags,
+  game,
+  go,
+  idle,
+  note,
+  quiet,
+  openMenu,
+  run,
+  send,
+  shot,
+  sleep,
+  waitFor,
+} from "./harness.mjs";
 import { xpForLevel } from "../../src/core/game/progression.ts";
 
-const BASE = process.argv[2] ?? "http://localhost:6291/";
-const OUT = process.argv[3] ?? ".orchestration/screens/xaj10";
 const NEARLY_LEVEL_2 = xpForLevel(2) - 5;
-const TOWN_ONLY = process.argv[4] === "town";
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 9341;
-const W = 1440;
-const H = 900;
+const TOWN_ONLY = flags.play === undefined;
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-mkdirSync(OUT, { recursive: true });
-const profile = mkdtempSync(join(tmpdir(), "bm-check-"));
-const chrome = spawn(
-  CHROME,
-  [
-    "--headless=new",
-    "--mute-audio",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--hide-scrollbars",
-    `--remote-debugging-port=${PORT}`,
-    `--user-data-dir=${profile}`,
-    `--window-size=${W},${H}`,
-    "about:blank",
-  ],
-  { stdio: "ignore" },
-);
-
-let ws;
-let nextId = 1;
-const pending = new Map();
-const log = [];
-const step = (text) => {
-  log.push(text);
-  console.log(`- ${text}`);
-};
-
-function send(method, params = {}) {
-  const id = nextId++;
-  ws.send(JSON.stringify({ id, method, params }));
-  return new Promise((resolve, reject) =>
-    pending.set(id, { resolve, reject, method }),
-  );
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) {
-    throw new Error(
-      `${expression.slice(0, 80)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
-    );
-  }
-  return r.result.value;
-}
-
-async function waitFor(expression, what, timeout = 20000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await evaluate(`Boolean(${expression})`)) return;
-    await sleep(100);
-  }
-  throw new Error(`timed out waiting for ${what}`);
-}
-
-async function shot(name) {
-  const r = await send("Page.captureScreenshot", { format: "png" });
-  const file = join(OUT, `${name}.png`);
-  writeFileSync(file, Buffer.from(r.data, "base64"));
-  step(`screenshot ${file}`);
-}
-
-const clickText = (selector, text) =>
-  evaluate(`(() => {
-    const b = [...document.querySelectorAll(${JSON.stringify(selector)})]
-      .find((n) => n.textContent.trim().startsWith(${JSON.stringify(text)}) && !n.disabled);
-    if (!b) return false;
-    b.click();
-    return true;
-  })()`);
-
-const game = (expr) => evaluate(`window.__bmGame.${expr}`);
-const idle = () =>
-  waitFor("window.__bmGame && !window.__bmGame.busy()", "idle");
+const step = note;
 
 async function main() {
-  let target;
-  for (let i = 0; i < 50 && !target; i++) {
-    await sleep(200);
-    try {
-      const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
-      target = list.find((t) => t.type === "page");
-    } catch {
-      // Chrome is still starting.
-    }
-  }
-  if (!target) throw new Error("Chrome did not start");
-  ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-  });
-  ws.onmessage = (event) => {
-    const msg = JSON.parse(event.data);
-    if (msg.id && pending.has(msg.id)) {
-      const p = pending.get(msg.id);
-      pending.delete(msg.id);
-      if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
-      else p.resolve(msg.result);
-    }
-    if (msg.method === "Runtime.exceptionThrown") {
-      log.push(`page error: ${msg.params.exceptionDetails.text}`);
-    }
-  };
-  await send("Runtime.enable");
-  await send("Page.enable");
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: W,
-    height: H,
-    deviceScaleFactor: 1,
-    mobile: false,
-  });
-
   // 1. New game.
-  const url = new URL(BASE);
-  url.search = "?seed=4242&size=S";
-  await send("Page.navigate", { url: url.href });
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
+  await openMenu();
   await evaluate("localStorage.clear()");
-  url.search = "?seed=4242&size=S&autostart=1";
-  await send("Page.navigate", { url: url.href });
-  await waitFor("window.__bmGame", "adventure screen");
+  await go("?mute=1&seed=4242&size=S&autostart=1");
+  await waitFor("window.__bmGame", "adventure screen", 60000);
   await idle();
   const s0 = await game("state()");
   step(`new game: day ${s0.day}, hero at ${s0.heroes[0].x},${s0.heroes[0].y}`);
@@ -191,7 +72,7 @@ async function main() {
   await evaluate(
     "document.querySelector('.gm-map').dispatchEvent(new PointerEvent('pointermove', {clientX: 640, clientY: 380, bubbles: true}))",
   );
-  await sleep(2600); // toasts fade
+  await quiet();
   await shot("adventure");
   // Real key presses: zoom in twice, pan, then zoom back out.
   const press = async (key, code) => {
@@ -270,9 +151,7 @@ async function main() {
     raw.state.heroes[0].xp = ${NEARLY_LEVEL_2};
     localStorage.setItem('border-marches.save', JSON.stringify(raw));
   })()`);
-  url.search = "";
-  await send("Page.navigate", { url: url.href });
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
+  await openMenu();
   if (!(await clickText(".gm-menu-main", "Continue (day 2)"))) {
     throw new Error("no Continue button");
   }
@@ -363,22 +242,4 @@ async function main() {
   await shot("after-battle");
 }
 
-let failed = false;
-try {
-  await main();
-} catch (error) {
-  failed = true;
-  console.error(`FAIL: ${error.message}`);
-  try {
-    await shot("failure");
-  } catch {
-    // no page
-  }
-}
-const errors = log.filter((l) => l.startsWith("page error"));
-console.log(JSON.stringify({ ok: !failed && errors.length === 0, errors }));
-ws?.close();
-chrome.kill();
-await sleep(300);
-rmSync(profile, { recursive: true, force: true });
-process.exit(failed || errors.length > 0 ? 1 : 0);
+await run("browser", main, { sizes: "1440x900" });

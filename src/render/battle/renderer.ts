@@ -17,6 +17,7 @@ import {
   hexIndex,
 } from "../../core/battle/index.ts";
 import type { Hex, StackId } from "../../core/battle/index.ts";
+import { artMissing } from "../../assets/missing-art.ts";
 import type { BattleArt } from "./assets.ts";
 import {
   conditionIcon,
@@ -627,7 +628,10 @@ function drawUnit(
 ): void {
   const entry = unitImage(art.units, u.creatureId);
   // Still loading (its file failed once): its count chip marks the hex.
-  if (entry === null) return;
+  if (entry === null) {
+    artMissing(`creature ${u.creatureId} on the field`);
+    return;
+  }
   ctx.globalAlpha = u.alpha;
   const { asset } = entry;
   // Every creature's art faces right; a stack facing left is mirrored.
@@ -839,7 +843,10 @@ function drawObstacle(
   index: number,
 ): void {
   const entry = art.obstacles.get(index);
-  if (!entry) return;
+  if (!entry) {
+    artMissing(`obstacle on hex ${index}`);
+    return;
+  }
   const c = hexToStage(hexFromIndex(index));
   const { img, art: ob } = entry;
   if (ob.kind === "prop") {
@@ -1549,6 +1556,7 @@ export function renderBattle(
   // on the ground, under the marks and every stack.
   const siege = scene.siege;
   const siegeArt = siege ? (art.town ?? fallbackSiegeImages()) : null;
+  if (siege && art.town === undefined) artMissing("siege walls");
   if (siege && siegeArt) {
     drawMoat(ctx, siege, scene.now, scene.reduced);
     drawSiegeRubble(ctx, siege, siegeArt, siege.seed, scene.now);
