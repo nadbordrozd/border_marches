@@ -217,9 +217,9 @@ const ROWS: SkillDef[] = [
     family: "army",
     ranks: steps(
       [
-        'Where an ability of your strongest stack says "next to" or "adjacent", it reaches 2 hexes instead of 1. Splash damage and extra blows do not.',
-        'Where an ability of your two strongest stacks says "next to" or "adjacent", it reaches 2 hexes instead of 1. Splash damage and extra blows do not.',
-        'Where an ability of any of your stacks says "next to" or "adjacent", it reaches 2 hexes instead of 1. Splash damage and extra blows do not.',
+        "Abilities of your strongest stack that work on what is next to it reach 2 hexes.",
+        "Abilities of your two strongest stacks that work on what is next to them reach 2 hexes.",
+        "Abilities of all your stacks that work on what is next to them reach 2 hexes.",
       ],
       (r) => [{ kind: "switch", id: LONG_SHADOW[r - 1] as RuleSwitchId }],
     ),
@@ -361,8 +361,8 @@ const ROWS: SkillDef[] = [
         effects: [{ kind: "terrain-cost", reduce: 50 }],
       },
       {
-        text: "Every land terrain costs the same as grass, 100 movement points a step (roads stay 70).",
-        effects: [{ kind: "terrain-cost", reduce: 1000 }],
+        text: "All land costs this hero only 70 movement points a step, like a road.",
+        effects: [{ kind: "terrain-cost", reduce: 1000, asRoad: true }],
       },
     ],
   },
@@ -372,11 +372,20 @@ const ROWS: SkillDef[] = [
     family: "journey",
     ranks: steps(
       [
-        "The hero sees 1 cell farther.",
-        "The hero sees 2 cells farther.",
-        "The hero sees 3 cells farther.",
+        "The hero sees 1 cell farther, and your shots deal 15% more damage in the first 2 rounds.",
+        "The hero sees 2 cells farther, and your shots deal 30% more damage in the first 2 rounds.",
+        "The hero sees 3 cells farther, and your shots deal 45% more damage in the first 2 rounds.",
       ],
-      (r) => [{ kind: "sight", amount: r }],
+      (r) => [
+        { kind: "sight", amount: r },
+        {
+          kind: "strike-percent",
+          strike: "shot",
+          direction: "dealt",
+          percent: 15 * r,
+          rounds: 2,
+        },
+      ],
     ),
   },
   {

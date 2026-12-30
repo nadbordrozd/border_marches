@@ -26,6 +26,7 @@ import { heroCastError } from "../../../src/core/battle/magic.ts";
 import { Draft, Resolver } from "../../../src/core/battle/resolve.ts";
 import {
   abilityReach,
+  heroShootsTwice,
   retaliationLimit,
 } from "../../../src/core/battle/rules.ts";
 import { RULE_SWITCH_IDS } from "../../../src/data/effects.ts";
@@ -988,6 +989,106 @@ describe("condition-kind rules", () => {
       );
     },
   );
+});
+
+// Each mighty moment with a real hero is in builds.test.ts.
+describe("mighty feats", () => {
+  /** a0's attack on a one-pike d0 beside it. */
+  const kill = (rules: string[]) => {
+    const s0 = withRules(
+      board({
+        mine: [{ hex: at(1) }],
+        theirs: [{ hex: CENTRE, count: 1 }, { hex: { col: 13, row: 9 } }],
+      }),
+      "attacker",
+      rules,
+    );
+    return applyAction(s0, {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(1),
+    }).state;
+  };
+  rule("whos-next", "a stack destroyed in melee gives another turn", () => {
+    expect(kill([]).activeStackId).not.toBe("a0");
+    expect(kill(["whos-next"]).activeStackId).toBe("a0");
+  });
+
+  rule(
+    "two-at-a-time",
+    "the strongest shooter only, and only a shooter",
+    () => {
+      const s = withRules(
+        board({
+          mine: [
+            { hex: { col: 1, row: 1 } },
+            { hex: { col: 1, row: 4 }, creature: BOW, count: 5 },
+            { hex: { col: 1, row: 7 }, creature: BOW, count: 9 },
+          ],
+        }),
+        "attacker",
+        ["two-at-a-time"],
+      );
+      expect(
+        ["a0", "a1", "a2", "d0"].filter((id) =>
+          heroShootsTwice(s, stack(s, id)),
+        ),
+      ).toEqual(["a2"]);
+    },
+  );
+
+  rule("ask-questions-later", "the retaliation comes first, once", () => {
+    const order = (rules: string[]) => {
+      const s0 = withRules(
+        board({ mine: [{ hex: at(1) }], theirs: [{ hex: CENTRE }] }),
+        "defender",
+        rules,
+      );
+      return applyAction(s0, {
+        type: "attack",
+        stackId: "a0",
+        targetId: "d0",
+        from: at(1),
+      }).events.flatMap((e) =>
+        e.type === "damage" ? [e.sourceId ?? "?"] : [],
+      );
+    };
+    expect(order([])).toEqual(["a0", "d0"]);
+    expect(order(["ask-questions-later"])).toEqual(["d0", "a0"]);
+  });
+
+  rule("and-again", "one more Command, and the enemy's is its own", () => {
+    const s = applyAction(withRules(board(), "attacker", ["and-again"]), {
+      type: "heroAct",
+      stackId: "a0",
+      act: "test-drill-command",
+      targets: [S("a1")],
+    }).state;
+    expect(s.sides.attacker.commandUsed).toBe(false);
+    expect(s.sides.attacker.rulesUsed).toContain("and-again");
+  });
+
+  rule("one-for-all", "the Sworn partner strikes unanswered", () => {
+    const s0 = board({
+      mine: [{ hex: at(1) }, { hex: { col: 1, row: 1 } }],
+      theirs: [{ hex: CENTRE }],
+    });
+    const sworn = (id: StackId, link: StackId, s: BattleState) =>
+      withConditions(s, id, [{ kind: "sworn", link, clock: null }]);
+    const s = sworn("a1", "a0", sworn("a0", "a1", s0));
+    const by = (rules: string[]) =>
+      applyAction(withRules(s, "attacker", rules), {
+        type: "attack",
+        stackId: "a0",
+        targetId: "d0",
+        from: at(1),
+      }).events.flatMap((e) =>
+        e.type === "damage" ? [`${e.sourceId}>${e.targetId}`] : [],
+      );
+    expect(by([])).toEqual(["a0>d0", "d0>a0"]);
+    expect(by(["one-for-all"]).sort()).toEqual(["a0>d0", "a1>d0", "d0>a0"]);
+  });
 });
 
 describe("profile switches (adventure to battle)", () => {

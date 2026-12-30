@@ -30,7 +30,7 @@ import {
 } from "../data/economy.ts";
 import { SCHOOL_NAMES, STAT_NAMES, PRIMARY_STATS } from "../data/effects.ts";
 import { findFaction } from "../data/factions.ts";
-import { findFeat } from "../data/feats.ts";
+import { featNeeds, featsNeeding, findFeat } from "../data/feats.ts";
 import {
   OBJECT_TYPES,
   RESET_TEXT,
@@ -270,15 +270,24 @@ function skillCard(id: string): TipBody {
   const def = findSkill(id);
   if (def === undefined) return id;
   const family = `${def.family[0]?.toUpperCase()}${def.family.slice(1)} skill`;
+  const opens = featsNeeding(def.id).map((f) => `${f.name} (${featNeeds(f)})`);
   return tipCard(
     def.name,
-    def.ranks.map((r, i) =>
-      el(
-        "div.gm-tip-line",
-        el("b", `${RANK_NAMES[i] ?? `Rank ${i + 1}`}: `),
-        r.text,
+    [
+      ...def.ranks.map((r, i) =>
+        el(
+          "div.gm-tip-line",
+          el("b", `${RANK_NAMES[i] ?? `Rank ${i + 1}`}: `),
+          r.text,
+        ),
       ),
-    ),
+      opens.length === 0
+        ? null
+        : el(
+            "div.gm-tip-line.gm-tip-dim",
+            `Opens the feat${opens.length === 1 ? "" : "s"} ${opens.join(", ")}.`,
+          ),
+    ],
     {
       subtitle:
         def.school === undefined
@@ -306,9 +315,11 @@ function featCard(id: string): TipBody {
         ? null
         : el(
             "div.gm-tip-line.gm-tip-dim",
-            `Offered more to heroes with ${def.tags
-              .map((t) => findSkill(t)?.name ?? t)
-              .join(", ")}.`,
+            def.needs !== undefined
+              ? `Offered only to a hero with ${featNeeds(def)}.`
+              : `Offered more to heroes with ${def.tags
+                  .map((t) => findSkill(t)?.name ?? t)
+                  .join(", ")}.`,
           ),
     ],
     { subtitle: vow ? "Vow" : "Feat" },

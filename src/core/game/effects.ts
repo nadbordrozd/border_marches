@@ -449,6 +449,8 @@ export interface TerrainProfile {
   reduce: number;
   /** Per-terrain reductions (an item for one terrain). */
   perTerrain: Partial<Record<Terrain, number>>;
+  /** Every land costs what a road does (Trailcraft 3). */
+  asRoad?: true;
 }
 
 export function terrainProfile(hero: HeroState): TerrainProfile {
@@ -458,6 +460,7 @@ export function terrainProfile(hero: HeroState): TerrainProfile {
     perTerrain: {},
   };
   for (const { effect } of effectsOf(hero, "terrain-cost")) {
+    if (effect.asRoad === true) profile.asRoad = true;
     if (effect.terrain === undefined) {
       profile.reduce = Math.max(profile.reduce, effect.reduce);
     } else {

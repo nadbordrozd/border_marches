@@ -1,0 +1,131 @@
+# Builds: the ways to play
+
+What a player can build towards, faction by faction, and what is missing.
+Written from the code and data on 2026-12-30 (bead bzc.323.1); where an older
+document says otherwise, this page and the code count. Rows marked **now** are
+in the game; **planned** rows wait for their faction's bead.
+
+## How a build comes together
+
+| When     | Hero level | What arrives                                                   |
+| -------- | ---------- | -------------------------------------------------------------- |
+| Week 1   | 1 to 4     | Class skills, tier 1 to 3 creatures, first feat (level 3)      |
+| Week 2   | 5          | The Command's second step, spells of level 3 (from level 4)    |
+| Week 3   | 6 to 7     | Second feat, spells of level 4, first creature drills          |
+| Week 4   | 8 to 10    | Third feat, spells of level 5 (from level 9), tier 5 creatures |
+| Week 5 + | 11 +       | Fourth feat, tier 6, keystones, the dear artifacts             |
+
+Own spells need only the hero's level. A guest spell also needs its school's
+skill. A hero holds six skills of three ranks.
+
+**Mighty feats** are the late pieces. Each asks for skills, is never offered
+before they are there, and is then in every draft until taken. The earliest
+is level 6, the usual one level 9.
+
+| Mighty feat         | Needs                                | What changes                                                        |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------- |
+| Who's Next?         | Onslaught 3, Vanguard 1              | A stack that destroys another in melee takes an extra turn          |
+| Two at a Time       | Marksmanship 3, Lookout 1            | The strongest shooter shoots twice each turn                        |
+| Ask Questions Later | Riposte 3, Bulwark 2                 | Your stacks strike back before the blow lands                       |
+| Three Cheers        | Banner 3, Drill Sergeant 1           | In round 3 every stack may take an extra turn                       |
+| And Again!          | Drill Sergeant 3, Vanguard 1         | The Command works twice a battle                                    |
+| One for All         | Covenant 2, Greencraft 2 (Enchanter) | A Sworn stack's partner strikes the same enemy too, for half damage |
+
+Five of the six need no magic and serve every faction. A class that rarely
+sees a skill rarely gets there.
+
+## The Realm
+
+| Build (class)                        | Fantasy                                 | Pieces                                                                                                          | Together   | Mighty moment                                                                                     | State |
+| ------------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------- | ----- |
+| **Hedgehog** (Knight, no magic)      | A wall that hurts to touch              | Shield Wall, Men-at-Arms, Dragonslayers; Bulwark, Riposte; Return in Kind; Thornmail Vest, Pocket Boiler; Oaths | L9, week 4 | Three stacks charge the wall and fall before a blow lands (Ask Questions Later)                   | now   |
+| **Grand Tourney** (Knight, no magic) | One charge is never the last            | Knights with Follow Through; Onslaught, Vanguard; Drum Major's Baton, Whetstone Pendant                         | L9, week 4 | The Knights ride down one stack, turn, and ride down the next (Who's Next?)                       | now   |
+| **Three Cheers** (Knight, no magic)  | The crowd roars and everyone goes again | Many good stacks; Banner, Drill Sergeant; Up in Arms; Round Table                                               | L6 to 9    | Round 3: the whole army acts twice                                                                | now   |
+| **Greenwood** (Knight, no magic)     | A sky full of arrows                    | Longbowmen with Double Shot; Marksmanship, Lookout; Long Shadow for Covering Fire; a Squire wall                | L9, week 4 | Two volleys a turn, every turn (Two at a Time)                                                    | now   |
+| **Sworn Brothers** (Enchanter)       | Two stacks, one oath                    | Swear In; Covenant, Greencraft; Mend, Royal Pardon (a heal on one feeds both); Friars                           | L9, week 4 | Squires poke a dragon and the Dragonslayers strike it from across the field; then Miracle at Dawn | now   |
+
+Before this bead the Realm had the parts of all five but only spells had a
+payoff: a wall struck back
+once (every time only under Hold the Line), and archers and knights only
+got bigger numbers.
+
+## The other five
+
+When they come together: the first pieces work in week 1 or 2; a build without
+magic is whole with its tier 5 creatures and mighty feat, around level 9 in
+week 4; a spell build when its level 4 and 5 spells are learnt (hero levels 6
+and 9, guild levels 4 and 5), in weeks 3 to 5.
+
+### Restless
+
+| Build                                          | Fantasy                   | Pieces                                                                          | Mighty moment                                                        | State                                           |
+| ---------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------- |
+| **They Keep Getting Up** (Revenant, no magic)  | You killed them already   | Rise Again, One More Time, Well Stitched, Hall of Ancestors; Drill Sergeant     | One More Time twice, and each stack that gets up strikes its killers | And Again! now; the strike planned              |
+| **Dinner at the Count's** (Revenant, no magic) | The Vampires dine         | Vampires, Bloodstone Ring, Onslaught, Who's Next?                               | Full Vampires turn their feast into attack                           | Planned: widen Thicker than Water, Bloodletting |
+| **The Second Shift** (Mortician)               | Every corpse is a recruit | Up Again, Death's Door, Everybody Up, Sexton's Spade, Gleaner, Vow of the Grave | A second army stands where the first fell                            | Now                                             |
+| **Unpaid Bills** (Mortician)                   | It falls due on Thursday  | Deadline, Appointment, On Credit, Compound Interest, Co-signer                  | Every debt falls due in the same round                               | Now, thin; planned: a visible payoff            |
+
+### Goblin Horde
+
+| Build                               | Fantasy                      | Pieces                                                              | Mighty moment                                | State                                               |
+| ----------------------------------- | ---------------------------- | ------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------- |
+| **All Pile On** (Warlord, no magic) | Everybody on the big one     | Gang Up, Dirty Fighting, Heave-Ho, Onslaught, Vanguard, Who's Next? | The mob downs a dragon and jumps on the next | Now                                                 |
+| **Big Luck** (Warlord, no magic)    | It can't go wrong forever    | Lucky Streak, Double or Nothing, many stacks                        | One lucky blow after another down the line   | Planned: Luck that is used passes to the next stack |
+| **Fireworks** (Weatherwitch)        | We set ourselves on fire too | Kaboom, Boom Barrel, Bomb Chuckers, Vow of the Pyre, Blaze of Glory | The whole middle of the field goes up        | Now; planned: Firewalkers covers your own spells    |
+
+### Candy Kingdom
+
+| Build                                             | Fantasy                | Pieces                                                                       | Mighty moment                                       | State                                                    |
+| ------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| **Flypaper** (Nutcracker, no magic)               | Nobody leaves the shop | Sticky, Lasso, Flypaper Ribbon, Crack!, Pile On, Sitting Ducks               | Everything is stuck and the Archers take their time | Now; planned: Pile On doubles against Stuck              |
+| **Straight from the Oven** (Nutcracker, no magic) | Catch me if you can    | Gingerbread Men, Hot from the Oven, Drum Major's Baton, Vanguard, And Again! | The nut cracks twice                                | Now, thin; planned: a payoff for running home            |
+| **Bedtime** (Confectioner)                        | Hush, now              | Late Bell, Sugar Crash, Brain Freeze, Nap Time, Horology                     | The whole enemy sleeps while you carve              | Now; planned: a feat for blows on stacks that cannot act |
+
+### Deepforge
+
+| Build                             | Fantasy                   | Pieces                                                                             | Mighty moment                              | State                                                 |
+| --------------------------------- | ------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------- |
+| **Full Boiler** (Thane, no magic) | Sit, stoke, whistle, bang | Stoke, Bulwark, Return in Kind, Pocket Boiler, Scalding, Ramming Speed             | Three rounds of steam in one ram           | Now; planned: a feat that lifts the Steam limit       |
+| **Bombardment** (Thane, no magic) | Why walk?                 | Mortars, Ironclad, Gyrocopter Spotter, Red-Hot Rivets, Marksmanship, Two at a Time | The Ironclad fires twice, even in melee    | Now                                                   |
+| **Weather Works** (Artificer)     | A storm with a crank      | Chain Spark, Thunderhead, Leaky Bucket, Lightning Rod, Downpour                    | One bolt runs through the whole enemy line | Planned: Chain Lightning for the faction's own spells |
+
+### Lost World
+
+| Build                                          | Fantasy                        | Pieces                                                            | Mighty moment                               | State                                                                                          |
+| ---------------------------------------------- | ------------------------------ | ----------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Stampede** (Chieftain, no magic)             | Nothing stops at the first one | Running Start, Triceratops, T-Rex, Baton, Who's Next?, And Again! | The herd runs through two stacks, twice     | Now                                                                                            |
+| **Don't Turn Your Back** (Chieftain, no magic) | Bite, vanish, bite             | Raptors, Fern Dash, Vanguard, Long Shadow                         | Raptors kill and are gone before the answer | Now, thin; planned: a reward for not being hit                                                 |
+| **Home Grown** (Beastcaller)                   | It was smaller this morning    | War Paint, Ripen, Harvest, Windfall, Thornskin, Briar Patch, Burr | Growth passes from beast to beast, all huge | Now, for Harvest and Windfall with the Shamans' War Paint; planned: a Thorned piece of its own |
+| **Egg Thief** (Beastcaller)                    | That one's mine now            | Tame, Sign Here, Change of Heart                                  | Their dragon fights for you                 | Now                                                                                            |
+
+## Holes found
+
+**Fixed in this bead**
+
+| Was                                                                                        | Now                                                 |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| About 25 of the 41 feats and vows were no use to a given hero, yet each could fill a draft | A draft first takes feats whose skills the hero has |
+| Scalding offered to factions without Steam                                                 | Deepforge heroes only                               |
+| Return in Kind needed a spell to work                                                      | Defending is enough                                 |
+| Vow of the Unlettered: give up all magic for 10% damage                                    | 20% damage, 1 Speed, and spells hurt half as much   |
+| Lookout: a few cells of fog                                                                | Also stronger first shots                           |
+| Trailcraft 3 did nothing that rank 2 had not done                                          | All land is as fast as a road                       |
+| Long Shadow: a text listing exceptions                                                     | One plain sentence; the rule is unchanged           |
+| Thornmail Vest and Watering Can faded by week 4                                            | Both grow with the hero                             |
+
+**Still open**
+
+| What                                    | Why nobody picks it                                                             | For                |
+| --------------------------------------- | ------------------------------------------------------------------------------- | ------------------ |
+| Bloodletting, Thicker than Water        | Only see Leeched, one guest spell; not Vampires                                 | Restless           |
+| Compound Interest, Co-signer            | Debts last one to three rounds; there is little to grow                         | Restless           |
+| Lucky Streak                            | One good hit a stack, against Banner's whole extra turn                         | Goblin Horde       |
+| Firewalkers                             | Own fire is rare outside one spell                                              | Goblin Horde       |
+| Soaked Powder, Chain Lightning          | Only see Drenched, one guest spell                                              | Deepforge          |
+| Burr, Green Thumb                       | Only see Thorned and Mending: guest spells, the Thornmail Vest, the Hot Springs | Lost World         |
+| Long Echo, Mirror Ward                  | True but tiny                                                                   | Candy; Realm later |
+| Quick Study, Wayfinder for might heroes | Pay late or never; fine as fillers                                              | -                  |
+| Silver Tongue                           | Cheaper things, no moment; neutrals that join would be one                      | An adventure bead  |
+
+Older text that the code never had: Lookout 3 showing an enemy hero's army
+on hover (CONTENT_HEROES 1). The table there now says what the code does.

@@ -489,8 +489,8 @@ const ROWS: ArtifactDef[] = [
     "Watering Can",
     "pocket",
     4000,
-    "At the start of every battle round your most wounded stack heals 25 HP, bringing back its dead.",
-    [{ kind: "round-start", rule: { act: "heal", amount: 25 } }],
+    "At the start of every battle round your most wounded stack heals 25 HP, and 5 more per hero level, bringing back its dead.",
+    [{ kind: "round-start", rule: { act: "heal", amount: 25, perLevel: 5 } }],
   ),
   wonder(
     "gardeners-apron",
@@ -505,8 +505,8 @@ const ROWS: ArtifactDef[] = [
     "Thornmail Vest",
     "torso",
     5000,
-    "An enemy that hits any of your stacks in melee takes 10 damage each time.",
-    [start("own", "all", "thorned", null, { size: 10 })],
+    "An enemy that hits any of your stacks in melee takes 10 damage, and 5 more per hero level.",
+    [start("own", "all", "thorned", null, { size: 10, perLevel: 5 })],
   ),
   wonder(
     "hedge-clipper-shears",

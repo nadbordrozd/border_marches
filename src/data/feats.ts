@@ -1,7 +1,8 @@
 /**
  * Feats and vows (CONTENT_HEROES.md sections 2 and 3, RULES_V2 3.5): all
- * 28 feats and 12 vows of the v0.2 catalogue, and the Deepforge's
- * Scalding (FACTION_DWARVES 5.2).
+ * 28 feats and 12 vows of the v0.2 catalogue, the Deepforge's Scalding
+ * (FACTION_DWARVES 5.2) and the six mighty feats (BUILDS.md), which
+ * {@link FeatDef.needs} keeps for a hero with the right skills.
  *
  * A feat is drafted one of three at every level that is a multiple of 3;
  * its offer weight is 1 + 2 x the hero's ranks in its tagged skills. A vow
@@ -15,7 +16,7 @@
  * implemented where each id's comment says).
  */
 import type { HeroEffect, RuleSwitchId, VowRestriction } from "./effects.ts";
-import type { SkillId } from "./skills.ts";
+import { getSkill, type SkillId } from "./skills.ts";
 
 export interface FeatDef {
   id: string;
@@ -25,6 +26,13 @@ export interface FeatDef {
   /** The rule, one sentence. */
   text: string;
   effects: readonly HeroEffect[];
+  /**
+   * A mighty feat (BUILDS.md): offered only to a hero with these ranks, and
+   * then in every draft until it is taken.
+   */
+  needs?: Readonly<Partial<Record<SkillId, number>>>;
+  /** Hero classes that can use it at all; every class when absent. */
+  classes?: readonly string[];
   /** Present for vows. */
   restriction?: VowRestriction;
   /** The restriction as shown to the player (vows). */
@@ -49,6 +57,18 @@ function rule(
   sw: RuleSwitchId = id as RuleSwitchId,
 ): FeatDef {
   return { id, name, tags, text, effects: [{ kind: "switch", id: sw }] };
+}
+
+/** A mighty feat: its tags are the skills it needs (BUILDS.md). */
+function mighty(
+  id: string,
+  name: string,
+  needs: Readonly<Partial<Record<SkillId, number>>>,
+  text: string,
+  effect: HeroEffect = { kind: "switch", id: id as RuleSwitchId },
+): FeatDef {
+  const tags = Object.keys(needs) as SkillId[];
+  return { id, name, tags, text, effects: [effect], needs };
 }
 
 /** A vow: a restriction and its rule. */
@@ -157,7 +177,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "shield-wall",
     "Return in Kind",
     ["covenant", "bulwark", "riposte"],
-    "Your Shielded stacks can retaliate any number of times each round.",
+    "Your stacks that Defend or are Shielded strike back at every attacker.",
   ),
   rule(
     "mirror-ward",
@@ -247,13 +267,58 @@ export const FEAT_LIST: readonly FeatDef[] = [
     ["stormcalling", "onslaught"],
     "When Fired Up runs out on your stack, every enemy stack next to it gains Burning of twice its size for 2 rounds.",
   ),
-  // FACTION_DWARVES 5.2: a user of Steam.
-  rule(
-    "scalding",
-    "Scalding",
-    ["stormcalling", "bulwark"],
-    "When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size for 2 rounds.",
+  // FACTION_DWARVES 5.2: a user of Steam, which only the Deepforge makes.
+  {
+    ...rule(
+      "scalding",
+      "Scalding",
+      ["stormcalling", "bulwark"],
+      "When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size for 2 rounds.",
+    ),
+    classes: ["thane", "artificer"],
+  },
+  // Mighty feats (BUILDS.md): the late pieces of the builds.
+  mighty(
+    "whos-next",
+    "Who's Next?",
+    { onslaught: 3, vanguard: 1 },
+    "When your stack destroys an enemy stack in melee, it takes an extra turn.",
   ),
+  mighty(
+    "two-at-a-time",
+    "Two at a Time",
+    { marksmanship: 3, lookout: 1 },
+    "Your strongest shooter shoots twice each turn.",
+  ),
+  mighty(
+    "ask-questions-later",
+    "Ask Questions Later",
+    { riposte: 3, bulwark: 2 },
+    "Your stacks strike back before the attacker's blow lands.",
+  ),
+  mighty(
+    "three-cheers",
+    "Three Cheers",
+    { banner: 3, "drill-sergeant": 1 },
+    "In round 3 of every battle each of your stacks may take an extra turn.",
+    { kind: "round-start", rule: { act: "hearten", amount: 3 } },
+  ),
+  mighty(
+    "and-again",
+    "And Again!",
+    { "drill-sergeant": 3, vanguard: 1 },
+    "You may use your Command twice a battle.",
+  ),
+  // Sworn comes from the Enchanter's Command, Swear In.
+  {
+    ...mighty(
+      "one-for-all",
+      "One for All",
+      { covenant: 2, greencraft: 2 },
+      "When one of your Sworn stacks attacks, the stack it is sworn to strikes the same enemy too, for half damage.",
+    ),
+    classes: ["enchanter"],
+  },
   // Vows (12).
   vow(
     "vow-of-the-grave",
@@ -324,14 +389,24 @@ export const FEAT_LIST: readonly FeatDef[] = [
     ["onslaught", "bulwark", "banner"],
     { kind: "max-school-rank", rank: 0 },
     "You can never have a school skill.",
-    "Your stacks get +1 Speed, and their Strikes deal 10% more damage.",
+    "Your stacks move 1 hex further, deal 20% more damage and take half damage from spells.",
     [
       { kind: "stack-stats", speed: 1 },
       {
         kind: "strike-percent",
         strike: "all",
         direction: "dealt",
-        percent: 10,
+        percent: 20,
+      },
+      {
+        kind: "battle-start",
+        rule: {
+          side: "own",
+          selector: "all",
+          condition: "warded",
+          size: 50,
+          clock: null,
+        },
       },
     ],
   ),
@@ -388,6 +463,18 @@ export function getFeat(id: string): FeatDef {
   const def = findFeat(id);
   if (def === undefined) throw new Error(`unknown feat "${id}"`);
   return def;
+}
+
+/** What a mighty feat asks for: "Onslaught 3 and Vanguard 1"; "" for others. */
+export function featNeeds(def: FeatDef): string {
+  return Object.entries(def.needs ?? {})
+    .map(([id, rank]) => `${getSkill(id).name} ${rank}`)
+    .join(" and ");
+}
+
+/** The mighty feats a skill helps to open. */
+export function featsNeeding(skill: SkillId): FeatDef[] {
+  return FEAT_LIST.filter((f) => f.needs?.[skill] !== undefined);
 }
 
 export function isVow(def: FeatDef): boolean {

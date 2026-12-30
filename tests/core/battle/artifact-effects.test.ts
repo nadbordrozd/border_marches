@@ -212,16 +212,17 @@ describe("the start of every round", () => {
     );
   });
 
+  // 25 HP and 5 a hero level (bzc.323.1); the hero is level 1.
   it("the Watering Can heals the most wounded stack, reviving", () => {
     const hurt = patch(fight(["watering-can"]), "a1", {
       count: 1,
     });
     const { state, events } = toRound(hurt, 2);
     const heal = events.find((e) => e.type === "heal");
-    expect(heal).toMatchObject({ stackId: "a1", amount: 25 });
+    expect(heal).toMatchObject({ stackId: "a1", amount: 30 });
     expect(get(state, "a1").count).toBeGreaterThan(1);
     expect(effectLogLine(heal!, hurt)).toMatch(
-      /Watering Can: Longbowman heals 25 HP, \d+ back/,
+      /Watering Can: Longbowman heals 30 HP, \d+ back/,
     );
     // Nobody hurt: nothing to do.
     expect(
@@ -234,9 +235,10 @@ describe("artifacts that stand on a condition", () => {
   it("each starts the battle on the right stacks", () => {
     const has = (s: BattleState, id: string, kind: string) =>
       get(s, id).conditions.find((c) => c.kind === kind);
+    // 10 damage and 5 a hero level (bzc.323.1).
     const mail = fight(["thornmail-vest"]);
     for (const id of ["a0", "a1"])
-      expect(has(mail, id, "thorned")).toMatchObject({ size: 10, clock: null });
+      expect(has(mail, id, "thorned")).toMatchObject({ size: 15, clock: null });
     const umbrella = fight(["umbrella-of-state"]);
     expect(has(umbrella, "a1", "warded")).toMatchObject({ size: 30 });
     const olive = fight(["pressed-olive-branch"]);

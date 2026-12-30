@@ -57,6 +57,8 @@ export interface BattleStartRule {
   condition: string;
   /** Condition size, when the kind has one. */
   size?: number;
+  /** Added to the size for each level of the hero (Thornmail Vest). */
+  perLevel?: number;
   /** Rounds; null is clockless. */
   clock: number | null;
   /** False: the Hold has no gate (CONTENT_ARTIFACTS 4). */
@@ -69,10 +71,11 @@ export interface BattleStartRule {
  * What an artifact does at the start of every battle round (bead bzc.307):
  * `heal` heals the side's most wounded stack, bringing back its dead;
  * `strike` deals damage to the strongest enemy stack. `perLevel` adds that
- * much for each level of the hero.
+ * much for each level of the hero. `hearten` makes every stack of the side
+ * Heartened, once, at the start of round `amount` (the feat Three Cheers).
  */
 export interface RoundStartRule {
-  act: "heal" | "strike";
+  act: "heal" | "strike" | "hearten";
   amount: number;
   perLevel?: number;
 }
@@ -123,6 +126,12 @@ export const RULE_SWITCH_IDS = [
   "shield-wall",
   "peace-dividend",
   "gag-rule",
+  "ask-questions-later", // retaliates before the blow (resolve.ts firstStrike)
+  // Extra attacks and turns (engine.ts)
+  "whos-next", // Who's Next?: destroys a stack in melee, acts again
+  "two-at-a-time", // rules.ts shootsTwice
+  "and-again", // And Again!: the Command twice a battle
+  "one-for-all", // the Sworn partner's strike (factions/humans.ts)
   // Gates, shooting, timeline, the Command
   "gates-double-hp", // Vow of Bare Hands
   "soaked-powder",
@@ -203,9 +212,10 @@ export type HeroEffect =
   /**
    * Terrain that costs more than 100 costs `reduce` less, never below 100
    * (Trailcraft); `terrain` limits it to one terrain; reduce >= 1000 makes
-   * all passable terrain cost 100.
+   * all passable terrain cost 100. `asRoad`: every land costs what a road
+   * does (Trailcraft 3).
    */
-  | { kind: "terrain-cost"; reduce: number; terrain?: Terrain }
+  | { kind: "terrain-cost"; reduce: number; terrain?: Terrain; asRoad?: true }
   | { kind: "sight"; amount: number }
   /**
    * Sight while the hero is afloat (NAVAL 2.8, bead bzc.154): Seafaring

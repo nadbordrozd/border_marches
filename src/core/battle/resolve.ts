@@ -1296,8 +1296,8 @@ export class Resolver implements Effects {
 
   /**
    * First strike (CREATURES_V3 3.8, P4): the target of a melee blow with
-   * this ability retaliates before it, if it could retaliate to it at all.
-   * That is its retaliation to the blow: none follows. True when it struck.
+   * this ability, or of a hero with Ask Questions Later, retaliates before
+   * it, if it could retaliate to it at all. That is its retaliation to the blow: none follows. True when it struck.
    */
   firstStrike(
     attackerId: StackId,
@@ -1307,7 +1307,10 @@ export class Resolver implements Effects {
     const d = this.d;
     if (!this.isAlive(attackerId) || !this.isAlive(targetId)) return false;
     const defender = d.get(targetId);
-    if (!defender.creature.abilities.some((a) => ability(a).firstStrike))
+    if (
+      !hasRule(d, defender.side, "ask-questions-later") &&
+      !defender.creature.abilities.some((a) => ability(a).firstStrike)
+    )
       return false;
     const ctx: StrikeContext = {
       state: d.toState(),

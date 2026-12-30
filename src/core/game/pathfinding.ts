@@ -698,7 +698,8 @@ export function diagonalCost(base: number): number {
  * Cost of one step between adjacent cells (the entered cell must be
  * passable). Road: both cells have a road. `nativeTerrain` is a native
  * terrain (100 per straight step) or a hero's terrain profile: terrain
- * that costs more than 100 costs its reduction less, never below 100.
+ * that costs more than 100 costs its reduction less, never below 100, or
+ * all land what a road costs (Trailcraft 3).
  */
 export function stepCost(
   map: GameMap,
@@ -714,12 +715,13 @@ export function stepCost(
   if (from === undefined || to === undefined) {
     throw new RangeError(`stepCost: (${tx},${ty}) out of bounds`);
   }
-  const profile =
+  const profile: TerrainProfile =
     nativeTerrain === null || typeof nativeTerrain === "string"
       ? { native: nativeTerrain, reduce: 0, perTerrain: {} }
       : nativeTerrain;
   let base: number;
-  if (forestCost !== null && to.obstacle === "forest") base = forestCost;
+  const forest = to.obstacle === "forest";
+  if (forestCost !== null && forest) base = forestCost;
   else if (from.road && to.road) {
     // A diagonal across a road corner costs more than the two road steps
     // round it, so heroes walk the road as drawn (RULES_V2 3.9).
@@ -741,6 +743,8 @@ export function stepCost(
     );
     base = c > NATIVE_MOVE_COST ? Math.max(NATIVE_MOVE_COST, c - reduce) : c;
   }
+  if (profile.asRoad === true && !(forestCost !== null && forest))
+    base = ROAD_MOVE_COST;
   // Wading a stream (bead bzc.182) or fording a lava stream (bzc.183); a
   // road crosses either by a bridge.
   if (to.stream === true && !to.road && to.obstacle === "none")

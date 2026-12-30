@@ -896,7 +896,12 @@ and 30 percent at ranks 1 to 3; a flat stat skill gives +1, +2 and +3; a
   and is eligible for.
 - A feat is one rule in one sentence. It is permanent and takes no slot.
 - **Weights.** A feat lists up to three skills as tags. Its weight is
-  1 + 2 x (the sum of the hero's ranks in those skills).
+  1 + 2 x (the sum of the hero's ranks in those skills). A feat with no
+  tagged skill of the hero is drawn only when the others run out, and a few
+  feats are for some classes only.
+- A **mighty feat** needs ranks in named skills ([BUILDS.md](BUILDS.md)). It
+  is offered only to a hero that has them, and while one is open the first
+  of the three is a mighty feat. Its weight has 10 more.
 - A **vow** is a feat with a restriction clause. Restrictions come from a
   fixed list the engine enforces: a school that can never be cast (pages
   and scrolls alike); a maximum rank for one or all school skills; rounds

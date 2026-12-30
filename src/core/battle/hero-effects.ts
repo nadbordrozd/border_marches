@@ -492,6 +492,12 @@ registerEffect(HERO_ROUND_EFFECT, (fx, args, owner) => {
     act: RoundStartRule["act"];
     amount: number;
   };
+  if (rule.act === "hearten") {
+    if (fx.state.round !== rule.amount) return;
+    for (const s of selectStacks(fx.state.stacks, owner.side, "all"))
+      fx.addCondition(s.id, { kind: "heartened" });
+    return;
+  }
   if (rule.act === "heal") {
     const s = mostWounded(fx.state.stacks, owner.side);
     if (s !== null) fx.heal(s.id, rule.amount, { revive: true });

@@ -373,6 +373,8 @@ function heroActions(
       commandBonus(state, side),
     );
     const err = heroActError(state, side, def.id);
+    // And Again! has given the first use back.
+    const twice = sideState.rulesUsed?.includes("and-again") === true;
     let reason: string | null = null;
     let st: ActionState = "ready";
     if (sideState.commandUsed) {
@@ -395,7 +397,7 @@ function heroActions(
       hotkey: "C",
       icon: { icon: "skill", id: "banner" },
       rule: rule ?? def.text,
-      usage: `Once per battle, ${heroName}'s Command. Use it before this stack acts.`,
+      usage: `${twice ? "Once more this" : "Once per"} battle, ${heroName}'s Command. Use it before this stack acts.`,
       state: st,
       reason,
       badge: sideState.commandUsed ? "used" : "once",

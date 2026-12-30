@@ -79,30 +79,30 @@ worth the most when the battle began, however many it has lost since; when
 it dies, the next one takes its place. "Once a battle" is an item the hero
 uses before one of its stacks acts; it does not use the round's spell.
 
-| Wonder                               | Slot   | Value | Rule, as the game says it                                                                                              |
-| ------------------------------------ | ------ | ----- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Winter's Pocket Watch**            | Pocket | 6000  | The fastest enemy stack misses its turn in the first round of every battle.                                            |
-| **Sexton's Spade**                   | Weapon | 5000  | After a battle you win, Skeletons worth a tenth of the health of everything that died on both sides join your army.    |
-| **The Bellhop's Cap**                | Head   | 6000  | Once a battle, move one of your stacks to any free hex.                                                                |
-| **Tinderbox**                        | Pocket | 5000  | Once a battle, your hero may cast a second spell in the same round.                                                    |
-| **Watering Can**                     | Pocket | 4000  | At the start of every battle round your most wounded stack heals 25 HP, bringing back its dead.                        |
-| **Gardener's Apron**                 | Torso  | 4000  | After a battle you win, a quarter of the creatures you lost come back.                                                 |
-| **Thornmail Vest**                   | Torso  | 5000  | An enemy that hits any of your stacks in melee takes 10 damage each time.                                              |
-| **Hedge-Clipper Shears**             | Weapon | 4000  | Every enemy stack moves 1 hex less in battle.                                                                          |
-| **Cider Flask**                      | Pocket | 4000  | Once a battle, one of your stacks heals 150 HP, bringing back its dead.                                                |
-| **Notary's Seal**                    | Ring   | 5000  | Your strongest stack takes half damage from attacks in the first 2 rounds of every battle.                             |
-| **Umbrella of State**                | Shield | 5000  | All your stacks take 30% less damage from spells, all battle.                                                          |
-| **Lightning Rod**                    | Weapon | 5000  | At the start of every battle round lightning deals 20 damage, and 5 more per hero level, to the strongest enemy stack. |
-| **Pressed Olive Branch**             | Neck   | 4000  | The strongest enemy stack deals 30% less damage, all battle.                                                           |
-| **Drum Major's Baton**               | Weapon | 4000  | All your stacks move 1 hex further in battle.                                                                          |
-| **Metronome Spurs**                  | Feet   | 4000  | All your stacks act before the enemy in the first round of every battle.                                               |
-| **Bailiff's Greatcoat**              | Cloak  | 5000  | After every battle you win you collect 500 gold, and 100 more per hero level.                                          |
-| **Felt Slippers of the Night Shift** | Feet   | 4000  | The strongest enemy shooter cannot shoot in the first 2 rounds of every battle.                                        |
-| **Bloodstone Ring**                  | Ring   | 5000  | Your strongest stack heals a quarter of the damage it deals, bringing back its dead.                                   |
-| **Leaky Bucket**                     | Head   | 4000  | Your damage spells deal 30% more damage.                                                                               |
-| **Whetstone Pendant**                | Neck   | 6000  | Your strongest stack deals 25% more damage.                                                                            |
-| **Flypaper Ribbon**                  | Pocket | 4000  | The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds.                    |
-| **Pocket Boiler**                    | Pocket | 4000  | Your stacks that Defend take half damage from attacks until their next turn.                                           |
+| Wonder                               | Slot   | Value | Rule, as the game says it                                                                                                  |
+| ------------------------------------ | ------ | ----- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Winter's Pocket Watch**            | Pocket | 6000  | The fastest enemy stack misses its turn in the first round of every battle.                                                |
+| **Sexton's Spade**                   | Weapon | 5000  | After a battle you win, Skeletons worth a tenth of the health of everything that died on both sides join your army.        |
+| **The Bellhop's Cap**                | Head   | 6000  | Once a battle, move one of your stacks to any free hex.                                                                    |
+| **Tinderbox**                        | Pocket | 5000  | Once a battle, your hero may cast a second spell in the same round.                                                        |
+| **Watering Can**                     | Pocket | 4000  | At the start of every battle round your most wounded stack heals 25 HP, and 5 more per hero level, bringing back its dead. |
+| **Gardener's Apron**                 | Torso  | 4000  | After a battle you win, a quarter of the creatures you lost come back.                                                     |
+| **Thornmail Vest**                   | Torso  | 5000  | An enemy that hits any of your stacks in melee takes 10 damage, and 5 more per hero level.                                 |
+| **Hedge-Clipper Shears**             | Weapon | 4000  | Every enemy stack moves 1 hex less in battle.                                                                              |
+| **Cider Flask**                      | Pocket | 4000  | Once a battle, one of your stacks heals 150 HP, bringing back its dead.                                                    |
+| **Notary's Seal**                    | Ring   | 5000  | Your strongest stack takes half damage from attacks in the first 2 rounds of every battle.                                 |
+| **Umbrella of State**                | Shield | 5000  | All your stacks take 30% less damage from spells, all battle.                                                              |
+| **Lightning Rod**                    | Weapon | 5000  | At the start of every battle round lightning deals 20 damage, and 5 more per hero level, to the strongest enemy stack.     |
+| **Pressed Olive Branch**             | Neck   | 4000  | The strongest enemy stack deals 30% less damage, all battle.                                                               |
+| **Drum Major's Baton**               | Weapon | 4000  | All your stacks move 1 hex further in battle.                                                                              |
+| **Metronome Spurs**                  | Feet   | 4000  | All your stacks act before the enemy in the first round of every battle.                                                   |
+| **Bailiff's Greatcoat**              | Cloak  | 5000  | After every battle you win you collect 500 gold, and 100 more per hero level.                                              |
+| **Felt Slippers of the Night Shift** | Feet   | 4000  | The strongest enemy shooter cannot shoot in the first 2 rounds of every battle.                                            |
+| **Bloodstone Ring**                  | Ring   | 5000  | Your strongest stack heals a quarter of the damage it deals, bringing back its dead.                                       |
+| **Leaky Bucket**                     | Head   | 4000  | Your damage spells deal 30% more damage.                                                                                   |
+| **Whetstone Pendant**                | Neck   | 6000  | Your strongest stack deals 25% more damage.                                                                                |
+| **Flypaper Ribbon**                  | Pocket | 4000  | The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds.                        |
+| **Pocket Boiler**                    | Pocket | 4000  | Your stacks that Defend take half damage from attacks until their next turn.                                               |
 
 ### 3.1 Wonders of the map (6)
 

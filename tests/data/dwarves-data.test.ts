@@ -428,6 +428,8 @@ describe("In games since the integration bead (bzc.135)", () => {
   it("Scalding is drafted and in the gallery", () => {
     expect([...HELD_FEATS]).toEqual([]);
     const hero = {
+      // Only the Deepforge makes Steam, so only its heroes see it (bzc.323.1).
+      heroClass: "thane",
       skills: [
         { id: "stormcalling", rank: 3 },
         { id: "bulwark", rank: 3 },

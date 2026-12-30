@@ -197,7 +197,14 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
         ...(effect.side === "enemy" ? { side: "enemy" as const } : {}),
       });
     } else if (effect.kind === "battle-start") {
-      startRules.push({ rule: effect.rule, source: source.label });
+      const { perLevel, ...rule } = effect.rule;
+      startRules.push({
+        rule:
+          perLevel === undefined
+            ? rule
+            : { ...rule, size: (rule.size ?? 0) + perLevel * hero.level },
+        source: source.label,
+      });
     } else if (effect.kind === "fastest-enemy-late") late = true;
     else if (effect.kind === "strongest-drains")
       drains.push({ label: source.label, percent: effect.percent });

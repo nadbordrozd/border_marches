@@ -424,6 +424,11 @@ describe("hook framework: adventure numbers (RULES_V2 2.3, 3.1, 3.9)", () => {
     expect(stepCost(map, p1, 0, 0, 1, 0)).toBe(125); // jungle 150 - 25
     expect(stepCost(map, p1, 1, 0, 2, 0)).toBe(100); // badlands native
     expect(stepCost(map, p1, 2, 0, 3, 0)).toBe(125); // wasteland 150 - 25
+    // Rank 3: all land is a road (bzc.323.1).
+    const t3 = terrainProfile(hero(plain([{ id: "trailcraft", rank: 3 }])));
+    expect([1, 2, 3].map((x) => stepCost(map, t3, x - 1, 0, x, 0))).toEqual([
+      70, 70, 70,
+    ]);
     const gal = plain([], (h) => {
       h.worn[8] = "galoshes";
     });

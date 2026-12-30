@@ -645,6 +645,24 @@ export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {
   napping: "asleep",
 };
 
+/**
+ * Mighty feats (docs/design/BUILDS.md) that borrow a picture until they have
+ * one of their own.
+ */
+export const FEAT_ICON_ALIASES: Readonly<
+  Record<string, { readonly name: string; readonly from: [IconKind, string] }>
+> = {
+  "whos-next": { name: "Who's Next?", from: ["artifact", "corsairs-cutlass"] },
+  "two-at-a-time": { name: "Two at a Time", from: ["spell", "royal-volley"] },
+  "ask-questions-later": {
+    name: "Ask Questions Later",
+    from: ["spell", "hold-the-line"],
+  },
+  "three-cheers": { name: "Three Cheers", from: ["spell", "forced-march"] },
+  "and-again": { name: "And Again!", from: ["spell", "encore"] },
+  "one-for-all": { name: "One for All", from: ["spell", "reinforcements"] },
+};
+
 export interface IconRef {
   readonly kind: IconKind;
   /** The normalised content id. */
@@ -717,6 +735,14 @@ export function iconFor(
       name: alias.name,
       frame: ICON_FRAMES[alias.school],
     };
+  }
+  if (kind === "feat" && Object.hasOwn(FEAT_ICON_ALIASES, id)) {
+    const { name, from } = FEAT_ICON_ALIASES[id] as {
+      name: string;
+      from: [IconKind, string];
+    };
+    const frame = ICON_FRAMES.feat;
+    return { ...iconFor(from[0], from[1], size), kind, id, name, frame };
   }
   const content = iconContent(kind, id);
   if (

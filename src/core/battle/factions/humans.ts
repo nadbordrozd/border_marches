@@ -9,6 +9,8 @@ import { COMMANDS, challengeRounds } from "../../../data/classes.ts";
 import { isAlive, withinReach } from "../abilities.ts";
 import { adjacentBonus } from "../creature-abilities.ts";
 import { canShoot } from "../engine.ts";
+import { bears } from "../resolve.ts";
+import { hasRule } from "../rules.ts";
 import {
   registerAbility,
   registerAct,
@@ -55,6 +57,25 @@ export function registerHumans(): void {
     onHealed(fx, _holder, c, x, revive) {
       if (c.link !== null && fx.isAlive(c.link))
         fx.heal(c.link, x, { revive, shared: true });
+    },
+    // One for All: the far end, a friend, strikes what this stack attacks.
+    onStrike(ctx, holder, c) {
+      if (holder.id !== ctx.attacker.id || ctx.followUp === true) return null;
+      if (ctx.kind !== "melee" && ctx.kind !== "shot") return null;
+      if (!hasRule(ctx.state, holder.side, "one-for-all")) return null;
+      const partner = c.link;
+      const target = ctx.defender.id;
+      if (partner === null || partner === target) return null;
+      return (fx) => {
+        if (!fx.isAlive(partner) || !fx.isAlive(target)) return;
+        const p = fx.stack(partner);
+        if (p.side !== holder.side || bears(p, "cannotAct")) return;
+        fx.strike(partner, target, {
+          kind: "special",
+          percent: 50,
+          label: "One for All",
+        });
+      };
     },
   });
   registerConditionKind({

@@ -80,6 +80,8 @@ Notes:
   end dies both conditions end (RULES_V2 1.4).
 - Sworn is a thing (law 2): it can be ended, set off, and created between
   any two stacks.
+- With the Enchanter's mighty feat One for All ([BUILDS.md](BUILDS.md)),
+  what a Sworn stack attacks its partner strikes too, at half damage.
 - Sworn is never Fuel (RULES_V2 2.4, since balance round 4;
   [BALANCE.md](BALANCE.md) section 10).
 
@@ -128,6 +130,8 @@ A save made before bead bzc.188 that already holds the Butts keeps the old
 Pin Down flag.
 
 ## 6. Combos
+
+The Realm's five builds, with what each needs, are in [BUILDS.md](BUILDS.md).
 
 The worked numbers below were computed with the creature stats from before
 bead `border_marches-bzc.191` (the tests pin them,

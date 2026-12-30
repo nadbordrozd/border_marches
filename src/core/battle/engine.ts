@@ -59,7 +59,13 @@ import {
   secondCastError,
   takesTinderbox,
 } from "./magic.ts";
-import { adjacentStacks, hasRule, otherSide, strongestOf } from "./rules.ts";
+import {
+  adjacentStacks,
+  hasRule,
+  heroShootsTwice,
+  otherSide,
+  strongestOf,
+} from "./rules.ts";
 import { isMoat, isStanding, siegePiece } from "./siege.ts";
 import { siegeRoundStart } from "./siege-round.ts";
 import type { Acting } from "./resolve.ts";
@@ -1120,6 +1126,12 @@ function secondBlow(
   return true;
 }
 
+/** Its shots strike twice: the creature's do, or its hero's Two at a Time. */
+function shootsTwice(d: Draft, id: StackId): boolean {
+  const s = d.get(id);
+  return strikesTwice(s.creature, "shot") || heroShootsTwice(d, s);
+}
+
 /** A shot at a stack, twice for a stack whose shots strike twice. */
 function shootAt(
   d: Draft,
@@ -1127,9 +1139,10 @@ function shootAt(
   shooterId: StackId,
   targetId: StackId,
 ): void {
+  const twice = shootsTwice(d, shooterId);
   performShot(d, fx, shooterId, targetId, d.get(targetId).hex);
   if (
-    strikesTwice(d.get(shooterId).creature, "shot") &&
+    twice &&
     secondBlow(d, fx, shooterId, targetId) &&
     // A shot left and nothing that stops shooting.
     canShoot(d.toState(), shooterId)
@@ -1311,6 +1324,11 @@ export function applyAction(
       // Tinderbox: the round's second cast no other rule allows uses it up.
       if (def.kind === "cast" && !free && takesTinderbox(d, side, def))
         fx.useRule(side, TINDERBOX_RULE);
+      // And Again!: the first Command of the battle leaves another.
+      const again =
+        def.kind === "command" &&
+        hasRule(d, side, "and-again") &&
+        fx.useRule(side, "and-again");
       if (def.kind === "cast") {
         const power = magic ? heroCastPower(magic, def, scroll) : 0;
         const mana = magic ? heroManaCost(d, side, def, scroll) : 0;
@@ -1370,7 +1388,7 @@ export function applyAction(
         [side]: {
           ...d.sides[side],
           ...(def.kind === "cast" && !free ? { castRound: d.round } : {}),
-          ...(def.kind === "command" ? { commandUsed: true } : {}),
+          ...(def.kind === "command" ? { commandUsed: !again } : {}),
           ...(def.kind === "item"
             ? { itemActsUsed: [...sideState.itemActsUsed, action.act] }
             : {}),
@@ -1471,13 +1489,10 @@ export function applyAction(
         const t = d.stacks.find((x) => isAlive(x) && sameHex(x.hex, action.at));
         performShot(d, fx, id, t?.id ?? null, action.at);
       };
+      const twice = shootsTwice(d, id);
       shoot();
       // A shot at a hex that strikes twice lands there again.
-      if (
-        strikesTwice(d.get(id).creature, "shot") &&
-        secondBlow(d, fx, id, null) &&
-        canShoot(d.toState(), id)
-      )
+      if (twice && secondBlow(d, fx, id, null) && canShoot(d.toState(), id))
         shoot();
       break;
     }
@@ -1540,6 +1555,13 @@ export function applyAction(
   if (action.type === "attack")
     returnHome(d, fx, id, getStack(state, id).hex, attackRun, action.targetId);
   if (!checkWinner(d)) {
+    // Who's Next?: its melee attack destroyed an enemy stack.
+    if (
+      action.type === "attack" &&
+      hasRule(d, d.get(id).side, "whos-next") &&
+      d.events.some((e) => destroyedBy(d, e, id))
+    )
+      d.within(null, "whos-next", () => fx.extraTurn(id));
     // Heartened (RULES_V2 6): after the bearer finishes a turn, its side may
     // end Heartened to give it an extra turn. Default: it does.
     const s = d.get(id);
@@ -1569,6 +1591,17 @@ export function applyAction(
   turnTaken(d, id);
   advance(d, fx);
   return { state: d.toState(), events: d.events };
+}
+
+/** The event is the death of an enemy of `id`, by a blow of its own. */
+function destroyedBy(d: Draft, e: BattleEvent, id: StackId): boolean {
+  return (
+    e.type === "damage" &&
+    e.sourceId === id &&
+    e.countAfter === 0 &&
+    e.redirectedTo === null &&
+    d.get(e.targetId).side !== d.get(id).side
+  );
 }
 
 /**

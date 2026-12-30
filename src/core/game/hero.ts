@@ -353,21 +353,41 @@ export function skillOffers(state: GameState, hero: HeroState): SkillOffer[] {
   return offers;
 }
 
-/** A feat's draft weight: 1 + 2 x the hero's ranks in its tags (3.5). */
-export function featWeight(hero: HeroState, feat: FeatDef): number {
-  let ranks = 0;
-  for (const tag of feat.tags) {
-    ranks += hero.skills.find((s) => s.id === tag)?.rank ?? 0;
-  }
-  return 1 + 2 * ranks;
+/** The hero's rank in a skill, 0 without it. */
+function rankOf(hero: HeroState, skill: SkillId): number {
+  return hero.skills.find((s) => s.id === skill)?.rank ?? 0;
 }
 
-/** Feats the hero could be offered: not held, vows only if satisfied. */
+/** What a mighty feat weighs more than another with the same tags. */
+const MIGHTY_WEIGHT = 10;
+
+/**
+ * A feat's draft weight: 1 + 2 x the hero's ranks in its tags (3.5), and
+ * 10 more for a mighty feat, which the computer player reads too.
+ */
+export function featWeight(hero: HeroState, feat: FeatDef): number {
+  const ranks = feat.tags.reduce((n, tag) => n + rankOf(hero, tag), 0);
+  return 1 + 2 * ranks + (feat.needs === undefined ? 0 : MIGHTY_WEIGHT);
+}
+
+/** The hero has the ranks a mighty feat needs, and the class for the feat. */
+function canUse(hero: HeroState, feat: FeatDef): boolean {
+  if (feat.classes?.includes(hero.heroClass) === false) return false;
+  return Object.entries(feat.needs ?? {}).every(
+    ([skill, rank]) => rankOf(hero, skill as SkillId) >= rank,
+  );
+}
+
+/**
+ * Feats the hero could be offered: not held, vows only if satisfied, mighty
+ * feats only with the skills they need.
+ */
 export function eligibleFeats(hero: HeroState): FeatDef[] {
   return FEAT_LIST.filter(
     (f) =>
       !HELD_FEATS.has(f.id) &&
       !hero.feats.includes(f.id) &&
+      canUse(hero, f) &&
       (f.restriction === undefined || satisfies(hero, f.restriction)),
   );
 }
@@ -375,20 +395,38 @@ export function eligibleFeats(hero: HeroState): FeatDef[] {
 /**
  * The feat draft of the hero's pending level (RULES_V2 3.5): three drawn
  * by weight without replacement; at least one is not a vow when a non-vow
- * feat is eligible.
+ * feat is eligible. The first is a mighty feat while the hero has earned one
+ * it does not hold, and a feat none of whose tagged skills the hero has
+ * comes only when the others run out.
  */
 export function featOffers(state: GameState, hero: HeroState): string[] {
   const rng = createRng(offerSeed(state, hero, "feat"));
-  const eligible = eligibleFeats(hero);
-  const pool = eligible.map((f) => ({ item: f, weight: featWeight(hero, f) }));
+  const all = eligibleFeats(hero).map((f) => ({
+    item: f,
+    weight: featWeight(hero, f),
+  }));
+  const fits = (f: FeatDef): boolean => f.tags.some((t) => rankOf(hero, t) > 0);
+  const pool = all.filter((p) => fits(p.item));
+  const others = all.filter((p) => !fits(p.item));
   const drawn: FeatDef[] = [];
+  const first = drawWeighted(
+    rng,
+    pool.filter((p) => p.item.needs !== undefined),
+  );
+  if (first !== undefined) {
+    drawn.push(first);
+    pool.splice(
+      pool.findIndex((p) => p.item === first),
+      1,
+    );
+  }
   while (drawn.length < 3) {
-    const f = drawWeighted(rng, pool);
+    const f = drawWeighted(rng, pool) ?? drawWeighted(rng, others);
     if (f === undefined) break;
     drawn.push(f);
   }
   if (drawn.length > 0 && drawn.every(isVow)) {
-    const plain = pool.filter((p) => !isVow(p.item));
+    const plain = [...pool, ...others].filter((p) => !isVow(p.item));
     const f = drawWeighted(rng, plain);
     if (f !== undefined) drawn[drawn.length - 1] = f;
   }

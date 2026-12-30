@@ -163,6 +163,7 @@ import {
   strikesTwice,
   walkAfterSteps,
 } from "./resolve.ts";
+import { heroShootsTwice } from "./rules.ts";
 import { STEAM, STEAM_PERCENT_PER_SIZE } from "./steam.ts";
 import type {
   GroundFeature,
@@ -1813,7 +1814,7 @@ function strikeOnly(
   // Strikes twice (a shooter needs a shot for each).
   if (
     s.shooter
-      ? s.traits.twiceShot && s.a.shotsLeft > 1
+      ? s.a.shotsLeft > 1 && (s.traits.twiceShot || heroShootsTwice(state, s.a))
       : run >= s.traits.twiceRun
   )
     dmg *= 2;
@@ -1953,7 +1954,9 @@ function underFireCost(
     if (shot <= 0) continue;
     let turns = Math.min(
       UNDER_FIRE_TURNS,
-      s.traits.twiceShot ? Math.ceil(e.shotsLeft / 2) : e.shotsLeft,
+      s.traits.twiceShot || heroShootsTwice(state, e)
+        ? Math.ceil(e.shotsLeft / 2)
+        : e.shotsLeft,
     );
     for (const a of alive) {
       if (a.side !== me || liveShooter(a) || bears(a, "cannotAct")) continue;
@@ -2041,7 +2044,7 @@ function ripeningWorth(
   const traits = traitsOf(s.creature);
   const run = shooter || !traits.runs ? 0 : effectiveSpeed(s);
   const twice = shooter
-    ? traits.twiceShot && s.shotsLeft > 1
+    ? s.shotsLeft > 1 && (traits.twiceShot || heroShootsTwice(state, s))
     : run >= traits.twiceRun;
   const turns = c.clock === null ? 3 : Math.min(3, c.clock);
   let best = 0;

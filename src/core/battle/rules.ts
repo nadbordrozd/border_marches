@@ -122,8 +122,8 @@ export function riposteReach(state: Sides, side: BattleSide): number {
 
 /**
  * Retaliations a stack may make this round (1 by default): Riposte gives
- * its side's strongest stacks 2; Return in Kind (id shield-wall) makes a Shielded stack
- * unlimited.
+ * its side's strongest stacks 2; Return in Kind (id shield-wall) makes a
+ * stack that Defends or is Shielded unlimited.
  */
 export function retaliationLimit(
   state: Sides & { readonly stacks: readonly BattleStack[] },
@@ -131,7 +131,7 @@ export function retaliationLimit(
 ): number {
   if (
     hasRule(state, s.side, "shield-wall") &&
-    s.conditions.some((c) => c.kind === "shielded")
+    (s.defending || s.conditions.some((c) => c.kind === "shielded"))
   ) {
     return Infinity;
   }
@@ -143,6 +143,19 @@ export function retaliationLimit(
     return 2;
   }
   return 1;
+}
+
+/**
+ * Two at a Time: whether the side's hero makes this stack, its strongest
+ * living shooter, shoot twice.
+ */
+export function heroShootsTwice(
+  state: Sides & { readonly stacks: readonly BattleStack[] },
+  s: BattleStack,
+): boolean {
+  if (!hasRule(state, s.side, "two-at-a-time")) return false;
+  const shooters = state.stacks.filter((x) => x.shotsLeft > 0);
+  return strongestOf(shooters, s.side)[0]?.id === s.id;
 }
 
 /** Ids of stacks, for messages. */
