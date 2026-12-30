@@ -524,7 +524,8 @@ week 4 21,500; week 5 31,000. A player may play better than the battle AI.
 ### 11.2 Furnishing (`gen/litter.ts`)
 
 A last pass over the finished map (named maps: after their edits), from its
-own random streams; it moves and renames nothing.
+own random streams; it moves and renames nothing (the first fights alone may
+clear a few cells of a wood or range).
 
 1. **Bottlenecks** (`src/core/map/chokepoints.ts`: a cell with walls within
    two cells on both sides whose guard's zone of control splits the open
@@ -534,11 +535,13 @@ own random streams; it moves and renames nothing.
    class. A way through gets a guard by ring (`choke: true`, no class). Left
    open: those in a town's yard, and those whose guard would take a mine or
    loose pickup from a start's first two days.
-2. **Loose things:** five piles for every start within two days (the same
+2. **First fights** (bead bzc.321.5, section 20): two small guards by every
+   start, each over a pile.
+3. **Loose things:** five piles for every start within two days (the same
    list), then by the mines (1-2), beside the roads and in nooks (1.2 per 100
    open cells each), chests and campfires (0.4). Each is worth less than its
    zone's free value, so it lies unguarded.
-3. **Empty patches:** an 8x8 square with 40 open cells has three things, a
+4. **Empty patches:** an 8x8 square with 40 open cells has three things, a
    10x10 with 60 has five, where a pickup can stand.
 
 Also: half the wild treasure clusters hold a chest or a campfire, and passable
@@ -620,11 +623,11 @@ named maps' bases are unchanged. The pool is read from the creature data.
   neutrals. (Bead bzc.261 replaced the spread and the tolerances below with
   an even draw by tier and strength: 12.3.)
 - **Start areas** (the starts' own guards, and all within one day of a
-  start, a near neutral town's garrison included): only creatures that do not
-  shoot, cast or fly, have Speed 6 or less, and neither deny retaliation nor
-  strike first (bead `border_marches-bzc.190`), so no start meets a shooter,
-  a flyer or a blow it cannot answer first while another meets a slow melee
-  stack. Equal start-area guards draw the same creature.
+  start, a near neutral town's garrison included): only "tame" creatures. They
+  do not fly or deny retaliation, have Speed 7 or less and at most 4 shots,
+  and cast only from tier 4 on. Bead `border_marches-bzc.264` loosened this
+  (section 20.4; before, bead `border_marches-bzc.190`: Speed 6, no shots, no
+  casters, no first strike). Equal starts meet equal guards (12.3).
 - **Shooting stacks** are three quarters of the count their strength asks
   for (CREATURES_V3 3.6, bead `border_marches-bzc.190`), in every drawn
   guard: monsters, Landfall Wrecks and sealed boxes, and neutral garrisons.
@@ -709,6 +712,8 @@ A guard is now its tier and its strength, nothing more
   by every other start draws: equal starts meet equal guards, and one
   start's equal guards differ. A named map's stated start-area guard names
   its start (`home` in its statement).
+- **No creature twice side by side** (bead bzc.321.5, section 20.3): the draw
+  now also keeps a creature off the guards within 12 cells of one it holds.
 - **Named maps** state tier and count as before (a count in creatures of
   the tier's median), and the roll draws the same way: `siteGuards`' nine
   tier 2 creatures, every edit's stated guard and every generated one.
@@ -1317,6 +1322,103 @@ Warlord's Hold in the north.
 - Tests and simulations that compare or balance maps loop over `MATCH_MAPS`
   (every named map without `demo`); those that check a map is sound loop over
   `NAMED_MAPS`. `players: 2` on the definition only feeds the generator.
+
+## 20. Beads bzc.321.5 and bzc.264: two small fights by each start, no repeats
+
+A walk round two starts found 43 guards within 16 cells: 36 Deadly, 7 Risky,
+and the same guards and huts side by side. The user on guards (2026-12-05):
+"It should normally be that your hero with starting troops can barely beat the
+weakest guardians while taking losses. to beat any of the guardians guarding
+mines you have to buy some units from you town and you'll probably still take
+losses. attrition is the key mechanic in the game." So many Deadly guards by a
+start are meant, and none was weakened.
+
+### 20.1 Measured first
+
+```text
+node tests/sim/run.mjs ./tests/start-fights.ts     # no battles: the map card's rating
+```
+
+219 starts (eight seeds each of S, SM, M, L, XL, M Coast and M Islands, and the
+seven named maps), the guards within a day's ride (1500 movement), rated for
+the starting army of each of the 12 hero classes ("alone") and for that army
+with the militia and the town's day 1 dwelling stock hired ("recruits"). Means
+a start:
+
+| Per start                                                 | Before          | Now             |
+| --------------------------------------------------------- | --------------- | --------------- |
+| Guards within a day                                       | 8.7             | 10.7            |
+| Alone: even / risky / deadly                              | 0 / 2.2 / 6.5   | 0.7 / 3.6 / 6.4 |
+| Recruits: likely / even / risky / deadly                  | 0.1/3.0/1.2/4.5 | 2.2/2.8/1.8/3.8 |
+| Starts with 0 / 1 / 2+ guards at least even with recruits | 14 / 36 / 169   | 0 / 3 / 216     |
+| ... reached past no other guard                           | 34 / 56 / 129   | 0 / 4 / 215     |
+| Guards by a start with their like within 12 cells         | 47%             | under 1%        |
+
+So the walk's finding held for the starting army on every start: nothing
+rated even or better on day 1. With the first recruits most starts already
+had two even fights, but often behind another guard, and islands had few. Two
+hard fights a starting army may win (Risky or better alone, even or better
+with recruits, for every class) stood by half of the starts (99 of 199, XL
+with three seeds), and only 53 could reach both without another fight; those
+guards sat low in Risky (own strength 0.59 of the guard's, median).
+
+### 20.2 The first fights (`gen/first-fights.ts`)
+
+- **Two a start, the same for every start:** one over gold, one over wood, of
+  0.65 and 0.7 recruit weeks (about 2250 and 2430 fight value;
+  `litter.firstFights`). A starting army is rated 1930 to 2190, so alone the
+  fights lie on the border of "Risky" and "An even fight" (0.9), and with
+  recruits every class rates them "Likely victory". The weakest other guard
+  is about 3120, and no other guard changed its strength.
+- **Creatures:** "gentle" ones, tame creatures that walk up and trade blows
+  (no shots, spells or first strike, Speed 6 or less): the first of tier 1,
+  the second of a tier from 1 to 3 drawn for the map. They are drawn with the
+  map's other guards.
+- **Where:** within 1.2 days of the start, reached past no other guard. The
+  pile lies where the guard's zone of control covers every side of it.
+- **Clearings:** the ground by a start has almost no such nook, so the pile
+  and its guard may stand in a clearing cut into a wood or a range (at most
+  five cells). A clearing never opens a way or a landing, and rocks it leaves
+  thin turn to forest.
+- **Coverage:** of 192 starts counted (S 1-24, SM 1-12, M and M Coast 1-8, M
+  Islands 1-12) 181 have both, nine have one and two none: starts shut in by
+  other guards. Every start of the named maps has both.
+- The Grand Tour, whose guards are drawn by hand, has none.
+
+### 20.3 No creature twice within 12 cells
+
+- **Guards:** the draw (`guard-roll.ts` `assignCreatures`) skips a creature
+  that already stands within 12 cells, then goes over what is left and lets
+  neighbours swap. The k-th equal guard is still the same creature by every
+  start.
+- **Outposts, huts and lodges** (`gen/dwellings.ts`): one that repeats a
+  neighbour offers another creature of its tier; its place and value stay. An
+  outpost whose faction seeks a ground of its own turns up only there.
+
+| Maps              | Guards with their like within 12: before, now | Outposts, huts and lodges: now |
+| ----------------- | --------------------------------------------- | ------------------------------ |
+| S, SM             | 25%, 31%; 0%                                  | 6 of 126                       |
+| M, Coast, Islands | 46%, 45%, 30%; 1%, 1%, 3%                     | 24 of 576                      |
+| L, XL             | 54%, 59%; 3%, 12%                             | 144 of 1845                    |
+| Named maps        | 33-54%; 0-2%, Saltglass 7%, Tenfold 8%        | 10 of 209                      |
+
+What is left cannot be spread: on big maps more guards of a tier stand within
+12 cells than the tier has creatures, a site's own watch keeps its creature,
+and tier 3 has a single hut stray.
+
+### 20.4 The tame roster (bead bzc.264)
+
+Tier 2 had three tame creatures on land and tier 4 two, so a start's guards
+had to repeat. Now tier 2 has five (Notary and Crooner join) and tier 4 nine
+(casters and the Lagoon Lurker join); the other tiers have 11, 8, 7 and 4.
+Still kept out: flyers, long shooters, creatures that deny retaliation, and
+casters below tier 4.
+
+### 20.5 Cost
+
+Generation takes about a quarter more processor time (medians: S 313 to 388
+ms, SM 311 to 410, M 934 to 1239, L 3149 to 4051; one busy machine). Experience: ECONOMY.md
+9.6.
 
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template

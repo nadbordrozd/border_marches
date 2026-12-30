@@ -31,18 +31,19 @@ export const FLYING_ABILITY_IDS: readonly string[] = [
 ];
 
 /**
- * Abilities by which a creature's victim cannot answer, or answers too
- * late: they deny retaliation or strike first. No start-area guard has one.
- * They are the battle registry's `preventsRetaliation` and `firstStrike`
- * abilities (a test keeps them so), without Dirty Fighting, which needs
- * another Horde native and so never works on a neutral guard.
+ * Abilities that deny their victim its retaliation: no start-area guard has
+ * one. They are the battle registry's `preventsRetaliation` abilities (a
+ * test keeps them so), without Dirty Fighting, which needs another Horde
+ * native and so never works on a neutral guard.
  */
-export const NO_ANSWER_ABILITY_IDS: readonly string[] = [
-  // Deny retaliation.
+export const NO_RETALIATION_ABILITY_IDS: readonly string[] = [
   "terror",
   "royal-dread",
   "lasso",
-  // Strike first.
+];
+
+/** Abilities that strike first (the registry's `firstStrike` abilities). */
+export const FIRST_STRIKE_ABILITY_IDS: readonly string[] = [
   "objection",
   "ambush",
 ];
@@ -71,26 +72,55 @@ export function guardStrength(def: CreatureDef, count: number): number {
 }
 
 /** The fastest creature a start-area guard may be. */
-export const TAME_MAX_SPEED = 6;
+export const TAME_MAX_SPEED = 7;
+/** The most shots a start-area guard may carry (a short volley). */
+export const TAME_MAX_SHOTS = 4;
+/** From this tier on a start-area guard may cast: no first week fights it. */
+export const TAME_CASTER_TIER = 4;
+
+const abilitiesOf = (def: CreatureDef): readonly string[] =>
+  def.abilities ?? (def.ability === null ? [] : [def.ability]);
 
 /**
- * A creature fit to guard a start's own area: it neither shoots, casts nor
- * flies, is no faster than {@link TAME_MAX_SPEED} and lets its victim
- * answer ({@link NO_ANSWER_ABILITY_IDS}), so no start meets a shooter, a
- * flyer or an unanswerable blow first while another meets a slow melee
- * stack.
+ * A creature fit to guard a start's own area: it does not fly, lets its
+ * victim answer ({@link NO_RETALIATION_ABILITY_IDS}), is no faster than
+ * {@link TAME_MAX_SPEED}, carries at most {@link TAME_MAX_SHOTS} shots and
+ * casts only from tier {@link TAME_CASTER_TIER} on.
+ *
+ * Bead bzc.264 loosened it (before: Speed 6, no shots, no casters, no first
+ * strike): tier 2 had three such creatures on land and tier 4 two, so one
+ * start's guards repeated. Now they have five and nine. Starts stay equal,
+ * since the k-th guard of a tier and strength is the same creature by every
+ * start (src/core/map/guard-roll.ts).
  */
 export function isTameGuard(def: CreatureDef): boolean {
-  const abilities =
-    def.abilities ?? (def.ability === null ? [] : [def.ability]);
   return (
+    def.shots <= TAME_MAX_SHOTS &&
+    (def.caster === undefined || def.tier >= TAME_CASTER_TIER) &&
+    def.speed <= TAME_MAX_SPEED &&
+    !abilitiesOf(def).some(
+      (a) =>
+        FLYING_ABILITY_IDS.includes(a) ||
+        NO_RETALIATION_ABILITY_IDS.includes(a),
+    )
+  );
+}
+
+/** The fastest creature of a start's first fights. */
+export const GENTLE_MAX_SPEED = 6;
+
+/**
+ * A creature for a start's first fights (bead bzc.321.5): a tame one that
+ * walks up and trades blows. It neither shoots, casts nor strikes first and
+ * is no faster than {@link GENTLE_MAX_SPEED}.
+ */
+export function isGentleGuard(def: CreatureDef): boolean {
+  return (
+    isTameGuard(def) &&
     def.shots === 0 &&
     def.caster === undefined &&
-    def.speed <= TAME_MAX_SPEED &&
-    !abilities.some(
-      (a) =>
-        FLYING_ABILITY_IDS.includes(a) || NO_ANSWER_ABILITY_IDS.includes(a),
-    )
+    def.speed <= GENTLE_MAX_SPEED &&
+    !abilitiesOf(def).some((a) => FIRST_STRIKE_ABILITY_IDS.includes(a))
   );
 }
 
@@ -132,14 +162,14 @@ export function guardsLand(def: CreatureDef): boolean {
  */
 export function guardCandidates(
   tier: number,
-  place: { sea?: boolean; tame?: boolean } = {},
+  place: { sea?: boolean; tame?: boolean; gentle?: boolean } = {},
 ): CreatureDef[] {
   const all = Object.values(CREATURES).filter(
     (c) =>
       c.tier === tier && (place.sea === true ? guardsSea(c) : guardsLand(c)),
   );
-  if (place.tame !== true) return all;
-  const tame = all.filter(isTameGuard);
+  if (place.tame !== true && place.gentle !== true) return all;
+  const tame = all.filter(place.gentle === true ? isGentleGuard : isTameGuard);
   return tame.length > 0 ? tame : all;
 }
 

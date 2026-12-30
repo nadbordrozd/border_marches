@@ -70,7 +70,9 @@ describe("decorations on maps (bzc.72)", { timeout: HEAVY_TIMEOUT }, () => {
       ).length;
       // A screen shows about 21 x 13 cells.
       expect(small(map).length, label).toBeGreaterThan(open * 0.04);
-      expect(props(map).length, label).toBeGreaterThan(open * 0.006);
+      // 0.006 before bead bzc.321.5: a first fight took one prop's room on
+      // Ninefold Landfall (16 props on 2677 open cells).
+      expect(props(map).length, label).toBeGreaterThan(open * 0.0055);
       for (const d of map.decorations ?? []) {
         const kind = decorationKind(d.id);
         expect(kind, `${label} ${d.id}`).toBeDefined();

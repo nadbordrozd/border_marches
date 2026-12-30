@@ -570,6 +570,28 @@ bzc.250 re-checked the guards' XP under attrition (BALANCE.md 19.4). The
 estimate left out the Learning Stones and the chest's XP near home, which
 the measurement of 9.2 counts.
 
+### 9.6 The first fights (bead bzc.321.5)
+
+Two small fights stand by nearly every start (MAP_COMPOSITION.md 20). Both
+together pay 741 XP (median of the starts that have both; p10 610, p90 1043,
+most 1155): alone they rarely reach level 2 (1000 XP). The supply of 9.2,
+measured the same way (`--guard-scale 1`) right before and after, p10 /
+median / p90:
+
+| By         | Guard XP before          | Guard XP now             | Total before             | Total now                |
+| ---------- | ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| Day 2      | 480 / 947 / 1200         | 710 / 917 / 1043         | 1903 / 2976 / 5016       | 1741 / 2908 / 4654       |
+| End week 1 | 858 / 1793 / 2518        | 1432 / 1809 / 2200       | 2146 / 4886 / 8145       | 2834 / 4753 / 8234       |
+| End week 2 | 5793 / 7269 / 8694       | 4700 / 6190 / 7477       | 8667 / 11,661 / 16,881   | 7261 / 9940 / 16,697     |
+| End week 4 | 14,617 / 16,956 / 19,349 | 12,497 / 15,538 / 18,350 | 19,654 / 24,036 / 31,661 | 16,726 / 21,746 / 29,818 |
+
+The first week's median does not move, since the tour already took its capped
+number of fights; the poorest starts gain. Median levels hold on day 2 (2) and
+at the ends of weeks 1 (3) and 2 (5), and fall by one at the end of week 4 (9
+to 8). The later drop has two likely causes, not separated: the tour spends
+capped fights on the small guards, and other creatures of the same strength
+hold less health.
+
 ## 10. Changes
 
 | Change                                                                                                                                       | Why                                                                                                     |

@@ -886,6 +886,20 @@ export interface GenConfig {
      * cells holds at least `things` objects.
      */
     patches: ReadonlyArray<{ side: number; open: number; things: number }>;
+    /**
+     * Each start's first fights (bead bzc.321.5), one an entry: small
+     * guards over one pile each, the same for every start.
+     */
+    firstFights: ReadonlyArray<{
+      /** Strength in recruit weeks (guardClasses.ts recruitWeek). */
+      weeks: number;
+      /** Tiers its creature may come from, one drawn for the map. */
+      tiers: readonly number[];
+      /** The pile's resource. */
+      pile: string;
+      /** Movement points from the start it stands at, as near as fits. */
+      from: number;
+    }>;
   };
 
   movement: {
@@ -1404,6 +1418,14 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     patches: [
       { side: 8, open: 40, things: 3 },
       { side: 10, open: 60, things: 5 },
+    ],
+    // About 2250 and 2430 fight value: on the border of "Risky" and "An
+    // even fight" for a starting army (rated 1930 to 2190), which should
+    // barely win with real losses; a likely win with the town's first
+    // recruits. Below the weakest other guard (about 3120).
+    firstFights: [
+      { weeks: 0.65, tiers: [1], pile: "gold", from: 500 },
+      { weeks: 0.7, tiers: [1, 2, 3], pile: "wood", from: 900 },
     ],
   },
 

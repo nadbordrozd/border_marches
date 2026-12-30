@@ -43,11 +43,16 @@ import { creatureAsset } from "../../../src/render/map/scene.ts";
 import { CREATURES, getCreature } from "../../../src/data/creatures.ts";
 import {
   FLYING_ABILITY_IDS,
-  NO_ANSWER_ABILITY_IDS,
+  FIRST_STRIKE_ABILITY_IDS,
+  NO_RETALIATION_ABILITY_IDS,
+  TAME_CASTER_TIER,
+  TAME_MAX_SHOTS,
+  TAME_MAX_SPEED,
   guardCandidates,
   guardCount,
   guardStrength,
   guardsSea,
+  isGentleGuard,
   isSeaOnly,
   isTameGuard,
   tierFightValue,
@@ -129,11 +134,35 @@ describe("the guard pool", () => {
     }
   });
 
-  it("keeps shooters, casters, flyers and the fast out of start areas", () => {
+  it("keeps long shooters, early casters, flyers and the fast out of start areas", () => {
     for (const t of [1, 2, 3, 4, 5, 6]) {
       for (const c of guardCandidates(t, { tame: true })) {
         expect(isTameGuard(c), c.id).toBe(true);
+        // Bead bzc.264: a short volley, Speed 7 and tier 4 casters pass.
+        expect(c.shots, c.id).toBeLessThanOrEqual(TAME_MAX_SHOTS);
+        expect(c.speed, c.id).toBeLessThanOrEqual(TAME_MAX_SPEED);
+        if (c.caster !== undefined)
+          expect(c.tier, c.id).toBeGreaterThanOrEqual(TAME_CASTER_TIER);
+      }
+    }
+  });
+
+  it("has a roster by every start long enough not to repeat (bzc.264)", () => {
+    const tame = (t: number, sea = false): number =>
+      guardCandidates(t, { tame: true, sea }).length;
+    // Three on land in tier 2 before, two in tier 4.
+    for (const t of [1, 2, 3, 4, 5]) {
+      expect(tame(t), `tier ${t}`).toBeGreaterThanOrEqual(5);
+    }
+    expect(tame(3, true)).toBeGreaterThanOrEqual(2);
+    // The first fights' creatures walk up and trade blows.
+    for (const t of [1, 2, 3]) {
+      const gentle = guardCandidates(t, { gentle: true });
+      expect(gentle.length, `tier ${t}`).toBeGreaterThanOrEqual(3);
+      for (const c of gentle) {
+        expect(isGentleGuard(c) && isTameGuard(c), c.id).toBe(true);
         expect(c.shots, c.id).toBe(0);
+        expect(c.caster, c.id).toBeUndefined();
       }
     }
   });
@@ -145,28 +174,26 @@ describe("the guard pool", () => {
         // Dirty Fighting needs another Horde native, which no guard has.
         if (id === "dirty-fighting") continue;
         expect(
-          def.preventsRetaliation !== undefined || def.firstStrike === true,
-          `${c.id}: ${id} (NO_ANSWER_ABILITY_IDS)`,
-        ).toBe(NO_ANSWER_ABILITY_IDS.includes(id));
+          def.preventsRetaliation !== undefined,
+          `${c.id}: ${id} (NO_RETALIATION_ABILITY_IDS)`,
+        ).toBe(NO_RETALIATION_ABILITY_IDS.includes(id));
+        expect(
+          def.firstStrike === true,
+          `${c.id}: ${id} (FIRST_STRIKE_ABILITY_IDS)`,
+        ).toBe(FIRST_STRIKE_ABILITY_IDS.includes(id));
       }
     }
-    for (const id of NO_ANSWER_ABILITY_IDS) {
-      const def = ability(id);
-      expect(
-        def.preventsRetaliation !== undefined || def.firstStrike === true,
-        id,
-      ).toBe(true);
+    const of = (place: { tame?: boolean; gentle?: boolean }): string[] =>
+      [1, 2, 3, 4, 5, 6].flatMap((t) =>
+        guardCandidates(t, place).map((c) => c.id),
+      );
+    for (const id of ["taffy-wrangler", "late-king", "banshee"]) {
+      expect(of({ tame: true }), id).not.toContain(id);
     }
-    const tame = [1, 2, 3, 4, 5, 6].flatMap((t) =>
-      guardCandidates(t, { tame: true }).map((c) => c.id),
-    );
-    for (const id of [
-      "notary",
-      "taffy-wrangler",
-      "lagoon-lurker",
-      "late-king",
-    ]) {
-      expect(tame, id).not.toContain(id);
+    // Bead bzc.264: a first strike still leaves its victim an answer.
+    for (const id of ["notary", "lagoon-lurker"]) {
+      expect(of({ tame: true }), id).toContain(id);
+      expect(of({ gentle: true }), id).not.toContain(id);
     }
   });
 
@@ -332,22 +359,23 @@ describe("the guard pool", () => {
       },
     });
     const map = {
-      width: 8,
+      width: 40,
       height: 1,
       seed: 3,
-      cells: Array.from({ length: 8 }, () => ({
+      cells: Array.from({ length: 40 }, () => ({
         terrain: "grass",
         obstacle: "none",
         road: false,
       })),
-      // Start 0's three guards, then start 1's, interleaved.
+      // Start 0's three guards and start 1's, interleaved in the list and
+      // too far apart to be neighbours (bead bzc.321.5).
       objects: [
         at("a0", 0, 0),
         at("a1", 1, 0),
-        at("b0", 2, 1),
+        at("b0", 32, 1),
         at("a2", 3, 0),
-        at("b1", 4, 1),
-        at("b2", 5, 1),
+        at("b1", 34, 1),
+        at("b2", 35, 1),
       ],
     } as unknown as GameMap;
     for (const seed of [1, 2, 3, 4]) {
@@ -359,11 +387,10 @@ describe("the guard pool", () => {
         of("a1"),
         of("a2"),
       ]);
-      // A start's own equal guards are not all one creature.
-      expect(
-        new Set([of("a0"), of("a1"), of("a2")]).size,
-        `seed ${seed}`,
-      ).toBeGreaterThan(1);
+      // A start's own equal guards, side by side, are three creatures.
+      expect(new Set([of("a0"), of("a1"), of("a2")]).size, `seed ${seed}`).toBe(
+        3,
+      );
       for (const id of ["a0", "a1", "a2"]) {
         expect(isTameGuard(getCreature(of(id))), id).toBe(true);
       }

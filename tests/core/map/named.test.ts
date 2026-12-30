@@ -263,12 +263,17 @@ const SNAPSHOT: Record<
   // Marvels are no cursed loot and some Wonders changed value, so a few
   // artifacts drawn, with their guards, are others (1-5 objects a map on
   // six maps); nothing placed moved. The six new Wonders are left out.
+  // Bead bzc.321.5 (MAP_COMPOSITION.md 20): every built map but the Grand
+  // Tour moved (no base did): two small fights by each start, each a guard
+  // and a pile, and the loose things furnished after them (8-16 objects
+  // more a map); outposts, huts and lodges beside their like offer another
+  // creature of their tier.
   "keepers-toll": {
     base: "63d88418",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "82ad3bc5",
-    objects: 380,
+    built: "b773cd61",
+    objects: 388,
     towns: [
       ["town-1", 7, 7, null],
       ["town-2", 35, 40, null],
@@ -281,8 +286,8 @@ const SNAPSHOT: Record<
     base: "76d091fd",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.249: fourteen
     // site guards by the two northern starts (the fill makes room).
-    built: "788b9562",
-    objects: 779,
+    built: "cc27af1a",
+    objects: 790,
     towns: [
       ["town-1", 30, 60, null],
       ["town-2", 11, 20, null],
@@ -303,8 +308,8 @@ const SNAPSHOT: Record<
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly). Bead
     // bzc.249: seventeen site guards by the Realm and the Restless.
-    built: "a48812f6",
-    objects: 917,
+    built: "8d79e603",
+    objects: 929,
     towns: [
       ["town-1", 62, 59, null],
       ["town-2", 14, 40, null],
@@ -321,8 +326,8 @@ const SNAPSHOT: Record<
   "cartographers-folly": {
     base: "88d44d1d",
     // Bead bzc.312: its one derived bag now names the teapot it always held.
-    built: "69ae0a71",
-    objects: 831,
+    built: "65333d7f",
+    objects: 839,
     towns: [
       ["town-1", 59, 8, null],
       ["town-2", 9, 54, null],
@@ -344,8 +349,8 @@ const SNAPSHOT: Record<
   // objects more).
   "saltglass-isles": {
     base: "6fc66243",
-    built: "d8ba61dd",
-    objects: 520,
+    built: "d0424006",
+    objects: 528,
     towns: [
       ["town-1", 16, 18, null],
       ["town-2", 52, 49, null],
@@ -364,8 +369,8 @@ const SNAPSHOT: Record<
   // guards by the Realm and the Candy Kingdom.
   "tenfold-shore": {
     base: "4fa4f978",
-    built: "93df941a",
-    objects: 1295,
+    built: "9455f88f",
+    objects: 1307,
     towns: [
       ["town-1", 20, 33, null],
       ["town-2", 88, 31, null],
@@ -383,8 +388,8 @@ const SNAPSHOT: Record<
   // Bead bzc.249: twelve site guards, nine by the western start.
   "quartered-crown": {
     base: "8c9d0451",
-    built: "3508c226",
-    objects: 1162,
+    built: "9d982525",
+    objects: 1178,
     towns: [
       ["town-1", 53, 21, null],
       ["town-2", 88, 53, null],

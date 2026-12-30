@@ -41,6 +41,7 @@ import { openGround } from "./chokepoints.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "./fairness.ts";
 import { fortifyObjects, strengthenGarrisons } from "./gen/fortify.ts";
 import { withLootWithout } from "./gen/contents.ts";
+import { spaceDwellings } from "./gen/dwellings.ts";
 import { furnishMap } from "./gen/litter.ts";
 import { addLava, addWaters } from "./gen/waters.ts";
 import { settleGround } from "./gen/settle.ts";
@@ -1042,9 +1043,15 @@ function buildFrom(def: NamedMapDef): GameMap {
   addWaters(map, cfg.waters, { keep: clear, streams: true });
   // Bead bzc.183: and lava on the volcanic ground.
   addLava(map, cfg.waters, clear);
-  furnishMap(map, cfg, clear, freeBelow);
-  // Bead bzc.289: a map whose guards are all its edits' own, as drawn.
+  // Bead bzc.289: a map whose guards are all its edits' own, as drawn, and
+  // so with no first fights (bead bzc.321.5).
   const byHand = def.gen?.guardsByHand === true;
+  furnishMap(
+    map,
+    byHand ? { ...cfg, litter: { ...cfg.litter, firstFights: [] } } : cfg,
+    clear,
+    freeBelow,
+  );
   if (byHand)
     map.objects = map.objects.filter(
       (o) => o.kind !== "monster" || drawn.has(o.id),
@@ -1062,6 +1069,8 @@ function buildFrom(def: NamedMapDef): GameMap {
         : [],
     ),
   );
+  // Bead bzc.321.5: no two dwellings of one creature side by side.
+  if (!byHand) spaceDwellings(map, (o) => byCreature.has(o.id));
   // Bead bzc.244: toughened for what they hold first, as on a random map.
   if (!byHand) toughenGuards(map, { fixed: (o) => byCreature.has(o.id) });
   specifyGuards(map, { own, fixed: (o) => byCreature.has(o.id) });

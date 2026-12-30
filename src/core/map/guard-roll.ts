@@ -23,6 +23,12 @@
  * ({@link WILD_BANKS}) and their champions, the Warlord's Hold, and whatever
  * a named map's edit drew by creature.
  *
+ * Neighbours differ (bead bzc.321.5): no two of the map's guards within
+ * {@link GUARD_SPACING} cells of each other are the same creature, while
+ * their tier has another ({@link assignCreatures}). A start's first fights
+ * ({@link FIRST_FIGHT}, gen/litter.ts) are gentle creatures, at home on
+ * their ground where they can be.
+ *
  * A drawn stack of shooters is three quarters of the count its strength
  * asks for ({@link guardCount}, CREATURES_V3 3.6). The draw itself is the
  * same whether the creature drawn shoots or not.
@@ -40,12 +46,14 @@ import {
   recruitWeek,
   type GuardHolding,
 } from "../../data/guardClasses.ts";
+import { HERO_CLASSES } from "../../data/classes.ts";
 import {
   guardCandidates,
   guardCount,
   guardWeights,
   tierFightValue,
 } from "../../data/guardPool.ts";
+import { STRAY_HOMES } from "../../data/strays.ts";
 import type { CreatureDef, CreatureId } from "../../data/types.ts";
 import { createRng, deriveSeed, type Rng } from "../rng.ts";
 import { guardedArtifacts, topTier } from "./artifact-tiers.ts";
@@ -62,6 +70,8 @@ export interface GuardSpec {
   sea?: boolean;
   /** It guards a start's own area ({@link isTameGuard}). */
   tame?: boolean;
+  /** It is one of a start's first fights ({@link isGentleGuard}). */
+  gentle?: boolean;
   /** The start whose area a tame guard is in (its index, bead bzc.261). */
   home?: number;
   /** Least fight value (a strait's floor, a guard's least share of a prize). */
@@ -75,6 +85,21 @@ export interface GuardDraw {
   count: number;
   fv: number;
 }
+
+/**
+ * No two map guards within this many cells (Chebyshev) of each other are
+ * the same creature, while their tier has another (bead bzc.321.5).
+ */
+export const GUARD_SPACING = 12;
+/** Times the draw goes over what still repeats a neighbour. */
+const REPAIR_ROUNDS = 4;
+/**
+ * The mark (`data.firstFight`) of a start's first fights (bead bzc.321.5,
+ * gen/litter.ts): never toughened, and drawn from the gentle creatures.
+ */
+export const FIRST_FIGHT = "firstFight";
+/** How much likelier a first fight is a creature at home on its ground. */
+export const FIRST_FIGHT_HOME = 4;
 
 /** Guards within this many days of a start are start-area guards. */
 export const TAME_DAYS = 1;
@@ -114,6 +139,40 @@ const countOf = (
   return Math.max(1, floor, Math.min(Math.round(fv / c.fightValue), ceiling));
 };
 
+/** Where a guard stands, and the bounds of its strength. */
+export interface GuardGround {
+  sea?: boolean;
+  tame?: boolean;
+  gentle?: boolean;
+  terrain?: string;
+  min?: number;
+  max?: number;
+}
+
+/**
+ * The creatures a guard of `tier` worth `fv` may be: every one of the tier
+ * that can stand there, but for one whose stack cannot come within
+ * {@link COUNT_SLACK} of the strength (unless none can).
+ */
+function fitPool(tier: number, fv: number, place: GuardGround): CreatureDef[] {
+  const options = guardCandidates(tier, place).map((c) => ({
+    c,
+    off: Math.abs((countOf(c, fv, place) * c.fightValue) / fv - 1),
+  }));
+  const fit = options.filter((o) => o.off <= COUNT_SLACK);
+  const best = Math.min(...options.map((o) => o.off));
+  return (fit.length > 0 ? fit : options.filter((o) => o.off <= best)).map(
+    (o) => o.c,
+  );
+}
+
+/** The stack of `c` worth `fv` (a shooting one at three quarters of it). */
+const stackWorth = (
+  c: CreatureDef,
+  fv: number,
+  place: GuardGround,
+): GuardDraw => stackOf(c, guardCount(c, countOf(c, fv, place)));
+
 /**
  * A guard of `tier` worth `fv` (bead bzc.261): its creature is an even
  * draw over every creature of the tier that can stand there (land or sea;
@@ -127,34 +186,14 @@ export function fitGuard(
   rng: Rng,
   tier: number,
   fv: number,
-  place: {
-    sea?: boolean;
-    tame?: boolean;
-    terrain?: string;
-    min?: number;
-    max?: number;
-    uses?: GuardUses;
-  } = {},
+  place: GuardGround & { uses?: GuardUses } = {},
 ): GuardDraw {
-  const options = guardCandidates(tier, place).map((c) => {
-    const count = countOf(c, fv, place);
-    return { c, count, off: Math.abs((count * c.fightValue) / fv - 1) };
-  });
-  const fit = options.filter((o) => o.off <= COUNT_SLACK);
-  const best = Math.min(...options.map((o) => o.off));
-  const pool = fit.length > 0 ? fit : options.filter((o) => o.off <= best);
+  const pool = fitPool(tier, fv, place);
   // A start's own ignore the ground, so equal guards draw the same.
   const ground = place.tame === true ? undefined : place.terrain;
-  const picked = rng.weighted(
-    pool,
-    guardWeights(
-      pool.map((o) => o.c),
-      ground,
-      place.uses,
-    ),
-  );
-  place.uses?.set(picked.c.id, (place.uses.get(picked.c.id) ?? 0) + 1);
-  return stackOf(picked.c, guardCount(picked.c, picked.count));
+  const picked = rng.weighted(pool, guardWeights(pool, ground, place.uses));
+  place.uses?.set(picked.id, (place.uses.get(picked.id) ?? 0) + 1);
+  return stackWorth(picked, fv, place);
 }
 
 /**
@@ -203,6 +242,8 @@ interface Slot {
   fv: number;
   sea: boolean;
   tame: boolean;
+  /** One of a start's first fights ({@link FIRST_FIGHT}). */
+  gentle: boolean;
   /** The nearest start (its index; -1: none reaches it). */
   home: number;
   /** Least and most fight value (0 and Infinity: unbounded). */
@@ -258,6 +299,7 @@ function openSlots(map: GameMap, ctx: GuardContext): Slot[] {
         count: s.count,
         fv: s.count * getCreature(s.creature).fightValue,
         tame,
+        gentle: o.data[FIRST_FIGHT] === true,
         min: bounds.min ?? 0,
         max: bounds.max ?? Infinity,
       });
@@ -301,41 +343,183 @@ function openSlots(map: GameMap, ctx: GuardContext): Slot[] {
 
 const keyOf = (s: Slot): string => `${s.kind}:${s.obj.id}:${s.index}`;
 
+/** A slot with the tier and strength its creature is drawn for. */
+interface Want {
+  slot: Slot;
+  tier: number;
+  fv: number;
+}
+
+/** The ground a creature is at home on: a stray's, or its faction's. */
+function atHome(c: CreatureDef, terrain: string): boolean {
+  const stray = (
+    STRAY_HOMES as Partial<Record<CreatureId, { terrain: readonly string[] }>>
+  )[c.id];
+  if (stray !== undefined) return stray.terrain.includes(terrain);
+  return Object.values(HERO_CLASSES).some(
+    (h) => h.faction === c.faction && h.nativeTerrain === terrain,
+  );
+}
+
+const apart = (a: MapObject, b: MapObject): number =>
+  Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+
 /**
- * Draws a map's guards one by one (bead bzc.261): each creature drawn
- * counts against its next draw on the map ({@link GuardUses}). Start-area
- * guards stay fair: the k-th start-area guard of a tier and strength by
- * one start draws what the k-th such guard by every other start draws, so
- * equal starts meet equal guards, yet one start's equal guards differ.
+ * The creature of every wanted guard, in the wants' order.
+ *
+ * Each is an even draw over its tier, less likely the more often it already
+ * guards the map (bead bzc.261), from the creatures that no map guard
+ * within {@link GUARD_SPACING} cells is (bead bzc.321.5; a bank's keepers
+ * and a garrison do not show on the map and are not held to it). The first
+ * fights draw first, then the other start-area guards (the shortest
+ * rosters), then the rest. Where every creature of the roster is already
+ * near, a guard takes the one whose twin is farthest, and a last pass
+ * tries to settle those by changing one neighbour.
+ *
+ * Start-area guards stay fair: the k-th start-area guard of a tier and
+ * strength by one start draws what the k-th such guard by every other start
+ * draws, so equal starts meet equal guards, yet one start's equal guards
+ * differ. A guard that would so repeat a neighbour draws for itself, from
+ * the same tier and at the same strength.
  */
-function guardDrawer(
+function assignCreatures(
+  wants: readonly Want[],
   seed: number,
-): (
-  slot: Slot,
-  strength: string,
-  draw: (rng: Rng, uses: GuardUses) => GuardDraw,
-) => GuardDraw {
+  fixed: readonly MapObject[],
+): CreatureDef[] {
   const uses: GuardUses = new Map();
-  const tame = new Map<string, GuardDraw>();
-  const rank = new Map<string, number>();
-  return (slot, strength, fresh) => {
-    let key = keyOf(slot);
-    if (slot.tame) {
-      const kind = `${strength}:${String(slot.sea)}`;
-      const at = `${slot.home}:${kind}`;
-      const k = rank.get(at) ?? 0;
-      rank.set(at, k + 1);
-      key = `tame:${kind}:${k}`;
-      const kept = tame.get(key);
-      if (kept !== undefined) {
-        uses.set(kept.creature, (uses.get(kept.creature) ?? 0) + 1);
-        return kept;
-      }
+  const chosen: Array<CreatureDef | undefined> = wants.map(() => undefined);
+  const pools = wants.map((w) => fitPool(w.tier, w.fv, w.slot));
+  const shown = (i: number): boolean => wants[i]?.slot.kind === "monster";
+  const objOf = (i: number): MapObject => (wants[i] as Want).slot.obj;
+  // The guards round each: other wants by index, kept ones by creature.
+  const beside: number[][] = wants.map(() => []);
+  const kept: Array<Array<{ creature: string; far: number }>> = wants.map(
+    () => [],
+  );
+  wants.forEach((_, i) => {
+    if (!shown(i)) return;
+    for (let j = i + 1; j < wants.length; j++) {
+      if (!shown(j) || apart(objOf(i), objOf(j)) > GUARD_SPACING) continue;
+      beside[i]?.push(j);
+      beside[j]?.push(i);
     }
-    const stack = fresh(createRng(deriveSeed(seed >>> 0, "guard", key)), uses);
-    if (slot.tame) tame.set(key, stack);
-    return stack;
+    for (const o of fixed) {
+      const far = apart(objOf(i), o);
+      if (far <= GUARD_SPACING)
+        kept[i]?.push({ creature: String(o.data["creature"]), far });
+    }
+  });
+  /** The nearest guard of creature `c` round `i` (Infinity: none). */
+  const twin = (i: number, c: CreatureDef): number =>
+    Math.min(
+      Infinity,
+      ...(beside[i] ?? []).flatMap((j) =>
+        chosen[j]?.id === c.id ? [apart(objOf(i), objOf(j))] : [],
+      ),
+      ...(kept[i] ?? []).flatMap((k) => (k.creature === c.id ? [k.far] : [])),
+    );
+  const give = (i: number, c: CreatureDef): void => {
+    const was = chosen[i];
+    if (was !== undefined) uses.set(was.id, (uses.get(was.id) ?? 1) - 1);
+    chosen[i] = c;
+    uses.set(c.id, (uses.get(c.id) ?? 0) + 1);
   };
+  /** Draws one creature for all of `group` (its members' pools are equal). */
+  const draw = (group: readonly number[], key: string): void => {
+    const first = group[0];
+    if (first === undefined) return;
+    const pool = pools[first] ?? [];
+    const free = pool.filter((c) =>
+      group.every((i) => twin(i, c) === Infinity),
+    );
+    if (free.length === 0) {
+      // One by one; alone, the creature whose twin is farthest.
+      if (group.length > 1) {
+        group.forEach((i, k) => draw([i], `${key}:${k}`));
+        return;
+      }
+      const far = Math.max(...pool.map((c) => twin(first, c)));
+      give(first, pool.find((c) => twin(first, c) === far) as CreatureDef);
+      return;
+    }
+    const slot = (wants[first] as Want).slot;
+    // A start's own ignore the ground, so equal guards draw the same; a
+    // first fight leans to what is at home where its starts lie.
+    const weights = guardWeights(
+      free,
+      slot.tame ? undefined : slot.terrain,
+      uses,
+    ).map((w, k) => {
+      const c = free[k] as CreatureDef;
+      const home = group.filter(
+        (i) => slot.gentle && atHome(c, (wants[i] as Want).slot.terrain),
+      ).length;
+      return w * (1 + ((FIRST_FIGHT_HOME - 1) * home) / group.length);
+    });
+    const rng = createRng(deriveSeed(seed >>> 0, "guard", key));
+    const c = rng.weighted(free, weights);
+    // Two of the group near each other (starts side by side) must differ.
+    const later: number[] = [];
+    for (const i of group) {
+      if (twin(i, c) === Infinity) give(i, c);
+      else later.push(i);
+    }
+    later.forEach((i, k) => draw([i], `${key}:${k}`));
+  };
+
+  // The start-area guards, by tier, strength and rank round their start.
+  const groups = new Map<string, number[]>();
+  const rank = new Map<string, number>();
+  wants.forEach(({ slot, tier, fv }, i) => {
+    if (!slot.tame) return;
+    const kind = `${tier}:${Math.round(fv)}:${String(slot.sea)}:${String(slot.gentle)}`;
+    const at = `${slot.home}:${kind}`;
+    const k = rank.get(at) ?? 0;
+    rank.set(at, k + 1);
+    const key = `tame:${kind}:${k}`;
+    groups.set(key, [...(groups.get(key) ?? []), i]);
+  });
+  for (const gentle of [true, false])
+    for (const [key, group] of groups)
+      if (wants[group[0] as number]?.slot.gentle === gentle) draw(group, key);
+  wants.forEach(({ slot }, i) => {
+    if (!slot.tame) draw([i], keyOf(slot));
+  });
+
+  // What still repeats: another creature, or the neighbours that are it
+  // give way, each to a creature none of its own neighbours is.
+  for (let round = 0; round < REPAIR_ROUNDS; round++) {
+    let left = false;
+    wants.forEach((_, i) => {
+      const now = chosen[i];
+      if (!shown(i) || now === undefined || twin(i, now) === Infinity) return;
+      left = true;
+      const pool = [...(pools[i] ?? [])].sort(
+        (a, b) => (uses.get(a.id) ?? 0) - (uses.get(b.id) ?? 0),
+      );
+      for (const c of pool) {
+        if (kept[i]?.some((k) => k.creature === c.id) === true) continue;
+        const twins = (beside[i] ?? []).filter((j) => chosen[j]?.id === c.id);
+        const moved: Array<[number, CreatureDef]> = [];
+        for (const j of twins) {
+          const other = (pools[j] ?? []).find(
+            (d) => d.id !== c.id && twin(j, d) === Infinity,
+          );
+          if (other === undefined) break;
+          moved.push([j, chosen[j] as CreatureDef]);
+          give(j, other);
+        }
+        if (moved.length === twins.length) {
+          give(i, c);
+          return;
+        }
+        for (const [j, was] of moved) give(j, was);
+      }
+    });
+    if (!left) break;
+  }
+  return chosen as CreatureDef[];
 }
 
 /** Puts a drawn stack into its object (data replaced, never mutated). */
@@ -351,6 +535,15 @@ function put(slot: Slot, stack: GuardDraw): void {
   o.data = { ...o.data, [field]: list };
 }
 
+/** The map guards no draw changes: the slots' objects are not among them. */
+const keptGuards = (
+  objects: readonly MapObject[],
+  wants: readonly Want[],
+): MapObject[] => {
+  const open = new Set(wants.map((w) => w.slot.obj.id));
+  return objects.filter((o) => o.kind === "monster" && !open.has(o.id));
+};
+
 /**
  * A random map's guards, in place: each keeps its tier and strength and
  * takes any creature of the tier. Equal start-area guards draw the same.
@@ -360,21 +553,19 @@ export function drawGuards(
   seed: number,
   ctx: GuardContext,
 ): void {
-  const draw = guardDrawer(seed);
-  for (const s of openSlots(map, ctx)) {
-    const tier = getCreature(s.creature).tier;
-    const stack = draw(s, `${tier}:${Math.round(s.fv)}`, (rng, uses) =>
-      fitGuard(rng, tier, s.fv, {
-        sea: s.sea,
-        tame: s.tame,
-        terrain: s.terrain,
-        min: s.min,
-        max: s.max,
-        uses,
-      }),
-    );
-    put(s, stack);
-  }
+  const wants = openSlots(map, ctx).map((slot): Want => ({
+    slot,
+    tier: getCreature(slot.creature).tier,
+    fv: slot.fv,
+  }));
+  const creatures = assignCreatures(
+    wants,
+    seed,
+    keptGuards(map.objects, wants),
+  );
+  wants.forEach(({ slot, fv }, i) => {
+    put(slot, stackWorth(creatures[i] as CreatureDef, fv, slot));
+  });
 }
 
 /**
@@ -391,6 +582,7 @@ export function specifyGuards(map: GameMap, ctx: GuardContext): void {
       count: Math.max(1, Math.round(s.fv / tierFightValue(tier))),
       ...(s.sea ? { sea: true } : {}),
       ...(s.tame ? { tame: true, home: s.home } : {}),
+      ...(s.gentle ? { gentle: true } : {}),
       ...(s.min > 0 ? { min: s.min } : {}),
       ...(Number.isFinite(s.max) ? { max: s.max } : {}),
     };
@@ -433,6 +625,7 @@ function statedSlots(
         fv: 0,
         sea: spec.sea === true,
         tame: spec.tame === true,
+        gentle: spec.gentle === true,
         home: spec.home ?? -1,
         min: spec.min ?? 0,
         max: spec.max ?? Infinity,
@@ -457,23 +650,29 @@ function statedSlots(
  * when it states no guard, else a copy (the source is not changed).
  */
 export function rollGuards(map: GameMap, seed: number): GameMap {
-  let stated = false;
-  const draw = guardDrawer(seed);
-  const objects = map.objects.map((source) => {
+  const copies = new Map<string, MapObject>();
+  const wants = map.objects.flatMap((source) => {
     const list = statedSlots(map, source);
-    if (list.length === 0) return source;
-    stated = true;
-    const copy: MapObject = { ...source };
-    for (const { slot, spec } of list) {
-      const stack = draw(slot, `${spec.tier}:${spec.count}`, (rng, uses) =>
-        statedGuard(rng, spec, slot.terrain, uses),
-      );
-      // `put` replaces the copy's data, never the source's.
-      put({ ...slot, obj: copy }, stack);
-    }
-    return copy;
+    if (list.length === 0) return [];
+    // `put` replaces the copy's data, never the source's.
+    const obj: MapObject = { ...source };
+    copies.set(source.id, obj);
+    return list.map(({ slot, spec }): Want => ({
+      slot: { ...slot, obj },
+      tier: spec.tier,
+      fv: spec.count * tierFightValue(spec.tier),
+    }));
   });
-  return stated ? { ...map, objects } : map;
+  if (wants.length === 0) return map;
+  const creatures = assignCreatures(
+    wants,
+    seed,
+    keptGuards(map.objects, wants),
+  );
+  wants.forEach(({ slot, fv }, i) => {
+    put(slot, stackWorth(creatures[i] as CreatureDef, fv, slot));
+  });
+  return { ...map, objects: map.objects.map((o) => copies.get(o.id) ?? o) };
 }
 
 /**
@@ -587,6 +786,8 @@ export function toughenGuards(
   for (const o of map.objects) {
     const classed = typeof o.data["guardClass"] === "string";
     if (o.kind === "monster") {
+      // A start's first fights stay as small as they were placed.
+      if (o.data[FIRST_FIGHT] === true) continue;
       const creature = String(o.data["creature"]);
       if (o.data["holdStrait"] === true && creature === "kraken") continue;
       const holding = guardHolding(map, o, byId);

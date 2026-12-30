@@ -216,6 +216,9 @@ describe("broad biomes on generated maps", { timeout: HEAVY_TIMEOUT }, () => {
         waters: {
           lava: { ...DEFAULT_GEN_CONFIG.waters.lava, minRegion: Infinity },
         },
+        // Nor the first fights (bead bzc.321.5): they are placed by the
+        // movement cost of the settled ground, and may clear a wood's cell.
+        litter: { firstFights: [] },
       };
       const { map, info } = generateMapWithInfo(seed, {
         ...options(o),

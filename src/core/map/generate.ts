@@ -80,6 +80,7 @@ import {
 } from "./gen/clusters.ts";
 import { placeCandy } from "./gen/candy.ts";
 import { placeSwamp } from "./gen/swamp.ts";
+import { spaceDwellings } from "./gen/dwellings.ts";
 import { furnishMap } from "./gen/litter.ts";
 import { settleGround } from "./gen/settle.ts";
 import { addLava, addWaters } from "./gen/waters.ts";
@@ -393,6 +394,8 @@ function generateResolved(
   // Every guard takes any creature of its tier (bead bzc.184), once
   // toughened for what it holds (bead bzc.244).
   if (cfg.guards.diversify) {
+    // No two dwellings of one creature side by side (bead bzc.321.5).
+    spaceDwellings(map);
     toughenGuards(map);
     const home = new Set([...report.homeGuards, ...(sea?.homeGuards ?? [])]);
     drawGuards(map, st.seed, {

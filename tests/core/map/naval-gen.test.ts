@@ -121,14 +121,17 @@ const startTowns = (map: GameMap): MapObject[] =>
 // other spells (nothing else differs).
 // Bead bzc.312: the five other tomes are in the loot (left out of it, the
 // pins before hold).
+// Bead bzc.321.5 (MAP_COMPOSITION.md 20): two small fights by each start, in
+// clearings of the woods, with the loose things placed after them; and no
+// guard or dwelling beside its like, so guards and huts hold other creatures.
 const DRY: Record<string, string> = {
-  "S:1": "69ba5329",
-  "S:2": "31982dc1",
-  "S:3": "b285b0a3",
-  "M:1": "d076cfd9",
-  "M:2": "4cddaa97",
-  "M:3": "c17c8cda",
-  "L:1": "8e5f9a68",
+  "S:1": "5ea39938",
+  "S:2": "6bd5ed40",
+  "S:3": "59778cca",
+  "M:1": "f2bcc515",
+  "M:2": "7bc959b0",
+  "M:3": "45f7e821",
+  "L:1": "b1561c6f",
 };
 
 describe(

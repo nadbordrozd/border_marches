@@ -13,9 +13,11 @@
  *    of piles, a chest and sometimes an artifact behind that one guard
  *    (raised to its class by what it holds); a way through gets a guard by
  *    distance, weak at the starts.
- * 2. Loose things: resource piles beside the roads, by the mines and in
+ * 2. First fights (gen/first-fights.ts, bead bzc.321.5): by every start
+ *    the same two small guards, each over a pile, within a day's ride.
+ * 3. Loose things: resource piles beside the roads, by the mines and in
  *    nooks, with some chests and campfires.
- * 3. Empty patches: a stretch of open ground with too little on it gets
+ * 4. Empty patches: a stretch of open ground with too little on it gets
  *    piles until it has enough.
  *
  * It moves and renames nothing, so the generator runs it on its finished
@@ -42,10 +44,11 @@ import {
 import type { Chokepoint } from "../chokepoints.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "../fairness.ts";
 import { isPassable, objectCells } from "../types.ts";
-import type { GameMap, MapObject } from "../types.ts";
+import type { GameMap, MapObject, Obstacle } from "../types.ts";
 import type { MapObjectRow } from "../../../data/mapObjects.ts";
 import { rollContents } from "./contents.ts";
 import type { GenConfig } from "./config.ts";
+import { placeFirstFights } from "./first-fights.ts";
 import { fortifyObjects } from "./fortify.ts";
 import { guardTarget, ringOf, stackFor } from "./guards.ts";
 
@@ -74,6 +77,8 @@ export interface FurnishReport {
   ways: string[];
   /** Guards of dead-end clusters, by id. */
   clusters: string[];
+  /** The starts' first fights, by id. */
+  firstFights: string[];
 }
 
 type Thing = { row: MapObjectRow; data: Record<string, unknown> };
@@ -120,6 +125,7 @@ export function furnishMap(
     cells: [],
     ways: [],
     clusters: [],
+    firstFights: [],
   };
   const starts = startTownsOf(map);
   if (!lc.enabled || starts.length === 0) return report;
@@ -387,20 +393,43 @@ export function furnishMap(
     return rows.length === 0 ? undefined : roll(rng, rng.pick(rows));
   };
 
-  // 1. Bottlenecks.
+  // Guards.
   const guards: MapObject[] = [];
   const bc = lc.bottlenecks;
   const crng = createRng(deriveSeed(map.seed, "furnish:bottlenecks"));
   const chokes = bc.share > 0 ? crng.shuffle(findChokepoints(map)) : [];
+  /** Whether a guard on `g` keeps off towns, guards and quiet open cells. */
+  const quietAt = (
+    g: number,
+    open: (i: number) => boolean,
+    clearance = cfg.objects.guardTownClearance,
+  ): boolean =>
+    !towns.some((t) => cheb(t, g) <= clearance) &&
+    !monsters.some((m) => cheb(m, g) <= 1) &&
+    [g, ...around(g)].every((j) => quiet[j] !== 1 || !open(j));
   /** Whether a guard may stand on `g` (its zone of control included). */
   const post = (g: number): boolean =>
     ground[g] === 1 &&
     !objectAt.has(g) &&
     !pickupAt.has(g) &&
-    !towns.some((t) => cheb(t, g) <= cfg.objects.guardTownClearance) &&
-    !monsters.some((m) => cheb(m, g) <= 1) &&
-    quiet[g] !== 1 &&
-    around(g).every((j) => quiet[j] !== 1);
+    quietAt(g, () => true);
+  const placeGuard = (g: number, data: Record<string, unknown>): MapObject => {
+    const x = g % w;
+    const obj: MapObject = {
+      id: nextId("monster"),
+      kind: "monster",
+      x,
+      y: (g - x) / w,
+      footprint: { w: 1, h: 1 },
+      blocked: [],
+      data,
+    };
+    map.objects.push(obj);
+    objectAt.set(g, obj);
+    monsters.push(g);
+    banned[g] = 1;
+    return obj;
+  };
   const addGuard = (
     rng: Rng,
     g: number,
@@ -416,28 +445,15 @@ export function furnishMap(
       ring,
       terrain: map.cells[g]?.terrain ?? "grass",
     });
-    const x = g % w;
-    const obj: MapObject = {
-      id: nextId("monster"),
-      kind: "monster",
-      x,
-      y: (g - x) / w,
-      footprint: { w: 1, h: 1 },
-      blocked: [],
-      data: {
-        creature: s.creature,
-        count: s.count,
-        fv: s.fv,
-        ring,
-        value,
-        guards: held,
-        ...data,
-      },
-    };
-    map.objects.push(obj);
-    objectAt.set(g, obj);
-    monsters.push(g);
-    banned[g] = 1;
+    const obj = placeGuard(g, {
+      creature: s.creature,
+      count: s.count,
+      fv: s.fv,
+      ring,
+      value,
+      guards: held,
+      ...data,
+    });
     guards.push(obj);
     return obj;
   };
@@ -537,6 +553,8 @@ export function furnishMap(
     free = after;
     return false;
   };
+
+  // 1. Bottlenecks.
   for (const c of chokes) {
     if (guardedChoke(map, c, holding, openCells)) continue;
     const days = nearest(c.cell);
@@ -568,6 +586,48 @@ export function furnishMap(
       new Map(map.objects.map((o) => [o.id, o])),
     );
   }
+  // 2. First fights, before the loose things take the room by the starts.
+  const turn = (i: number, obstacle: Obstacle): Obstacle => {
+    const cell = map.cells[i];
+    if (cell === undefined) return "none";
+    const was = cell.obstacle;
+    cell.obstacle = obstacle;
+    ground[i] = walk[i] = openCells[i] = obstacle === "none" ? 1 : 0;
+    banned[i] = obstacle === "none" ? 0 : 1;
+    return was;
+  };
+  const first = placeFirstFights(
+    {
+      map,
+      starts,
+      costs,
+      ground,
+      walk,
+      banned,
+      holding,
+      corridor,
+      objectAt,
+      around,
+      post,
+      room,
+      takesPrize,
+      // In a wall it may stand a cell nearer a town than in the open.
+      quietAt: (g) =>
+        quietAt(g, (i) => ground[i] === 1, cfg.objects.guardTownClearance - 1),
+      turn,
+      putPile: put,
+      putGuard: (g, data) => {
+        const m = placeGuard(g, data);
+        hold(m);
+        return m;
+      },
+    },
+    cfg,
+    createRng(deriveSeed(map.seed, "furnish:first-fights")),
+    pile,
+  );
+  report.firstFights.push(...first.map((m) => m.id));
+
   // Loose things keep out of the new guards' zones of control.
   for (const m of monsters) ban(m, 1);
   // A start's own ground is what it walks to without a fight.
@@ -581,7 +641,7 @@ export function furnishMap(
     if (k >= 0 && !((walked[k]?.[i] ?? Infinity) <= near)) region[i] = -2;
   }
 
-  // 2. Loose things: where they lie.
+  // 3. Loose things: where they lie.
   const byRoad = (i: number): boolean =>
     around(i).some((j) => map.cells[j]?.road === true);
   const nook = (i: number): boolean =>
@@ -698,7 +758,7 @@ export function furnishMap(
   const xrng = createRng(deriveSeed(map.seed, "furnish:extras"));
   spread(xrng, nooks, () => extra(xrng), per(lc.extras), 0);
 
-  // 3. Empty patches: every open window has enough on it.
+  // 4. Empty patches: every open window has enough on it.
   const frng = createRng(deriveSeed(map.seed, "furnish:patches"));
   for (const patch of lc.patches) {
     const { side, open: least, things } = patch;
