@@ -9,6 +9,7 @@ import type { PixelBox } from "../assets/manifest.ts";
 import { fortLevel, maxMana } from "../core/game/index.ts";
 import type { GameState, HeroState, TownState } from "../core/game/index.ts";
 import { findFaction } from "../data/factions.ts";
+import { ownerHex } from "./crest.ts";
 import { SPENT_MP } from "./hints.ts";
 
 const pct = (n: number, d: number): number =>
@@ -54,14 +55,11 @@ export function readyToHire(town: TownState): number {
   return n;
 }
 
-/** One row of the town list: crest, name, BUILD badge, growth flag. */
+/** One row of the town list: owner's band, name, BUILD badge, growth flag. */
 export interface TownRow {
   id: string;
   name: string;
-  /**
-   * The crest's field: the faction's flag colour. (No letter on it: The
-   * Realm and The Restless would both be an R.)
-   */
+  /** The band over its picture: the owner's colour (crest.ts). */
   colour: string;
   factionName: string;
   /** Something can be built today (buildableTowns). */
@@ -79,8 +77,6 @@ export interface TownRow {
   thumb: ThumbPlacement;
 }
 
-const NEUTRAL_CREST = "#6b5a3e";
-
 export function townRow(
   state: GameState,
   townId: string,
@@ -93,7 +89,7 @@ export function townRow(
   return {
     id: town.id,
     name: town.name,
-    colour: faction?.colour ?? NEUTRAL_CREST,
+    colour: ownerHex(town.owner),
     factionName: faction?.name ?? "Town",
     build: buildable,
     ready: readyToHire(town),

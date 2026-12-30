@@ -1123,7 +1123,7 @@ class GameScreen {
       if (row === null) return;
       const b = button("", () => void this.openTown(id), "gm-town-item");
       // Bead bzc.94: the town's picture (its map sprite on the faction's
-      // backdrop) in a frame, a band in the faction colour on top, the
+      // backdrop) in a frame, a band in the owner's colour on top, the
       // name under it; the growth flag and BUILD badge on the picture.
       b.style.setProperty("--crest", row.colour);
       const pic = el("span.gm-town-pic");

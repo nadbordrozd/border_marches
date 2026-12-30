@@ -21,6 +21,7 @@ import { siegeWorksText } from "../core/battle/siege.ts";
 import { HOLD_SIEGE_LEVEL } from "../data/neutrals.ts";
 import { RESOURCE_NAMES } from "../data/economy.ts";
 import { MAX_HEROES } from "../data/players.ts";
+import { townCrest } from "./crest.ts";
 import { costView, el, img, modal, resourceIcon } from "./dom.ts";
 import { heroFace, heroStory, heroStoryCard } from "./hero-portrait.ts";
 import { creatureCount } from "./format.ts";
@@ -174,9 +175,6 @@ export function townRowView(
   onPick: (pick: KingdomPick) => void,
   tips: KingdomTips = {},
 ): HTMLElement {
-  const crest = el("span.kd-crest");
-  crest.style.setProperty("--crest", row.colour);
-  crest.setAttribute("aria-hidden", "true");
   const name = el(
     "span.kd-name",
     el("span.kd-name-main", row.name),
@@ -209,7 +207,7 @@ export function townRowView(
     setTip(today, "Built today: the next building can go up tomorrow.");
   const node = el(
     "button.kd-row.kd-town-row",
-    el("span.kd-town-id", crest, name),
+    el("span.kd-town-id", townCrest(row), name),
     fortCell(row),
     hallCell(row),
     income,

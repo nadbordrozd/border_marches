@@ -9,7 +9,12 @@
  */
 import { buildingArt, townArt } from "../assets/town-art.ts";
 import { siegeWorksText } from "../core/battle/siege.ts";
-import { fortLevel, transferStack } from "../core/game/index.ts";
+import {
+  fortLevel,
+  takeGarrison,
+  takeGarrisonPlan,
+  transferStack,
+} from "../core/game/index.ts";
 import type {
   ArmySlots,
   CommandResult,
@@ -18,13 +23,15 @@ import type {
   SlotRef,
   TownState,
 } from "../core/game/index.ts";
-import { buildingDef, findFaction } from "../data/factions.ts";
+import { buildingDef } from "../data/factions.ts";
 import { getHeroClass } from "../data/hero.ts";
 import { ArmyPick, wireArmyDrag, type ArmyDrag } from "./army.ts";
-import { el, img } from "./dom.ts";
+import { button, el, img, toast } from "./dom.ts";
+import { creatureCount } from "./format.ts";
 import { heroFace, heroStory, specialLine } from "./hero-portrait.ts";
 import { armyBand, armySlotViews } from "./hero-screen.ts";
 import type { ArmySlotView } from "./hero-screen.ts";
+import { pixelGlyph } from "./side-panel.ts";
 import { setTip, tipCard } from "./tooltip.ts";
 
 /**
@@ -62,10 +69,43 @@ export function visitingHeroLead(
   return lead;
 }
 
+/** An arrow down, from the garrison to the hero under it. */
+const DOWN = [
+  "...##...",
+  "...##...",
+  "...##...",
+  "########",
+  ".######.",
+  "..####..",
+  "...##...",
+  "........",
+];
+
+/**
+ * What "Take all" leaves in the garrison and why, in few words; null when
+ * everything goes along.
+ */
+export function takeAllLeft(state: GameState, townId: string): string | null {
+  const { full, barred } = takeGarrisonPlan(state, townId);
+  const garrison = state.towns[townId]?.garrison ?? [];
+  const stay = (slots: readonly number[]): string => {
+    const only = slots.length === 1 ? garrison[slots[0] ?? 0] : null;
+    if (only == null) return `${slots.length} stacks stay`;
+    const verb = only.count === 1 ? "stays" : "stay";
+    return `${creatureCount(only.creature, only.count)} ${verb}`;
+  };
+  const lines = [
+    full.length > 0 ? `No free slot: ${stay(full)}.` : null,
+    barred.length > 0 ? `A vow bars them: ${stay(barred)}.` : null,
+  ].filter((s) => s !== null);
+  return lines.length > 0 ? lines.join(" ") : null;
+}
+
 /** The town's fort (its hall without one) at the head of the garrison. */
 function garrisonLead(
   town: TownState,
   hero: HeroState | undefined,
+  takeAll: () => void,
 ): HTMLElement {
   const level = fortLevel(town);
   const hall = town.buildings.filter(
@@ -75,12 +115,18 @@ function garrisonLead(
     (level > 0 ? buildingArt(town.faction, `fort-${level}`) : null) ??
     buildingArt(town.faction, hall.at(-1) ?? "village-hall");
   // A town with no building art (neutral): its map sprite, shrunk.
+  let take: HTMLElement | null = null;
+  if (hero !== undefined && town.garrison.some((s) => s !== null)) {
+    take = button("", takeAll, "gm-btn gm-town-take");
+    take.append(pixelGlyph(DOWN, 1.5), "Take all");
+    setTip(take, `The garrison joins ${hero.name}, as far as it fits.`);
+  }
   const lead = el(
-    "div.gm-town-army-lead.gm-town-army-crest",
+    "div.gm-town-army-lead.gm-town-army-garrison",
     art !== null
       ? img(art.key, "gm-town-army-art")
       : img(townArt(town.faction, level).key, "gm-town-army-art-town"),
-    el("span.gm-town-army-caption", "Garrison"),
+    el("span.gm-town-army-caption", "Garrison", take),
   );
   const fort =
     level === 0
@@ -147,6 +193,17 @@ export function townArmyRows(host: TownArmyHost): TownArmyRows {
       () => host.redraw(),
     );
 
+  /** Everybody who fits joins the hero; a line says who does not. */
+  const takeAll = (): void => {
+    pick.drop();
+    const state = host.state();
+    const left = takeAllLeft(state, host.townId);
+    if (takeGarrisonPlan(state, host.townId).takes.length > 0)
+      host.run(takeGarrison(state, host.townId));
+    else host.redraw();
+    if (left !== null) toast(left);
+  };
+
   const band = (army: "garrison" | "hero", slots: ArmySlots): HTMLElement => {
     const from = pick.ref;
     const elsewhere: ArmySlotView | null =
@@ -192,17 +249,13 @@ export function townArmyRows(host: TownArmyHost): TownArmyRows {
       const box = el(
         "div.gm-town-armies",
         pick.strip(rows),
-        row("garrison", garrisonLead(town, hero), town.garrison),
-      );
-      box.style.setProperty(
-        "--gm-faction-colour",
-        findFaction(town.faction)?.colour ?? "#6b5a3e",
+        row("garrison", garrisonLead(town, hero, takeAll), town.garrison),
       );
       if (hero === undefined) {
         box.append(
           el(
             "div.gm-town-army-none",
-            "No hero in town. One at the gate can trade troops with the garrison.",
+            "No hero in town. Move one into the gate to trade troops.",
           ),
         );
         return box;

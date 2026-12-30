@@ -51,6 +51,7 @@ import { RESOURCE_IDS } from "../data/economy.ts";
 import { buildingDef, findFaction, townTree } from "../data/factions.ts";
 import { HARBOUR_SHIPYARD } from "../data/naval.ts";
 import type { BuildingId, CreatureId } from "../data/types.ts";
+import { townCrest } from "./crest.ts";
 import {
   button,
   costView,
@@ -463,8 +464,6 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     /** Which town, what it earns, the treasury, the way out. */
     const topBar = (town: TownState): HTMLElement => {
       const faction = findFaction(town.faction);
-      const chip = el("span.gm-town-chip.gm-town-chip-big");
-      chip.style.background = faction?.colour ?? "#6b5a3e";
       const income = townIncome(town);
       const earns = RESOURCE_IDS.some((r) => income[r] > 0);
       const earned = el(
@@ -480,7 +479,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         "header.gm-town-header",
         el(
           "div.gm-town-title",
-          chip,
+          townCrest(town),
           el(
             "div.gm-town-names",
             el("h1.gm-town-name", town.name),

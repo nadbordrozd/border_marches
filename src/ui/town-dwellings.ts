@@ -96,7 +96,7 @@ export function recruitSummary(strip: readonly DwellingView[]): {
   const waiting = strip.reduce((n, d) => n + d.available, 0);
   if (waiting > 0) return { text: `${waiting} waiting`, waiting };
   return {
-    text: strip.some((d) => d.built) ? "None left this week" : "No dwellings",
+    text: strip.some((d) => d.built) ? "None left" : "No dwellings",
     waiting,
   };
 }

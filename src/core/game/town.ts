@@ -556,6 +556,80 @@ export function transferStack(
   return success(next);
 }
 
+/** What {@link takeGarrison} would do, for the button and its line. */
+export interface TakeGarrisonPlan {
+  /** The visiting hero, or undefined when nobody can take the troops. */
+  readonly heroId: string | undefined;
+  /** Garrison slots that join the hero, the highest tier first. */
+  readonly takes: readonly number[];
+  /** Garrison slots that stay: no free slot in the hero's army. */
+  readonly full: readonly number[];
+  /** Garrison slots that stay: a vow of the hero bars them. */
+  readonly barred: readonly number[];
+}
+
+/**
+ * The town's "Take all" (bead bzc.321.11): the visiting hero's army takes
+ * the garrison's stacks. A stack joins one of the same creature, else a free
+ * slot; when slots are short the highest tier goes first, as in "Recruit
+ * all". The rest stays in the garrison. Pure: the state is not changed.
+ */
+export function takeGarrisonPlan(
+  state: GameState,
+  townId: string,
+): TakeGarrisonPlan {
+  const town = state.towns[townId];
+  const hero = town === undefined ? undefined : heroInTownOf(state, town);
+  const takes: number[] = [];
+  const full: number[] = [];
+  const barred: number[] = [];
+  if (town !== undefined && hero !== undefined) {
+    const army = hero.army.map((s) => (s === null ? s : { ...s }));
+    const order = town.garrison
+      .flatMap((stack, slot) => (stack === null ? [] : [{ stack, slot }]))
+      .sort(
+        (a, b) =>
+          getCreature(b.stack.creature).tier -
+            getCreature(a.stack.creature).tier || a.slot - b.slot,
+      );
+    for (const { stack, slot } of order) {
+      if (vowBarsCreature(hero, stack.creature) !== null) barred.push(slot);
+      else if (addToArmy(army, stack.creature, stack.count)) takes.push(slot);
+      else full.push(slot);
+    }
+  }
+  return { heroId: hero?.id, takes, full, barred };
+}
+
+/** Carries out {@link takeGarrisonPlan} on the owner's turn. */
+export function takeGarrison(state: GameState, townId: string): CommandResult {
+  const playing = checkPlaying(state);
+  if (playing !== null) return playing;
+  const town = state.towns[townId];
+  if (town === undefined) return fail("unknown-town", `no town ${townId}`);
+  if (town.owner === null) return fail("not-owner", "the town is neutral");
+  const blocked = checkTurn(state, town.owner);
+  if (blocked !== null) return blocked;
+  const plan = takeGarrisonPlan(state, townId);
+  if (plan.heroId === undefined)
+    return fail("not-in-town", "no hero in the town");
+  if (plan.takes.length === 0) {
+    if (plan.full.length > 0) return fail("army-full", "no free slot");
+    return plan.barred.length > 0
+      ? fail("vow", "a vow of the hero bars the garrison")
+      : fail("empty-slot", "the garrison is empty");
+  }
+  const next = cloneState(state);
+  const garrison = must(next.towns[townId], "town").garrison;
+  const hero = must(findHero(next, plan.heroId), "hero");
+  for (const slot of plan.takes) {
+    const stack = must(garrison[slot] ?? undefined, "stack");
+    addToArmy(hero.army, stack.creature, stack.count);
+    garrison[slot] = null;
+  }
+  return success(next);
+}
+
 /** Whether the player owns a town with a Marketplace. */
 export function hasMarketplace(state: GameState, player: number): boolean {
   const town = Object.values(state.towns).some(

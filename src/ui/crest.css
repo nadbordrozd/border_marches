@@ -1,0 +1,46 @@
+/*
+ * A town's crest (crest.ts): one shield in another, 40 x 46 px. The dark
+ * edge, a broad rim in the owner's colour (the head hides most of the
+ * field), then the field with the faction's emblem.
+ */
+
+.gm-crest {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 46px;
+  background: var(--gm-ink);
+  clip-path: path("M0 0Q11 3 20 0Q29 3 40 0V27Q40 39 20 46Q0 39 0 27Z");
+}
+
+.gm-crest::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--crest);
+  clip-path: path(
+    "M1.5 1.8Q11 4.5 20 1.6Q29 4.5 38.5 1.8V27Q38.5 38 20 44.4Q1.5 38 1.5 27Z"
+  );
+}
+
+.gm-crest-field {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(255 255 255 / 26%), rgb(0 0 0 / 18%)), var(--crest);
+  clip-path: path(
+    "M5 5.5Q12 7.5 20 5.2Q28 7.5 35 5.5V26Q35 35 20 40.6Q5 35 5 26Z"
+  );
+}
+
+/* The 48 px portrait at 1:1, its sides cut by the shield. */
+.gm-crest-field img {
+  position: absolute;
+  top: 3px;
+  left: -4px;
+  width: 48px;
+  height: 48px;
+  max-width: none;
+  image-rendering: pixelated;
+}

@@ -27,7 +27,7 @@ import {
 
 export interface StartSite {
   player: number;
-  /** Hero start cell. */
+  /** The map's hero start, at the gate; the hero stands in it (startCell). */
   x: number;
   y: number;
   /** The player's town object id, if the map gives one. */
@@ -47,6 +47,29 @@ export function isHomeTown(obj: MapObject): boolean {
   return (
     obj.kind === "town" && obj.data["home"] === true && playerOf(obj) !== null
   );
+}
+
+/** How far a hero start may lie from the gate it belongs to, in cells. */
+const GATE_REACH = 2;
+
+/**
+ * Where a hero start puts its hero (bead bzc.321.11): in the gate of the
+ * player's town beside it, as in Heroes, so the hero is in town on day 1;
+ * the start cell itself when no such town is near (test maps).
+ */
+export function startCell(
+  objects: readonly MapObject[],
+  start: MapObject,
+): { x: number; y: number } {
+  const player = playerOf(start);
+  const gate = objects.find(
+    (o) =>
+      o.kind === "town" &&
+      !isHomeTown(o) &&
+      playerOf(o) === player &&
+      Math.max(Math.abs(o.x - start.x), Math.abs(o.y - start.y)) <= GATE_REACH,
+  );
+  return { x: (gate ?? start).x, y: (gate ?? start).y };
 }
 
 /** The starts a map defines, by player index. */

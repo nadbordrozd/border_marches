@@ -21,6 +21,7 @@ import {
 } from "../../../src/core/game/index.ts";
 import type { MapObject } from "../../../src/core/map/types.ts";
 import {
+  atStarts,
   buildMap,
   field,
   gameOn,
@@ -44,7 +45,9 @@ function twoPlayers(extra: MapObject[] = []): GameState {
     heroStart(10, 1, 1),
     ...extra,
   ];
-  const s = newGame(buildMap(field(12, 3), objects), { players: PLAYERS });
+  const s = atStarts(
+    newGame(buildMap(field(12, 3), objects), { players: PLAYERS }),
+  );
   for (const t of Object.values(s.towns)) t.garrison.fill(null);
   return s;
 }

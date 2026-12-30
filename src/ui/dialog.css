@@ -123,11 +123,6 @@
   box-shadow: 0 0 0 1px var(--gm-trim-dark);
 }
 
-.gm-town-crest.gm-dialog-crest {
-  width: 32px;
-  height: 38px;
-}
-
 /* ------------------------------------------------------------ sites */
 
 .gm-modal.gm-site-dialog {

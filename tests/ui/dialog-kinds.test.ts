@@ -230,7 +230,7 @@ describe("end-turn warning", () => {
         portrait: null,
       }),
     );
-    expect(rows[1]!.crest).toMatch(/^#/);
+    expect(rows[1]!.crest).toMatchObject({ faction: "humans", owner: 0 });
   });
 
   it("rows come from the warnings the game computes", () => {

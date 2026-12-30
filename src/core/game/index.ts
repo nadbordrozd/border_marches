@@ -164,6 +164,8 @@ export {
   recruitAll,
   recruitAllPlan,
   transferStack,
+  takeGarrison,
+  takeGarrisonPlan,
   marketTrade,
   marketQuote,
   hasMarketplace,
@@ -174,6 +176,7 @@ export {
   type RecruitAllPlan,
   type RecruitAllStep,
   type SlotRef,
+  type TakeGarrisonPlan,
   type TransferArgs,
 } from "./town.ts";
 export {

@@ -24,6 +24,7 @@ import { getCreature } from "../../../src/data/creatures.ts";
 import { HIRE_COST, rosterFor } from "../../../src/data/players.ts";
 import type { MapObject } from "../../../src/core/map/types.ts";
 import {
+  atStarts,
   buildMap,
   errorOf,
   field,
@@ -61,9 +62,11 @@ function twoPlayers(
     const [x, y] = opts.hero1 ?? [10, 1];
     objects.push(heroStart(x, y, 1));
   }
-  const s = newGame(buildMap(field(12, 3), [...objects, ...extra]), {
-    players: PLAYERS,
-  });
+  const s = atStarts(
+    newGame(buildMap(field(12, 3), [...objects, ...extra]), {
+      players: PLAYERS,
+    }),
+  );
   // These tests start from empty towns: send the starting militia
   // (RULES_V2 5.5) home.
   for (const t of Object.values(s.towns)) t.garrison.fill(null);

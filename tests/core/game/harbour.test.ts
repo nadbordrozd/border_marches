@@ -36,7 +36,15 @@ import { playerSpecials } from "../../../src/core/game/state.ts";
 import type { GameMap, MapObject } from "../../../src/core/map/types.ts";
 import { readSave, saveGame, type SaveStorage } from "../../../src/ui/save.ts";
 import { hallLayout, shownTree, tileState } from "../../../src/ui/town-hall.ts";
-import { buildMap, errorOf, field, heroStart, monster, ok } from "./helpers.ts";
+import {
+  atStarts,
+  buildMap,
+  errorOf,
+  field,
+  heroStart,
+  monster,
+  ok,
+} from "./helpers.ts";
 import { STRAIT, boat } from "./naval-helpers.ts";
 
 const HARBOUR = ["shipyard", "lighthouse", "admiralty"] as const;
@@ -62,7 +70,9 @@ function factionTown(
 
 /** A one-player Realm game on `map` (an owned town takes the faction). */
 function realm(map: GameMap): GameState {
-  return newGame(map, { players: [{ kind: "human", faction: "humans" }] });
+  return atStarts(
+    newGame(map, { players: [{ kind: "human", faction: "humans" }] }),
+  );
 }
 
 /** As naval-helpers' navalGame, with the player on the Realm. */

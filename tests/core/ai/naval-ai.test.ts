@@ -25,7 +25,14 @@ import {
   registerSpells,
   withHeroMagic,
 } from "../../../src/core/magic/index.ts";
-import { buildMap, heroStart, mine, pickup, town } from "../game/helpers.ts";
+import {
+  atStarts,
+  buildMap,
+  heroStart,
+  mine,
+  pickup,
+  town,
+} from "../game/helpers.ts";
 import { STRAIT, boat } from "../game/naval-helpers.ts";
 
 registerSpells();
@@ -47,7 +54,9 @@ function naval(
 ): GameState {
   const dry = buildMap([...rows], [heroStart(hx, hy), ...objects]);
   const map = { ...dry, naval: true, objects: [...dry.objects, ...boats] };
-  const s = newGame(map, { players: [{ kind: "ai", faction: "humans" }] });
+  const s = atStarts(
+    newGame(map, { players: [{ kind: "ai", faction: "humans" }] }),
+  );
   // Seen in full: the tests are about the sea, not the fog.
   return {
     ...s,

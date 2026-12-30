@@ -66,14 +66,6 @@
   text-shadow: 0 2px 0 var(--gm-ink);
 }
 
-/* The faction's colour as a pennant with a notched foot. */
-.gm-town-chip-big {
-  flex: none;
-  width: 16px;
-  height: 38px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
-}
-
 .gm-town-sub {
   display: flex;
   align-items: center;
@@ -414,6 +406,22 @@
     bold 13px/16px Georgia,
     serif;
   color: var(--gm-gold-dim);
+}
+
+/* Under "Garrison": everybody down to the hero (bead bzc.321.11). */
+.gm-town-take {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 4px;
+  font:
+    bold 13px/16px Verdana,
+    sans-serif;
+  white-space: nowrap;
 }
 
 /* A button (bead bzc.94): a click opens the hero sheet over the town. */

@@ -236,7 +236,11 @@ describe(
         const town = s.towns[starts[seat]!.townId!]!;
         expect([town.owner, town.faction]).toEqual([seat, factions[seat]]);
         const hero = s.heroes.find((h) => h.owner === seat)!;
-        expect([hero.x, hero.y]).toEqual([starts[seat]!.x, starts[seat]!.y]);
+        // In the gate, just north of the map's start (bead bzc.321.11).
+        expect([hero.x, hero.y]).toEqual([
+          starts[seat]!.x,
+          starts[seat]!.y - 1,
+        ]);
         // The human's own ground is what it sees.
         expect(s.players[seat]!.explored[hero.y * s.map.width + hero.x]).toBe(
           true,

@@ -2103,30 +2103,6 @@
   filter: drop-shadow(0 1px 0 rgb(0 0 0 / 45%));
 }
 
-.gm-town-chip {
-  flex: none;
-  width: 8px;
-  height: 14px;
-  box-shadow: 0 0 0 1px var(--gm-ink);
-}
-
-/* A shield in the faction colour with a pale band (dialogs, kingdom). */
-.gm-town-crest {
-  flex: none;
-  width: 16px;
-  height: 19px;
-  background:
-    linear-gradient(
-      transparent 36%,
-      rgb(255 244 208 / 60%) 36% 52%,
-      transparent 52%
-    ),
-    linear-gradient(rgb(255 255 255 / 18%), rgb(0 0 0 / 22%)),
-    var(--crest, #6b5a3e);
-  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
-  filter: drop-shadow(0 0 0 var(--gm-ink));
-}
-
 .gm-town-item-name {
   display: block;
   min-width: 0;

@@ -1157,8 +1157,9 @@ and Luck (6). They appear in the rehearsal of the battle's first screen.
 - Two to four players. A player's index is its seat:
   colour (red, blue, green, purple), start and place in the turn order. One
   seat is the human's, any of them (bead bzc.292); the others are AI. Each
-  starts with one town and one hero. `Owner` stays a player index or
-  `null` for neutral.
+  starts with one town and one hero, the hero in the town's gate, as in
+  Heroes (bead bzc.321.11): it is in town on day 1. `Owner` stays a player
+  index or `null` for neutral.
 - A player may have at most **8 heroes** on the map.
 - Only one hero may stand on a cell.
 
@@ -1196,7 +1197,9 @@ Adventure-map actions are legal only for the player whose turn it is.
 Two heroes of one player on adjacent cells may exchange creatures,
 artifacts and scrolls freely, at no movement cost. Each must keep at
 least one creature. A hero in a town exchanges with the garrison as in
-the MVP.
+the MVP. **Take all** (bead bzc.321.11) moves the garrison to the hero at
+one press: equal creatures merge, the rest fills the free slots, the highest
+tier first; what does not fit, or a vow bars, stays.
 
 A hero walks to a meeting as to any target (bead bzc.254): a path whose
 target is another own hero's cell ends on a cell beside it with a free

@@ -28,6 +28,7 @@ import { createBattleResolver } from "../../../src/core/battle/resolver.ts";
 import { ARTIFACT_LIST } from "../../../src/data/artifacts.ts";
 import { FEAT_LIST } from "../../../src/data/feats.ts";
 import {
+  atStarts,
   buildMap,
   field,
   heroStart,
@@ -50,13 +51,15 @@ function game(
   faction: "humans" | "undead" | "goblins" = "humans",
   width = 14,
 ): GameState {
-  return newGame(
-    buildMap(field(width, 5), [
-      town("t0", 0, 2, 0),
-      heroStart(1, 2, 0),
-      ...extra,
-    ]),
-    { players: [{ kind: "ai", faction }] },
+  return atStarts(
+    newGame(
+      buildMap(field(width, 5), [
+        town("t0", 0, 2, 0),
+        heroStart(1, 2, 0),
+        ...extra,
+      ]),
+      { players: [{ kind: "ai", faction }] },
+    ),
   );
 }
 

@@ -27,6 +27,7 @@
 //   gallery-<tab> (every tab), gallery-hover, gallery-keyword,
 //   gallery-filter (the creature tier 4 chip on),
 //   adventure, adventure-hover-object, adventure-pickup (grab cursor),
+//   adventure-pickup-held (a guarded one: the attack cursor),
 //   adventure-hover-resource, adventure-rich, endturn, hero, hero-hover,
 //   hero-hover-army, hero-hover-skill, hero-hover-feat, hero-hover-stat,
 //   hero-hover-mini, hero-card and hero-card-bell (an item picked: checks
@@ -774,32 +775,79 @@ async function adventureScreens() {
   await hoverShot("adventure-hover-resource", ".gm-res", 10, 8);
 }
 
-/** A pickup on screen under the mouse: the hand (grab) cursor and its card. */
+/**
+ * Pickups the hero can walk to, under the mouse: a free one has the hand
+ * (grab) cursor and its card, one its guard stands beside has the attack
+ * cursor, as the fight comes first (bead bzc.321.5 put such piles by every
+ * start).
+ */
 async function pickupHover(targets) {
-  const pickups = await evaluate(`(async () => {
+  const found = await evaluate(`(async () => {
     const m = await import('/src/core/game/site-state.ts');
+    const { guardsOf } = await import('/src/core/game/sites.ts');
     const s = window.__bmGame.state();
-    return s.map.objects.filter((o) => m.isPickup(o) && !s.collected.includes(o.id)).map((o) => o.id);
+    const beside = (g, o) => Math.max(Math.abs(g.x - o.x), Math.abs(g.y - o.y)) <= 1;
+    return s.map.objects
+      .filter((o) => m.isPickup(o) && !s.collected.includes(o.id))
+      .map((o) => ({
+        id: o.id,
+        free: guardsOf(s, o).length === 0 &&
+          !Object.values(s.monsters).some((g) => beside(g, o)),
+        held: guardsOf(s, o).some((id) => beside(s.monsters[id], o)),
+      }));
   })()`);
-  const ids = new Set(pickups);
-  for (const p of targets.filter((x) => ids.has(x.id))) {
-    const pos = await game(`cellToClient(${p.x}, ${p.y})`);
-    if (!pos) continue;
+  const of = (key) => {
+    const ids = new Set(found.filter((o) => o[key]).map((o) => o.id));
+    return targets.filter((x) => ids.has(x.id));
+  };
+  /** The first of them on the open map: its cell's point, or null. */
+  const onScreen = async (list) => {
+    for (const p of list) {
+      const pos = await game(`cellToClient(${p.x}, ${p.y})`);
+      if (pos === null) continue;
+      const open = await evaluate(
+        `document.elementFromPoint(${pos.x}, ${pos.y})?.matches('canvas:not(.gm-minimap)') === true`,
+      );
+      if (open) return { p, pos };
+    }
+    return null;
+  };
+  /** The drawn cursors (UI2-07) are url(...) images with a CSS one behind. */
+  const cursorIs = async ({ p, pos }, kind, name) => {
     await mouse(pos.x, pos.y, 500);
     const cursor = await evaluate(
       `getComputedStyle(document.elementFromPoint(${pos.x}, ${pos.y})).cursor`,
     );
-    // The drawn hand (UI2-07) is a url(...) image with "grab" behind it.
-    const kind = cursor.split(",").pop().trim();
-    if (kind !== "grab") {
-      fail("adventure-pickup", `cursor over ${p.id} is "${cursor}", not grab`);
-    } else note(`pickup ${p.id} (${p.kind}): cursor grab`);
-    await stampCursor(pos.x, pos.y, `cursor: ${kind}`);
-    await shot("adventure-pickup");
+    const got = cursor.split(",").pop().trim();
+    if (got !== kind)
+      fail(name, `cursor over ${p.id} is "${cursor}", not ${kind}`);
+    else note(`pickup ${p.id} (${p.kind}): cursor ${kind}`);
+    await stampCursor(pos.x, pos.y, `cursor: ${got}`);
+    await shot(name);
     await unstamp();
-    return;
+  };
+
+  const held = await onScreen(of("held"));
+  if (held !== null) await cursorIs(held, "crosshair", "adventure-pickup-held");
+  else note("no guarded pickup on screen");
+
+  const free = of("free");
+  let first = await onScreen(free);
+  if (first === null && free.length > 0) {
+    // None in view: a click on the minimap brings the nearest there.
+    const at = await evaluate(`(() => {
+      const r = document.querySelector('.gm-minimap').getBoundingClientRect();
+      const { width, height } = window.__bmGame.state().map;
+      return { x: r.left + (${free[0].x} + 0.5) * r.width / width,
+        y: r.top + (${free[0].y} + 0.5) * r.height / height };
+    })()`);
+    await leftClick(at.x, at.y);
+    await sleep(500);
+    first = await onScreen(free);
   }
-  skip("adventure-pickup", "no pickup on screen");
+  if (first === null)
+    fail("adventure-pickup", "no unguarded pickup the hero can walk to");
+  else await cursorIs(first, "grab", "adventure-pickup");
 }
 
 /** The end-turn warning: shown, answered with Escape, the day unchanged. */

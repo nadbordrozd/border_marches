@@ -240,7 +240,7 @@ describe("recruitSummary", () => {
           dwellings: { squire: { available: 0, remainder: 0 } },
         }),
       ).text,
-    ).toBe("None left this week");
+    ).toBe("None left");
     expect(recruitSummary([]).text).toBe("No dwellings");
   });
 
@@ -260,6 +260,9 @@ describe("recruitSummary", () => {
         ].map((creature) => ({ creature: creature as CreatureId, count: 1 })),
       },
     });
+    // The first hero stands in the gate and has room of its own.
+    expect(noRoom(full.state, "t0", "squire")).toBeNull();
+    full.state.heroes[0]!.y += 1;
     expect(noRoom(full.state, "t0", "squire")).toMatch(/No free slot/);
   });
 });

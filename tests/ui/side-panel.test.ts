@@ -6,6 +6,7 @@ import { maxMana, newGame } from "../../src/core/game/index.ts";
 import type { GameState } from "../../src/core/game/index.ts";
 import { generateMap } from "../../src/core/map/generate.ts";
 import { findFaction } from "../../src/data/factions.ts";
+import { PLAYER_COLOURS } from "../../src/data/players.ts";
 import { SPENT_MP } from "../../src/ui/hints.ts";
 import { minimapCell, minimapLayout } from "../../src/ui/minimap.ts";
 import {
@@ -71,7 +72,7 @@ describe("hero rows", () => {
 });
 
 describe("town rows", () => {
-  it("carry the faction crest, BUILD badge and growth count", () => {
+  it("carry the owner's colour, BUILD badge and growth count", () => {
     const s = game();
     const town = Object.values(s.towns).find((t) => t.owner === 0)!;
     const faction = findFaction(town.faction)!;
@@ -79,7 +80,7 @@ describe("town rows", () => {
     expect(row).toMatchObject({
       id: town.id,
       name: town.name,
-      colour: faction.colour,
+      colour: PLAYER_COLOURS[0]!.hex,
       factionName: faction.name,
       build: true,
     });

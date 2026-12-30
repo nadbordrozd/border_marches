@@ -27,7 +27,7 @@ import { ok } from "./helpers.ts";
 describe("newGame on the small fixture map", () => {
   const state = newGame(buildSmallMap());
 
-  it("places a Realm hero with its starting army at the hero start", () => {
+  it("places a Realm hero with its starting army in its town's gate", () => {
     // A player given no faction plays the Realm (DEFAULT_FACTION); this
     // seed draws an Enchanter.
     expect(state.players[0]!.faction).toBe(DEFAULT_FACTION);
@@ -38,8 +38,9 @@ describe("newGame on the small fixture map", () => {
       id: "hero-0",
       owner: 0,
       heroClass: "enchanter",
-      x: 5,
-      y: 6,
+      // The hero start is (5, 6); the town's gate beside it (bzc.321.11).
+      x: 4,
+      y: 4,
       mp: 1500,
       maxMp: 1500,
       attack: 1,
@@ -96,9 +97,10 @@ describe("newGame on the small fixture map", () => {
   });
 
   it("reveals fog around the hero (6) and the town (5)", () => {
-    expect(isExplored(state, 0, 5, 6)).toBe(true);
-    expect(isExplored(state, 0, 11, 6)).toBe(true); // 6 east of the hero
-    expect(isExplored(state, 0, 12, 6)).toBe(false);
+    expect(isExplored(state, 0, 4, 4)).toBe(true);
+    // Both stand in the gate, and the hero sees farther.
+    expect(isExplored(state, 0, 10, 4)).toBe(true); // 6 east of the hero
+    expect(isExplored(state, 0, 11, 4)).toBe(false);
     expect(isExplored(state, 0, 4, 0)).toBe(true); // 4 north of the gate
     expect(isExplored(state, 0, 20, 11)).toBe(false);
   });
@@ -109,13 +111,19 @@ describe("newGame on the small fixture map", () => {
     expect(JSON.parse(JSON.stringify(state))).toEqual(state);
   });
 
-  it("walks the hero into its town", () => {
-    const path = findPath(state, "hero-0", 4, 4)!;
+  it("walks the hero out of its town and back in", () => {
+    const out = findPath(state, "hero-0", 5, 6)!;
+    const away = ok(moveHeroAlong(state, "hero-0", out.steps)).state;
+    const path = findPath(away, "hero-0", 4, 4)!;
     expect(path.total).toBe(241);
     const { state: next, events } = ok(
-      moveHeroAlong(state, "hero-0", path.steps),
+      moveHeroAlong(away, "hero-0", path.steps),
     );
-    expect(next.heroes[0]).toMatchObject({ x: 4, y: 4, mp: 1500 - 241 });
+    expect(next.heroes[0]).toMatchObject({
+      x: 4,
+      y: 4,
+      mp: 1500 - out.total - 241,
+    });
     expect(events).toContainEqual({
       type: "visit-town",
       heroId: "hero-0",
@@ -217,8 +225,8 @@ describe("determinism", () => {
     let s = newGame(buildSmallMap());
     s = ok(build(s, "town-1", "town-hall")).state;
     s = ok(recruit(s, "town-1", "squire", 14)).state;
-    const toTown = findPath(s, "hero-0", 4, 4)!;
-    s = ok(moveHeroAlong(s, "hero-0", toTown.steps)).state;
+    const out = findPath(s, "hero-0", 5, 6)!;
+    s = ok(moveHeroAlong(s, "hero-0", out.steps)).state;
     for (let i = 0; i < 8; i++) s = ok(endDay(s)).state;
     const attack = findPath(s, "hero-0", 14, 9, { ignoreFog: true })!;
     s = ok(moveHeroAlong(s, "hero-0", attack.steps)).state;

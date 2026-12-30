@@ -21,6 +21,7 @@ import {
 import { generateMap } from "../../../src/core/map/generate.ts";
 import { validateMap, type MapObject } from "../../../src/core/map/types.ts";
 import {
+  atStarts,
   buildMap,
   field,
   heroStart,
@@ -31,20 +32,22 @@ import {
 } from "./helpers.ts";
 
 function twoPlayers(extra: MapObject[] = []): GameState {
-  return newGame(
-    buildMap(field(12, 3), [
-      town("t0", 0, 1, 0),
-      heroStart(1, 1, 0),
-      town("t1", 11, 1, 1),
-      heroStart(10, 1, 1),
-      ...extra,
-    ]),
-    {
-      players: [
-        { kind: "human", faction: "humans" },
-        { kind: "ai", faction: "humans" },
-      ],
-    },
+  return atStarts(
+    newGame(
+      buildMap(field(12, 3), [
+        town("t0", 0, 1, 0),
+        heroStart(1, 1, 0),
+        town("t1", 11, 1, 1),
+        heroStart(10, 1, 1),
+        ...extra,
+      ]),
+      {
+        players: [
+          { kind: "human", faction: "humans" },
+          { kind: "ai", faction: "humans" },
+        ],
+      },
+    ),
   );
 }
 

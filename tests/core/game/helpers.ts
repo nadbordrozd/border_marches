@@ -13,6 +13,7 @@ import type {
 } from "../../../src/core/map/types.ts";
 import { validateMap } from "../../../src/core/map/types.ts";
 import { newGame } from "../../../src/core/game/index.ts";
+import { revealAll } from "../../../src/core/game/state.ts";
 import { START_TOWN_FACTION } from "../../../src/data/defaults.ts";
 import type { CommandResult, GameState } from "../../../src/core/game/index.ts";
 
@@ -159,7 +160,23 @@ export function gameOn(
   hx = 0,
   hy = 0,
 ): GameState {
-  return newGame(buildMap(rows, [heroStart(hx, hy), ...objects]));
+  return atStarts(newGame(buildMap(rows, [heroStart(hx, hy), ...objects])));
+}
+
+/**
+ * Puts the first heroes on the map's hero-start cells, out of the gate a game
+ * starts them in (bead bzc.321.11, start-in-gate.test.ts): these little maps
+ * say with the start where the hero of the test stands.
+ */
+export function atStarts(state: GameState): GameState {
+  for (const o of state.map.objects) {
+    if (o.kind !== "hero-start") continue;
+    const id = `hero-${String(o.data["player"])}`;
+    const hero = state.heroes.find((h) => h.id === id);
+    if (hero !== undefined) [hero.x, hero.y] = [o.x, o.y];
+  }
+  revealAll(state);
+  return state;
 }
 
 export type { Terrain };

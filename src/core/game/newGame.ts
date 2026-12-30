@@ -13,7 +13,8 @@
  *   names the town.
  *   An owned town with `data.home` keeps its own `data.faction` and starts
  *   with a hero of that faction standing in it (bead bzc.289).
- * - hero-start: the start hero of `data.player`.
+ * - hero-start: the start hero of `data.player`; it stands in the gate of
+ *   the player's town beside it ({@link startCell}, bead bzc.321.11).
  * - monster: `data.creature` must be a creature id from src/data (any
  *   creature); `data.count` >= 1. A stated guard (`data.roll`, and
  *   `data.guardRoll` or `data.garrisonRoll` of banks and towns; bead
@@ -48,7 +49,7 @@ import { giveArtifact } from "./artifacts.ts";
 import { drawFromPool, newHeroState, refreshTaverns } from "./players.ts";
 import { builtStock } from "./progression.ts";
 import { mineResourceOf } from "./site-state.ts";
-import { isHomeTown, prepareStarts } from "./starts.ts";
+import { isHomeTown, prepareStarts, startCell } from "./starts.ts";
 import { addToArmy, emptyArmy, revealAll } from "./state.ts";
 import type {
   GameState,
@@ -364,7 +365,7 @@ export function newGame(
     id: string,
     player: number,
     faction: FactionId,
-    at: MapObject,
+    at: { readonly x: number; readonly y: number },
     ...labels: string[]
   ): HeroState => {
     const rng = createRng(deriveSeed(seed, "start-hero", player, ...labels));
@@ -392,7 +393,12 @@ export function newGame(
       case "hero-start": {
         const player = obj.data["player"] as number;
         const setup = setups.get(player) as PlayerSetup;
-        startHero(`hero-${player}`, player, setup.faction, obj);
+        startHero(
+          `hero-${player}`,
+          player,
+          setup.faction,
+          startCell(map.objects, obj),
+        );
         break;
       }
       case "town": {

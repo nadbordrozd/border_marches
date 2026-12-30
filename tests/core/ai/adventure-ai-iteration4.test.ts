@@ -33,7 +33,14 @@ import type { MapObject } from "../../../src/core/map/types.ts";
 import { registerSpells } from "../../../src/core/magic/index.ts";
 import { WORN_SLOTS } from "../../../src/data/artifacts.ts";
 import { OBJECT_TYPES } from "../../../src/data/objectTypes.ts";
-import { buildMap, field, heroStart, pickup, town } from "../game/helpers.ts";
+import {
+  atStarts,
+  buildMap,
+  field,
+  heroStart,
+  pickup,
+  town,
+} from "../game/helpers.ts";
 
 registerSpells();
 
@@ -115,20 +122,22 @@ function site(
 
 /** Two players: humans at the west end, undead at the east end. */
 function duel(width: number, objects: MapObject[] = []): GameState {
-  return newGame(
-    buildMap(field(width, 5), [
-      town("t0", 0, 2, 0),
-      heroStart(1, 2, 0),
-      town("t1", width - 1, 2, 1),
-      heroStart(width - 2, 2, 1),
-      ...objects,
-    ]),
-    {
-      players: [
-        { kind: "ai", faction: "humans" },
-        { kind: "ai", faction: "undead" },
-      ],
-    },
+  return atStarts(
+    newGame(
+      buildMap(field(width, 5), [
+        town("t0", 0, 2, 0),
+        heroStart(1, 2, 0),
+        town("t1", width - 1, 2, 1),
+        heroStart(width - 2, 2, 1),
+        ...objects,
+      ]),
+      {
+        players: [
+          { kind: "ai", faction: "humans" },
+          { kind: "ai", faction: "undead" },
+        ],
+      },
+    ),
   );
 }
 

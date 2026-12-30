@@ -14,6 +14,7 @@ import { CREATURES } from "../data/creatures.ts";
 import { findFaction } from "../data/factions.ts";
 import { playerColour } from "../data/players.ts";
 import type { CreatureId, FactionId } from "../data/types.ts";
+import { EMBLEM } from "./crest.ts";
 import { el, imageUrl, img } from "./dom.ts";
 import { magicWheelModel } from "./magic-wheel-model.ts";
 import {
@@ -37,16 +38,6 @@ import {
 } from "./tooltip.ts";
 import { isTouch } from "./touch.ts";
 import "./seat-row.css";
-
-/** The creature whose head is each faction's crest. */
-const CREST: Readonly<Partial<Record<FactionId, CreatureId>>> = {
-  humans: "man-at-arms",
-  undead: "skeleton",
-  goblins: "goblin",
-  candy: "gingerbread-man",
-  dwarves: "rivet-gunner",
-  "lost-world": "raptor",
-};
 
 /** One line on how each faction fights: a word, then what it means. */
 const PLAY_STYLE: Readonly<Partial<Record<FactionId, string>>> = {
@@ -318,7 +309,7 @@ export function createSeatRow(on: SeatRowEvents): SeatRow {
       node.classList.toggle("seat-is-random", faction === "random");
       node.dataset["faction"] = faction;
       if (faction !== "random")
-        head.src = imageUrl(unitPortrait(CREST[faction] ?? faction).key);
+        head.src = imageUrl(unitPortrait(EMBLEM[faction] ?? faction).key);
       const full = seatFactionName(faction);
       name.textContent = full.replace(/^The /, "");
       crest.setAttribute(

@@ -158,7 +158,7 @@
 .kd-town-row,
 .kd-cols {
   grid-template-columns:
-    190px 96px 120px 96px minmax(0, 1fr) minmax(0, 1fr)
+    212px 90px 120px 92px minmax(0, 1fr) minmax(0, 1fr)
     52px;
 }
 
@@ -173,7 +173,7 @@
 }
 
 .kd-cols > span:first-child {
-  padding-left: 26px;
+  padding-left: 48px;
 }
 
 .kd-name {
@@ -292,22 +292,6 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-}
-
-/* A shield in the faction colour with a pale band (the side panel's). */
-.kd-crest {
-  flex: none;
-  width: 18px;
-  height: 22px;
-  background:
-    linear-gradient(
-      transparent 36%,
-      rgb(255 244 208 / 60%) 36% 52%,
-      transparent 52%
-    ),
-    linear-gradient(rgb(255 255 255 / 18%), rgb(0 0 0 / 22%)),
-    var(--crest, #6b5a3e);
-  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
 }
 
 .kd-building {

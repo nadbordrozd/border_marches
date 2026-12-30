@@ -72,8 +72,8 @@ export interface KingdomHall {
 export interface KingdomTown {
   readonly id: string;
   readonly name: string;
-  /** The crest's colour (the faction's flag). */
-  readonly colour: string;
+  /** Whose colour the crest has. */
+  readonly owner: number | null;
   readonly factionName: string;
   readonly faction: string;
   /** Fort level 0..3; the Warlord's Hold has its own walls instead. */
@@ -157,7 +157,7 @@ export function kingdomTown(
   return {
     id: town.id,
     name: town.name,
-    colour: row?.colour ?? "#6b5a3e",
+    owner: town.owner,
     factionName: town.isHold ? "Fortress" : (row?.factionName ?? "Town"),
     faction: town.faction,
     fort: fortLevel(town),

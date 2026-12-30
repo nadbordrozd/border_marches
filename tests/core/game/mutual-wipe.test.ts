@@ -25,6 +25,7 @@ import type { BattleResult as EngineResult } from "../../../src/core/battle/auto
 import { getCreature } from "../../../src/data/creatures.ts";
 import type { MapObject } from "../../../src/core/map/types.ts";
 import {
+  atStarts,
   buildMap,
   errorOf,
   field,
@@ -59,20 +60,22 @@ const winAll: BattleResolver = (setup) => ({
 
 /** Player 0: town (0,1), hero (1,1). Player 1: town (11,1), hero (10,1). */
 function twoPlayers(extra: MapObject[] = []): GameState {
-  return newGame(
-    buildMap(field(12, 3), [
-      town("t0", 0, 1, 0),
-      heroStart(1, 1, 0),
-      town("t1", 11, 1, 1),
-      heroStart(10, 1, 1),
-      ...extra,
-    ]),
-    {
-      players: [
-        { kind: "human", faction: "humans" },
-        { kind: "ai", faction: "humans" },
-      ],
-    },
+  return atStarts(
+    newGame(
+      buildMap(field(12, 3), [
+        town("t0", 0, 1, 0),
+        heroStart(1, 1, 0),
+        town("t1", 11, 1, 1),
+        heroStart(10, 1, 1),
+        ...extra,
+      ]),
+      {
+        players: [
+          { kind: "human", faction: "humans" },
+          { kind: "ai", faction: "humans" },
+        ],
+      },
+    ),
   );
 }
 

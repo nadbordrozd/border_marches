@@ -42,6 +42,7 @@ import {
 import type { ResourceAmounts } from "../data/types.ts";
 import { creatureAsset } from "../render/map/scene.ts";
 import { totalsByCreature } from "./battle/losses.ts";
+import { townCrest, type CrestOf } from "./crest.ts";
 import { dialog } from "./dialog.ts";
 import type { DialogButton, DialogChoice, DialogOptions } from "./dialog.ts";
 import { costView, el, img } from "./dom.ts";
@@ -51,7 +52,6 @@ import { armyBand } from "./hero-screen.ts";
 import { ODDS_TEXT, battleOdds } from "./hints.ts";
 import type { Odds, TurnWarning } from "./hints.ts";
 import { objectPictureKey, textWithIcons } from "./map-card.ts";
-import { townRow } from "./side-panel.ts";
 import { inspectCard, inspectIcon, inspectTiles } from "./inspect.ts";
 import { rulesText } from "./keywords.ts";
 import { setTip } from "./tooltip.ts";
@@ -587,8 +587,8 @@ export interface EndTurnRow {
   readonly action: string;
   /** The hero's portrait key (heroes). */
   readonly portrait: string | null;
-  /** The town crest's colour (towns). */
-  readonly crest: string | null;
+  /** What the town's crest shows (towns). */
+  readonly crest: CrestOf | null;
 }
 
 /** The end-turn warning's rows: one per warning, heroes first. */
@@ -605,7 +605,7 @@ export function endTurnRows(
         text: w.text,
         action: "Open the town",
         portrait: null,
-        crest: townRow(state, w.id, true)?.colour ?? null,
+        crest: state.towns[w.id] ?? null,
       };
     }
     const h = state.heroes.find((x) => x.id === w.id);
@@ -639,11 +639,7 @@ export function endTurnChoice(value: string): EndTurnChoice {
 function rowPicture(row: EndTurnRow): HTMLElement | null {
   if (row.portrait !== null)
     return portraitImg(row.portrait, 48, "gm-dialog-portrait");
-  if (row.crest === null) return null;
-  const crest = el("span.gm-town-crest.gm-dialog-crest");
-  crest.style.setProperty("--crest", row.crest);
-  crest.setAttribute("aria-hidden", "true");
-  return crest;
+  return row.crest === null ? null : townCrest(row.crest);
 }
 
 /** Shows the end-turn warning; resolves with the answer. */

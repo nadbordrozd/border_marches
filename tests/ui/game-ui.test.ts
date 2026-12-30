@@ -109,7 +109,8 @@ describe("format", () => {
     const town = s.map.objects.find(
       (o) => o.kind === "town" && o.data["owner"] === 0,
     )!;
-    expect(describeCell(s, 0, town.x, town.y)).toMatch(/\(yours\)$/);
+    // The hero stands in the gate: a cell of the town beside it.
+    expect(describeCell(s, 0, town.x + 1, town.y)).toMatch(/\(yours\)$/);
     const hidden = s.players[0]!.explored.indexOf(false);
     expect(
       describeCell(
@@ -372,18 +373,22 @@ describe("minimap", () => {
         c.prop !== true &&
         !c.road &&
         c.terrain !== "water" &&
-        !s.map.objects.some((o) => o.y * s.map.width + o.x === i) &&
+        !s.map.objects.some((o) =>
+          [[o.x, o.y] as const, ...o.blocked].some(
+            ([x, y]) => y * s.map.width + x === i,
+          ),
+        ) &&
         !s.heroes.some((h) => h.y * s.map.width + h.x === i),
     );
     expect(plain).toBeGreaterThanOrEqual(0);
     expect([...px.slice(plain * 4, plain * 4 + 3)]).toEqual([
       ...TERRAIN_COLOURS[s.map.cells[plain]!.terrain],
     ]);
-    // Own town in the player colour.
+    // Own town in the player colour, beside the hero in its gate.
     const town = s.map.objects.find(
       (o) => o.kind === "town" && o.data["owner"] === 0,
     )!;
-    const t = town.y * s.map.width + town.x;
+    const t = town.y * s.map.width + town.x + 1;
     expect([...px.slice(t * 4, t * 4 + 3)]).toEqual([0xd8, 0x40, 0x2f]);
     // Walking reveals more of the map (to a pickup reached without a
     // fight: dense maps guard many of them).

@@ -221,8 +221,9 @@ Changes:
    puny): heroes are framed 48 px portraits between a vertical movement
    bar and mana bar, four to a row, the name in the hover card; towns are
    framed pictures, three to a row, of the town's map sprite at its fort
-   level on the faction's town backdrop, a faction-colour band on top, the
-   name below and the growth flag, BUILD badge and T key on the picture.
+   level on the faction's town backdrop, a band in the owner's colour on
+   top (bead bzc.321.11; the faction's before), the name below and the
+   growth flag, BUILD badge and T key on the picture.
    Up to 860 px tall the minimap takes 23% of the height (28% above), so
    1280x800 shows five towns and 900x700 the whole panel. In the town
    screen a click on the visiting hero's portrait opens the hero sheet over
@@ -371,7 +372,7 @@ of the screen before it.
 2. P1 Army rows (UI2-10): garrison above visiting hero, both the bzc.45 army
    band at the same size and aligned slot for slot, with the town crest and
    the hero's portrait at the left of their rows; click or drag between
-   them.
+   them, or Take all under "Garrison" (bead bzc.321.11).
 3. P2 Dwellings strip (UI2-10): replaces the Recruit box with the faction's
    dwellings in tier order, each a creature portrait with "available / growth
    per week", greyed and locked until built; a click opens the recruit
@@ -397,9 +398,10 @@ Changes:
 
 1. P2 Heroes as rows: portrait, level, movement bar, army as small
    portraits with counts; click selects the hero and closes. (UI2-12)
-2. P2 Towns as rows: crest, name, fort and hall icons, income, garrison
-   portraits with counts, the dwellings' available creatures, and the BUILD
-   badge; click opens the town. (UI2-12)
+2. P2 Towns as rows: crest (a shield in the owner's colour with the
+   faction's emblem, the same in every list, `src/ui/crest.ts`), name, fort
+   and hall icons, income, garrison portraits with counts, the dwellings'
+   available creatures, and the BUILD badge; click opens the town. (UI2-12)
 3. P2 Income collapses to one row of resource icons with "+N per day" and
    the by-source table in each resource's hover card. (UI2-12)
 

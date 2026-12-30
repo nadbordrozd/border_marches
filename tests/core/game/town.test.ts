@@ -13,6 +13,7 @@ import {
   type GameState,
 } from "../../../src/core/game/index.ts";
 import {
+  atStarts,
   buildMap,
   errorOf,
   field,
@@ -32,9 +33,11 @@ function start(): GameState {
 
 /** As {@link start}, a Lost World town (its MVP tree's Stockade). */
 function lostWorldStart(): GameState {
-  return newGame(buildMap(field(5, 1), [heroStart(0, 0), town("t", 2, 0, 0)]), {
-    players: [{ kind: "human", faction: "lost-world" }],
-  });
+  return atStarts(
+    newGame(buildMap(field(5, 1), [heroStart(0, 0), town("t", 2, 0, 0)]), {
+      players: [{ kind: "human", faction: "lost-world" }],
+    }),
+  );
 }
 
 function withResources(
