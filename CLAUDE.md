@@ -137,3 +137,7 @@ Never force-push the tracker; on a conflict, stop and surface it.
 - Open-ended work runs in iterations of at most 2-3 hours that each publish.
 - Admin work (merging, publishing, syncing) runs in the background.
 <!-- studio:end -->
+
+## Autopilot
+
+When the user has asked for autonomous work on the game, the orchestrator follows [tools/orchestration/AUTOPILOT.md](tools/orchestration/AUTOPILOT.md): reread it at the start of a session and after every context summary.
