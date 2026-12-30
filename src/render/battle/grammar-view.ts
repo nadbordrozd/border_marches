@@ -27,16 +27,11 @@ import type {
   StackId,
   GroundFeature,
 } from "../../core/battle/index.ts";
+import { SCHOOL_BRIGHT } from "../../assets/school-colours.ts";
 import type { Point } from "./geometry.ts";
 
 /** One colour per school of the wheel (2.1). */
-export const SCHOOL_COLORS: Readonly<Record<School, string>> = {
-  bloom: "#6fdc3c",
-  accord: "#f2c14e",
-  clock: "#7fb8ff",
-  hush: "#b48cff",
-  storm: "#ff7a45",
-};
+export const SCHOOL_COLORS: Readonly<Record<School, string>> = SCHOOL_BRIGHT;
 
 /** What one's own spell costs one's own army. */
 export const LOSS_COLOR = "#f29a7e";

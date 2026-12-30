@@ -3,7 +3,7 @@
 // enemy hero; Heroes count words; the threat word against the selected
 // hero; the visited state; the path line; and no card over six lines.
 import { describe, expect, it } from "vitest";
-import { newGame } from "../../src/core/game/index.ts";
+import { newGame, watchersAt } from "../../src/core/game/index.ts";
 import type { GameState } from "../../src/core/game/index.ts";
 import { cloneState } from "../../src/core/game/state.ts";
 import { generateMap } from "../../src/core/map/generate.ts";
@@ -329,7 +329,9 @@ describe("map cards", () => {
       (d) =>
         !propAt(s.map, d.x, d.y) &&
         !s.heroes.some((h) => h.x === d.x && h.y === d.y) &&
-        !Object.values(s.monsters).some((m) => m.x === d.x && m.y === d.y),
+        !Object.values(s.monsters).some((m) => m.x === d.x && m.y === d.y) &&
+        // Watched ground names its guards (danger.test.ts).
+        watchersAt(s, d.x, d.y, hero).length === 0,
     );
     expect(smalls.length).toBeGreaterThan(0);
     for (const d of smalls)

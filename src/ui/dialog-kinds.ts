@@ -46,7 +46,7 @@ import { townCrest, type CrestOf } from "./crest.ts";
 import { dialog } from "./dialog.ts";
 import type { DialogButton, DialogChoice, DialogOptions } from "./dialog.ts";
 import { costView, el, img } from "./dom.ts";
-import { creatureCount } from "./format.ts";
+import { creatureCount, listWords } from "./format.ts";
 import { portraitImg } from "./hero-portrait.ts";
 import { armyBand } from "./hero-screen.ts";
 import { ODDS_TEXT, battleOdds } from "./hints.ts";
@@ -107,7 +107,7 @@ export interface PreBattleArmy {
 }
 
 export interface PreBattleModel {
-  /** One title: "10 Bog Leeches attack!". */
+  /** One title: who attacks whom, "10 Bog Leeches attack!". */
   readonly title: string;
   readonly side: "attacker" | "defender";
   readonly own: PreBattleArmy;
@@ -124,12 +124,6 @@ export interface PreBattleModel {
   readonly consequence: string;
 }
 
-/** "4, 3 and 3". */
-export function listWords(parts: readonly string[]): string {
-  if (parts.length <= 1) return parts.join("");
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
-}
-
 function sideArmy(side: BattleSide, fallback: string): PreBattleArmy {
   const hero = side.hero;
   return {
@@ -144,12 +138,14 @@ function sideArmy(side: BattleSide, fallback: string): PreBattleArmy {
 
 /**
  * The pre-battle dialog's model for `player` (the attacker unless only
- * the defender is theirs).
+ * the defender is theirs). `cameFor`: the neutral stack the hero walked up
+ * to; any other one attacks first.
  */
 export function preBattleModel(
   state: GameState,
   setup: BattleSetup,
   player: number,
+  cameFor: string | null = null,
 ): PreBattleModel {
   const pending = setup.battle;
   const sides = battlePlayers(state, pending);
@@ -172,7 +168,9 @@ export function preBattleModel(
     title =
       creature === undefined
         ? "Monsters attack!"
-        : `${creatureCount(creature, count)} ${count === 1 ? "attacks" : "attack"}!`;
+        : pending.objectId === cameFor && attacker !== undefined
+          ? `${attacker.name} attacks ${creatureCount(creature, count)}!`
+          : `${creatureCount(creature, count)} ${count === 1 ? "attacks" : "attack"}!`;
     enemyLabel = "Neutral";
     if (creature !== undefined && enemySide.stacks.length > 1) {
       split = `The ${creatureCount(creature, count)} fight as ${enemySide.stacks.length} stacks: ${listWords(enemySide.stacks.map((s) => String(s.count)))}.`;
@@ -180,7 +178,7 @@ export function preBattleModel(
   } else if (pending.kind === "site") {
     const obj = state.map.objects.find((o) => o.id === pending.objectId);
     const name = obj === undefined ? "site" : objectName(state, obj);
-    title = `The keepers of the ${name} attack!`;
+    title = `The keepers of the ${name} stand ready.`;
     enemyLabel = "Keepers";
   } else if (pending.kind === "town") {
     const town = state.towns[pending.objectId];

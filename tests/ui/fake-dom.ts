@@ -102,6 +102,11 @@ export function useFakeDocument(): void {
   beforeAll(() => {
     vi.stubGlobal("document", {
       createElement: (tag: string) => new FakeElement(tag),
+      createTextNode: (text: string) => {
+        const node = new FakeElement("#text");
+        node.textContent = text;
+        return node;
+      },
     });
   });
   afterAll(() => {

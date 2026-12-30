@@ -168,7 +168,7 @@ import {
   shipLook,
   type ShipSprite,
 } from "./ship-art";
-import type { PathMarker } from "./path-markers";
+import type { FightTone, PathMarker } from "./path-markers";
 import { planTerrain } from "./terrain-plan";
 import type { WorldRect } from "./terrain-plan";
 
@@ -232,6 +232,10 @@ export interface PathStep {
   readonly landEndsDay?: boolean;
   /** On foot over water on Lily Road's pads (bead bzc.159): a lily pad. */
   readonly lily?: boolean;
+  /** At or past the place where a fight breaks out: red (bzc.321.24). */
+  readonly danger?: boolean;
+  /** The fight: crossed swords with these words over them. */
+  readonly fight?: { readonly text: string; readonly tone: FightTone };
 }
 
 /**
@@ -560,6 +564,13 @@ function lilyPad(angle: number, bloom: boolean): Surface {
   return surface;
 }
 
+/** The words of a fight on the path, by how it looks for the hero. */
+const FIGHT_INK: Readonly<Record<FightTone, string>> = {
+  good: "#b6f08a",
+  even: "#ffd65c",
+  bad: "#ff9a84",
+};
+
 /** The arrows and crosses of the path preview, code-drawn once each. */
 function pathMarker(
   kind: PathMarker["kind"],
@@ -570,14 +581,16 @@ function pathMarker(
   // Its variant (path-markers.ts lilyVariant) turns it; odd ones bloom.
   if (kind === "lily")
     return lilyPad(angle, Math.round((angle * 4) / Math.PI) % 2 === 1);
-  const size = 32;
+  const size = kind === "fight" ? 40 : 32;
   const surface = createSurface(size, size);
   const ctx = context2d(surface);
   const fill = green ? "#58d23c" : "#e2402e";
   const dark = "#10160c";
   ctx.translate(size / 2, size / 2);
   // Three markers per cell (path-markers.ts): smaller, so the line stays calm.
-  ctx.scale(PATH_MARKER_SCALE, PATH_MARKER_SCALE);
+  // The swords of a fight are the one thing to see on it.
+  const scale = kind === "fight" ? 1.35 : PATH_MARKER_SCALE;
+  ctx.scale(scale, scale);
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
   if (kind === "visit") {
@@ -643,6 +656,33 @@ function pathMarker(
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fill();
+    return surface;
+  }
+  if (kind === "fight") {
+    // Crossed swords: steel blades, brass hilts, points up.
+    for (const side of [1, -1]) {
+      ctx.save();
+      ctx.rotate((side * Math.PI) / 4);
+      for (const [width, blade, hilt] of [
+        [7, dark, dark],
+        [3, "#f4f6f8", "#ffc83a"],
+      ] as const) {
+        ctx.lineWidth = width;
+        ctx.strokeStyle = blade;
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(0, 5);
+        ctx.stroke();
+        ctx.strokeStyle = hilt;
+        ctx.beginPath();
+        ctx.moveTo(-4, 5.5);
+        ctx.lineTo(4, 5.5);
+        ctx.moveTo(0, 6);
+        ctx.lineTo(0, 11);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     return surface;
   }
   if (kind === "cross") {
@@ -1734,19 +1774,22 @@ export function createMapView(
         m.cy * CELL - surface.height / 2,
       );
     }
-    // Labels last, over every marker (a day-ending landing, bzc.149).
+    // Labels last, over every marker (a day-ending landing, bzc.149; a
+    // fight and how it looks, bzc.321.24).
     for (const m of path) {
       if (m.label === undefined || !isExplored(m.cell.x, m.cell.y)) continue;
       ctx.save();
-      ctx.font = "bold 13px sans-serif";
+      const fight = m.tone !== undefined;
+      ctx.font = `bold ${fight ? 15 : 13}px sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.lineJoin = "round";
       ctx.lineWidth = 4;
       ctx.strokeStyle = "#10160c";
-      ctx.fillStyle = "#e8f7ff";
+      ctx.fillStyle = m.tone === undefined ? "#e8f7ff" : FIGHT_INK[m.tone];
       const lx = m.cx * CELL;
-      const ly = m.cy * CELL + 14;
+      // A fight's words stand over the swords: the card is below them.
+      const ly = m.cy * CELL + (fight ? -38 : 14);
       ctx.strokeText(m.label, lx, ly);
       ctx.fillText(m.label, lx, ly);
       ctx.restore();

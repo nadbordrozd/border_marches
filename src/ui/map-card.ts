@@ -20,16 +20,22 @@ import {
   describeSite,
   findPath,
   fortLevel,
-  guardsOf,
   heroStats,
   readsHeroes,
   markedCells,
   maxMana,
+  pathFight,
   pickupInfo,
   siteGuard,
   townIncome,
+  watchersAt,
 } from "../core/game/index.ts";
-import type { GameState, HeroState, ShipState } from "../core/game/index.ts";
+import type {
+  GameState,
+  HeroState,
+  Path,
+  ShipState,
+} from "../core/game/index.ts";
 import { inSight } from "../core/game/state.ts";
 import { dailyMaxOf, heroSight, isAfloat, shipAt } from "../core/game/naval.ts";
 import { SEA_MOVE_BASE } from "../data/naval.ts";
@@ -159,6 +165,8 @@ export type CardLine =
       readonly odds: Odds;
       readonly word: string;
       readonly hero: string;
+      /** All it counts: guards, garrison, keepers inside. */
+      readonly foes: readonly ArmyLike[];
     }
   /** Whether the hero (or player) already used it. */
   | { readonly kind: "visited"; readonly done: boolean; readonly text: string }
@@ -225,7 +233,13 @@ function threatLine(
   const foes = enemy.filter((s): s is ArmyLike => s !== null);
   if (foes.length === 0) return null;
   const { odds } = battleOdds(hero, foes);
-  return { kind: "threat", odds, word: ODDS_TEXT[odds], hero: hero.name };
+  return {
+    kind: "threat",
+    odds,
+    word: ODDS_TEXT[odds],
+    hero: hero.name,
+    foes,
+  };
 }
 
 /** "Yours", "Neutral", "Red's". */
@@ -249,20 +263,14 @@ function selected(
 /**
  * "Reach: today", "Reach: tomorrow", "Reach: in 3 days", "Blocked by 11
  * Crooners: defeat them first (...)", "On the way: visit the Ore Pit
- * first", "Can't reach from here": the selected
- * hero's way to the click target of (x, y), planned as a click plans it.
- * Null when there is no hero or it stands there.
+ * first", "Can't reach from here": the selected hero's way there, planned
+ * as a click plans it (bead bzc.77: behind a guard, the walk to that fight).
  */
-export function pathLineTo(
+function pathLine(
   state: GameState,
-  hero: HeroState | undefined,
-  x: number,
-  y: number,
-): CardLine | null {
-  if (hero === undefined || (hero.x === x && hero.y === y)) return null;
-  // Planned the way a click plans it (bead bzc.77): behind a guard, the
-  // walk to that fight, in the status line's words.
-  const path = findPath(state, hero.id, x, y, PLAN_OPTIONS);
+  hero: HeroState,
+  path: Path | null,
+): CardLine {
   if (path === null || path.steps.length === 0)
     return { kind: "path", text: "Can't reach from here" };
   const blocked = blockedWords(state, hero, path);
@@ -302,14 +310,82 @@ export function meetLineTo(
   return { kind: "path", text: `Meet: ${whenWords(days) || "today"}` };
 }
 
-/** The guard stacks of an object: the map stacks that guard it. */
-function guardStacks(state: GameState, obj: MapObject): ArmyLike[] {
-  const out: ArmyLike[] = [];
-  for (const id of guardsOf(state, obj)) {
-    const m = state.monsters[id];
-    if (m !== undefined) out.push({ creature: m.creature, count: m.count });
-  }
-  return out;
+// ------------------------------------------------------------ danger
+
+/** What a card of the map says of going there. */
+interface Goal {
+  /** Where a click on the cell sends the hero. */
+  readonly x: number;
+  readonly y: number;
+  /**
+   * The hero steps onto the cell or takes what lies there: whoever watches
+   * it attacks. False where the hero attacks what stands there.
+   */
+  readonly entered: boolean;
+  /** A thing to go to, with a line on when; false for bare ground. */
+  readonly thing: boolean;
+  /** The stack the card is about, if any. */
+  readonly monster?: string;
+}
+
+/**
+ * The card with the way there: the stacks that attack whoever goes, as the
+ * same "Guarded by" portraits and one threat word for all there is to beat
+ * on every card, whatever lies on the cell; then when the hero arrives. The
+ * attackers are the rules' own answer (core pathFight and watchersAt): those
+ * the walk ends up fighting, as the status line and the path on the map say,
+ * and those watching the cell itself when another guard blocks the way.
+ */
+function withWay(
+  state: GameState,
+  card: MapCard,
+  hero: HeroState | undefined,
+  goal: Goal,
+): MapCard {
+  const { x, y, thing } = goal;
+  if (hero !== undefined && hero.x === x && hero.y === y) return card;
+  const path =
+    hero === undefined ? null : findPath(state, hero.id, x, y, PLAN_OPTIONS);
+  const ids = new Set<string>();
+  if (hero !== undefined && path !== null && path.blockedBy === undefined)
+    for (const id of pathFight(state, hero.id, path.steps)?.monsters ?? [])
+      ids.add(id);
+  // Nobody guards a mountainside: bare ground counts once it can be walked.
+  if (goal.entered && (thing || path !== null))
+    for (const id of watchersAt(state, x, y, hero)) ids.add(id);
+  if (goal.monster !== undefined) ids.delete(goal.monster);
+  const attackers = [...ids].flatMap((id) => state.monsters[id] ?? []);
+  const guards = stacksLine(
+    goal.monster === undefined ? "Guarded by" : "Then you fight",
+    attackers,
+  );
+  const known = card.lines.find((l) => l.kind === "threat");
+  const lines: Array<CardLine | null> = [
+    ...card.lines.filter((l) => l !== known),
+    guards,
+    guards === null
+      ? (known ?? null)
+      : threatLine(hero, [...(known?.foes ?? []), ...attackers]),
+    thing && hero !== undefined ? pathLine(state, hero, path) : null,
+  ];
+  return {
+    ...card,
+    lines: fitted(lines.filter((l) => l !== null)),
+    ...(guards === null ? {} : { small: false }),
+  };
+}
+
+/** At most MAX_CARD_LINES: small print goes before danger does. */
+function fitted(lines: CardLine[]): CardLine[] {
+  for (const tone of ["dim", "hint", "good"])
+    while (lines.length > MAX_CARD_LINES) {
+      const at = lines
+        .map((l) => l.kind === "text" && l.tone === tone)
+        .lastIndexOf(true);
+      if (at < 0) break;
+      lines.splice(at, 1);
+    }
+  return lines;
 }
 
 // ------------------------------------------------------------ heroes
@@ -408,7 +484,6 @@ export function heroCard(
       special,
       stacksLine("Army", army),
       threatLine(me, army),
-      pathLineTo(state, me, hero.x, hero.y),
     );
   }
   return {
@@ -427,15 +502,9 @@ export function heroCard(
 
 /**
  * A moored ship's card (bead bzc.149): whose it is, how boarding and
- * landing work, and the selected hero's way to it. A ship with a hero
- * aboard shows that hero's card instead.
+ * landing work. A ship with a hero aboard shows that hero's card instead.
  */
-export function shipCard(
-  state: GameState,
-  player: number,
-  ship: ShipState,
-  hero: HeroState | undefined,
-): MapCard {
+export function shipCard(player: number, ship: ShipState): MapCard {
   // A neutral ship is the catalogue's Moored Boat (bead bzc.151): its
   // name and rule text are the catalogue's.
   const boat = OBJECT_TYPES["moored-boat"];
@@ -466,7 +535,6 @@ export function shipCard(
       text: "Landing ends the day (not with Seafaring).",
       tone: "dim",
     },
-    pathLineTo(state, hero, ship.x, ship.y),
   ];
   return {
     title,
@@ -541,8 +609,6 @@ export function townCard(
     if (options.onMap === true)
       lines.push({ kind: "text", text: "Double-click to open", tone: "hint" });
   }
-  if (options.onMap === true && obj !== undefined)
-    lines.push(pathLineTo(state, hero, obj.x, obj.y));
   return {
     title: town.name,
     subtitle: `${faction} · ${ownerWord(town.owner, player)} · fort level ${fortLevel(town)}`,
@@ -593,7 +659,6 @@ function monsterCard(
     const reach = monsterSpellLine(state, hero, monster);
     if (reach !== null) lines.push({ kind: "text", text: reach, tone: "dim" });
   }
-  lines.push(pathLineTo(state, hero, monster.x, monster.y));
   return {
     title: countPhrase(monster.creature, monster.count),
     subtitle: `${monster.count} ${monster.count === 1 ? def.name : def.plural} · tier ${def.tier}`,
@@ -621,7 +686,6 @@ function mineCard(
   const mine = state.mines[obj.id];
   if (mine === undefined) return null;
   const site = describeSite(state, player, obj, hero?.id);
-  const guard = guardStacks(state, obj);
   const type = objectTypeOf(obj);
   const lines: Array<CardLine | null> = [
     {
@@ -633,9 +697,6 @@ function mineCard(
     site !== null && type !== null && !BASIC_MINES.has(type)
       ? { kind: "text", text: site.what }
       : null,
-    stacksLine("Guarded by", guard),
-    threatLine(hero, guard),
-    pathLineTo(state, hero, obj.x, obj.y),
   ];
   return {
     title: site?.name ?? mineName(obj, mine.resource),
@@ -650,13 +711,8 @@ function artPicture(art: MapObjectArt | null): CardPicture | null {
   return art === null ? null : picture(art.asset.key);
 }
 
-function pickupCard(
-  state: GameState,
-  obj: MapObject,
-  hero: HeroState | undefined,
-): MapCard {
+function pickupCard(obj: MapObject): MapCard {
   const info = pickupInfo(obj);
-  const guard = guardStacks(state, obj);
   const lines: Array<CardLine | null> = [];
   let title: string;
   if (info.type === "chest") {
@@ -686,13 +742,11 @@ function pickupCard(
       suffix: "",
     });
   }
-  lines.push(
-    { kind: "text", text: "Pick it up from the next cell.", tone: "dim" },
-    stacksLine("Guarded by", guard),
-    threatLine(hero, guard),
-  );
-  const target = clickTarget(obj, obj.x, obj.y);
-  lines.push(pathLineTo(state, hero, target.x, target.y));
+  lines.push({
+    kind: "text",
+    text: "Pick it up from the next cell.",
+    tone: "dim",
+  });
   return {
     title,
     subtitle: null,
@@ -719,7 +773,6 @@ function artifactCard(
   const def = id === null ? undefined : findArtifact(id);
   if (id === null || def === undefined)
     return siteCard(state, player, obj, hero);
-  const guard = guardStacks(state, obj);
   const slot =
     def.kind === "worn" && def.slot !== "pocket"
       ? ` · ${SLOT_NAMES[def.slot]}`
@@ -734,11 +787,7 @@ function artifactCard(
         }
       : null,
     { kind: "text", text: "Pick it up from the next cell.", tone: "dim" },
-    stacksLine("Guarded by", guard),
-    threatLine(hero, guard),
   ];
-  const target = clickTarget(obj, obj.x, obj.y);
-  lines.push(pathLineTo(state, hero, target.x, target.y));
   return {
     title: def.name,
     subtitle: `${gradeLabel(def)}${slot}`,
@@ -755,7 +804,6 @@ function siteCard(
 ): MapCard | null {
   const site = describeSite(state, player, obj, hero?.id);
   if (site === null) return null;
-  const outside = guardStacks(state, obj);
   const inside = obj.kind === "bank" ? siteGuard(state, obj) : [];
   // A shrine's page or a tutor's school, for the selected hero (bzc.81).
   const learning = siteLearningLine(obj, hero);
@@ -765,12 +813,9 @@ function siteCard(
     site.visited === null
       ? { kind: "text", text: site.reset, tone: "dim" }
       : { kind: "visited", ...site.visited },
-    stacksLine("Guarded by", outside),
     stacksLine("Inside", inside),
-    threatLine(hero, [...outside, ...inside]),
+    threatLine(hero, inside),
   ];
-  const target = clickTarget(obj, obj.x, obj.y);
-  lines.push(pathLineTo(state, hero, target.x, target.y));
   return {
     title: site.name,
     subtitle: null,
@@ -849,13 +894,22 @@ function cellCard(
     };
   const hero = selected(state, player, heroId);
   const onCell = state.heroes.find((h) => h.alive && h.x === x && h.y === y);
-  if (onCell !== undefined) return heroCard(state, onCell, player, heroId);
+  const way = (c: MapCard, goal: Partial<Goal> = {}): MapCard =>
+    withWay(state, c, hero, { x, y, entered: true, thing: true, ...goal });
+  if (onCell !== undefined) {
+    const c = heroCard(state, onCell, player, heroId);
+    return onCell.owner === player ? c : way(c, { entered: false });
+  }
   const monster = Object.values(state.monsters).find(
     (m) => m.x === x && m.y === y,
   );
-  if (monster !== undefined) return monsterCard(state, player, monster, hero);
+  if (monster !== undefined)
+    return way(monsterCard(state, player, monster, hero), {
+      entered: false,
+      monster: monster.id,
+    });
   const ship = shipAt(state, x, y);
-  if (ship !== undefined) return shipCard(state, player, ship, hero);
+  if (ship !== undefined) return way(shipCard(player, ship));
   const obj = objectAt(
     map.objects.filter(
       (o) =>
@@ -872,11 +926,11 @@ function cellCard(
   if (obj?.kind === "town")
     card = townCard(state, player, obj.id, { onMap: true, heroId });
   else if (obj?.kind === "mine") card = mineCard(state, player, obj, hero);
-  else if (obj?.kind === "pickup") card = pickupCard(state, obj, hero);
+  else if (obj?.kind === "pickup") card = pickupCard(obj);
   else if (obj?.kind === "artifact")
     card = artifactCard(state, player, obj, hero);
   else if (obj !== undefined) card = siteCard(state, player, obj, hero);
-  if (card !== null) return card;
+  if (card !== null) return way(card, clickTarget(obj, x, y));
   // A passable decoration (bead bzc.78): one line, its name only.
   const small = (map.decorations ?? []).find(
     (d) => d.x === x && d.y === y && decorationKind(d.id)?.passable === true,
@@ -884,35 +938,41 @@ function cellCard(
   const smallName =
     small === undefined ? undefined : decorationKind(small.id)?.name;
   if (smallName !== undefined)
-    return {
-      title: smallName,
-      subtitle: null,
-      picture: null,
-      lines: [],
-      small: true,
-    };
+    return way(
+      {
+        title: smallName,
+        subtitle: null,
+        picture: null,
+        lines: [],
+        small: true,
+      },
+      { thing: false },
+    );
   const text = describeCell(state, player, x, y, heroId);
   if (text === null) return null;
   const [title = "", ...rest] = text.split("\n");
   // An impassable prop (bead bzc.72) shows its own look.
   const prop = propAt(map, x, y);
   const def = prop === undefined ? undefined : decorationById(prop.id);
-  return {
-    title,
-    subtitle: null,
-    picture:
-      prop === undefined || def === undefined
-        ? null
-        : picture(decorationLook(def, prop.variant).key),
-    lines: rest.map((t) => ({
-      kind: "text",
-      text: t,
-      ...(t === "Blocks the way." ? { tone: "dim" as const } : {}),
-      // A prop's line is flavour ("the size of a hut"), not rules.
-      ...(prop !== undefined ? { plain: true } : {}),
-    })),
-    small: rest.length === 0,
-  };
+  return way(
+    {
+      title,
+      subtitle: null,
+      picture:
+        prop === undefined || def === undefined
+          ? null
+          : picture(decorationLook(def, prop.variant).key),
+      lines: rest.map((t) => ({
+        kind: "text",
+        text: t,
+        ...(t === "Blocks the way." ? { tone: "dim" as const } : {}),
+        // A prop's line is flavour ("the size of a hut"), not rules.
+        ...(prop !== undefined ? { plain: true } : {}),
+      })),
+      small: rest.length === 0,
+    },
+    { thing: false },
+  );
 }
 
 // ------------------------------------------------------------ the view

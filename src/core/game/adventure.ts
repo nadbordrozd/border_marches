@@ -17,6 +17,7 @@ import {
 import {
   canEnter,
   cutsCorner,
+  firstAttacker,
   isLilyCell,
   lilyStepCost,
   moveContext,
@@ -194,7 +195,7 @@ export function takePickupAfterFight(
   if (obj === undefined || state.collected.includes(pickupId)) return null;
   if (!besidePickup(obj, hero.x, hero.y)) return null;
   const ctx = moveContext(state, hero, { ignoreFog: true });
-  const guard = ctx.guards.get(obj.y * state.map.width + obj.x)?.[0];
+  const guard = firstAttacker(ctx, obj.y * state.map.width + obj.x);
   if (guard !== undefined) {
     return { kind: "monster", objectId: guard, heroId: hero.id, pickupId };
   }
@@ -338,12 +339,12 @@ export function moveHeroAlong(
         return fail("bad-path", `step ${i} runs into a pickup`);
       }
       pickup = findObject(map, pickupId);
-      const guards = ctx.guards.get(idx);
-      if (guards !== undefined) {
+      const guard = firstAttacker(ctx, idx);
+      if (guard !== undefined) {
         // In a zone of control: its guards attack first (RULES_V2 5.6).
         battle = {
           kind: "monster",
-          objectId: must(guards[0], "guard"),
+          objectId: guard,
           heroId,
           pickupId,
         };
@@ -415,13 +416,9 @@ export function moveHeroAlong(
       revealDisc(map, player.explored, x, y, heroSight(next, hero));
     }
     if (!onPads()) ashore = { x, y, mp: hero.mp, cells: cells.length, spent };
-    const guards = ctx.guards.get(idx);
-    if (guards !== undefined) {
-      const target =
-        targetMonster !== undefined && guards.includes(targetMonster)
-          ? targetMonster
-          : must(guards[0], "guard");
-      battle = { kind: "monster", objectId: target, heroId };
+    const attacker = firstAttacker(ctx, idx, targetMonster);
+    if (attacker !== undefined) {
+      battle = { kind: "monster", objectId: attacker, heroId };
       stop = "guarded";
       break;
     }

@@ -47,15 +47,16 @@ export function costLabel(cost: ResourceAmounts): string {
  * Heroes-style count words by stack size (H3's thresholds), the one table
  * behind both the map card's word ("Pack of Goblins", `countWord`) and the
  * messages' group word ("a pack of 12 Goblins", `groupWord`), so a stack
- * of 23 is "Lots" on its card and "lots of 23 Goblins" in a sentence
+ * of 60 is a "Horde" on its card and "a horde of 60 Goblins" in a sentence
  * (bead border_marches-bzc.80). `word` is the card's; `group` is the
- * sentence's, the same word where it can take "of 23 Goblins" ("Few" and
- * "Several" cannot, so a sentence says "a band" and "a group").
+ * sentence's, the same word where it can take "of 60 Goblins" ("Few" and
+ * "Several" cannot, so a sentence says "a band" and "a group"; "lots of
+ * 23 Goblins" is no English, so there the number stands alone).
  */
 interface CountBand {
   readonly min: number;
   readonly word: string;
-  readonly group: string;
+  readonly group: string | null;
 }
 
 /** Below 1 (never a real stack) reads as the smallest band. */
@@ -63,11 +64,11 @@ const FEW: CountBand = { min: 1, word: "Few", group: "a band" };
 
 const COUNT_WORDS: readonly CountBand[] = [
   { min: 1000, word: "Legion", group: "a legion" },
-  { min: 500, word: "Zounds", group: "zounds" },
+  { min: 500, word: "Zounds", group: null },
   { min: 250, word: "Swarm", group: "a swarm" },
   { min: 100, word: "Throng", group: "a throng" },
   { min: 50, word: "Horde", group: "a horde" },
-  { min: 20, word: "Lots", group: "lots" },
+  { min: 20, word: "Lots", group: null },
   { min: 10, word: "Pack", group: "a pack" },
   { min: 5, word: "Several", group: "a group" },
   FEW,
@@ -82,8 +83,8 @@ export function countWord(count: number): string {
   return countBand(count).word;
 }
 
-/** "a band" (1-4), "a group" (5-9), "a pack" (10-19), "lots" (20-49) ... */
-export function groupWord(count: number): string {
+/** "a band" (1-4), "a group" (5-9), "a pack" (10-19), none (20-49) ... */
+export function groupWord(count: number): string | null {
   return countBand(count).group;
 }
 
@@ -93,10 +94,18 @@ export function creatureCount(creature: string, count: number): string {
   return `${count} ${count === 1 ? def.name : def.plural}`;
 }
 
-/** "a pack of 12 Goblins" (a single creature: "a lone Troll"). */
+/** "4, 3 and 3". */
+export function listWords(parts: readonly string[]): string {
+  if (parts.length <= 1) return parts.join("");
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
+/** "a pack of 12 Goblins", "23 Goblins", "a lone Troll". */
 export function stackPhrase(creature: string, count: number): string {
   if (count === 1) return `a lone ${getCreature(creature).name}`;
-  return `${groupWord(count)} of ${creatureCount(creature, count)}`;
+  const group = groupWord(count);
+  const them = creatureCount(creature, count);
+  return group === null ? them : `${group} of ${them}`;
 }
 
 export function capitalize(text: string): string {

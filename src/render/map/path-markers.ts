@@ -11,8 +11,13 @@
  * its centre instead. On a naval map (bead bzc.149) a boarding step gets
  * an anchor and a landing that ends the day a ring labelled "lands: day
  * ends"; a Lily Road step on water (bead bzc.159) gets a lily pad under
- * its markers. Pure (no canvas), so the layout is unit-tested.
+ * its markers. Where the walk ends in a fight, crossed swords stand with a
+ * word on how it looks ("Deadly: 49 Winders"), and the path is red from the
+ * step that sets it off (bead bzc.321.24). Pure (no canvas), so the layout is unit-tested.
  */
+
+/** How a fight on the way stands for the hero: the colour of its words. */
+export type FightTone = "good" | "even" | "bad";
 
 /** Markers per step of the path, the cell-centre one included. */
 export const MARKERS_PER_STEP = 3;
@@ -30,6 +35,12 @@ export interface PathMarkerStep {
   readonly landEndsDay?: boolean;
   /** On foot over water on Lily Road's pads (bead bzc.159): a lily pad. */
   readonly lily?: boolean;
+  /**
+   * At or past the place where a fight breaks out: red, whatever the day.
+   */
+  readonly danger?: boolean;
+  /** The fight itself: crossed swords, and these words over them. */
+  readonly fight?: { readonly text: string; readonly tone: FightTone };
 }
 
 /** The label of a day-ending landing (NAVAL 2.3). */
@@ -39,7 +50,8 @@ export interface PathMarker {
   /** Marker centre in cell units (a cell centre is x + 0.5). */
   readonly cx: number;
   readonly cy: number;
-  readonly kind: "arrow" | "cross" | "visit" | "anchor" | "landing" | "lily";
+  readonly kind:
+    "arrow" | "cross" | "visit" | "anchor" | "landing" | "lily" | "fight";
   /**
    * Arrow direction in eighths of a turn, 0 = east, 2 = south; a lily
    * pad's variant ({@link lilyVariant}).
@@ -48,8 +60,10 @@ export interface PathMarker {
   readonly reachable: boolean;
   /** The path step this marker belongs to (fog check). */
   readonly cell: { readonly x: number; readonly y: number };
-  /** Words drawn beside the marker (a day-ending landing). */
+  /** Words drawn beside the marker (a day-ending landing, a fight). */
   readonly label?: string;
+  /** The colour of a fight's words. */
+  readonly tone?: FightTone;
 }
 
 /**
@@ -84,6 +98,7 @@ export function pathMarkers(
   let prev = from;
   steps.forEach((step, i) => {
     const cell = { x: step.x, y: step.y };
+    const reachable = step.reachable && step.danger !== true;
     // The pad first, so the arrows that cross it are drawn over it.
     if (step.lily === true)
       out.push({
@@ -91,7 +106,7 @@ export function pathMarkers(
         cy: step.y + 0.5,
         kind: "lily",
         dir: lilyVariant(step.x, step.y),
-        reachable: step.reachable,
+        reachable,
         cell,
       });
     if (prev !== null && (prev.x !== step.x || prev.y !== step.y)) {
@@ -103,7 +118,7 @@ export function pathMarkers(
           cy: prev.y + (step.y - prev.y) * t + 0.5,
           kind: "arrow",
           dir,
-          reachable: step.reachable,
+          reachable,
           cell,
         });
       }
@@ -113,20 +128,26 @@ export function pathMarkers(
       cx: step.x + 0.5,
       cy: step.y + 0.5,
       kind:
-        step.visit === true
-          ? "visit"
-          : step.board === true
-            ? "anchor"
-            : step.landEndsDay === true
-              ? "landing"
-              : next === undefined
-                ? "cross"
-                : "arrow",
+        step.fight !== undefined
+          ? "fight"
+          : step.visit === true
+            ? "visit"
+            : step.board === true
+              ? "anchor"
+              : step.landEndsDay === true
+                ? "landing"
+                : next === undefined
+                  ? "cross"
+                  : "arrow",
       dir:
         next === undefined ? 0 : stepDirection(step.x, step.y, next.x, next.y),
-      reachable: step.reachable,
+      reachable,
       cell,
-      ...(step.landEndsDay === true ? { label: LANDING_LABEL } : {}),
+      ...(step.fight !== undefined
+        ? { label: step.fight.text, tone: step.fight.tone }
+        : step.landEndsDay === true
+          ? { label: LANDING_LABEL }
+          : {}),
     });
     prev = cell;
   });

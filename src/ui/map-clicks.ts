@@ -24,10 +24,10 @@
  * mapAction (UI2-07, bead bzc.58) says what a click on any hovered cell
  * does: the cursor and the status line under the map.
  */
-import { findPath } from "../core/game/index.ts";
+import { findPath, pathFight } from "../core/game/index.ts";
 import { adjacent } from "../core/game/index.ts";
 import type { GameState, HeroState, Path } from "../core/game/index.ts";
-import { standsOn, type PathOptions } from "../core/game/pathfinding.ts";
+import type { PathOptions } from "../core/game/pathfinding.ts";
 import { pickupInfo } from "../core/game/newGame.ts";
 import { objectName } from "../core/game/sites.ts";
 import { isPickup, mineName } from "../core/game/site-state.ts";
@@ -39,9 +39,9 @@ import { CHEST, RESOURCE_NAMES } from "../data/economy.ts";
 import { aimHint } from "./adventure-targets.ts";
 import type { AdventureAim } from "./adventure-targets.ts";
 import type { CursorKind } from "./cursors.ts";
-import { creatureCount, objectAt } from "./format.ts";
+import { creatureCount, listWords, objectAt } from "./format.ts";
 import { ODDS_TEXT, battleOdds } from "./hints.ts";
-import type { ArmyLike } from "./hints.ts";
+import type { ArmyLike, Odds } from "./hints.ts";
 import { displayObjects } from "./objects.ts";
 
 /**
@@ -258,54 +258,68 @@ export function targetName(state: GameState, obj: MapObject): string {
   }
 }
 
-export type PathGuard =
-  | { readonly kind: "hero"; readonly hero: HeroState }
-  | {
-      readonly kind: "monster";
-      readonly creature: string;
-      readonly count: number;
-      /** The stack is the path's target (not a zone the hero stops in). */
-      readonly target: boolean;
-    };
+/** What fights the hero on a planned walk, as the interface says it. */
+export interface WalkFight {
+  /** The step of the path on which it breaks out. */
+  readonly step: number;
+  /** The enemy hero attacked, or null. */
+  readonly hero: HeroState | null;
+  /** Everything to beat: that hero's army, or the stacks, first one first. */
+  readonly foes: readonly ArmyLike[];
+  /** The first foe is what the walk goes to, not a guard on the way. */
+  readonly target: boolean;
+}
 
 /**
- * What fights the hero at the end of a path: the attacked stack or hero,
- * or a stack whose zone the hero stops in (a pickup in a zone is fought
- * for first, bead bzc.49). Null when the walk ends in peace.
+ * The fight a walk runs into, by the rules' own answer (core pathFight), or
+ * null when it ends in peace. The card, the path on the map, the cursor and
+ * the status line all ask this.
  */
-export function pathGuard(state: GameState, path: Path): PathGuard | null {
-  const steps = path.steps;
-  const last = steps[steps.length - 1];
-  if (last === undefined) return null;
-  if (last.attack) {
-    const foe = state.heroes.find(
-      (h) => h.alive && h.x === last.x && h.y === last.y,
-    );
-    if (foe !== undefined) return { kind: "hero", hero: foe };
-  }
-  const monsters = Object.values(state.monsters);
-  const stack = (
-    m: { creature: string; count: number },
-    target: boolean,
-  ): PathGuard => ({
-    kind: "monster",
-    creature: m.creature,
-    count: m.count,
-    target,
-  });
-  const target = last.attack
-    ? monsters.find((m) => m.x === last.x && m.y === last.y)
-    : undefined;
-  if (target !== undefined) return stack(target, true);
-  const stand = standsOn(last) ? last : steps[steps.length - 2];
-  const near = (c: { x: number; y: number } | undefined) =>
-    c === undefined
-      ? undefined
-      : monsters.find(
-          (m) => Math.max(Math.abs(m.x - c.x), Math.abs(m.y - c.y)) <= 1,
-        );
-  const guard = near(stand) ?? (last.pickup === true ? near(last) : undefined);
-  return guard === undefined ? null : stack(guard, false);
+export function walkFight(
+  state: GameState,
+  hero: HeroState,
+  path: Path,
+): WalkFight | null {
+  const fight = pathFight(state, hero.id, path.steps);
+  if (fight === null) return null;
+  const foe = state.heroes.find((h) => h.id === fight.heroId);
+  if (foe !== undefined)
+    return {
+      step: fight.step,
+      hero: foe,
+      foes: foe.army.filter((s) => s !== null),
+      target: true,
+    };
+  const stacks = fight.monsters.flatMap((id) => state.monsters[id] ?? []);
+  const first = stacks[0];
+  const last = path.steps[path.steps.length - 1];
+  if (first === undefined) return null;
+  return {
+    step: fight.step,
+    hero: null,
+    foes: stacks,
+    target:
+      last?.attack === true && last.x === first.x && last.y === first.y
+        ? path.blockedBy === undefined
+        : false,
+  };
+}
+
+/** "49 Winders", "5 Goblins and 49 Winders". */
+export function foesWords(foes: readonly ArmyLike[]): string {
+  return listWords(foes.map((f) => creatureCount(f.creature, f.count)));
+}
+
+/** The words at the fight's place on the map: "Deadly: 49 Winders". */
+export function fightLabel(
+  hero: HeroState,
+  fight: WalkFight,
+): { readonly text: string; readonly odds: Odds } {
+  const { odds } = battleOdds(hero, fight.foes);
+  return {
+    odds,
+    text: `${ODDS_TEXT[odds]}: ${fight.hero?.name ?? foesWords(fight.foes)}`,
+  };
 }
 
 /**
@@ -318,13 +332,14 @@ export function blockedWords(
   hero: HeroState,
   path: Path,
 ): string | null {
-  const id = path.blockedBy;
-  const m = id === undefined ? undefined : state.monsters[id];
-  if (m === undefined) return null;
+  if (path.blockedBy === undefined) return null;
+  const foes = walkFight(state, hero, path)?.foes ?? [];
+  const first = foes[0];
+  if (first === undefined) return null;
   const when = whenWords(path.steps[path.steps.length - 1]?.day ?? 0);
-  const odds = [oddsWords(hero, [m]), when].filter((p) => p !== "");
-  const them = m.count === 1 ? "it" : "them";
-  return `Blocked by ${creatureCount(m.creature, m.count)}: defeat ${them} first (${odds.join(", ")})`;
+  const odds = [oddsWords(hero, foes), when].filter((p) => p !== "");
+  const them = foes.length === 1 && first.count === 1 ? "it" : "them";
+  return `Blocked by ${foesWords(foes)}: defeat ${them} first (${odds.join(", ")})`;
 }
 
 /**
@@ -430,7 +445,7 @@ export function mapAction(input: MapActionInput): MapAction {
   }
   const last = path.steps[path.steps.length - 1];
   const when = whenWords(last?.day ?? 0);
-  const guard = pathGuard(state, path);
+  const guard = walkFight(state, hero, path);
   const planned =
     input.planned !== null &&
     input.planned.x === target.x &&
@@ -448,20 +463,19 @@ export function mapAction(input: MapActionInput): MapAction {
   if (stops !== null)
     return done(last?.pickup === true ? "pickup" : "visit", stops);
   // The click attacks an enemy hero (in a town: the town) or a stack.
-  if (guard?.kind === "hero") {
+  if (guard !== null && guard.hero !== null) {
     const foe = obj?.kind === "town" && name !== null ? name : guard.hero.name;
-    const army = guard.hero.army.filter((s) => s !== null);
     return done(
       "attack",
-      sentence(`Attack ${foe}`, oddsWords(hero, army), when),
+      sentence(`Attack ${foe}`, oddsWords(hero, guard.foes), when),
     );
   }
-  if (guard?.kind === "monster" && guard.target)
+  if (guard?.target === true)
     return done(
       "attack",
       sentence(
-        `Attack ${creatureCount(guard.creature, guard.count)}`,
-        oddsWords(hero, [guard]),
+        `Attack ${foesWords(guard.foes)}`,
+        oddsWords(hero, guard.foes),
         when,
       ),
     );
@@ -469,7 +483,10 @@ export function mapAction(input: MapActionInput): MapAction {
   const fight =
     guard === null
       ? ""
-      : `fight ${creatureCount(guard.creature, guard.count)} first (${oddsWords(hero, [guard])})`;
+      : `fight ${foesWords(guard.foes)} first (${oddsWords(hero, guard.foes)})`;
+  // Once planned, the path shows where to: only the fight and the click.
+  if (planned && fight !== "")
+    return done("attack", sentence(`F${fight.slice(1)}`, when));
   const or = (kind: CursorKind): CursorKind => (fight === "" ? kind : "attack");
   if (last?.meet === true && meeting !== undefined)
     return done(or("meet"), sentence(`Meet ${meeting.name}`, fight, when));
@@ -490,6 +507,12 @@ export function mapAction(input: MapActionInput): MapAction {
         )
       : done(or("town"), sentence(`Capture ${name}`, fight, when));
   }
+  // An enemy hero past a stack that attacks first.
+  const foe = state.heroes.find(
+    (h) => h.alive && h.owner !== player && h.x === x && h.y === y,
+  );
+  if (foe !== undefined)
+    return done("attack", sentence(`Attack ${foe.name}`, fight, when));
   if (obj !== undefined && name !== null && VISITED.has(obj.kind))
     return done(or("visit"), sentence(`Visit ${name}`, fight, when));
   return done(

@@ -15,6 +15,7 @@ import {
   applyBattleResult,
   voidPendingBattle,
   digHere,
+  equip,
   objectTypeOf,
   useSite,
   battlePlayers,
@@ -28,7 +29,6 @@ import {
   humanPlayer,
   heroStats,
   inSight,
-  isLilyStep,
   levelUpOffer,
   markedCells,
   maxMana,
@@ -55,7 +55,7 @@ import type {
 } from "../core/game/index.ts";
 import { AdventureAi } from "../core/ai/index.ts";
 import { createBattleResolver } from "../core/battle/resolver.ts";
-import type { GameMap, MapObject, MapObjectKind } from "../core/map/types.ts";
+import type { MapObject, MapObjectKind } from "../core/map/types.ts";
 import { CHEST, MINES, RESOURCE_IDS, RESOURCE_NAMES } from "../data/economy.ts";
 import { getHeroClass } from "../data/hero.ts";
 import { OBJECT_TYPES } from "../data/objectTypes.ts";
@@ -69,11 +69,7 @@ import {
   shipCalledLine,
   type CarriedShip,
 } from "./ships.ts";
-import type {
-  MapFlag,
-  MapView,
-  PathStep as PreviewStep,
-} from "../render/map/map-view.ts";
+import type { MapFlag, MapView } from "../render/map/map-view.ts";
 import {
   SHIP_BELL_DELAY,
   pickupCue,
@@ -174,6 +170,7 @@ import {
   heroPortraitFrame,
   preloadHeroPortraits,
 } from "./hero-portrait.ts";
+import { PARCHMENT } from "../assets/painted-ui.ts";
 import { preloadPainted } from "./painted-scene.ts";
 import { openMeeting } from "./meeting.ts";
 import {
@@ -188,6 +185,10 @@ import { glyph, heroRow, townRow, type SideGlyph } from "./side-panel.ts";
 import { iconElement } from "./icons.ts";
 import { PRIMARY_STATS, STAT_NAMES } from "../data/effects.ts";
 import { browserStorage, deleteSave, readSave, saveGame } from "./save.ts";
+import { findModel, findsOf, freeSlot, withoutFinds } from "./find.ts";
+import type { Find } from "./find.ts";
+import { showFind } from "./find-window.ts";
+import { previewSteps } from "./path-preview.ts";
 import { displayObjects, objectsSignature } from "./objects.ts";
 import { openTownScreen } from "./town.ts";
 import { openTavern } from "./town-shops.ts";
@@ -196,12 +197,10 @@ import {
   DOUBLE_CLICK_MS,
   PLAN_OPTIONS,
   ownHeroClick,
-  blockedWords,
-  clickAgain,
   clickTarget,
   isDoubleClick,
   mapAction,
-  pathGuard,
+  walkFight,
   stopsWords,
   townClickAction,
   type LastClick,
@@ -330,24 +329,6 @@ export const ADVENTURE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["?", "This list"],
 ];
 
-/**
- * A planned step as the path preview draws it: today or later, a
- * building on the way (bzc.107), a boarding's anchor, a day-ending
- * landing's ring (bzc.149) and Lily Road's pads (bzc.159).
- */
-function previewStep(map: GameMap, s: Path["steps"][number]): PreviewStep {
-  return {
-    x: s.x,
-    y: s.y,
-    reachable: s.day === 0,
-    // Through a building only when no way round exists (bzc.107).
-    ...(s.building === undefined ? {} : { visit: true }),
-    ...(s.board === undefined ? {} : { board: true }),
-    ...(s.endsDay === true ? { landEndsDay: true } : {}),
-    ...(isLilyStep(map, s) ? { lily: true } : {}),
-  };
-}
-
 /** The touch controls (bead bzc.223), listed on a touch screen. */
 export const ADVENTURE_TOUCH: readonly (readonly [string, string])[] = [
   ["Tap", "Show a cell: its card, the path and what a tap does"],
@@ -413,6 +394,8 @@ class GameScreen {
   private objectsSig = "";
   /** The planned destination and its path. */
   private plan: { x: number; y: number; path: Path } | null = null;
+  /** The neutral stack the last walk went to attack, or null. */
+  private cameFor: string | null = null;
   /** Ships moved by a walk being shown, until the state catches up. */
   private readonly walkShips = new Map<string, { x: number; y: number }>();
   /** Which way the heroes and ships on the map look (bead bzc.290). */
@@ -441,6 +424,8 @@ class GameScreen {
   private offModal: () => void = () => {};
   /** When the last queued float at the hero starts (ms). */
   private floatQueue = 0;
+  /** Artifacts the human's heroes got, waiting for their window (find.ts). */
+  private finds: Find[] = [];
   /** Visit outcomes waiting to be shown as dialogs (bead bzc.81). */
   private results: VisitResult[] = [];
   /** Pages the human's heroes learnt at a day's start, shown at its turn. */
@@ -544,11 +529,12 @@ class GameScreen {
       if (this.finished) return;
       const own = heroesOf(this.state, this.human);
       preloadHeroPortraits(own);
-      preloadPainted(
-        heroScenePictures(
+      preloadPainted([
+        PARCHMENT,
+        ...heroScenePictures(
           new Set(own.map((h) => getHeroClass(h.heroClass).faction)),
         ),
-      );
+      ]);
     }, PORTRAITS_AFTER_MS);
     // The computer players before the human's seat move first; their banner
     // stands where the toast would.
@@ -719,6 +705,19 @@ class GameScreen {
     return result.events;
   }
 
+  /** As {@link run}, for commands of the map: what they find is shown. */
+  private runOnMap(result: CommandResult): GameEvent[] | null {
+    const before = this.state;
+    const events = this.run(result);
+    if (events !== null) this.gather(before, events);
+    return events;
+  }
+
+  /** Queues the window of every artifact found since `before`. */
+  private gather(before: GameState, events: readonly GameEvent[]): void {
+    this.finds.push(...findsOf(before, this.state, events, this.human));
+  }
+
   private centreOnTown(): void {
     const id = this.ownTowns()[0];
     const obj = this.state.map.objects.find((o) => o.id === id);
@@ -883,6 +882,9 @@ class GameScreen {
       this.plan !== null && hero !== undefined
         ? pathSummary(this.plan.path, hero)
         : null;
+    // A guard on the way: the second click attacks, whatever lies there.
+    if (planned !== null && hero !== undefined && this.plan !== null)
+      planned.attack = walkFight(this.state, hero, this.plan.path) !== null;
     if (this.aiming !== null) return aimHint(this.aiming.spell, true);
     return nextActionHint(this.state, this.human, hero, planned);
   }
@@ -1539,7 +1541,7 @@ class GameScreen {
     }
     const hero = this.hero();
     this.view.setPathPreview(
-      this.plan.path.steps.map((s) => previewStep(this.state.map, s)),
+      hero === undefined ? [] : previewSteps(this.state, hero, this.plan.path),
       hero === undefined ? undefined : { x: hero.x, y: hero.y },
     );
   }
@@ -1652,31 +1654,19 @@ class GameScreen {
     return this.plan !== null && this.plan.x === x && this.plan.y === y;
   }
 
-  /** Plans the selected hero's path, saying when it ends in a fight. */
+  /**
+   * Plans the selected hero's path. A fight on it stands on the map (see
+   * previewSteps) and in the status line, not in a message far from both.
+   */
   private planWithToast(x: number, y: number): void {
     if (!this.planTo(x, y)) {
       toast("No way there");
       return;
     }
-    // Behind a guard (bead bzc.77): the same words as the status line.
-    const hero = this.hero();
-    const blocked =
-      hero === undefined || this.plan === null
-        ? null
-        : blockedWords(this.state, hero, this.plan.path);
-    if (blocked !== null) {
-      toast(`${blocked}. ${clickAgain(true)}`);
-      return;
-    }
     // Past a visit or a pickup in the way (bead bzc.79).
     const stops =
       this.plan === null ? null : stopsWords(this.state, this.plan.path);
-    if (stops !== null) {
-      toast(`${stops}. Click again to go.`);
-      return;
-    }
-    const guard = this.planGuard();
-    if (guard !== null) toast(`${guard}. ${clickAgain(true)}`);
+    if (stops !== null) toast(`${stops}. Click again to go.`);
   }
 
   /**
@@ -1730,17 +1720,6 @@ class GameScreen {
     this.pendingWalk = 0;
   }
 
-  /** Who the planned walk ends up fighting, as "a pack of 11 Skeletons". */
-  private planGuard(): string | null {
-    if (this.plan === null) return null;
-    // A pickup in a zone of control is fought for first (bead bzc.49).
-    const guard = pathGuard(this.state, this.plan.path);
-    if (guard === null) return null;
-    if (guard.kind === "hero")
-      return `${guard.hero.name} of ${playerColour(guard.hero.owner).name} stands there`;
-    return `Guarded by ${stackPhrase(guard.creature, guard.count)}`;
-  }
-
   // ------------------------------------------------------------ walking
 
   private async walk(): Promise<void> {
@@ -1749,6 +1728,11 @@ class GameScreen {
     if (hero === undefined) return;
     const target = { x: this.plan.x, y: this.plan.y };
     const { steps } = this.plan.path;
+    const end = steps[steps.length - 1];
+    this.cameFor =
+      Object.values(this.state.monsters).find(
+        (m) => m.x === end?.x && m.y === end.y,
+      )?.id ?? null;
     const result = moveHeroAlong(this.state, hero.id, steps);
     if (!result.ok) {
       toast(result.message);
@@ -1772,7 +1756,9 @@ class GameScreen {
       await this.animateWalk(hero, moved.cells);
       this.facings.moved(this.state, moved, result.events, steps);
     }
+    const before = this.state;
     this.state = result.state;
+    this.gather(before, result.events);
     const arrived = !(moved?.type === "moved" && moved.stop === "no-mp");
     this.busy = false;
     this.refresh();
@@ -1799,7 +1785,8 @@ class GameScreen {
   ): Promise<void> {
     const { map } = this.state;
     const explored = [...(this.player()?.explored ?? [])];
-    const remaining = this.plan?.path.steps.slice() ?? [];
+    const remaining =
+      this.plan === null ? [] : previewSteps(this.state, hero, this.plan.path);
     const sight = sightRadius(hero);
     let prev = { x: hero.x, y: hero.y };
     let carried = carriedAtStart(this.state, hero);
@@ -1825,10 +1812,7 @@ class GameScreen {
       )
         remaining.shift();
       remaining.shift();
-      this.view.setPathPreview(
-        remaining.map((s) => previewStep(this.state.map, s)),
-        { x, y },
-      );
+      this.view.setPathPreview([...remaining], { x, y });
       this.view.setExplored(explored);
       const wasAboard = carried !== null;
       carried = this.takeStep(this.state, hero.id, carried, prev, { x, y });
@@ -1862,14 +1846,46 @@ class GameScreen {
     this.results.push(result);
   }
 
-  /** Shows the queued outcome dialogs one by one. */
+  /** Shows the queued outcome dialogs one by one, finds in their windows. */
   private async showResults(): Promise<void> {
-    while (this.results.length > 0) {
-      const r = this.results.shift();
-      if (r === undefined) break;
-      const choice = await resultDialog(r);
-      if (choice === "show" && r.area !== null) this.markArea(r.area);
+    const finds = this.finds.splice(0);
+    let story: string | null = null;
+    const ids = finds.map((f) => f.artifact);
+    for (const result of this.results.splice(0)) {
+      const { rest, story: said } = withoutFinds(result, ids);
+      story ??= said;
+      if (rest === null) continue;
+      const choice = await resultDialog(rest);
+      if (choice === "show" && rest.area !== null) this.markArea(rest.area);
     }
+    for (const find of finds) {
+      await this.showFound(find, story);
+      story = null;
+    }
+  }
+
+  /**
+   * A found artifact (bead bzc.321.24): worn at once when its place is free
+   * and nothing speaks against it, else the player says what to do with it.
+   */
+  private async showFound(find: Find, story: string | null): Promise<void> {
+    const wear = (slot: number): boolean => {
+      const hero = this.state.heroes.find((h) => h.id === find.heroId);
+      const at = hero?.backpack.lastIndexOf(find.artifact) ?? -1;
+      return (
+        at >= 0 && this.run(equip(this.state, find.heroId, at, slot)) !== null
+      );
+    };
+    const free = freeSlot(this.state, find.heroId, find.artifact);
+    const model = findModel(
+      this.state,
+      find,
+      free !== null && wear(free),
+      story,
+    );
+    if (model === null) return;
+    const choice = await showFind(model);
+    if (choice === "wear" && model.wear !== null) wear(model.wear.slot);
   }
 
   /**
@@ -2160,7 +2176,9 @@ class GameScreen {
       if (model.choices.length === 0) return;
       const choice = await siteDialog(model);
       if (choice === "") return;
-      const events = this.run(useSite(this.state, heroId, objectId, choice));
+      const events = this.runOnMap(
+        useSite(this.state, heroId, objectId, choice),
+      );
       if (events === null) return;
       this.announce(events, false);
       this.refresh();
@@ -2182,6 +2200,8 @@ class GameScreen {
         );
       if (again) {
         for (const e of lines) this.note(e.text, "quiet");
+        // A thing just bought is looked at before the next question.
+        await this.showResults();
         continue;
       }
       for (const r of results) this.present(r, heroId);
@@ -2195,7 +2215,7 @@ class GameScreen {
     if (this.inputBlocked()) return;
     const hero = this.hero();
     if (hero === undefined) return;
-    const events = this.run(digHere(this.state, hero.id));
+    const events = this.runOnMap(digHere(this.state, hero.id));
     if (events === null) return;
     this.refresh();
     await this.afterCommand(events);
@@ -2411,7 +2431,7 @@ class GameScreen {
         this.voidBattle("no-battle", "the pending battle has no setup");
         continue;
       }
-      const model = preBattleModel(this.state, setup, this.human);
+      const model = preBattleModel(this.state, setup, this.human, this.cameFor);
       const humanSide = model.side;
       let choice = await preBattleDialog(model);
       // A retreat is confirmed first, with what it costs (bead bzc.92);
@@ -2455,7 +2475,9 @@ class GameScreen {
         this.voidBattle(applied.error, applied.message);
         continue;
       }
+      const before = this.state;
       this.state = applied.state;
+      this.gather(before, applied.events);
       this.refresh();
       this.announce(applied.events, true, true);
       // A battle that wins the game still offers its level-ups first.

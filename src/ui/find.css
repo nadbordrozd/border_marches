@@ -1,0 +1,203 @@
+/* A found artifact on a sheet of parchment (bead bzc.321.24;
+   find-window.ts). The sheet is the painted parchment, 300 x 220, at twice
+   its size: the rods above and below whole, its middle repeated as far as
+   the words need, so every pixel of it is the artifact's size. */
+
+.gm-modal.gm-find {
+  --gf-ink: #3d2712;
+
+  box-sizing: border-box;
+  width: 600px;
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  color: var(--gf-ink);
+  background: none;
+  border: solid transparent;
+  border-width: 80px 40px 72px;
+  border-image-slice: 40 20 36 fill;
+  border-image-repeat: repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 22px rgb(0 0 0 / 65%));
+  image-rendering: pixelated;
+}
+
+.gm-find > .gm-modal-title {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  margin: 0 0 4px;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--gf-ink);
+  text-shadow: 0 1px 0 #fff8dc;
+  border: 0;
+}
+
+.gm-find > .gm-modal-body {
+  margin: 0 0 14px;
+}
+
+.gm-find .gf-body p {
+  margin: 0;
+}
+
+/* The light lies behind every word. */
+.gf-body {
+  position: relative;
+  z-index: 0;
+  font:
+    18px/1.35 Georgia,
+    serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.gf-story {
+  font-style: italic;
+  color: #6a4a25;
+}
+
+.gf-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ------------------------------------------------------------ the thing */
+
+.gf-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 152px;
+}
+
+.gf-icon {
+  position: relative;
+  line-height: 0;
+}
+
+.gf-icon img {
+  image-rendering: pixelated;
+}
+
+.gf-glow,
+.gf-rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  pointer-events: none;
+}
+
+.gf-glow {
+  background: radial-gradient(
+    closest-side,
+    rgb(255 246 190 / 95%),
+    rgb(255 214 92 / 45%) 45%,
+    transparent 78%
+  );
+}
+
+.gf-rays {
+  background: repeating-conic-gradient(
+    rgb(255 196 60 / 50%) 0 9deg,
+    transparent 9deg 30deg
+  );
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 96%);
+}
+
+/* What comes off lies in the shade. */
+.gf-off {
+  color: #6f5836;
+}
+
+.gf-off .gf-icon {
+  filter: saturate(0.55) brightness(0.85);
+}
+
+.gf-kind {
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #7a5a30;
+}
+
+.gf-effect .gm-kw {
+  color: inherit !important;
+}
+
+.gf-curse {
+  margin-top: 6px;
+  font-weight: bold;
+  color: #a31f14;
+}
+
+.gm-find .gf-body .gf-fate {
+  margin-top: 8px;
+}
+
+.gf-good {
+  font-weight: bold;
+  color: #2f6420;
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.gm-find > .gm-modal-buttons {
+  padding: 0;
+  border: 0;
+}
+
+.gm-find > .gm-modal-buttons .gm-btn {
+  min-width: 112px;
+  max-width: none;
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .gm-find > .gm-modal-buttons .gm-btn {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------ motion */
+
+/* The light opens, the thing rises out of it; the rays go on turning. */
+.gf-playing .gf-found .gf-icon {
+  animation: gf-rise 620ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.gf-playing .gf-glow {
+  animation: gf-open 520ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gf-rays {
+    animation: gf-turn 60s linear infinite;
+  }
+}
+
+@keyframes gf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(46px) scale(0.5);
+  }
+}
+
+@keyframes gf-open {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes gf-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

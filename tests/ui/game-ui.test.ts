@@ -70,25 +70,25 @@ describe("format", () => {
     expect(stackPhrase("troll", 1)).toBe("a lone Troll");
     expect(stackPhrase("skeleton", 3)).toBe("a band of 3 Skeletons");
     // The map card's thresholds (bead bzc.80): 23 is "Lots" on both.
-    expect(groupWord(23)).toBe("lots");
-    expect(stackPhrase("goblin", 23)).toBe("lots of 23 Goblins");
-    expect(stackPhrase("goblin", 600)).toBe("zounds of 600 Goblins");
+    expect(groupWord(23)).toBeNull();
+    expect(stackPhrase("goblin", 23)).toBe("23 Goblins");
+    expect(stackPhrase("goblin", 600)).toBe("600 Goblins");
   });
 
   it("changes the group word exactly where the card's count word changes", () => {
     // One table (bead bzc.80): the sentence and the card never disagree on
     // where a band starts, and say the same word where grammar allows.
-    const sentence: Record<string, string> = {
+    // "Lots of 23 Goblins" is no English: from there the number speaks alone.
+    const sentence: Record<string, string | null> = {
       Few: "a band",
       Several: "a group",
+      Lots: null,
+      Zounds: null,
     };
     for (let n = 1; n <= 1200; n++) {
       const word = countWord(n);
       expect(groupWord(n), `${n}`).toBe(
-        sentence[word] ??
-          (["Lots", "Zounds"].includes(word)
-            ? word.toLowerCase()
-            : `a ${word.toLowerCase()}`),
+        word in sentence ? sentence[word] : `a ${word.toLowerCase()}`,
       );
     }
   });

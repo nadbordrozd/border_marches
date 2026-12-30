@@ -107,7 +107,7 @@ import {
 import { pacified } from "../magic/hero.ts";
 import { gateOpen, inSanctuary, isPickup } from "./site-state.ts";
 import { findHero } from "./state.ts";
-import type { GameState, HeroState } from "./types.ts";
+import type { GameState, HeroState, MonsterState } from "./types.ts";
 
 export interface PathStep {
   x: number;
@@ -307,6 +307,137 @@ const VISIT_KINDS: ReadonlySet<string> = new Set([
   "teleport",
 ]);
 
+/**
+ * The stacks that leave this hero alone: those it parleyed with today, and
+ * with Silver Tongue any stack worth at most that share of its army (fight
+ * values, never chance).
+ */
+function ignoredStacks(
+  state: GameState,
+  hero: HeroState,
+): (monster: MonsterState) => boolean {
+  const parley = pacified(state, hero);
+  const pct = parleyPercent(hero);
+  const armyFv = pct > 0 ? armyFightValue(hero) : 0;
+  return (m) =>
+    parley.has(m.id) ||
+    (pct > 0 &&
+      m.count * fightValue(getCreature(m.creature)) * 100 <= armyFv * pct);
+}
+
+/** The eight cells round a stack are its zone of control (its own element). */
+function addZone(
+  guards: Map<number, string[]>,
+  map: GameMap,
+  sea: Uint8Array | null,
+  monster: MonsterState,
+): void {
+  for (const [dx, dy] of DIRECTIONS_8) {
+    const gx = monster.x + dx;
+    const gy = monster.y + dy;
+    if (!inBounds(map, gx, gy)) continue;
+    const i = gy * map.width + gx;
+    if (sea !== null && sea[i] !== sea[monster.y * map.width + monster.x])
+      continue;
+    const list = guards.get(i);
+    if (list === undefined) guards.set(i, [monster.id]);
+    else list.push(monster.id);
+  }
+}
+
+/**
+ * Whose zone of control a cell lies in: the ids of the stacks that attack
+ * a hero who steps there or takes what lies there, the first to fight
+ * first ({@link firstAttacker}). Without a hero: any hero.
+ */
+export function watchersAt(
+  state: GameState,
+  x: number,
+  y: number,
+  hero?: HeroState,
+): string[] {
+  const { map } = state;
+  const ignored = hero === undefined ? () => false : ignoredStacks(state, hero);
+  const sea = isNavalMap(map) ? seaMask(map) : null;
+  const guards = new Map<number, string[]>();
+  for (const obj of map.objects) {
+    const monster = obj.kind === "monster" ? state.monsters[obj.id] : undefined;
+    if (monster !== undefined && !ignored(monster))
+      addZone(guards, map, sea, monster);
+  }
+  return guards.get(y * map.width + x) ?? [];
+}
+
+/**
+ * Which stack attacks a hero who steps onto cell `i` or takes what lies
+ * there: the stack the hero came for if it is one of those watching the
+ * cell, else the first of them in map object order; undefined when nothing
+ * watches it. The one rule of who attacks: the walk (moveHeroAlong), the
+ * planner and, through {@link pathFight}, everything the player is shown.
+ */
+export function firstAttacker(
+  ctx: MoveContext,
+  i: number,
+  cameFor?: string,
+): string | undefined {
+  const guards = ctx.guards.get(i);
+  return cameFor !== undefined && guards?.includes(cameFor) === true
+    ? cameFor
+    : guards?.[0];
+}
+
+/** The fight a walk runs into: where, and against whom. */
+export interface PathFight {
+  /** The step of the path on which it breaks out. */
+  readonly step: number;
+  /** The enemy hero attacked, if it is one. */
+  readonly heroId?: string;
+  /** Else the stacks, one battle after another, in fighting order. */
+  readonly monsters: readonly string[];
+}
+
+/**
+ * The first fight of a walk along `steps` (as from findPath), if the hero
+ * had the movement for all of it; null when it ends in peace. It says what
+ * moveHeroAlong does, without walking (tests/ui/danger.test.ts
+ * holds the two together over every kind of object).
+ */
+export function pathFight(
+  state: GameState,
+  heroId: string,
+  steps: readonly { readonly x: number; readonly y: number }[],
+): PathFight | null {
+  const hero = findHero(state, heroId);
+  const last = steps[steps.length - 1];
+  if (hero === undefined || last === undefined) return null;
+  const ctx = moveContext(state, hero, { ignoreFog: true });
+  const cell = (c: { x: number; y: number }): number =>
+    c.y * ctx.map.width + c.x;
+  const cameFor = ctx.monsterAt.get(cell(last));
+  let stand = cell(hero);
+  for (const [step, s] of steps.entries()) {
+    const i = cell(s);
+    // The others watching the cell the hero stands on attack next, one by
+    // one (applyBattleResult).
+    const fight = (first: string, at: number): PathFight => ({
+      step,
+      monsters: [
+        first,
+        ...(ctx.guards.get(at) ?? []).filter((id) => id !== first),
+      ],
+    });
+    const stack = ctx.monsterAt.get(i);
+    if (stack !== undefined) return fight(stack, stand);
+    const foe = ctx.enemyHeroAt.get(i);
+    if (foe !== undefined) return { step, heroId: foe, monsters: [] };
+    const attacker = firstAttacker(ctx, i, cameFor);
+    if (attacker !== undefined) return fight(attacker, i);
+    if (ctx.pickupAt.has(i) || ctx.friendAt.has(i)) return null;
+    stand = i;
+  }
+  return null;
+}
+
 /** Builds the movement context for a hero. */
 export function moveContext(
   state: GameState,
@@ -323,7 +454,7 @@ export function moveContext(
   const collected = new Set(state.collected);
   // Adventure magic (src/core/magic/adventure.ts): Parley and Green Road.
   const magic = state.magic?.heroes[hero.id];
-  const parley = pacified(state, hero);
+  const ignored = ignoredStacks(state, hero);
   const forestCost =
     magic?.greenRoadDay === state.day ? GREEN_ROAD_MOVE_COST : null;
   // Lily Road (NAVAL 7.1): shallow water on lily pads, today only.
@@ -331,10 +462,6 @@ export function moveContext(
     magic?.lilyRoadDay === state.day
       ? { cost: LILY_ROAD_COST, mp: hero.mp }
       : null;
-  // Silver Tongue: neutral stacks at most this share of the army's FV
-  // have no zone of control against the hero (fight values, never chance).
-  const parleyPct = parleyPercent(hero);
-  const armyFv = parleyPct > 0 ? armyFightValue(hero) : 0;
   // Naval maps: zones of control cover only their own element (2.7).
   const sea = isNavalMap(map) ? seaMask(map) : null;
   for (const obj of map.objects) {
@@ -359,24 +486,7 @@ export function moveContext(
         const monster = state.monsters[obj.id];
         if (monster === undefined) break;
         monsterAt.set(monster.y * map.width + monster.x, monster.id);
-        if (parley.has(monster.id)) break;
-        if (
-          parleyPct > 0 &&
-          monster.count * fightValue(getCreature(monster.creature)) * 100 <=
-            armyFv * parleyPct
-        )
-          break;
-        for (const [dx, dy] of DIRECTIONS_8) {
-          const gx = monster.x + dx;
-          const gy = monster.y + dy;
-          if (!inBounds(map, gx, gy)) continue;
-          const i = gy * map.width + gx;
-          if (sea !== null && sea[i] !== sea[monster.y * map.width + monster.x])
-            continue;
-          const list = guards.get(i);
-          if (list === undefined) guards.set(i, [monster.id]);
-          else list.push(monster.id);
-        }
+        if (!ignored(monster)) addZone(guards, map, sea, monster);
         break;
       }
       case "pickup":
@@ -990,7 +1100,7 @@ function pathToFirstStop(
   if (pickup !== undefined) {
     // Taken from the cell before, as a pickup target is (bead bzc.49); in
     // a zone of control its guard attacks first (moveHeroAlong).
-    const guard = ctx.guards.get(at)?.[0];
+    const guard = firstAttacker(ctx, at);
     return {
       ...(guard === undefined ? {} : { guard }),
       steps: [
@@ -1012,7 +1122,7 @@ function pathToFirstStop(
     const steps = through.slice(0, k + 1);
     return visit === undefined ? { steps } : { steps, stopsAt: visit };
   }
-  const guard = ctx.guards.get(at)?.[0];
+  const guard = firstAttacker(ctx, at);
   const monster = guard === undefined ? undefined : state.monsters[guard];
   if (guard === undefined || monster === undefined) return null;
   const steps = through.slice(0, k + 1);

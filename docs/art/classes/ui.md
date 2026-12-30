@@ -95,6 +95,15 @@ button at the top right corner of the object, on every screen; Escape and
 Enter work too. Movement is short (about 140 ms) and stops under reduced
 motion.
 
+## Small windows
+
+A moment that needs no screen of its own is one painted thing over the map.
+The window for a found artifact (bead `border_marches-bzc.321.24`,
+`src/ui/find-window.ts`) is the parchment sheet at 2x with the artifact's
+64 px icon at 2x on it, so it has one pixel size too: the rods are whole,
+the middle repeats (`border-image`, never stretched) as far as the words
+need. Picture first, its one sentence, then what to do with it.
+
 ## Building one
 
 1. Generate the parts (below), accept them, and write a layout

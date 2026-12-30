@@ -23,6 +23,7 @@ import { SCHOOL_NAMES } from "../data/effects.ts";
 import { MAP_SPELLS } from "../data/map-spells.ts";
 import { OBJECT_TYPES, type Prize } from "../data/objectTypes.ts";
 import { SKILL_IDS, findSkill } from "../data/skills.ts";
+import { listWords } from "./format.ts";
 import { rankForTier } from "./guild-learning.ts";
 import { objectPictureKey } from "./map-card.ts";
 
@@ -308,7 +309,7 @@ export function spoilsResult(
   artifacts: readonly string[],
 ): VisitResult {
   const list = artifacts.map((a) => findArtifact(a)?.name ?? a);
-  const sentence = `${winner} takes ${listNames(list)} from ${loser}.`;
+  const sentence = `${winner} takes ${listWords(list)} from ${loser}.`;
   return {
     show: "dialog",
     title: "Spoils of battle",
@@ -342,12 +343,6 @@ export function spoilsNews(
   if (winner?.owner === player) return { text: result.text, won: result };
   if (loser?.owner === player) return { text: result.text, won: null };
   return null;
-}
-
-/** "A, B and C". */
-function listNames(parts: readonly string[]): string {
-  if (parts.length <= 1) return parts.join("");
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }
 
 /**

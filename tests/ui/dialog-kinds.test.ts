@@ -17,10 +17,10 @@ import {
   dialogPicture,
   endTurnChoice,
   endTurnRows,
-  listWords,
   preBattleModel,
   siteDialogModel,
 } from "../../src/ui/dialog-kinds.ts";
+import { listWords } from "../../src/ui/format.ts";
 import { endTurnWarnings } from "../../src/ui/hints.ts";
 import { objectPictureKey } from "../../src/ui/map-card.ts";
 import {
@@ -81,6 +81,19 @@ describe("pre-battle dialog", () => {
     expect(m.oddsWord).toBeTruthy();
     expect(m.share).toBeGreaterThan(0);
     expect(m.share).toBeLessThan(100);
+  });
+
+  it("says who attacks: the player, or the stack that stops them", () => {
+    const s = fighting(
+      gameOn(field(8, 3), [monster("m", 3, 1, "goblin", 6)], 1, 1),
+      "m",
+    );
+    const hero = s.heroes.find((h) => h.owner === 0)!;
+    const title = (cameFor: string | null) =>
+      preBattleModel(s, battleSetup(s)!, 0, cameFor).title;
+    expect(title("m")).toBe(`${hero.name} attacks 6 Goblins!`);
+    expect(title("another")).toBe("6 Goblins attack!");
+    expect(title(null)).toBe("6 Goblins attack!");
   });
 
   it("has no split note for a single creature, and says 'attacks'", () => {

@@ -119,6 +119,7 @@ import {
 } from "./naval.ts";
 import { heroByDef, newHeroState, startingArmy } from "./players.ts";
 import { canAfford, subtractResources } from "./resources.ts";
+import { watchersAt } from "./pathfinding.ts";
 import {
   gateOpen,
   isGone,
@@ -3047,7 +3048,7 @@ export function objectValueFor(
 // Hover text
 
 function guardLine(state: GameState, obj: MapObject): string | null {
-  const ids = guardsOf(state, obj);
+  const ids = watchersAt(state, obj.x, obj.y);
   const parts: string[] = [];
   let fv = 0;
   for (const id of ids) {

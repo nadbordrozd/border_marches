@@ -8,6 +8,8 @@
  * 5 accent; "." is transparent.
  */
 
+import { SCHOOL_BRIGHT } from "../../assets/school-colours.ts";
+
 /** Light, mid, dark, outline, accent. */
 export type Palette = readonly [string, string, string, string, string?];
 
@@ -200,11 +202,11 @@ export function shapeSprite(
 // ------------------------------------------------------------- palettes
 
 export const SCHOOL_PALETTES = {
-  bloom: ["#e8f8a8", "#8fe04a", "#3f9e2e", "#1d4a18", "#f08cb8"],
-  accord: ["#fff4c8", "#f2c14e", "#b07a1e", "#4a2e0c", "#c0392b"],
-  clock: ["#eaf4ff", "#7fb8ff", "#3f6fb8", "#16264a", "#d8b25a"],
-  hush: ["#f0e4ff", "#b48cff", "#6b45b0", "#24163f", "#d8d0e8"],
-  storm: ["#fffbe0", "#ffd25a", "#ff7a45", "#7a2410", "#bdf3ff"],
+  bloom: ["#e8f8a8", SCHOOL_BRIGHT.bloom, "#3f9e2e", "#1d4a18", "#f08cb8"],
+  accord: ["#eaf4ff", SCHOOL_BRIGHT.accord, "#3f6fb8", "#16264a", "#ffd65c"],
+  clock: ["#fff4c8", SCHOOL_BRIGHT.clock, "#b07a1e", "#4a2e0c", "#e06a2a"],
+  hush: ["#f0e4ff", SCHOOL_BRIGHT.hush, "#6b45b0", "#24163f", "#d8d0e8"],
+  storm: ["#fffbe0", "#ffd25a", SCHOOL_BRIGHT.storm, "#7a2410", "#bdf3ff"],
 } as const satisfies Record<string, Palette>;
 
 export const PALETTES = {

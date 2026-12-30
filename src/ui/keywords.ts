@@ -25,15 +25,16 @@ import {
 } from "../data/keywords.ts";
 import { el } from "./dom.ts";
 import { iconElement } from "./icons.ts";
+import { SCHOOL_BRIGHT } from "../assets/school-colours.ts";
 import { words } from "./touch.ts";
 import "./keywords.css";
 
-const SCHOOL_TONE: Readonly<Record<string, string>> = {
-  "school-bloom": "#8fd06a",
-  "school-accord": "#e9c75a",
-  "school-clock": "#7fb0ee",
-  "school-hush": "#b597e4",
-  "school-storm": "#ef8a5c",
+export const SCHOOL_TONE: Readonly<Record<string, string>> = {
+  "school-bloom": SCHOOL_BRIGHT.bloom,
+  "school-accord": SCHOOL_BRIGHT.accord,
+  "school-clock": SCHOOL_BRIGHT.clock,
+  "school-hush": SCHOOL_BRIGHT.hush,
+  "school-storm": SCHOOL_BRIGHT.storm,
 };
 
 /** Text inside these is never highlighted: titles, names, keywords. */

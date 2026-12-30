@@ -814,7 +814,7 @@ export class Animator {
             260,
           );
         }
-        this.text("link", "#f2c14e", { x: u.x, y: u.y - 80 });
+        this.text("link", SCHOOL_COLORS.accord, { x: u.x, y: u.y - 80 });
         await this.hold(beat.base);
         return;
       }
