@@ -19,7 +19,9 @@ import type {
   ConditionKindDef,
   Effects,
   GroundKindDef,
+  StackId,
 } from "../battle/index.ts";
+import { healFromWounds } from "../battle/creature-abilities.ts";
 import {
   adjacentStacks,
   hasRule,
@@ -32,6 +34,29 @@ function clockText(clock: number | null): string {
   return clock === null
     ? "until the battle ends"
     : `for ${clock} round${clock === 1 ? "" : "s"}`;
+}
+
+/**
+ * A debt (Reckoning, Appointment) falls due on a stack. Joint and Several:
+ * the stacks of its side next to it each pay as much.
+ */
+export function fallDue(
+  fx: Effects,
+  id: StackId,
+  harm: number,
+  options: Parameters<Effects["harm"]>[2] = {},
+): void {
+  if (!fx.isAlive(id)) return;
+  const side = fx.sideOf(id);
+  const payers = [id];
+  if (fx.hasRule(otherSide(side), "joint-and-several"))
+    for (const s of adjacentStacks(
+      fx.state.stacks,
+      fx.stack(id).hex,
+      (x) => x.side === side,
+    ))
+      payers.push(s.id);
+  for (const p of payers) fx.harm(p, harm, options);
 }
 
 /** The fourteen new condition kinds (CONTENT_SPELLS 2.1). */
@@ -190,25 +215,20 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
     text: (c) =>
       `A debt: takes ${c.size} Harm when the clock runs out (${clockText(c.clock)}).`,
     onTurnStart(fx, holder, c) {
-      // Compound Interest: a Reckoning on an enemy of the rule's side grows.
+      // Compound Interest: a Reckoning on an enemy of the rule's side grows
+      // by half (at most to three times its size, as every condition).
       const foes = otherSide(fx.sideOf(holder));
       if (fx.hasRule(foes, "compound-interest"))
-        fx.feedCondition(holder, c.uid, 10);
+        fx.feedCondition(holder, c.uid);
     },
     onExpire(fx, holder, c) {
       const side = fx.sideOf(holder);
       const hex = fx.stack(holder).hex;
-      let owed = c.size;
-      // Co-signer: half (rounded down) goes to the nearest enemy stack.
-      if (fx.hasRule(side, "co-signer")) {
-        const foe = nearestStack(fx.state.stacks, hex, (s) => s.side !== side);
-        const half = Math.floor(owed / 2);
-        if (foe !== null && half > 0) {
-          owed -= half;
-          fx.harm(foe.id, half);
-        }
-      }
-      fx.harm(holder, owed);
+      // Co-signer: the nearest enemy stack pays it instead.
+      const payer = fx.hasRule(side, "co-signer")
+        ? nearestStack(fx.state.stacks, hex, (s) => s.side !== side)
+        : null;
+      fallDue(fx, payer?.id ?? holder, c.size);
     },
   },
   {
@@ -231,20 +251,7 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
       `Takes ${c.size} Harm at its turn start and the far end heals that much, reviving, ${clockText(c.clock)}.`,
     onTurnStart(fx, holder, c) {
       const dealt = fx.harm(holder, c.size);
-      if (c.link !== null && dealt > 0 && fx.isAlive(c.link)) {
-        const far = c.link;
-        const side = fx.sideOf(far);
-        // Bloodletting: the far end heals twice the Harm.
-        const x = fx.hasRule(side, "bloodletting") ? 2 * dealt : dealt;
-        const healed = fx.heal(far, x, { revive: true });
-        // Thicker than Water: the healed stack gains Fired Up 2 for 2 rounds.
-        if (healed > 0 && fx.hasRule(side, "thicker-than-water"))
-          fx.addCondition(far, {
-            kind: "fired-up",
-            size: 2,
-            clock: 2,
-          });
-      }
+      if (c.link !== null) healFromWounds(fx, c.link, dealt);
     },
   },
   {
@@ -346,6 +353,7 @@ export const BOOK_CONDITION_KINDS: readonly ConditionKindDef[] = [
   {
     id: "bloodthirsty",
     name: "Bloodthirsty",
+    drains: true,
     school: "hush",
     polarity: "boon",
     defaultClock: 3,
@@ -356,7 +364,7 @@ export const BOOK_CONDITION_KINDS: readonly ConditionKindDef[] = [
       const me = holder.id;
       return (fx) => {
         const x = Math.floor((damageDealt(fx) * Math.min(100, c.size)) / 100);
-        if (x > 0 && fx.isAlive(me)) fx.heal(me, x, { revive: true });
+        healFromWounds(fx, me, x);
       };
     },
   },

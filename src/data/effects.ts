@@ -132,6 +132,9 @@ export const RULE_SWITCH_IDS = [
   "two-at-a-time", // rules.ts shootsTwice
   "and-again", // And Again!: the Command twice a battle
   "one-for-all", // the Sworn partner's strike (factions/humans.ts)
+  "as-i-was-saying", // a risen stack strikes round itself (resolve.ts)
+  "seconds-please", // stacks that drain attack twice (resolve.ts attacksTwice)
+  "joint-and-several", // a debt's neighbours pay too (core/magic/kinds.ts)
   // Gates, shooting, timeline, the Command
   "gates-double-hp", // Vow of Bare Hands
   "soaked-powder",

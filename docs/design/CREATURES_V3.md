@@ -37,14 +37,14 @@ is the only creature upgrade the game has.
 
 **Restless**
 
-| Tier | Creature    | Ability                                                       | Drill adds                                             |
-| ---: | ----------- | ------------------------------------------------------------- | ------------------------------------------------------ |
-|    1 | Skeleton    | Bony: shots do half damage to them (as today).                | Bone Yard, Well Stitched: rise with half their health. |
-|    2 | Ghoul       | Two Claws: attacks twice.                                     | Rot Cellar, Grave Rot: no longer on shooters.          |
-|    3 | Banshee     | Wail: the shot also hits enemies next to the target for half. | -                                                      |
-|    4 | Gravecaller | Raise the Dead (cast once): raises Shades from remains.       | -                                                      |
-|    5 | Vampire     | Life Drain: heals half the damage it deals. It also flies.    | Drawing Room, Charm: retaliations do half damage.      |
-|    6 | Late King   | Royal Dread: what he attacks cannot retaliate.                | -                                                      |
+| Tier | Creature    | Ability                                                                                                                               | Drill adds                                             |
+| ---: | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+|    1 | Skeleton    | Bony: shots do half damage to them (as today).                                                                                        | Bone Yard, Well Stitched: rise with half their health. |
+|    2 | Ghoul       | Two Claws: attacks twice.                                                                                                             | Rot Cellar, Grave Rot: no longer on shooters.          |
+|    3 | Banshee     | Wail: the shot also hits enemies next to the target for half.                                                                         | -                                                      |
+|    4 | Gravecaller | Raise the Dead (cast once): raises Shades from remains. Final Demand: half its damage falls due again a round later (bead bzc.323.3). | -                                                      |
+|    5 | Vampire     | Life Drain: heals half the damage it deals. It also flies.                                                                            | Drawing Room, Charm: retaliations do half damage.      |
+|    6 | Late King   | Royal Dread: what he attacks cannot retaliate.                                                                                        | -                                                      |
 
 **Horde**
 

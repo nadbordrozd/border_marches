@@ -12,7 +12,7 @@ import { withinReach } from "../abilities.ts";
 import { drain, splash } from "../creature-abilities.ts";
 import { sameHex } from "../hex.ts";
 import type { Hex } from "../hex.ts";
-import { registerAbility, registerAct } from "../registry.ts";
+import { hasConditionKind, registerAbility, registerAct } from "../registry.ts";
 import type { StackId } from "../types.ts";
 import {
   commandC,
@@ -94,9 +94,35 @@ export function registerUndead(): void {
   registerAbility({
     id: "drain",
     name: "Life Drain",
+    description: "Heals half the damage it deals, bringing back its dead.",
+    ...drain(["melee", "retaliation", "special"]),
+  });
+
+  // A debt (Reckoning): Compound Interest and Joint and Several work on it.
+  registerAbility({
+    id: "final-demand",
+    name: "Final Demand",
     description:
-      "Its attacks heal it for half the damage they deal, reviving its fallen.",
-    ...drain(),
+      "What it hits takes half that damage again at the end of the next round.",
+    onStrike(ctx, owner) {
+      if (owner.id !== ctx.attacker.id) return null;
+      if (ctx.kind !== "melee" && ctx.kind !== "retaliation") return null;
+      const target = ctx.defender.id;
+      return (fx) => {
+        const cause = fx.cause;
+        if (cause === null || cause.type !== "damage") return;
+        const owed = Math.floor(cause.hpLost / 2);
+        if (owed <= 0 || !fx.isAlive(target)) return;
+        if (!hasConditionKind("reckoning")) return; // magic's kinds are off
+        const old = fx
+          .stack(target)
+          .conditions.find((c) => c.kind === "reckoning");
+        // A second hit adds to the debt; it does not put off the day.
+        if (old !== undefined) fx.feedCondition(target, old.uid, owed);
+        else
+          fx.addCondition(target, { kind: "reckoning", size: owed, clock: 2 });
+      };
+    },
   });
 
   registerAbility({

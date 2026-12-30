@@ -39,7 +39,13 @@ import type {
 } from "../battle/index.ts";
 import { CONCH_SUMMON_HP } from "../../data/naval.ts";
 import type { CreatureId } from "../../data/types.ts";
-import { HERMIT_CRAB, SHADE, SEEDLING, registerMagicKinds } from "./kinds.ts";
+import {
+  HERMIT_CRAB,
+  SHADE,
+  SEEDLING,
+  fallDue,
+  registerMagicKinds,
+} from "./kinds.ts";
 import {
   AREA_RADIUS,
   TARGET_COUNT,
@@ -1321,8 +1327,7 @@ export function registerSpells(): void {
   if (hasAct("jolt")) return;
   registerEffect(APPOINTMENT_EFFECT, (fx, args) => {
     const { target, x, fuel } = appointmentArgs(args);
-    if (fx.isAlive(target))
-      fx.harm(target, x, { fuelled: fuel > 1, fuelFactor: fuel });
+    fallDue(fx, target, x, { fuelled: fuel > 1, fuelFactor: fuel });
   });
   for (const book of FACTION_BOOKS) {
     for (const k of book.conditions ?? [])

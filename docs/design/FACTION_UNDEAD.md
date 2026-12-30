@@ -78,14 +78,14 @@ hit, and an enemy one as a worse target.
 
 ## 4. Roster
 
-| Tier | Unit        |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Remains  | Ability              |
-| ---: | ----------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | -------- | -------------------- |
-|    1 | Skeleton    |  13 |   6 |   4 |   2 |     4 |     - |          15 | 40 gold               |   76 | `bones`  | Bony                 |
-|    2 | Ghoul       |  17 |   7 |   5 |   3 |     6 |     - |           9 | 115 gold              |  114 | `corpse` | Two Claws            |
-|    3 | Banshee     |  20 |   7 |   6 |   4 |     5 |     8 |           7 | 220 gold              |  184 | `corpse` | Wail                 |
-|    4 | Gravecaller |  31 |  10 |   9 |  12 |     5 |     - |           4 | 440 gold              |  376 | `corpse` | Caster: Second Shift |
-|    5 | Vampire     |  65 |  11 |  10 |  18 |     8 |     - |           2 | 1100 gold             |  701 | `corpse` | Life Drain, Mist     |
-|    6 | Late King   | 140 |  16 |  12 |  27 |     8 |     - |         1.5 | 1900 gold + 1 essence | 1476 | `bones`  | Royal Dread          |
+| Tier | Unit        |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Remains  | Ability                            |
+| ---: | ----------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | -------- | ---------------------------------- |
+|    1 | Skeleton    |  13 |   6 |   4 |   2 |     4 |     - |          15 | 40 gold               |   76 | `bones`  | Bony                               |
+|    2 | Ghoul       |  17 |   7 |   5 |   3 |     6 |     - |           9 | 115 gold              |  114 | `corpse` | Two Claws                          |
+|    3 | Banshee     |  20 |   7 |   6 |   4 |     5 |     8 |           7 | 220 gold              |  184 | `corpse` | Wail                               |
+|    4 | Gravecaller |  31 |  10 |   9 |  12 |     5 |     - |           4 | 440 gold              |  376 | `corpse` | Caster: Second Shift, Final Demand |
+|    5 | Vampire     |  65 |  11 |  10 |  18 |     8 |     - |           2 | 1100 gold             |  701 | `corpse` | Life Drain, Mist                   |
+|    6 | Late King   | 140 |  16 |  12 |  27 |     8 |     - |         1.5 | 1900 gold + 1 essence | 1476 | `bones`  | Royal Dread                        |
 
 **Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
 section 17).** Tiers 4-6 are stronger and dearer, but the Late King is the
@@ -102,15 +102,16 @@ section 12; it was 42, and the Restless won 35-41% early).
 
 "Remains" means a `corpse` or `bones` feature of any owner.
 
-| Unit        | Ability         | Exact rule                                                                                                                            |
-| ----------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Skeleton    | **Bony**        | Shot Strikes against the Skeletons are x 50% (the MVP rule).                                                                          |
-| Ghoul       | **Two Claws**   | The Ghouls' melee attack strikes twice (CREATURES_V3 3.8): a defender with one retaliation answers only the first blow.               |
-| Banshee     | **Wail**        | The Banshees' shot also makes a shot Strike at x 50% on each enemy stack adjacent to the target. Friends are never hit.               |
-| Gravecaller | **Caster**      | Page: **Second Shift**, once a battle (the card calls it Raise the Dead). `castPower` 1, `castDivisor` 2, `castCap` 8.                |
-| Vampire     | **Life Drain**  | After the Vampires' melee attack (not a retaliation), they are healed half the damage it dealt, rounded down, reviving.               |
-| Vampire     | **Mist**        | The Vampires fly: their walk is a teleport to any free hex within their Speed; stacks, features and hazards between do not affect it. |
-| Late King   | **Royal Dread** | Stacks the Late Kings attack do not retaliate.                                                                                        |
+| Unit        | Ability          | Exact rule                                                                                                                                                                                                  |
+| ----------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skeleton    | **Bony**         | Shot Strikes against the Skeletons are x 50% (the MVP rule).                                                                                                                                                |
+| Ghoul       | **Two Claws**    | The Ghouls' melee attack strikes twice (CREATURES_V3 3.8): a defender with one retaliation answers only the first blow.                                                                                     |
+| Banshee     | **Wail**         | The Banshees' shot also makes a shot Strike at x 50% on each enemy stack adjacent to the target. Friends are never hit.                                                                                     |
+| Gravecaller | **Caster**       | Page: **Second Shift**, once a battle (the card calls it Raise the Dead). `castPower` 1, `castDivisor` 2, `castCap` 8.                                                                                      |
+| Gravecaller | **Final Demand** | What the Gravecallers hit in melee (attack or retaliation) gains Reckoning of half the HP it lost, clock 2; on a stack that already owes, the debt grows by that much and its date stands (bead bzc.323.3). |
+| Vampire     | **Life Drain**   | The Vampires are healed half the damage their Strikes deal, rounded down, reviving: attacks, retaliations and what a rule makes them strike (since bead bzc.323.3; before, only their attack).              |
+| Vampire     | **Mist**         | The Vampires fly: their walk is a teleport to any free hex within their Speed; stacks, features and hazards between do not affect it.                                                                       |
+| Late King   | **Royal Dread**  | Stacks the Late Kings attack do not retaliate.                                                                                                                                                              |
 
 - **Second Shift** is the Hush tier 2 raise at the RULES_V2 2.4 summon
   budget: it consumes one remains and summons Shades worth 30 + 15 P HP on
@@ -175,6 +176,24 @@ Time** on it. If it dies and leaves remains it gets up with a third of its
 health, and since what rose is kept after a battle won, the Command saves
 part of a stack that would otherwise be gone.
 
+### 6.4 Builds
+
+Five ways to play, with the feats that make them, are in
+[BUILDS.md](BUILDS.md#the-restless), proven in
+`tests/core/battle/builds-restless.test.ts`. The exact rules of the four
+feats made for them:
+
+| Feat                  | Exact rule                                                                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **As I Was Saying**   | When a stack gets up by a scheduled return, it Strikes each enemy next to where it stands (2 hexes with Long Shadow), in field order, at the damage of the number it started the battle with. No retaliation. |
+| **Seconds, Please**   | An attack by a stack with Life Drain (melee), Bloodthirsty or the Bloodstone Ring strikes twice, as Two Claws does; never three times.                                                                        |
+| **Joint and Several** | When a Reckoning or an Appointment falls due on an enemy stack, each stack of its side next to it takes the same Harm. A debt Co-signer sends to the enemy counts.                                            |
+| **Room for One More** | The Sexton's Spade's rule at 15%; the two add up.                                                                                                                                                             |
+
+The battle AI doubles what a stack that attacks twice may do, counts what a
+stack about to get up will do to its neighbours (so it steps away from the
+enemy's bones), and sends a debt where the most stacks pay it.
+
 ## 7. Hero classes
 
 Skill names are the kinds of [CONTENT_TAXONOMY.md](CONTENT_TAXONOMY.md)
@@ -210,12 +229,14 @@ every enemy stack within C hexes of it gains Shaken (clock 2) and Jinxed
 | Armour     |        5 |         3 |     | Wellspring  |        2 |         8 |
 | Archery    |        3 |         4 |     | Learning    |        4 |         6 |
 | Riposte    |        8 |         3 |     | Estates     |        3 |         3 |
-| Standards  |        3 |         3 |     | Mustering   |        5 |         3 |
+| Standards  |        3 |         0 |     | Mustering   |        5 |         3 |
 | Tactics    |        5 |         3 |     | Parley      |        1 |         1 |
 | Leadership |        0 |         0 |     | Scrollcraft |        2 |         6 |
 
 Leadership is 0 because natives cannot bear Heartened; Bloom is 0 because
-it is the faction's opposed school with no weight in its guild.
+it is the faction's opposed school with no weight in its guild. The
+Mortician's Standards (Long Shadow) is 0 since bead bzc.323.3: nothing in its
+army works on what is next to it.
 
 ## 8. Named heroes
 

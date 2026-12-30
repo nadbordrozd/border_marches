@@ -1,7 +1,7 @@
 /**
  * Feats and vows (CONTENT_HEROES.md sections 2 and 3, RULES_V2 3.5): all
  * 28 feats and 12 vows of the v0.2 catalogue, the Deepforge's Scalding
- * (FACTION_DWARVES 5.2) and the six mighty feats (BUILDS.md), which
+ * (FACTION_DWARVES 5.2) and the mighty feats (BUILDS.md), which
  * {@link FeatDef.needs} keeps for a hero with the right skills.
  *
  * A feat is drafted one of three at every level that is a multiple of 3;
@@ -70,6 +70,9 @@ function mighty(
   const tags = Object.keys(needs) as SkillId[];
   return { id, name, tags, text, effects: [effect], needs };
 }
+
+/** The classes of a mighty feat only the Restless can use. */
+const RESTLESS = ["revenant", "mortician"] as const;
 
 /** A vow: a restriction and its rule. */
 function vow(
@@ -217,13 +220,13 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "co-signer",
     "Co-signer",
     ["covenant", "quietus"],
-    "When a Reckoning falls due on your stack, the nearest enemy stack takes half of its Harm (rounded down) instead.",
+    "When a Reckoning falls due on your stack, the nearest enemy stack pays it instead.",
   ),
   rule(
     "compound-interest",
     "Compound Interest",
     ["quietus"],
-    "A Reckoning on an enemy stack grows by 10 at the start of each of that stack's turns, up to its maximum.",
+    "A Reckoning on an enemy stack grows by half at the start of each of its turns.",
   ),
   rule(
     "gag-rule",
@@ -234,14 +237,14 @@ export const FEAT_LIST: readonly FeatDef[] = [
   rule(
     "bloodletting",
     "Bloodletting",
-    ["quietus", "greencraft"],
-    "When Leeched drains an enemy into your stack, your stack heals twice the Harm.",
+    ["quietus", "greencraft", "riposte"],
+    "Your stacks heal twice as much when they drain an enemy, as with Life Drain.",
   ),
   rule(
     "thicker-than-water",
     "Thicker than Water",
     ["quietus", "onslaught"],
-    "When Leeched heals your stack, it also gains Fired Up 2 for 2 rounds.",
+    "Each time your stack heals by draining an enemy, it gains 3 Attack for 3 rounds, up to 9.",
   ),
   rule(
     "soaked-powder",
@@ -318,6 +321,42 @@ export const FEAT_LIST: readonly FeatDef[] = [
       "When one of your Sworn stacks attacks, the stack it is sworn to strikes the same enemy too, for half damage.",
     ),
     classes: ["enchanter"],
+  },
+  // Only the dead get up by themselves.
+  {
+    ...mighty(
+      "as-i-was-saying",
+      "As I Was Saying",
+      { "drill-sergeant": 2, riposte: 2 },
+      "When one of your stacks gets up, it strikes every enemy next to it as if none of it had fallen.",
+    ),
+    classes: RESTLESS,
+  },
+  // Life Drain, Blood Thirst and the Bloodstone Ring.
+  {
+    ...mighty(
+      "seconds-please",
+      "Seconds, Please",
+      { onslaught: 3, riposte: 2 },
+      "Your stacks that heal from the damage they deal attack twice.",
+    ),
+    classes: RESTLESS,
+  },
+  mighty(
+    "joint-and-several",
+    "Joint and Several",
+    { quietus: 2, horology: 2 },
+    "When a Reckoning or an Appointment falls due on an enemy stack, every enemy stack next to it pays as much too.",
+  ),
+  {
+    ...mighty(
+      "room-for-one-more",
+      "Room for One More",
+      { quietus: 3, "deep-wells": 2 },
+      "After a battle you win, Skeletons worth 15% of the health of everything that died on both sides join your army.",
+      { kind: "raise-skeletons", percent: 15 },
+    ),
+    classes: RESTLESS,
   },
   // Vows (12).
   vow(

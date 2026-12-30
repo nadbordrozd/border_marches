@@ -678,6 +678,19 @@ export const FEAT_ICON_ALIASES: Readonly<
   "three-cheers": { name: "Three Cheers", from: ["spell", "forced-march"] },
   "and-again": { name: "And Again!", from: ["spell", "encore"] },
   "one-for-all": { name: "One for All", from: ["spell", "reinforcements"] },
+  "as-i-was-saying": { name: "As I Was Saying", from: ["spell", "up-again"] },
+  "seconds-please": {
+    name: "Seconds, Please",
+    from: ["spell", "blood-thirst"],
+  },
+  "joint-and-several": {
+    name: "Joint and Several",
+    from: ["spell", "deadline"],
+  },
+  "room-for-one-more": {
+    name: "Room for One More",
+    from: ["artifact", "sextons-spade"],
+  },
 };
 
 export interface IconRef {

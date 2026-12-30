@@ -23,7 +23,13 @@ import {
   type StackId,
 } from "../../../src/core/battle/index.ts";
 import { heroCastError } from "../../../src/core/battle/magic.ts";
-import { Draft, Resolver } from "../../../src/core/battle/resolve.ts";
+import { healFromWounds } from "../../../src/core/battle/creature-abilities.ts";
+import {
+  Draft,
+  Resolver,
+  attacksTwice,
+  risingTargets,
+} from "../../../src/core/battle/resolve.ts";
 import {
   abilityReach,
   heroShootsTwice,
@@ -808,7 +814,7 @@ describe("condition-kind rules", () => {
     ).toBe(30);
   });
 
-  rule("compound-interest", "an enemy's Reckoning grows by 10", () => {
+  rule("compound-interest", "an enemy's Reckoning grows by half", () => {
     const s = withRules(
       withConditions(board(), "d0", [{ kind: "reckoning", size: 10 }]),
       "attacker",
@@ -819,7 +825,7 @@ describe("condition-kind rules", () => {
     conditionKind("reckoning").onTurnStart?.(r, "d0", c);
     expect(
       d.get("d0").conditions.find((x) => x.kind === "reckoning")?.size,
-    ).toBe(20);
+    ).toBe(15);
   });
 
   /** d0 is Leeched with its far end a1 (at 5 of 10); d0's turn starts. */
@@ -846,7 +852,14 @@ describe("condition-kind rules", () => {
     const { d } = leech(["thicker-than-water"]);
     expect(
       d.get("a1").conditions.find((c) => c.kind === "fired-up")?.size,
-    ).toBe(2);
+    ).toBe(3);
+    // Each drink adds 3, up to 9.
+    const again = () => {
+      const { d: d2, fx: r } = fx(d.toState());
+      for (let i = 0; i < 4; i++) healFromWounds(r, "a1", 1);
+      return d2.get("a1").conditions.find((c) => c.kind === "fired-up")?.size;
+    };
+    expect(again()).toBe(9);
   });
 
   /** d0 strikes a1 (Thorned 5) with `kind`; d0's conditions after. */
@@ -958,7 +971,7 @@ describe("condition-kind rules", () => {
     expect(cond(plain.d.toState(), "d0", "burning")).toBeUndefined();
   });
 
-  rule("co-signer", "half a Reckoning goes to the nearest enemy", () => {
+  rule("co-signer", "a Reckoning goes to the nearest enemy", () => {
     const s = withRules(
       withConditions(board(), "a1", [{ kind: "reckoning", size: 20 }]),
       "attacker",
@@ -966,8 +979,54 @@ describe("condition-kind rules", () => {
     );
     const { d, fx: r } = fx(s);
     r.expire("a1", cond(s, "a1", "reckoning")!.uid);
-    expect(totalHp(stack(s, "a1")) - totalHp(d.get("a1"))).toBe(10);
-    expect(totalHp(stack(s, "d0")) - totalHp(d.get("d0"))).toBe(10);
+    expect(totalHp(stack(s, "a1")) - totalHp(d.get("a1"))).toBe(0);
+    expect(totalHp(stack(s, "d0")) - totalHp(d.get("d0"))).toBe(20);
+  });
+
+  rule("joint-and-several", "the debtor's neighbours pay as much", () => {
+    const lost = (rules: string[]) => {
+      const s0 = board({
+        mine: [{ hex: { col: 1, row: 1 } }],
+        theirs: [{ hex: CENTRE }, { hex: at(1) }, { hex: { col: 13, row: 1 } }],
+      });
+      const s = withRules(
+        withConditions(s0, "d0", [{ kind: "reckoning", size: 20 }]),
+        "attacker",
+        rules,
+      );
+      const { d, fx: r } = fx(s);
+      r.expire("d0", cond(s, "d0", "reckoning")!.uid);
+      return ["d0", "d1", "d2"].map(
+        (id) => totalHp(stack(s, id)) - totalHp(d.get(id)),
+      );
+    };
+    expect(lost([])).toEqual([20, 0, 0]);
+    expect(lost(["joint-and-several"])).toEqual([20, 20, 0]);
+  });
+
+  rule("seconds-please", "a stack that drains attacks twice", () => {
+    const s0 = board({ mine: [{ hex: at(1) }], theirs: [{ hex: CENTRE }] });
+    const fed = withConditions(s0, "a0", [{ kind: "bloodthirsty", size: 50 }]);
+    const twice = (s: BattleState, rules: string[]) => {
+      const st = withRules(s, "attacker", rules);
+      return attacksTwice(st, stack(st, "a0"), "melee");
+    };
+    expect(twice(fed, ["seconds-please"])).toBe(true);
+    expect(twice(fed, [])).toBe(false);
+    expect(twice(s0, ["seconds-please"])).toBe(false);
+  });
+
+  rule("as-i-was-saying", "a risen stack strikes its neighbours", () => {
+    const s = board({
+      mine: [{ hex: CENTRE }],
+      theirs: [{ hex: at(1) }, { hex: { col: 13, row: 1 } }],
+    });
+    const hit = (rules: string[]) => {
+      const st = withRules(s, "attacker", rules);
+      return risingTargets(st, stack(st, "a0"), CENTRE).map((x) => x.id);
+    };
+    expect(hit(["as-i-was-saying"])).toEqual(["d0"]);
+    expect(hit([])).toEqual([]);
   });
 
   rule(

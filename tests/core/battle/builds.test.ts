@@ -12,113 +12,34 @@ import {
   engineSetupFromGame,
   heroActError,
   previewAttack,
-  type BattleAction,
-  type BattleEvent,
-  type BattleStack,
   type BattleState,
   type Hex,
 } from "../../../src/core/battle/index.ts";
 import {
   battleSetup,
-  cloneState,
   eligibleFeats,
   featOffers,
   featWeight,
   findPath,
   moveHeroAlong,
-  type HeroState,
 } from "../../../src/core/game/index.ts";
-import { registerSpells } from "../../../src/core/magic/index.ts";
 import { WORN_SLOTS, wornDef } from "../../../src/data/artifacts.ts";
 import { FEAT_LIST, featNeeds, getFeat } from "../../../src/data/feats.ts";
-import type { SkillId } from "../../../src/data/skills.ts";
-import type { CreatureId } from "../../../src/data/types.ts";
-import { field, gameOn, monster, ok } from "../game/helpers.ts";
-
-registerSpells();
-
-type Army = readonly (readonly [CreatureId, number])[];
-type Skills = Readonly<Partial<Record<SkillId, number>>>;
-
-/** A Realm hero with these skills and feats and nothing else. */
-function game(cls: string, army: Army, skills: Skills, feats: string[]) {
-  const s = cloneState(
-    gameOn(field(8, 3), [monster("m", 4, 1, "troll", 40)], 1, 1),
-  );
-  const h = s.heroes[0]!;
-  h.defId = "nobody";
-  h.heroClass = cls;
-  h.level = 10;
-  h.skills = Object.entries(skills).map(([id, rank]) => ({
-    id: id as SkillId,
-    rank,
-  }));
-  h.feats = [...feats];
-  h.army = Array.from({ length: 7 }, (_, i) => {
-    const a = army[i];
-    return a === undefined ? null : { creature: a[0], count: a[1] };
-  });
-  return s;
-}
-
-const hero = (cls: string, skills: Skills, feats: string[] = []): HeroState =>
-  game(cls, [["squire", 1]], skills, feats).heroes[0]!;
-
-/** The battle against five stacks of trolls (d0 to d4), 8 in each. */
-function fight(
-  cls: string,
-  army: Army,
-  skills: Skills,
-  feats: string[],
-  place: Readonly<Record<string, Hex>> = {},
-  counts: Readonly<Record<string, number>> = {},
-): BattleState {
-  const s0 = game(cls, army, skills, feats);
-  const path = findPath(s0, "hero-0", 4, 1, { ignoreFog: true })!;
-  const s = ok(moveHeroAlong(s0, "hero-0", path.steps)).state;
-  const setup = engineSetupFromGame(battleSetup(s)!);
-  const state = createBattle({ ...setup, obstacles: [] }).state;
-  return {
-    ...state,
-    stacks: state.stacks.map((x) => ({
-      ...x,
-      hex: place[x.id] ?? x.hex,
-      count: counts[x.id] ?? x.count,
-    })),
-  };
-}
-
-const get = (s: BattleState, id: string): BattleStack =>
-  s.stacks.find((x) => x.id === id)!;
-
-const at = (col: number, row: number): Hex => ({ col, row });
-
-/** The stack acts now, whoever's turn it was. */
-function act(s: BattleState, a: BattleAction) {
-  return applyAction({ ...s, activeStackId: a.stackId }, a);
-}
-
-const defend = (stackId: string): BattleAction => ({ type: "defend", stackId });
-const strike = (s: BattleState, id: string, on: string): BattleAction => ({
-  type: "attack",
-  stackId: id,
-  targetId: on,
-  from: get(s, id).hex,
-});
-
-const blows = (events: readonly BattleEvent[], kind: string) =>
-  events.filter(
-    (e): e is Extract<BattleEvent, { type: "damage" }> =>
-      e.type === "damage" && e.kind === kind,
-  );
-
-/** Everyone defends until round `n`. */
-function toRound(s: BattleState, n: number): BattleState {
-  let state = s;
-  for (let i = 0; i < 60 && state.round < n; i++)
-    state = applyAction(state, defend(state.activeStackId!)).state;
-  return state;
-}
+import { ok } from "../game/helpers.ts";
+import {
+  act,
+  at,
+  blows,
+  defend,
+  fight,
+  game,
+  get,
+  hero,
+  strike,
+  toRound,
+  type Army,
+  type Skills,
+} from "./builds-helpers.ts";
 
 describe("Hedgehog: the wall that hits back", () => {
   // Three stacks of trolls round one stack of Squires.
@@ -449,7 +370,7 @@ describe("mighty feats are earned", () => {
   const cls = (id: string) => getFeat(id).classes?.[0] ?? "knight-errant";
 
   it("each is out of reach one rank short of what it needs", () => {
-    expect(mighty).toHaveLength(6);
+    expect(mighty).toHaveLength(10);
     for (const f of mighty) {
       const open = (skills: Skills) =>
         eligibleFeats(hero(cls(f.id), skills)).some((x) => x.id === f.id);

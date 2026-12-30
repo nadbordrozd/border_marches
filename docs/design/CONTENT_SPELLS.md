@@ -329,14 +329,13 @@ makes and uses each condition.
    → before the debt falls due the hero casts Regrow on it and burns the
    Reckoning as Fuel (Hush is opposed to Bloom) → the debt is gone and the
    heal is doubled. Other endings: Pass On hands the bill to an adjacent
-   enemy; Co-signer sends half to the nearest enemy anyway. Price: one
-   page and the battle's Fuel.
+   enemy; Co-signer sends it to the nearest enemy anyway. Price: one page
+   and the battle's Fuel.
 5. **Compound interest.** Deadline puts a Reckoning of 150 + 60 P on an
    enemy stack → a Winder adds 2 rounds to its clock → Feed grows it by
-   half and Compound Interest by 10 more each round → when it finally
-   falls due, Bailiff's Greatcoat heals my weakest stack by the same
-   amount, reviving. Price: two pages, the Winders' one use and four
-   rounds of waiting.
+   half and Compound Interest by half again each round → when it finally
+   falls due, Joint and Several makes the stacks beside it pay as much.
+   Price: two pages, the Winders' one use and four rounds of waiting.
 6. **The arsonist.** Coat of Embers starts my whole army Fired Up 4 and
    Burning 8 → Firewalkers makes Fired Up stacks ignore Burning → seven
    Storm conditions sit on my own army as Fuel for any Accord or Clock

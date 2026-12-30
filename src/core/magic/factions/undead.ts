@@ -17,6 +17,7 @@ import type {
   Hex,
   StackId,
 } from "../../battle/index.ts";
+import { healFromWounds } from "../../battle/creature-abilities.ts";
 import { otherSide } from "../../battle/rules.ts";
 import {
   addSized,
@@ -104,8 +105,7 @@ const CONDITIONS: readonly ConditionKindDef[] = [
       fx.harm(holder, c.size);
       const lost = before - hpOf(fx.stack(holder));
       const to = mostWounded(fx.state, side);
-      if (to !== null && lost > 1)
-        fx.heal(to, Math.floor(lost / 2), { revive: true });
+      if (to !== null) healFromWounds(fx, to, Math.floor(lost / 2));
     },
   },
 ];

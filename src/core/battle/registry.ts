@@ -309,6 +309,8 @@ export interface ConditionKindDef {
   /** Clock when the rule does not give one (default 3). */
   readonly defaultClock?: number | null;
   readonly defaultSize?: number;
+  /** The bearer heals from the damage its attacks deal (Bloodthirsty). */
+  readonly drains?: boolean;
   /** Ends right after the first Strike against the bearer (Frozen). */
   readonly endsWhenStruck?: boolean;
   /** Ends when the bearer loses HP (Asleep). */
@@ -462,6 +464,15 @@ export interface AbilityDef {
    * using a shot; "attack": both.
    */
   readonly strikesTwice?: "melee" | "shot" | "attack";
+  /**
+   * The owner heals from the damage its own attacks of this kind deal (Life
+   * Drain, Bloodstone Ring): Seconds, Please makes such a stack attack twice.
+   */
+  drains?(
+    state: Pick<BattleState, "stacks">,
+    owner: BattleStack,
+    kind: "melee" | "shot",
+  ): boolean;
   /**
    * The ability's `strikesTwice` and `strikeAndReturn` apply only to a
    * melee attack after a run of at least this many hexes (Pounce, Fern

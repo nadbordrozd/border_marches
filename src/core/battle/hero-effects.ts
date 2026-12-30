@@ -28,6 +28,7 @@ import type {
 } from "../../data/effects.ts";
 import { getCreature, isCreatureId } from "../../data/creatures.ts";
 import { isAlive } from "./abilities.ts";
+import { healFromWounds } from "./creature-abilities.ts";
 import { creatureFightValue } from "./damage.ts";
 import {
   conditionKind,
@@ -310,8 +311,10 @@ export function drainAbilityId(side: BattleSide, m: HeroDrainModifier): string {
   const id = `${HERO_ABILITY_PREFIX}${side}:drain:${m.percent}:${key(m.label)}`;
   if (registered.has(id)) return id;
   registered.add(id);
-  const applies = (state: BattleState, s: BattleStack): boolean =>
-    sideOf(s) === side && leadStackId(state.stacks, side) === s.id;
+  const applies = (
+    state: Pick<BattleState, "stacks">,
+    s: BattleStack,
+  ): boolean => sideOf(s) === side && leadStackId(state.stacks, side) === s.id;
   notes.set(id, applies);
   const onStrike: AbilityDef["onStrike"] = (ctx, owner) => {
     if (owner.id !== ctx.attacker.id || !applies(ctx.state, owner)) return null;
@@ -319,14 +322,14 @@ export function drainAbilityId(side: BattleSide, m: HeroDrainModifier): string {
       const cause = fx.cause;
       if (cause === null || cause.type !== "damage") return;
       const dealt = cause.redirectedTo === null ? cause.hpLost : cause.damage;
-      const x = Math.floor((dealt * m.percent) / 100);
-      if (x > 0) fx.heal(owner.id, x, { revive: true });
+      healFromWounds(fx, owner.id, Math.floor((dealt * m.percent) / 100));
     };
   };
   registerAbility({
     id,
     name: m.label,
     description: `The strongest stack heals ${m.percent}% of the damage it deals, bringing back its dead.`,
+    drains: (state, owner) => applies(state, owner),
     onStrike,
   });
   return id;

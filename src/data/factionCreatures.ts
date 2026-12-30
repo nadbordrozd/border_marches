@@ -234,7 +234,7 @@ export const UNDEAD_CREATURES: readonly CreatureDef[] = [
     speed: 5,
     shots: 0,
     ability: null,
-    abilities: [],
+    abilities: ["final-demand"],
     caster: caster("second-shift"),
     casterCard: {
       name: "Raise the Dead",

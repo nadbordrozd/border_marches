@@ -23,12 +23,13 @@ import {
   stepHex,
 } from "./hex.ts";
 import type { Hex } from "./hex.ts";
-import type { AbilityDef } from "./registry.ts";
+import type { AbilityDef, Effects } from "./registry.ts";
 import { abilityReach } from "./rules.ts";
 import type {
   BattleStack,
   BattleState,
   FlatModifier,
+  StackId,
   StrikeKind,
 } from "./types.ts";
 
@@ -214,13 +215,37 @@ export function adjacentBonus(
 }
 
 /**
- * Drain: after its melee attack the owner heals half the damage it dealt,
- * reviving its fallen (Life Drain, Bloodsucker).
+ * A stack heals `x` HP from an enemy's wounds, reviving: Life Drain, Blood
+ * Thirst, the Bloodstone Ring, Leech Line and The Long Night all heal
+ * through here, so Bloodletting (twice as much) and Thicker than Water
+ * (3 Attack each time, up to 9, for 3 rounds) serve every one of them.
  */
-export function drain(): Pick<AbilityDef, "onStrike"> {
+export function healFromWounds(fx: Effects, id: StackId, x: number): number {
+  if (x <= 0 || !fx.isAlive(id)) return 0;
+  const side = fx.sideOf(id);
+  const healed = fx.heal(id, fx.hasRule(side, "bloodletting") ? 2 * x : x, {
+    revive: true,
+  });
+  if (healed > 0 && fx.hasRule(side, "thicker-than-water")) {
+    const old = fx.stack(id).conditions.find((c) => c.kind === "fired-up");
+    fx.addCondition(id, { kind: "fired-up", size: 3, clock: 3 });
+    if (old !== undefined) fx.feedCondition(id, old.uid, 3);
+  }
+  return healed;
+}
+
+/**
+ * Drain: the owner heals half the damage its Strikes of these kinds deal,
+ * reviving its fallen (Life Drain: every one; Bloodsucker: its attacks).
+ */
+export function drain(
+  kinds: readonly StrikeKind[] = ["melee"],
+): Pick<AbilityDef, "onStrike" | "drains"> {
   return {
+    drains: (_state, _owner, kind) => kinds.includes(kind),
     onStrike(ctx, owner) {
-      if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
+      if (owner.id !== ctx.attacker.id || !kinds.includes(ctx.kind))
+        return null;
       return (fx) => {
         const cause = fx.cause;
         const dealt =
@@ -229,8 +254,7 @@ export function drain(): Pick<AbilityDef, "onStrike"> {
               ? cause.hpLost
               : cause.damage
             : 0;
-        const x = Math.floor(dealt / 2);
-        if (x > 0) fx.heal(owner.id, x, { revive: true });
+        healFromWounds(fx, owner.id, Math.floor(dealt / 2));
       };
     },
   };

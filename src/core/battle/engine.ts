@@ -22,6 +22,7 @@ import {
   Resolver,
   roundLimitOf,
   roundLimitWinner,
+  attacksTwice,
   bears,
   blockingHexesFor,
   blocksCreature,
@@ -32,7 +33,6 @@ import {
   readsRun,
   shootsPointBlank,
   strikesAndReturns,
-  strikesTwice,
   timelineClass,
   walkAfterSteps,
 } from "./resolve.ts";
@@ -59,13 +59,7 @@ import {
   secondCastError,
   takesTinderbox,
 } from "./magic.ts";
-import {
-  adjacentStacks,
-  hasRule,
-  heroShootsTwice,
-  otherSide,
-  strongestOf,
-} from "./rules.ts";
+import { adjacentStacks, hasRule, otherSide, strongestOf } from "./rules.ts";
 import { isMoat, isStanding, siegePiece } from "./siege.ts";
 import { siegeRoundStart } from "./siege-round.ts";
 import type { Acting } from "./resolve.ts";
@@ -1126,12 +1120,6 @@ function secondBlow(
   return true;
 }
 
-/** Its shots strike twice: the creature's do, or its hero's Two at a Time. */
-function shootsTwice(d: Draft, id: StackId): boolean {
-  const s = d.get(id);
-  return strikesTwice(s.creature, "shot") || heroShootsTwice(d, s);
-}
-
 /** A shot at a stack, twice for a stack whose shots strike twice. */
 function shootAt(
   d: Draft,
@@ -1139,7 +1127,7 @@ function shootAt(
   shooterId: StackId,
   targetId: StackId,
 ): void {
-  const twice = shootsTwice(d, shooterId);
+  const twice = attacksTwice(d, d.get(shooterId), "shot");
   performShot(d, fx, shooterId, targetId, d.get(targetId).hex);
   if (
     twice &&
@@ -1216,9 +1204,10 @@ function performAttack(
   const { stackId, targetId } = action;
   const run =
     action.swapWith !== undefined ? 0 : hexDistance(start, d.get(stackId).hex);
+  const twice = attacksTwice(d, d.get(stackId), "melee", run);
   meleeBlow(d, fx, stackId, targetId, moved, run);
   if (
-    strikesTwice(d.get(stackId).creature, "melee", run) &&
+    twice &&
     secondBlow(d, fx, stackId, targetId) &&
     // Pushed apart in between: no second blow.
     isAdjacent(d.get(stackId).hex, d.get(targetId).hex)
@@ -1489,7 +1478,7 @@ export function applyAction(
         const t = d.stacks.find((x) => isAlive(x) && sameHex(x.hex, action.at));
         performShot(d, fx, id, t?.id ?? null, action.at);
       };
-      const twice = shootsTwice(d, id);
+      const twice = attacksTwice(d, d.get(id), "shot");
       shoot();
       // A shot at a hex that strikes twice lands there again.
       if (twice && secondBlow(d, fx, id, null) && canShoot(d.toState(), id))

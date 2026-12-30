@@ -38,8 +38,10 @@ import {
   siegeBlocks,
 } from "./siege.ts";
 import {
+  abilityReach,
   adjacentStacks,
   hasRule,
+  heroShootsTwice,
   nearestStack,
   retaliationLimit,
 } from "./rules.ts";
@@ -401,6 +403,28 @@ export function strikesTwice(
     const twice = def.strikesTwice;
     return (twice === "attack" || twice === kind) && runAllows(def.minRun, run);
   });
+}
+
+/**
+ * This stack's attack of this kind strikes twice: its creature's does, its
+ * hero is Two at a Time, or it heals from the damage it deals and its hero
+ * says Seconds, Please.
+ */
+export function attacksTwice(
+  state: Pick<BattleState, "sides" | "stacks">,
+  s: BattleStack,
+  kind: "melee" | "shot",
+  run?: number,
+): boolean {
+  if (strikesTwice(s.creature, kind, run)) return true;
+  if (kind === "shot" && heroShootsTwice(state, s)) return true;
+  return (
+    hasRule(state, s.side, "seconds-please") &&
+    (s.conditions.some((c) => conditionKind(c.kind).drains === true) ||
+      s.creature.abilities.some(
+        (a) => ability(a).drains?.(state, s, kind) === true,
+      ))
+  );
 }
 
 /**
@@ -2773,8 +2797,45 @@ registerEffect(GET_UP_EFFECT, (fx, args) => {
     (a) => ability(a).keepsRemainsOnGetUp === true,
   );
   if (!keep) fx.useRemains(remains.hex);
-  fx.getUp(stackId, getUpHealth(fx.state, fx.stack(stackId)), remains.hex);
+  if (fx.getUp(stackId, getUpHealth(fx.state, s), remains.hex))
+    asIWasSaying(fx, stackId);
 });
+
+/** The enemies As I Was Saying lets a stack risen on `hex` strike. */
+export function risingTargets(
+  state: Pick<BattleState, "sides" | "stacks">,
+  s: BattleStack,
+  hex: Hex,
+): BattleStack[] {
+  if (!hasRule(state, s.side, "as-i-was-saying")) return [];
+  const reach = abilityReach(state, s);
+  return state.stacks.filter(
+    (x) => isAlive(x) && x.side !== s.side && hexDistance(x.hex, hex) <= reach,
+  );
+}
+
+/**
+ * As I Was Saying: a stack that gets up strikes every enemy next to it as
+ * hard as all of it would have at the start of the battle. Nobody strikes
+ * back. Each strike is a step of its own, so Life Drain drinks from each.
+ */
+function asIWasSaying(fx: Resolver, id: StackId): void {
+  const { d } = fx;
+  const s = d.get(id);
+  const label = "As I Was Saying";
+  for (const foe of risingTargets(d, s, s.hex)) {
+    d.beginStep();
+    // All of it, however many the last strike brought back (Life Drain).
+    const now = fx.isAlive(id) ? d.get(id).count : 0;
+    if (now === 0) return;
+    const percent = Math.round((100 * s.initialCount) / now);
+    d.within(null, "as-i-was-saying", () =>
+      fx.strike(id, foe.id, { percent, label }),
+    );
+    fx.resolveReactions();
+    if (d.winner !== null) return;
+  }
+}
 
 /** Whether a teleport may put this stack on `hex` (free, and open to it). */
 export function canTeleportTo(

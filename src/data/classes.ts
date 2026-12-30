@@ -554,7 +554,8 @@ export const MORTICIAN: HeroClassDef = {
       armour: 3,
       archery: 4,
       riposte: 3,
-      standards: 3,
+      // Long Shadow: nothing of its army works on what is next to it.
+      standards: 0,
       tactics: 3,
       leadership: 0,
       fortune: 2,

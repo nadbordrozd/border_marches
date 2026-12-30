@@ -145,6 +145,7 @@ import {
 import type { AbilityDef, ActDef } from "./registry.ts";
 import {
   GET_UP_EFFECT,
+  attacksTwice,
   bears,
   blockingHexesFor,
   computeBreakdown,
@@ -156,6 +157,7 @@ import {
   retaliationsMade,
   retaliationsPerRound,
   risesLeft,
+  risingTargets,
   roundLimitOf,
   roundLimitWinner,
   shootsPointBlank,
@@ -163,7 +165,7 @@ import {
   strikesTwice,
   walkAfterSteps,
 } from "./resolve.ts";
-import { heroShootsTwice } from "./rules.ts";
+import { hasRule, nearestStack } from "./rules.ts";
 import { STEAM, STEAM_PERCENT_PER_SIZE } from "./steam.ts";
 import type {
   GroundFeature,
@@ -1360,9 +1362,6 @@ function conditionWorth(
     case "long-night":
       worth = Math.min(s * rounds * vph, value);
       break;
-    case "reckoning":
-      worth = Math.min(s * vph, value);
-      break;
     case "mending":
       worth = 0.7 * s * rounds * vph;
       break;
@@ -1796,6 +1795,21 @@ function strikeValue(
   return v;
 }
 
+/** The stack's next attack strikes twice (a shooter needs a shot for each). */
+function strikesAgain(
+  state: BattleState,
+  a: BattleStack,
+  traits: Traits,
+  shooter: boolean,
+  run: number,
+): boolean {
+  if (shooter)
+    return (
+      a.shotsLeft > 1 && (traits.twiceShot || attacksTwice(state, a, "shot"))
+    );
+  return run >= traits.twiceRun || attacksTwice(state, a, "melee", run);
+}
+
 /**
  * The damage value of striker `s` striking `b` standing on `bHex` (no
  * reach or exposure terms); a shot at a stack its side's spotter stands
@@ -1812,12 +1826,7 @@ function strikeOnly(
   const run = s.shooter ? 0 : runOf(s, bHex);
   let dmg = ctx.rate(state, s.a, b, s.shooter, false, run) * s.a.count;
   // Strikes twice (a shooter needs a shot for each).
-  if (
-    s.shooter
-      ? s.a.shotsLeft > 1 && (s.traits.twiceShot || heroShootsTwice(state, s.a))
-      : run >= s.traits.twiceRun
-  )
-    dmg *= 2;
+  if (strikesAgain(state, s.a, s.traits, s.shooter, run)) dmg *= 2;
   if (s.shooter && s.spots !== null) {
     const p = s.spots.get(hexIndex(bHex));
     if (p !== undefined) dmg *= p / 100;
@@ -1954,7 +1963,7 @@ function underFireCost(
     if (shot <= 0) continue;
     let turns = Math.min(
       UNDER_FIRE_TURNS,
-      s.traits.twiceShot || heroShootsTwice(state, e)
+      strikesAgain(state, e, s.traits, true, 0)
         ? Math.ceil(e.shotsLeft / 2)
         : e.shotsLeft,
     );
@@ -2043,9 +2052,7 @@ function ripeningWorth(
     isRangedCreature(s.creature) && s.shotsLeft > 0 && !bears(s, "cannotShoot");
   const traits = traitsOf(s.creature);
   const run = shooter || !traits.runs ? 0 : effectiveSpeed(s);
-  const twice = shooter
-    ? s.shotsLeft > 1 && (traits.twiceShot || heroShootsTwice(state, s))
-    : run >= traits.twiceRun;
+  const twice = strikesAgain(state, s, traits, shooter, run);
   const turns = c.clock === null ? 3 : Math.min(3, c.clock);
   let best = 0;
   for (const b of alive) {
@@ -2145,6 +2152,97 @@ function plagueWorth(
     v += PLAGUE_CATCH * loss(x, Math.min(turns, left(x)));
   }
   return v;
+}
+
+/** Reckoning, the debt (core/magic/kinds.ts). */
+const DEBT = "reckoning";
+/** What a neighbour's share of a debt counts for: it may walk away. */
+const DEBT_SHARED = 0.7;
+
+/**
+ * What a debt of `harm` costs the side of `s` when it falls due on it: with
+ * the enemy's Joint and Several, its neighbours pay too.
+ */
+function dueCost(
+  state: BattleState,
+  s: BattleStack,
+  alive: readonly BattleStack[],
+  harm: number,
+): number {
+  const cost = (x: BattleStack): number =>
+    Math.min(harm * aiValuePerHp(x.creature), stackValue(x));
+  let v = cost(s);
+  if (hasRule(state, enemySide(s.side), "joint-and-several"))
+    for (const x of alive)
+      if (x.id !== s.id && x.side === s.side && isAdjacent(x.hex, s.hex))
+        v += DEBT_SHARED * cost(x);
+  return v;
+}
+
+/**
+ * What a Reckoning on `s` costs its side: grown by the enemy's Compound
+ * Interest at each turn left; less than nothing with its own Co-signer.
+ */
+function debtCost(
+  state: BattleState,
+  s: BattleStack,
+  alive: readonly BattleStack[],
+  c: Condition,
+): number {
+  let owed = c.size;
+  if (hasRule(state, enemySide(s.side), "compound-interest")) {
+    const turns = (c.clock ?? 3) - (s.turnStartedRound === state.round ? 1 : 0);
+    for (let i = 0; i < turns; i++)
+      owed = Math.min(c.maxSize, owed + Math.ceil(owed / 2));
+  }
+  if (hasRule(state, s.side, "co-signer")) {
+    const payer = nearestStack(alive, s.hex, (x) => x.side !== s.side);
+    if (payer !== null) return -dueCost(state, payer, alive, owed);
+  }
+  return dueCost(state, s, alive, owed);
+}
+
+/**
+ * What a dead stack waiting to get up will do to the enemies next to it (As
+ * I Was Saying), with one stack standing on another hex when `moved` says
+ * so: the enemy walks off, and its own side holds the enemy there.
+ */
+function risingWorth(
+  ctx: Context,
+  state: BattleState,
+  s: BattleStack,
+  moved: { readonly id: string; readonly hex: Hex } | null = null,
+): number {
+  const at = state.ground.find(
+    (g) => g.class === "remains" && g.source === s.id,
+  );
+  if (at === undefined) return 0;
+  const stacks =
+    moved === null
+      ? state.stacks
+      : state.stacks.map((x) =>
+          x.id === moved.id ? { ...x, hex: moved.hex } : x,
+        );
+  let v = 0;
+  for (const b of risingTargets({ sides: state.sides, stacks }, s, at.hex)) {
+    const hp = totalHp({ count: b.count, hp: b.creature.hp, topHp: b.topHp });
+    v +=
+      Math.min(ctx.rate(state, s, b, false) * s.initialCount, hp) *
+      aiValuePerHp(b.creature);
+  }
+  return ctx.w.ownThreat * v;
+}
+
+/** The dead stacks that a scheduled event will get up. */
+function risingStacks(state: BattleState): BattleStack[] {
+  return state.scheduled.flatMap((e) => {
+    if (e.effect.id !== GET_UP_EFFECT) return [];
+    const args = e.effect.args as { readonly stackId?: unknown } | undefined;
+    const s = state.stacks.find((x) => x.id === args?.stackId);
+    return s === undefined || isAlive(s) || !hasRemainsOf(state, s.id)
+      ? []
+      : [s];
+  });
 }
 
 /**
@@ -2266,6 +2364,10 @@ function staticValue(
         v -= sign * plagueWorth(state, s, alive, c);
         continue;
       }
+      if (c.kind === DEBT) {
+        v -= sign * debtCost(state, s, alive, c);
+        continue;
+      }
       const kind = conditionKind(c.kind);
       // A condition that takes retaliations away (Blinding Spit's Jinxed)
       // is worth those it denies, besides its own worth below.
@@ -2281,7 +2383,11 @@ function staticValue(
         alive.some((e) => e.side !== s.side && isAdjacent(e.hex, s.hex));
       v += sign * conditionWorth(c, s, value, ctx.w, far, acted, pinned);
     }
-    if (s.getsUp === true) v += sign * 0.3 * getUpValue(state, s);
+    if (s.getsUp === true)
+      v +=
+        sign *
+        (hasRule(state, s.side, "as-i-was-saying") ? 0.6 : 0.3) *
+        getUpValue(state, s);
   }
   v += extraTurnWorth(ctx, state, alive);
   if (state.scheduled.length > 0) v += deckGunsOn(ctx, state, alive);
@@ -2291,18 +2397,13 @@ function staticValue(
     if (due !== null) {
       const s = alive.find((x) => x.id === due.stackId);
       if (s)
-        v +=
-          (s.owner === me ? -1 : 1) *
-          Math.min(due.harm * aiValuePerHp(s.creature), stackValue(s));
-      continue;
+        v += (s.owner === me ? -1 : 1) * dueCost(state, s, alive, due.harm);
     }
-    if (e.effect.id !== GET_UP_EFFECT) continue;
-    const args = e.effect.args as { readonly stackId?: unknown } | undefined;
-    const id = typeof args?.stackId === "string" ? args.stackId : null;
-    const s = id === null ? null : state.stacks.find((x) => x.id === id);
-    if (!s || isAlive(s) || !hasRemainsOf(state, s.id)) continue;
-    v += (s.owner === me ? 0.9 : -0.9) * getUpValue(state, s);
   }
+  for (const s of risingStacks(state))
+    v +=
+      (s.owner === me ? 1 : -1) *
+      (0.9 * getUpValue(state, s) + risingWorth(ctx, state, s));
   return v;
 }
 
@@ -2380,6 +2481,20 @@ function placedEstimator(
     }
     return d;
   };
+  // Where the mover stands when a dead stack gets up (As I Was Saying).
+  const rising = risingStacks(state).filter((s) =>
+    hasRule(state, s.side, "as-i-was-saying"),
+  );
+  const risingNow = rising.map((s) => risingWorth(ctx, state, s));
+  const risingDelta = (hex: Hex): number =>
+    rising.reduce(
+      (d, s, i) =>
+        d +
+        (s.owner === me ? 1 : -1) *
+          (risingWorth(ctx, state, s, { id: m.id, hex }) -
+            (risingNow[i] as number)),
+      0,
+    );
   // A spotter's hex changes what its side's shots are worth (Spotter):
   // with a spotting mover, the own shooters' strikes are recomputed per
   // hex. So are the strikes of friends whose bonus counts
@@ -2505,7 +2620,9 @@ function placedEstimator(
       }
       mine += best;
     }
-    const pinned = pins.length === 0 ? 0 : pinDelta(hex);
+    const pinned =
+      (pins.length === 0 ? 0 : pinDelta(hex)) +
+      (rising.length === 0 ? 0 : risingDelta(hex));
     let wall = 0;
     let fire = 0;
     if (walled || ctx.outshot) {

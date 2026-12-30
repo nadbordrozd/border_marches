@@ -22,16 +22,20 @@ skill. A hero holds six skills of three ranks.
 before they are there, and is then in every draft until taken. The earliest
 is level 6, the usual one level 9.
 
-| Mighty feat         | Needs                                | What changes                                                        |
-| ------------------- | ------------------------------------ | ------------------------------------------------------------------- |
-| Who's Next?         | Onslaught 3, Vanguard 1              | A stack that destroys another in melee takes an extra turn          |
-| Two at a Time       | Marksmanship 3, Lookout 1            | The strongest shooter shoots twice each turn                        |
-| Ask Questions Later | Riposte 3, Bulwark 2                 | Your stacks strike back before the blow lands                       |
-| Three Cheers        | Banner 3, Drill Sergeant 1           | In round 3 every stack may take an extra turn                       |
-| And Again!          | Drill Sergeant 3, Vanguard 1         | The Command works twice a battle                                    |
-| One for All         | Covenant 2, Greencraft 2 (Enchanter) | A Sworn stack's partner strikes the same enemy too, for half damage |
+| Mighty feat         | Needs                                  | What changes                                                        |
+| ------------------- | -------------------------------------- | ------------------------------------------------------------------- |
+| Who's Next?         | Onslaught 3, Vanguard 1                | A stack that destroys another in melee takes an extra turn          |
+| Two at a Time       | Marksmanship 3, Lookout 1              | The strongest shooter shoots twice each turn                        |
+| Ask Questions Later | Riposte 3, Bulwark 2                   | Your stacks strike back before the blow lands                       |
+| Three Cheers        | Banner 3, Drill Sergeant 1             | In round 3 every stack may take an extra turn                       |
+| And Again!          | Drill Sergeant 3, Vanguard 1           | The Command works twice a battle                                    |
+| One for All         | Covenant 2, Greencraft 2 (Enchanter)   | A Sworn stack's partner strikes the same enemy too, for half damage |
+| As I Was Saying     | Drill Sergeant 2, Riposte 2 (Restless) | A stack that gets up strikes every enemy next to it as if whole     |
+| Seconds, Please     | Onslaught 3, Riposte 2 (Restless)      | Stacks that heal from the damage they deal attack twice             |
+| Joint and Several   | Quietus 2, Horology 2                  | A debt falling due hits the enemies next to the debtor as hard      |
+| Room for One More   | Quietus 3, Deep Wells 2 (Restless)     | Skeletons worth 15% of all the dead join after a battle won         |
 
-Five of the six need no magic and serve every faction. A class that rarely
+The first five need no magic and serve every faction. A class that rarely
 sees a skill rarely gets there.
 
 ## The Realm
@@ -49,21 +53,35 @@ payoff: a wall struck back
 once (every time only under Hold the Line), and archers and knights only
 got bigger numbers.
 
-## The other five
+## The Restless
+
+| Build (class)                                  | Fantasy                   | Pieces                                                                                                                      | Together   | Mighty moment                                                                                     | State |
+| ---------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------- | ----- |
+| **They Keep Getting Up** (Revenant, no magic)  | You killed them already   | Rise Again, One More Time; Drill Sergeant, Riposte; Well Stitched, Family Crypt, Hall of Ancestors; Long Shadow; And Again! | L6, week 3 | The enemy surrounds the bones, and all sixty Skeletons strike every one of them (As I Was Saying) | now   |
+| **Dinner at the Count's** (Revenant, no magic) | The Vampires dine         | Vampires; Onslaught, Riposte; Bloodletting, Thicker than Water; Charm; Bloodstone Ring on a Late King                       | L9, week 4 | Two bites a turn: the fallen are back at the table and each bite is harder (Seconds, Please)      | now   |
+| **The Choir** (Revenant, no magic)             | Every note is heard twice | Banshees with Wail; Marksmanship, Lookout; a Skeleton wall that gets up again                                               | L9, week 4 | Two shots a turn, each wailing through the enemy line (Two at a Time)                             | now   |
+| **The Second Shift** (Mortician)               | Every corpse is a recruit | Up Again, Death's Door, Everybody Up; Vow of the Grave, Gleaner; Sexton's Spade, Room for One More                          | L6 to 9    | A second army stands where the first fell, and stays bigger after each win                        | now   |
+| **Unpaid Bills** (Mortician)                   | It falls due on Thursday  | Gravecallers with Final Demand; Appointment, On Credit, Deadline; Compound Interest, Co-signer; Quietus, Horology; IOU Pad  | L6, week 3 | One bill falls due and the whole enemy line pays it (Joint and Several)                           | now   |
+
+Before bead bzc.323.3 getting up only saved losses, the drain feats never
+saw a Vampire, and debts came from guest spells alone. Now every Mortician
+starts with two Gravecallers who write bills.
+
+**Tricks to find:** a risen Vampire strikes all round it and drinks from
+each; the Bloodstone Ring or Blood Thirst seats any stack at the Count's
+table; Long Shadow lets the risen strike 2 hexes away; with Co-signer the
+On Credit that heals you is a bill the enemy pays, and Joint and Several
+hands it to its neighbours.
+
+**The way out:** burn or use up the bones; step away from them; keep the
+stacks apart when a bill is due; kill the Vampires in one blow.
+
+## The other four
 
 When they come together: the first pieces work in week 1 or 2; a build without
 magic is whole with its tier 5 creatures and mighty feat, around level 9 in
 week 4; a spell build when its level 4 and 5 spells are learnt (hero levels 6
 and 9, guild levels 4 and 5), in weeks 3 to 5.
-
-### Restless
-
-| Build                                          | Fantasy                   | Pieces                                                                          | Mighty moment                                                        | State                                           |
-| ---------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------- |
-| **They Keep Getting Up** (Revenant, no magic)  | You killed them already   | Rise Again, One More Time, Well Stitched, Hall of Ancestors; Drill Sergeant     | One More Time twice, and each stack that gets up strikes its killers | And Again! now; the strike planned              |
-| **Dinner at the Count's** (Revenant, no magic) | The Vampires dine         | Vampires, Bloodstone Ring, Onslaught, Who's Next?                               | Full Vampires turn their feast into attack                           | Planned: widen Thicker than Water, Bloodletting |
-| **The Second Shift** (Mortician)               | Every corpse is a recruit | Up Again, Death's Door, Everybody Up, Sexton's Spade, Gleaner, Vow of the Grave | A second army stands where the first fell                            | Now                                             |
-| **Unpaid Bills** (Mortician)                   | It falls due on Thursday  | Deadline, Appointment, On Credit, Compound Interest, Co-signer                  | Every debt falls due in the same round                               | Now, thin; planned: a visible payoff            |
 
 ### Goblin Horde
 
@@ -100,7 +118,7 @@ and 9, guild levels 4 and 5), in weeks 3 to 5.
 
 ## Holes found
 
-**Fixed in this bead**
+**Fixed in bead bzc.323.1**
 
 | Was                                                                                        | Now                                                 |
 | ------------------------------------------------------------------------------------------ | --------------------------------------------------- |
@@ -113,12 +131,22 @@ and 9, guild levels 4 and 5), in weeks 3 to 5.
 | Long Shadow: a text listing exceptions                                                     | One plain sentence; the rule is unchanged           |
 | Thornmail Vest and Watering Can faded by week 4                                            | Both grow with the hero                             |
 
+**Fixed for the Restless (bead bzc.323.3)**
+
+| Was                                                             | Now                                                                         |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Bloodletting, Thicker than Water: only Leeched, one guest spell | Every drain: Life Drain, Blood Thirst, the Ring, Leech Line, The Long Night |
+| Thicker than Water: 2 Attack that never grew                    | 3 Attack each time, up to 9                                                 |
+| Compound Interest: 10 a turn on debts of one to three rounds    | Half as much again each turn                                                |
+| Co-signer: half the debt to the enemy                           | All of it                                                                   |
+| Life Drain: only the Vampires' own attacks                      | Strikes back too: "heals half the damage it deals"                          |
+| Gravecaller: one cast, then a plain fighter                     | Final Demand: half of each blow falls due again a round later               |
+| Long Shadow: nothing in a Restless army used it                 | As I Was Saying does; the Mortician is no longer offered it                 |
+
 **Still open**
 
 | What                                    | Why nobody picks it                                                             | For                |
 | --------------------------------------- | ------------------------------------------------------------------------------- | ------------------ |
-| Bloodletting, Thicker than Water        | Only see Leeched, one guest spell; not Vampires                                 | Restless           |
-| Compound Interest, Co-signer            | Debts last one to three rounds; there is little to grow                         | Restless           |
 | Lucky Streak                            | One good hit a stack, against Banner's whole extra turn                         | Goblin Horde       |
 | Firewalkers                             | Own fire is rare outside one spell                                              | Goblin Horde       |
 | Soaked Powder, Chain Lightning          | Only see Drenched, one guest spell                                              | Deepforge          |
