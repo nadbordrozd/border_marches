@@ -22,7 +22,9 @@ import {
   fortLevel,
   heroStats,
   readsHeroes,
+  inLead,
   markedCells,
+  openLeads,
   maxMana,
   pathFight,
   pickupInfo,
@@ -860,19 +862,33 @@ export function mapCard(
   heroId?: string,
 ): MapCard | null {
   const card = cellCard(state, player, x, y, heroId);
-  if (
-    card === null ||
-    !markedCells(state, player).some((c) => c[0] === x && c[1] === y)
-  )
-    return card;
+  const text = buriedWords(state, player, x, y);
+  if (card === null || text === null) return card;
   return {
     ...card,
-    lines: [{ kind: "text", text: BURIED_HERE, tone: "good" }, ...card.lines],
+    lines: [{ kind: "text", text, tone: "good" }, ...card.lines],
     small: false,
   };
 }
 
-const BURIED_HERE = "Something is buried here: stand on this cell and dig.";
+/** What the player knows of buried things at a cell, or null. */
+function buriedWords(
+  state: GameState,
+  player: number,
+  x: number,
+  y: number,
+): string | null {
+  if (markedCells(state, player).some((c) => c[0] === x && c[1] === y))
+    return "Something is buried here: stand on this cell and dig.";
+  // A tale of one cell is of a thing that lies there for all to see.
+  const lead = openLeads(state, player).find(
+    (l) => l.w * l.h > 1 && inLead(l, x, y),
+  );
+  if (lead === undefined) return null;
+  return lead.holes?.some((c) => c[0] === x && c[1] === y) === true
+    ? "You dug here and found nothing."
+    : "Something is buried somewhere in this ring.";
+}
 
 function cellCard(
   state: GameState,

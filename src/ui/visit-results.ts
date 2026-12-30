@@ -59,6 +59,8 @@ export interface VisitResult {
   /** A dim line under the sentence (why a spell came as a scroll ...). */
   readonly note: string | null;
   readonly area: VisitArea | null;
+  /** An obelisk: the treasure map opens, with a new piece or as it was. */
+  readonly treasure?: "piece" | "again";
 }
 
 const PLAIN_PART = /^\+?\d+ (gold|wood|ore|essence|experience)$/;
@@ -463,8 +465,8 @@ export function siteResult(
     note =
       // A Message in a Bottle may point at a Marvel piece's cell (bzc.151).
       area.w === 1 && area.h === 1
-        ? "The cell is marked on your map: walk up next to it to take the piece."
-        : "The area is uncovered on your map. Dig there with a hero (the whole day's movement).";
+        ? "It is ringed on your map: walk up next to it to take the piece."
+        : "The place is ringed on your map until somebody digs it up. Digging takes a hero's whole day.";
   return {
     show,
     title,
@@ -483,6 +485,13 @@ export function siteResult(
         : [],
     note,
     area: area === null ? null : clipArea(state, area),
+    ...(objectTypeOf(obj) === "obelisk"
+      ? {
+          treasure: /you find piece/.test(text)
+            ? ("piece" as const)
+            : ("again" as const),
+        }
+      : {}),
   };
 }
 

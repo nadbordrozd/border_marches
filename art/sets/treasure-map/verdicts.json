@@ -1,0 +1,57 @@
+{
+  "sheet-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Accepted first; too high for a tablet once the land is 560 px (7 cells of 80), and its serpent lies where the land goes",
+    "at": "2026-12-30T21:30:17.497Z"
+  },
+  "sheet-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The rolled side eats a sixth of the sheet and leans the empty middle to the right",
+    "at": "2026-12-30T21:21:15.472Z"
+  },
+  "cross-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Two clear brush strokes, bright on parchment",
+    "at": "2026-12-30T21:21:15.650Z"
+  },
+  "cross-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Reads as two planks, too dark and heavy on inked ground",
+    "at": "2026-12-30T21:21:15.801Z"
+  },
+  "map-icon-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A map with a cross at a glance at 32 px",
+    "at": "2026-12-30T21:21:15.916Z"
+  },
+  "map-icon-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The cross is lost at 32 px; reads as a plain scroll",
+    "at": "2026-12-30T21:21:16.032Z"
+  },
+  "sheet-f#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Serpent and compass on the left, where the words go; plain compass; empty right side for the land; stretches without a seam",
+    "at": "2026-12-30T21:30:17.606Z"
+  },
+  "sheet-c#0": {
+    "verdict": "REJECTED",
+    "notes": "Compass has letters; hard bright tear line round the middle",
+    "at": "2026-12-30T21:30:17.714Z"
+  },
+  "sheet-d#0": {
+    "verdict": "REJECTED",
+    "notes": "Compass has letters, one of them wrong",
+    "at": "2026-12-30T21:30:17.821Z"
+  },
+  "sheet-e#0": {
+    "verdict": "REJECTED",
+    "notes": "Good, but its serpent is a worm; f has the livelier one",
+    "at": "2026-12-30T21:30:17.936Z"
+  },
+  "sheet-g#0": {
+    "verdict": "REJECTED",
+    "notes": "Compass has letters, one of them wrong; no serpent",
+    "at": "2026-12-30T21:30:18.058Z"
+  }
+}

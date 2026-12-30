@@ -695,7 +695,9 @@ export function resultDialog(result: VisitResult): Promise<ResultChoice> {
     title: result.title,
     className: "gm-result-dialog",
     picture: key === null ? null : pictureView(dialogPicture(key)),
-    sentence: rulesText(result.sentence),
+    // A place told in words: "by the sea" is no game term.
+    sentence:
+      result.area === null ? rulesText(result.sentence) : result.sentence,
     ...(icons !== null ? { body: icons } : {}),
     consequence: result.note,
     buttons,

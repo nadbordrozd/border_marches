@@ -9,7 +9,7 @@
  * week transitions, auto-save and the victory and defeat screens.
  */
 import { CELL_PX } from "../assets/manifest.ts";
-import { heroScenePictures } from "../assets/painted-ui.ts";
+import { heroScenePictures, TREASURE_MAP } from "../assets/painted-ui.ts";
 import {
   aiStep,
   applyBattleResult,
@@ -31,6 +31,8 @@ import {
   inSight,
   levelUpOffer,
   markedCells,
+  openLeads,
+  treasureSpot,
   maxMana,
   moveHeroAlong,
   sightRadius,
@@ -192,6 +194,12 @@ import { previewSteps } from "./path-preview.ts";
 import { displayObjects, objectsSignature } from "./objects.ts";
 import { openTownScreen } from "./town.ts";
 import { openTavern } from "./town-shops.ts";
+import {
+  mapmakersObjects,
+  showTreasureMap,
+  treasureIcon,
+  treasureModel,
+} from "./treasure-map.ts";
 import { openKingdom } from "./kingdom.ts";
 import {
   DOUBLE_CLICK_MS,
@@ -322,6 +330,7 @@ export const ADVENTURE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["K", "Kingdom overview"],
   ["M", "Spellbook"],
   ["G", "Dig for treasure"],
+  ["P", "Treasure map, once an obelisk gave you a piece"],
   ["L", "Adventure log"],
   ["O", "Menu: save, load, sound, quit"],
   ["Arrows", "Pan the map"],
@@ -392,6 +401,12 @@ class GameScreen {
   private readonly resolver = createBattleResolver();
   private readonly ai = new AdventureAi();
   private objectsSig = "";
+  private readonly treasureButton = keyButton(
+    "",
+    "P",
+    () => void this.treasureMap(),
+    "gm-btn gm-treasure-btn",
+  );
   /** The planned destination and its path. */
   private plan: { x: number; y: number; path: Path } | null = null;
   /** The neutral stack the last walk went to attack, or null. */
@@ -530,6 +545,8 @@ class GameScreen {
       const own = heroesOf(this.state, this.human);
       preloadHeroPortraits(own);
       preloadPainted([
+        TREASURE_MAP.sheet,
+        TREASURE_MAP.cross,
         PARCHMENT,
         ...heroScenePictures(
           new Set(own.map((h) => getHeroClass(h.heroClass).faction)),
@@ -784,6 +801,13 @@ class GameScreen {
       "gm-btn gm-primary gm-end-turn",
     );
     endTurnButton.prepend(glyph("end"));
+    // The treasure map, from the first piece on (bead bzc.325.2).
+    this.treasureButton.append(treasureIcon());
+    this.treasureButton.hidden = true;
+    setTip(this.treasureButton, () => {
+      const map = treasureModel(this.state, this.human);
+      return tipCard("Treasure map (P)", [map?.heading ?? ""]);
+    });
     setTip(endTurnButton, () => {
       const warnings = endTurnWarnings(
         this.state,
@@ -804,7 +828,11 @@ class GameScreen {
       this.heroList,
       this.townPanel,
       this.heroPanel,
-      el("div.gm-side-foot", buttons, endTurnButton),
+      el(
+        "div.gm-side-foot",
+        buttons,
+        el("div.gm-end-row", this.treasureButton, endTurnButton),
+      ),
     );
   }
 
@@ -1254,6 +1282,7 @@ class GameScreen {
     this.renderTownPanel();
     this.minimap.update(this.state, this.human);
     this.updateViewport();
+    this.treasureButton.hidden = treasureModel(this.state, this.human) === null;
   }
 
   private syncHeroes(
@@ -1290,11 +1319,15 @@ class GameScreen {
   private syncMarks(): void {
     const cells = markedCells(this.state, this.human);
     this.view.setMarks(cells.map(([x, y]) => ({ x, y })));
+    this.view.setLeads(openLeads(this.state, this.human));
     const known = this.knownMarks;
     this.knownMarks = new Set(cells.map(([x, y]) => `${x},${y}`));
     if (known === null) return;
     const fresh = cells.find(([x, y]) => !known.has(`${x},${y}`));
     if (fresh === undefined) return;
+    // The treasure map says it itself, and shows the way.
+    const key = treasureSpot(this.state, this.human);
+    if (key?.[0] === fresh[0] && key[1] === fresh[1]) return;
     toast("A buried cache is marked with a red cross. Dig there to find it.");
     void this.view.glideTo(fresh[0], fresh[1], reducedMotion());
   }
@@ -1430,6 +1463,10 @@ class GameScreen {
       case "g":
       case "G":
         void this.dig();
+        break;
+      case "p":
+      case "P":
+        void this.treasureMap();
         break;
       case "i":
       case "I":
@@ -1855,6 +1892,10 @@ class GameScreen {
       const { rest, story: said } = withoutFinds(result, ids);
       story ??= said;
       if (rest === null) continue;
+      if (rest.treasure !== undefined) {
+        await this.treasureMap(rest.treasure === "piece");
+        continue;
+      }
       const choice = await resultDialog(rest);
       if (choice === "show" && rest.area !== null) this.markArea(rest.area);
     }
@@ -1886,6 +1927,18 @@ class GameScreen {
     if (model === null) return;
     const choice = await showFind(model);
     if (choice === "wear" && model.wear !== null) wear(model.wear.slot);
+  }
+
+  /**
+   * The treasure map (bead bzc.325.2); `fresh`: the last piece was found
+   * just now and falls into place.
+   */
+  private async treasureMap(fresh = false): Promise<void> {
+    const model = treasureModel(this.state, this.human, fresh);
+    if (model === null) return;
+    const land = this.view.drawLand(model.area, mapmakersObjects(this.state));
+    if ((await showTreasureMap(model, land)) === "show")
+      this.markArea({ x: model.area.x + 3, y: model.area.y + 3, w: 1, h: 1 });
   }
 
   /**

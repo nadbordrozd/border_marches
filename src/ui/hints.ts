@@ -4,7 +4,13 @@
  * estimate, the income breakdown, end-of-turn warnings and the next-action
  * hint. Pure functions over the game state (no DOM; unit-tested).
  */
-import { buildStatus, dailyMaxOf, townIncome } from "../core/game/index.ts";
+import {
+  buildStatus,
+  dailyMaxOf,
+  digHere,
+  markedCells,
+  townIncome,
+} from "../core/game/index.ts";
 import type { GameState, HeroState, Path } from "../core/game/index.ts";
 import { heroStats } from "../core/game/effects.ts";
 import {
@@ -318,6 +324,23 @@ export function endTurnWarnings(
   return out;
 }
 
+/** What to do for a hero who stands on a cross of the map, else null. */
+function digHint(
+  state: GameState,
+  player: number,
+  hero: HeroState,
+): string | null {
+  if (
+    !markedCells(state, player).some(([x, y]) => x === hero.x && y === hero.y)
+  )
+    return null;
+  return digHere(state, hero.id).ok
+    ? "Something lies buried right here. Press G to dig."
+    : hero.mp < hero.maxMp
+      ? "Something lies buried right here. Rest, and dig tomorrow (G)."
+      : null;
+}
+
 /** The hint under the map: what to do next. */
 export function nextActionHint(
   state: GameState,
@@ -344,6 +367,8 @@ export function nextActionHint(
           : `in ${planned.days} days`;
     return `Click the target again or press Space to walk: arrives ${when}.`;
   }
+  const dig = digHint(state, player, hero);
+  if (dig !== null) return dig;
   if (hero.mp < SPENT_MP) {
     const others = state.heroes.some(
       (h) =>

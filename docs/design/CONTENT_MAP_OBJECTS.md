@@ -336,7 +336,11 @@ instead.
 **Obelisks and the puzzle.** Each player has its own puzzle map: the 7x7
 area around the Keystone's cell, cut into as many shares as the map has
 obelisks. Each obelisk a player visits uncovers that player's next share
-in a seeded order, the Keystone's own cell last.
+in a seeded order, the Keystone's own cell last. The pieces are pictures on
+a torn treasure map (`src/ui/treasure-map.ts`): it opens at the obelisk and
+again with P or the button beside End turn, which is there from the first
+piece on. Only the whole map lifts the fog from the real land and puts a
+cross on it; before that the player has to recognise the place (bead bzc.325.2).
 
 **The Keystone.** One per map. It is carried in the backpack, has no slot
 and no effect, cannot be sold or destroyed, and passes to the winner like
@@ -345,7 +349,14 @@ player may build the faction's Keystone Hall (faction documents). It is
 the "named artifact" of the scenario victory in RULES_V2 5.9.
 
 **Buried caches** are found by a rumour (Roadside Inn, Tollhouse), a
-Dog-Eared Map or the Dowse spell.
+Dog-Eared Map or the Dowse spell. Rumours and Messages in a Bottle speak of
+places, not coordinates: "just south of Oathmere, by the lake"
+(`src/core/game/places.ts`). They name only towns the player knows and land
+it has seen or the tale itself uncovers, and every word is true of the map.
+What was told stays on the map and the minimap as a dashed red ring
+(`src/core/game/leads.ts`) until the thing is dug up; holes dug there in
+vain show, and a second tale of the same thing narrows the ring to the land
+both speak of.
 
 ## 5. Quests and rewards
 

@@ -117,6 +117,8 @@ import {
   shipAt,
   shipOfHero,
 } from "./naval.ts";
+import { addLead, digInVain } from "./leads.ts";
+import { placeWords, type MapArea } from "./places.ts";
 import { heroByDef, newHeroState, startingArmy } from "./players.ts";
 import { canAfford, subtractResources } from "./resources.ts";
 import { watchersAt } from "./pathfinding.ts";
@@ -1838,7 +1840,9 @@ export function visitSite(
       markUsed(state, obj, hero);
       const shares = obeliskCount(state);
       const seen = obelisksVisited(state, hero.owner);
-      if (player !== undefined) {
+      // The pieces are pictures on a map: they lift the real fog only once
+      // the map is whole, or the first one would give the place away.
+      if (player !== undefined && seen >= shares) {
         for (const [x, y] of puzzleCells(state, hero.owner)) {
           player.explored[y * state.map.width + x] = true;
         }
@@ -1847,7 +1851,7 @@ export function visitSite(
         events,
         hero,
         obj,
-        `Obelisk: share ${seen} of ${shares} of your puzzle map is uncovered.`,
+        `Obelisk: you find piece ${seen} of ${shares} of the treasure map.`,
       );
       return null;
     }
@@ -2125,11 +2129,12 @@ export function visitSite(
         const a = target.area;
         if (player !== undefined)
           revealDisc(state.map, player.explored, a.x + 2, a.y + 2, 3);
+        addLead(state, hero.owner, target.id, a);
         say(
           events,
           hero,
           obj,
-          `Message in a Bottle: a cache lies buried within the 5x5 area from (${a.x}, ${a.y}) to (${a.x + 4}, ${a.y + 4}).`,
+          `Message in a Bottle: a cache lies buried ${placeWords(state, hero.owner, a)}.`,
           undefined,
           a,
         );
@@ -2137,13 +2142,15 @@ export function visitSite(
       }
       if (player !== undefined)
         revealDisc(state.map, player.explored, target.x, target.y, 2);
+      const spot = { x: target.x, y: target.y, w: 1, h: 1 };
+      addLead(state, hero.owner, target.id, spot);
       say(
         events,
         hero,
         obj,
-        `Message in a Bottle: a Marvel piece waits at (${target.x}, ${target.y}).`,
+        `Message in a Bottle: a Marvel piece waits ${placeWords(state, hero.owner, spot)}.`,
         undefined,
-        { x: target.x, y: target.y, w: 1, h: 1 },
+        spot,
       );
       return null;
     }
@@ -2397,11 +2404,13 @@ export function obelisksVisited(state: GameState, player: number): number {
 /**
  * The cells of the player's puzzle map uncovered so far: the 7x7 area round
  * the Keystone's cell in shares (one per obelisk), in a seeded order with
- * the Keystone's own cell last (CONTENT_MAP_OBJECTS section 4).
+ * the Keystone's own cell last (CONTENT_MAP_OBJECTS section 4). `seen`: with
+ * so many obelisks visited; a share more adds cells at the end.
  */
 export function puzzleCells(
   state: GameState,
   player: number,
+  seen: number = obelisksVisited(state, player),
 ): Array<[number, number]> {
   const key = state.map.objects.find(
     (o) => o.data["type"] === "buried-keystone",
@@ -2422,10 +2431,39 @@ export function puzzleCells(
   const rng = createRng(deriveSeed(state.map.seed, "puzzle"));
   const order = rng.shuffle(cells);
   order.push([key.x, key.y]);
-  const seen = obelisksVisited(state, player);
   const n =
     seen >= total ? order.length : Math.floor((order.length * seen) / total);
   return order.slice(0, Math.min(n, order.length - (seen >= total ? 0 : 1)));
+}
+
+/** The land the puzzle map shows: 7x7 cells round the Keystone's own. */
+export function treasureArea(state: GameState): MapArea | null {
+  const key = state.map.objects.find(
+    (o) => o.data["type"] === "buried-keystone",
+  );
+  return key === undefined || obeliskCount(state) === 0
+    ? null
+    : { x: key.x - 3, y: key.y - 3, w: 7, h: 7 };
+}
+
+/** Whether somebody has dug the Keystone up. */
+export function treasureGone(state: GameState): boolean {
+  return state.map.objects.some(
+    (o) => o.data["type"] === "buried-keystone" && isGone(state, o),
+  );
+}
+
+/** Where the Keystone lies, for a player whose puzzle map is whole. */
+export function treasureSpot(
+  state: GameState,
+  player: number,
+): [number, number] | null {
+  const area = treasureArea(state);
+  return area === null ||
+    treasureGone(state) ||
+    obelisksVisited(state, player) < obeliskCount(state)
+    ? null
+    : [area.x + 3, area.y + 3];
 }
 
 // ---------------------------------------------------------------------------
@@ -2616,16 +2654,19 @@ export function useSite(
       }
       const rng = weekRng(next, obj, "rumour");
       const c = rng.pick(caches);
-      revealDisc(next.map, player.explored, c.x, c.y, 3);
       const x0 = c.x - 2 + rng.int(0, 2) - 1;
       const y0 = c.y - 2 + rng.int(0, 2) - 1;
+      const area = { x: x0, y: y0, w: 5, h: 5 };
+      // Round the area's middle: round the cache it would give it away.
+      revealDisc(next.map, player.explored, x0 + 2, y0 + 2, 3);
+      addLead(next, hero.owner, c.id, area);
       say(
         events,
         hero,
         obj,
-        `Rumour: a cache lies buried within the 5x5 area from (${x0}, ${y0}) to (${x0 + 4}, ${y0 + 4}).`,
+        `Rumour: a cache lies buried ${placeWords(next, hero.owner, area)}.`,
         undefined,
-        { x: x0, y: y0, w: 5, h: 5 },
+        area,
       );
       break;
     }
@@ -2832,6 +2873,7 @@ export function digHere(state: GameState, heroId: string): CommandResult {
   h.mp = shovel ? h.mp - SHOVEL_DIG_MP : 0;
   const events: GameEvent[] = [];
   if (buried === undefined) {
+    digInVain(next, hero.owner, hero.x, hero.y);
     events.push({ type: "dug", heroId, found: null });
     return success(next, events);
   }

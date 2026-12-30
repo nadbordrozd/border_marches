@@ -104,6 +104,13 @@ The window for a found artifact (bead `border_marches-bzc.321.24`,
 the middle repeats (`border-image`, never stretched) as far as the words
 need. Picture first, its one sentence, then what to do with it.
 
+The treasure map (bead `border_marches-bzc.325.2`, `src/ui/treasure-map.ts`)
+is a wide rolled sheet of 960 x 645 px, words on the left and 7 x 7 map cells
+at 80 px on the right. The land is not generated: it is the game's own
+drawing of the map (`MapView.drawLand`) turned to ink on parchment pixel by
+pixel and torn along its cells (`src/ui/ink-map.ts`). New pieces fall into
+place unscaled; the red cross is struck when the map is whole.
+
 ## Building one
 
 1. Generate the parts (below), accept them, and write a layout

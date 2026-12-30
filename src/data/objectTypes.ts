@@ -293,7 +293,7 @@ const ROWS: readonly Row[] = [
   // prettier-ignore
   ["mystery-bag", "Mystery Bag", "artifact", 1, 1, "v", "one-time", 2000, [], 0, "Holds an unknown artifact. Walk up next to it to open it: the surprise goes into the hero's backpack."],
   // prettier-ignore
-  ["obelisk", "Obelisk", "site", 1, 1, "", "per-player", 500, [], 0, "Uncovers one more piece of your puzzle map, which leads to the buried Keystone."],
+  ["obelisk", "Obelisk", "site", 1, 1, "", "per-player", 500, [], 0, "Holds one more piece of your treasure map, which leads to the buried Keystone."],
   // prettier-ignore
   ["buried-keystone", "Buried Keystone", "buried", 1, 1, "v", "one-time", 30000, [], 0, "Buried: dig on its cell to find the Keystone."],
   // prettier-ignore

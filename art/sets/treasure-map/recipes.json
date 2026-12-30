@@ -1,0 +1,113 @@
+{
+ "set": "treasure-map",
+ "bead": "border_marches-bzc.325.2",
+ "class": "ui",
+ "exploration": false,
+ "_doc": "The puzzle map the obelisks give: a torn painted sheet (the ground on it is drawn by the game from its own map), its cross, its button and the marks a rumour leaves. Class contract: docs/art/classes/ui.md. Recipes are never edited after generation: add a new id (new seed) instead.",
+ "shared": {
+  "painted": {
+   "outline": "lineless",
+   "detail": "highly detailed"
+  }
+ },
+ "defaults": {
+  "endpoint": "create-image-pixen",
+  "fragments": [],
+  "noBackground": false,
+  "options": "@painted"
+ },
+ "recipes": [
+  {
+   "id": "sheet-a",
+   "concept": "THE MAP: one torn sheet",
+   "width": 512,
+   "height": 512,
+   "seed": 32521,
+   "subject": "One old treasure map sheet of tan parchment, seen straight from above, lying flat, filling almost the whole picture. Its edges are torn, ragged and a little burnt, its corners curl, faint fold creases cross it. A thin faded brown ink border line runs round it close to the edge. The large middle is empty, plain, even parchment, nothing drawn on it. Warm light from the upper left, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "sheet-b",
+   "concept": "THE MAP: one torn sheet with painted corners",
+   "width": 512,
+   "height": 512,
+   "seed": 32522,
+   "subject": "One old pirate treasure map, a square sheet of tan parchment seen straight from above, filling almost the whole picture. Ragged torn edges with small rips, darker brown stains toward the edges, curled corners. In the lower left corner a small faded ink compass rose, in the lower right corner a small faded ink sea serpent. The large middle is completely empty, plain even parchment. Warm light from the upper left, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "cross-a",
+   "concept": "THE CROSS that marks the spot",
+   "width": 64,
+   "height": 64,
+   "seed": 32523,
+   "subject": "One big X painted with two bold strokes of dark red paint, brush strokes with rough dry ends, seen straight from above, filling the picture, nothing else. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+   "noBackground": true
+  },
+  {
+   "id": "cross-b",
+   "concept": "THE CROSS that marks the spot",
+   "width": 64,
+   "height": 64,
+   "seed": 32524,
+   "subject": "A red X mark from a pirate treasure map, two crossed thick brush strokes of crimson ink with a dark edge and ragged ends, filling the picture, nothing else. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+   "noBackground": true
+  },
+  {
+   "id": "map-icon-a",
+   "concept": "THE BUTTON that opens the map",
+   "width": 32,
+   "height": 32,
+   "seed": 32525,
+   "subject": "One small torn parchment treasure map, half unrolled, a red X and a dotted line on it, seen from the front, dark outline, fills the picture. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+   "noBackground": true
+  },
+  {
+   "id": "map-icon-b",
+   "concept": "THE BUTTON that opens the map",
+   "width": 32,
+   "height": 32,
+   "seed": 32526,
+   "subject": "One old treasure map, a tan parchment sheet with ragged edges and one big red X, tilted a little, thick dark outline, fills the picture. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+   "noBackground": true
+  },
+  {
+   "id": "sheet-c",
+   "concept": "THE MAP: a wide sheet, the land on its right, the words on its left",
+   "width": 640,
+   "height": 408,
+   "seed": 32527,
+   "subject": "One old pirate treasure map, a wide sheet of tan parchment seen straight from above, filling almost the whole picture. Ragged torn edges with small rips, darker brown stains toward the edges, curled corners. In the lower left corner a small faded ink compass rose, in the upper left corner a small faded ink sea serpent. The middle and the whole right side are completely empty, plain even parchment. Warm light from the upper left, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "sheet-d",
+   "concept": "THE MAP: a wide sheet, the land on its right, the words on its left",
+   "width": 640,
+   "height": 408,
+   "seed": 32528,
+   "subject": "One old pirate treasure map, a wide sheet of tan parchment seen straight from above, filling almost the whole picture. Ragged torn edges with small rips, darker brown stains toward the edges, curled corners. In the lower left corner a small faded ink compass rose, nothing else is drawn on it. The middle and the whole right side are completely empty, plain even parchment. Warm light from the upper left, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "sheet-e",
+   "concept": "THE MAP: a wide flat sheet, the land on its right, the words on its left",
+   "width": 640,
+   "height": 408,
+   "seed": 32529,
+   "subject": "One old pirate treasure map, a flat rectangular sheet of tan parchment, wider than high, seen straight from above, filling almost the whole picture, not rolled up, no rods. Ragged torn edges with small rips, darker brown stains toward the edges, small curled corners. In the lower left corner a small faded ink compass rose, a plain star without letters, and in the upper left corner a small faded ink sea serpent. The middle and the whole right side are completely empty, plain even parchment. Warm light from the upper left, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text, no letters"
+  },
+  {
+   "id": "sheet-f",
+   "concept": "THE MAP: a wide flat sheet, the land on its right, the words on its left",
+   "width": 640,
+   "height": 408,
+   "seed": 32530,
+   "subject": "One old pirate treasure map, a flat rectangular sheet of tan parchment, wider than high, seen straight from above, filling almost the whole picture, not rolled up, no rods. Ragged torn edges with small rips, darker brown stains toward the edges, small curled corners. In the lower left corner a small faded ink compass rose, a plain star without letters, and in the upper left corner a small faded ink sea serpent. The middle and the whole right side are completely empty, plain even parchment. Warm light from the upper left, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text, no letters"
+  },
+  {
+   "id": "sheet-g",
+   "concept": "THE MAP: a wide flat sheet, the land on its right, the words on its left",
+   "width": 640,
+   "height": 408,
+   "seed": 32522,
+   "subject": "One old pirate treasure map, a flat rectangular sheet of tan parchment, wider than high, seen straight from above, filling almost the whole picture, not rolled up, no rods. Ragged torn edges with small rips, darker brown stains toward the edges, small curled corners. In the lower left corner a small faded ink compass rose, a plain star without letters. The middle and the whole right side are completely empty, plain even parchment. Warm light from the upper left, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text, no letters"
+  }
+ ]
+}

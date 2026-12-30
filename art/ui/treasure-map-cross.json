@@ -1,0 +1,21 @@
+{
+ "size": [
+  64,
+  64
+ ],
+ "output": "public/assets/ui/treasure-map/cross.webp",
+ "pieces": {
+  "p": {
+   "from": "treasure-map/cross-b#0"
+  }
+ },
+ "layers": [
+  {
+   "piece": "p",
+   "at": [
+    0,
+    0
+   ]
+  }
+ ]
+}

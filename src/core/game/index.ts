@@ -20,6 +20,8 @@ export {
   type PlayerSetup,
   type SeatSetup,
 } from "./newGame.ts";
+export { inLead, openLeads } from "./leads.ts";
+export { isLandmark, placeWords, type MapArea } from "./places.ts";
 export { mapStarts, prepareStarts, type StartSite } from "./starts.ts";
 export {
   auroraSkill,
@@ -40,6 +42,9 @@ export {
   prizeText,
   prizeValue,
   puzzleCells,
+  treasureArea,
+  treasureGone,
+  treasureSpot,
   questMissing,
   questText,
   siteGuard,

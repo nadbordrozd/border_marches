@@ -59,6 +59,20 @@ export interface PlayerState {
    * Permanent. Missing in older saves (none).
    */
   drills?: string[];
+  /** Tales of buried things (leads.ts). Missing in older saves (none). */
+  leads?: LeadState[];
+}
+
+/** Where a rumour or a bottle says something lies: somewhere in the area. */
+export interface LeadState {
+  /** The map object the tale is about: never shown, only its area is. */
+  objectId: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Cells the player dug up in vain. */
+  holes?: Array<[number, number]>;
 }
 
 export interface HeroSkill {

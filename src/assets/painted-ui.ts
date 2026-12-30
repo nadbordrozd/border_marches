@@ -100,9 +100,18 @@ export function heroScenePictures(
   ];
 }
 
+/** The treasure map of the obelisks (src/ui/treasure-map.ts). */
+export const TREASURE_MAP = {
+  sheet: { path: "assets/ui/treasure-map/sheet.webp", w: 960, h: 645 },
+  cross: { path: "assets/ui/treasure-map/cross.webp", w: 64, h: 64 },
+  icon: { path: "assets/ui/treasure-map/icon.webp", w: 32, h: 32 },
+} as const satisfies Record<string, PaintedPicture>;
+
 /** Every painted picture (the test checks the files). */
-export const PAINTED_PICTURES: readonly PaintedPicture[] =
-  heroScenePictures(TOWN_ART_FACTIONS);
+export const PAINTED_PICTURES: readonly PaintedPicture[] = [
+  ...heroScenePictures(TOWN_ART_FACTIONS),
+  ...Object.values(TREASURE_MAP),
+];
 
 export function paintedUrl(picture: PaintedPicture, base: string): string {
   return assetUrl(picture, base);

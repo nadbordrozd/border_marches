@@ -1,0 +1,220 @@
+/* The treasure map (bead bzc.325.2; treasure-map.ts): a painted sheet of
+   960 x 645 px, everything on it placed by its pixels. */
+
+.gm-modal.gm-treasure {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 960px;
+  max-width: none;
+  height: 645px;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  color: #3d2712;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 70%));
+}
+
+.tm-sheet {
+  position: absolute;
+  inset: 0;
+}
+
+.tm-shrunk .ps-img,
+.tm-shrunk canvas {
+  image-rendering: auto;
+}
+
+.gm-treasure > .gm-modal-title {
+  position: absolute;
+  top: 152px;
+  left: 106px;
+  width: 190px;
+  padding: 0;
+  margin: 0;
+  font-size: 23px;
+  line-height: 32px;
+  color: #3d2712;
+  text-align: center;
+  text-shadow: 0 1px 0 #f3dca6;
+  border: 0;
+}
+
+.gm-treasure > .gm-modal-body {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------- the land */
+
+/* The bare part of the map: faint lines of a chart that is still missing. */
+.tm-land {
+  position: absolute;
+  top: 43px;
+  left: 304px;
+  width: 560px;
+  height: 560px;
+  background:
+    repeating-conic-gradient(
+      from 11.05deg at 50% 50%,
+      rgb(110 70 30 / 20%) 0 0.35deg,
+      transparent 0.35deg 22.5deg
+    ),
+    radial-gradient(
+      closest-side,
+      transparent 32%,
+      rgb(110 70 30 / 22%) 32.2% 32.7%,
+      transparent 32.9% 66%,
+      rgb(110 70 30 / 22%) 66.2% 66.7%,
+      transparent 66.9%
+    );
+}
+
+.tm-land canvas {
+  position: absolute;
+  image-rendering: pixelated;
+}
+
+.tm-held {
+  filter: drop-shadow(1px 2px 0 rgb(70 40 14 / 45%));
+}
+
+.tm-spot {
+  position: absolute;
+  top: 240px;
+  left: 240px;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+}
+
+.tm-unknown {
+  font:
+    italic bold 46px/1 Georgia,
+    serif;
+  color: rgb(90 50 20 / 60%);
+}
+
+/* A scrap flutters down and lies still. Never scaled: one pixel size. */
+.tm-scrap {
+  filter: drop-shadow(1px 2px 0 rgb(70 40 14 / 45%));
+  animation: tm-fall 520ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+@keyframes tm-fall {
+  from {
+    opacity: 0;
+    transform: translate(26px, -90px) rotate(var(--tm-turn));
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  70% {
+    transform: translate(-3px, 0) rotate(calc(var(--tm-turn) / -6));
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+/* The cross, one stroke after the other. */
+.tm-strike .tm-cross {
+  animation: tm-strike 520ms steps(8, end) var(--tm-after) both;
+}
+
+@keyframes tm-strike {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0, 0 0);
+  }
+
+  50% {
+    clip-path: polygon(0 0, 30% 0, 100% 70%, 100% 100%, 70% 100%, 0 30%);
+  }
+
+  50.1% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 70% 100%, 0 30%);
+  }
+
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%, 0 30%);
+  }
+}
+
+/* ------------------------------------------------------------- the words */
+
+.tm-words {
+  position: absolute;
+  top: 194px;
+  left: 106px;
+  width: 190px;
+  font:
+    16px/20px Georgia,
+    serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tm-heading {
+  margin-bottom: 8px;
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 23px;
+}
+
+.gm-treasure > .gm-modal-buttons {
+  position: absolute;
+  bottom: 146px;
+  left: 117px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  width: 168px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.gm-treasure > .gm-modal-buttons .gm-btn {
+  min-width: 0;
+  min-height: 34px;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------- the side panel's button */
+
+.gm-end-row {
+  display: flex;
+  gap: 6px;
+}
+
+.gm-end-row > .gm-end-turn {
+  flex: 1;
+}
+
+.gm-treasure-btn {
+  position: relative;
+  flex: none;
+  width: 64px;
+  padding: 0 4px;
+}
+
+.gm-treasure-btn[hidden] {
+  display: none;
+}
+
+.gm-treasure-icon {
+  flex: none;
+}

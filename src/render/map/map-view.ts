@@ -168,6 +168,8 @@ import {
   shipLook,
   type ShipSprite,
 } from "./ship-art";
+import { drawLeads } from "./lead-marks";
+import type { LeadMark } from "./lead-marks";
 import type { FightTone, PathMarker } from "./path-markers";
 import { planTerrain } from "./terrain-plan";
 import type { WorldRect } from "./terrain-plan";
@@ -313,6 +315,13 @@ export interface MapView {
   setTargetCells(cells: readonly Cell[] | null): void;
   /** Marked cells (buried caches): a red cross on each, over the fog too. */
   setMarks(cells: readonly Cell[]): void;
+  /** Land that a tale of buried things speaks of (lead-marks.ts). */
+  setLeads(leads: readonly LeadMark[]): void;
+  /**
+   * The land of an area as it is drawn, 80 px to a cell, without fog,
+   * heroes or flags and with only these objects on it: for the treasure map.
+   */
+  drawLand(area: LeadMark, objects: readonly MapObject[]): Surface;
   setZoom(zoom: number, anchor?: { sx: number; sy: number }): void;
   getZoom(): number;
   /** Centres the view on cell (x, y) at once (stops a glide). */
@@ -840,6 +849,7 @@ export function createMapView(
   let hovered: Cell | null = null;
   let targets: readonly Cell[] | null = null;
   let marks: readonly Cell[] = [];
+  let leads: readonly LeadMark[] = [];
   let explored: Uint8Array | null = null;
 
   let layout: GroundLayout | null = null;
@@ -2471,6 +2481,7 @@ export function createMapView(
         if (fogFadeFrom !== null) putBack(fogFadeFrom);
       } else fadingFog = null;
     }
+    drawLeads(ctx, leads);
     drawMarks(ctx);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     stat.lastFrameMs = performance.now() - t0;
@@ -2838,6 +2849,40 @@ export function createMapView(
         return;
       marks = [...cells];
       requestRender();
+    },
+    setLeads(next) {
+      if (next.length === 0 && leads.length === 0) return;
+      leads = next;
+      requestRender();
+    },
+    drawLand(area, shown) {
+      const surface = createSurface(area.w * CELL, area.h * CELL);
+      if (map === null) return surface;
+      const ctx = context2d(surface);
+      const x0 = area.x * CELL;
+      const y0 = area.y * CELL;
+      const x1 = x0 + area.w * CELL;
+      const y1 = y0 + area.h * CELL;
+      ctx.translate(-x0, -y0);
+      const last = (side: number): number => Math.ceil(side / CHUNK_CELLS) - 1;
+      const from = (v: number): number => Math.max(0, Math.floor(v / CHUNK_PX));
+      const to = (v: number, side: number): number =>
+        Math.min(last(side), Math.floor((v - 1) / CHUNK_PX));
+      for (let cy = from(y0); cy <= to(y1, map.height); cy += 1)
+        for (let cx = from(x0); cx <= to(x1, map.width); cx += 1) {
+          const chunk = chunkAt(cx, cy);
+          if (chunk.surface !== null)
+            ctx.drawImage(chunk.surface, cx * CHUNK_PX, cy * CHUNK_PX);
+        }
+      const entries = [
+        ...terrainForeground,
+        ...objectEntries(shown, groundOf(map)),
+      ]
+        .filter((e) => e.x1 > x0 && e.x0 < x1 && e.y1 > y0 && e.y0 < y1)
+        .sort(compareEntries);
+      for (const draw of [drawShadows, drawSprites])
+        for (const e of entries) draw(ctx, e);
+      return surface;
     },
     setTargetCells(cells) {
       targets = cells === null ? null : [...cells];

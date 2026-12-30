@@ -9,6 +9,9 @@
  * {@link minimapPixels}, {@link minimapLayout} and {@link minimapCell} are
  * pure (unit-tested); {@link Minimap} draws them.
  */
+import { markedCells } from "../core/game/artifacts.ts";
+import { openLeads } from "../core/game/leads.ts";
+import type { MapArea } from "../core/game/places.ts";
 import type { GameState } from "../core/game/types.ts";
 import type { Terrain } from "../core/map/types.ts";
 import { reefCells } from "../render/map/reefs.ts";
@@ -232,6 +235,14 @@ export function minimapCell(
   };
 }
 
+/** The marks of buried things, the red ink of the map's own crosses. */
+const MARK_INK = [
+  [3, "#2a120c"],
+  [1, "#ff4a34"],
+] as const;
+/** Half a mark's smallest size in CSS pixels: seen on any map size. */
+const MARK_HALF = 4;
+
 /** Behind the map where a non-square map leaves room: warm, unlike fog. */
 const LETTERBOX = "#1c160e";
 const VIEWPORT_COLOUR = "#fff4d0";
@@ -249,6 +260,11 @@ export class Minimap {
   private mapW = 1;
   private mapH = 1;
   private viewport: MinimapViewport | null = null;
+  /** Crosses, and the land that tales of buried things speak of. */
+  private marks: { crosses: MapArea[]; leads: readonly MapArea[] } = {
+    crosses: [],
+    leads: [],
+  };
   private fog: CanvasPattern | null = null;
   private fogLine = 0;
 
@@ -300,6 +316,15 @@ export class Minimap {
     this.cells = cells;
     this.mapW = map.width;
     this.mapH = map.height;
+    this.marks = {
+      crosses: markedCells(state, player).map(([x, y]) => ({
+        x,
+        y,
+        w: 1,
+        h: 1,
+      })),
+      leads: openLeads(state, player),
+    };
     this.fitBacking();
     this.draw();
   }
@@ -372,6 +397,40 @@ export class Minimap {
     );
   }
 
+  /** A red cross on each marked cell, a red ring round each tale's land. */
+  private drawMarks(
+    ctx: CanvasRenderingContext2D,
+    at: MinimapLayout,
+    line: number,
+  ): void {
+    ctx.save();
+    ctx.lineCap = "round";
+    for (const [width, colour] of MARK_INK) {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = (width + 0.5) * line;
+      ctx.beginPath();
+      const box = (m: MapArea): [number, number, number] => [
+        at.x + (m.x + m.w / 2) * at.scale,
+        at.y + (m.y + m.h / 2) * at.scale,
+        Math.max((m.w * at.scale) / 2, MARK_HALF * line),
+      ];
+      for (const m of this.marks.leads) {
+        const [x, y, r] = box(m);
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+      }
+      for (const m of this.marks.crosses) {
+        const [x, y, r] = box(m);
+        ctx.moveTo(x - r, y - r);
+        ctx.lineTo(x + r, y + r);
+        ctx.moveTo(x + r, y - r);
+        ctx.lineTo(x - r, y + r);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   private draw(): void {
     const ctx = this.canvas.getContext("2d");
     if (ctx === null || this.cells === null) return;
@@ -387,6 +446,7 @@ export class Minimap {
     ctx.fillRect(at.x, at.y, at.w, at.h);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(this.cells, at.x, at.y, at.w, at.h);
+    this.drawMarks(ctx, at, line);
     const v = this.viewport;
     if (v === null) return;
     // The viewport rectangle, clamped to the map area so every side shows.
