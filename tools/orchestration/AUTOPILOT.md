@@ -1,8 +1,9 @@
 # Autopilot
 
 How the orchestrator works on the game without the user. It adds to CLAUDE.md
-(roles, delegation, review, publishing), which still applies. Run commands
-from the main checkout, after:
+(roles, delegation, review, publishing), which still applies.
+Pick work and settle design questions by [docs/VISION.md](../../docs/VISION.md).
+Run commands from the main checkout, after:
 
 ```bash
 export PATH="$HOME/.local/pulp-wars-tools/beads:$PATH"
@@ -17,12 +18,12 @@ export PATH="$HOME/.local/pulp-wars-tools/beads:$PATH"
 3. **Finish** what is in progress: `bd list --status in_progress`.
 4. **Pick** (below) and spawn. At most 3 workers at once, never two on the
    same files: name in each prompt the files that the others own.
-5. **Review** the diff and look at the screenshots yourself. Evidence belongs
-   in `/Users/nadbor/projects/border_marches/.orchestration/evidence/<bead-id>/`,
-   never only in the worktree: the harness deletes the worktree of a worker
-   that commits nothing.
-6. **Integrate**, then, with the sha from the PUBLISHED line, run in the
-   background `tools/orchestration/live-check.sh <sha>`:
+5. **Review** the diff and look at the screenshots yourself, in
+   `.orchestration/evidence/<bead-id>/`.
+6. **Integrate**, with `VITEST_MAX_WORKERS=4` in front of `integrate.sh` while
+   another project loads the computer (until bzc.321.18 is published). Then,
+   with the sha from the PUBLISHED line, run in the background
+   `tools/orchestration/live-check.sh <sha>`:
    - `OK`: go on.
    - `BROKEN site`: [revert](#a-publish-broke-the-live-site) at once.
    - `BROKEN deploy`: players still have the old build.
@@ -38,25 +39,29 @@ export PATH="$HOME/.local/pulp-wars-tools/beads:$PATH"
 `bd ready -n 0 --exclude-label needs-user --exclude-type epic`, in this order:
 
 1. anything broken in the live game;
-2. the user's own requests;
-3. a check that would have caught a defect which reached the user or your
-   review;
-4. what a player notices most;
-5. old P3 follow-ups.
+2. new requests from the user;
+3. a check for a defect that reached the user or your review;
+4. the workstreams, two or three of them moving at once, in this order:
+   painted screens (bzc.322), the computer player (bzc.324), ways to play and
+   creature worth (bzc.323), plain texts (bzc.321.8), pacing (bzc.325);
+5. the rest, by priority.
 
-At least every second game bead must be something a player sees or feels:
-the `[player]` marks in the log show whether one is due.
+Between equals, take the one that serves the vision more. At least every
+second game bead must be something a player sees or feels (`[player]` in the
+log).
 
-Fewer than 5 good beads ready? Give a worker a player review: open every
-screen with `npm run screens` (no turns played), look at it as somebody new to
-the game, and report the ten worst problems, ranked, with screenshots in its evidence
-folder. File
-the ones you agree with.
+**Player review:** after every fifth `[player]` line in the log, or when fewer
+than 5 good beads are ready. A fresh worker opens every screen with
+`npm run screens` (no turns played) as somebody new to the game, and ranks the
+ten worst problems against the vision, with screenshots. File the ones worth
+doing.
+
+**Finished** only when two reviews in a row find nothing worth doing.
 
 ## Every correction becomes a check
 
-When you, a worker or the user finds a defect, the bead that fixes it also
-adds its check, the first of these that works:
+The bead that fixes a defect also adds its check, the first of these that
+works:
 
 1. a design in which the mistake cannot happen;
 2. a type or lint rule;
@@ -68,21 +73,15 @@ Record the `VALIDATION_CATCH` comment.
 
 ## Decide or ask
 
-**Do without asking:** fixes, interface polish, content, art within the
-approved direction, new checks.
+"Don't ask for permission just do it." Decide by the vision; record the call
+and its principle in the bead. Only these wait for the user:
 
-**Leave to the user:**
-
-- removing or replacing a feature the user asked for or praised;
-- a new faction or game mode;
-- a changed art direction;
-- a dependency that costs money;
-- simulations the user has not allowed;
+- a new faction;
+- dropping one of the six factions or a basic mechanic;
 - spending above the limits;
 - anything that cannot be undone.
 
-For these, file the question with the options and your recommendation, and
-work on something else:
+File the question and work on something else:
 
 ```bash
 bd create "<question>" -l needs-user -p 2 --design "<options; recommendation>"
@@ -93,7 +92,7 @@ bd update <id> --remove-label needs-user   # the user has answered
 
 ## Limits
 
-- **PixelLab:** at most 1 USD a day; stop when 2 USD are left. No ElevenLabs.
+- **PixelLab:** at most 3 USD a day; stop when 1 USD is left. No ElevenLabs.
   Before an art bead, add what running workers have spent to today's total
   (UTC), and tell the worker how much it may spend:
 
@@ -102,22 +101,26 @@ bd update <id> --remove-label needs-user   # the user has answered
   node tools/art/studio-art.mjs balance
   ```
 
+- **Simulations:** never a gate, and nothing waits for them.
+  - Narrow tests of one change (minutes): freely.
+  - Wide runs and whole games: on special occasions. One at a time, at most 60
+    minutes and 4 processes, started with `nice -n 19`. Write these limits in
+    the worker's prompt.
+- **Computer player:** at most 2 seconds of thinking per turn.
 - **Plan usage:** before each new bead, call the tool
   `mcp__ccd_session_mgmt__get_usage` (load it with ToolSearch). Above 80% of
-  the 5-hour window or 85% of the week, start nothing new. Let running workers
-  finish, then wait for the reset with a background `sleep <seconds>`, which
-  wakes you when it ends.
+  the 5-hour window or 85% of the week, start nothing new: let running workers
+  finish, then wait for the reset with a background `sleep <seconds>`.
 
 ## Stop
 
-When the user says pause, run `touch .orchestration/PAUSE`; the user may also
-create the file. Running workers finish and are published; start nothing.
+When the user says pause, run `touch .orchestration/PAUSE` (the user may also
+create it). Running workers finish and are published; start nothing.
 Delete the file only when the user says to go on.
 
 ## A publish broke the live site
 
-Undo it with a new commit, never a force push. This waits its turn behind a
-running integration and publishes through `publish.sh`:
+Undo it with a new commit, never a force push:
 
 ```bash
 git worktree add .claude/worktrees/revert-<sha> -b w/revert-<sha> main
@@ -139,6 +142,8 @@ marked `[player]` if a player notices it, else `[inside]`:
 ```text
 - 2026-12-30 <bead-id> [player] <one sentence: what the player sees now> https://github.com/nadbordrozd/border_marches/commit/<sha>
 ```
+
+After a player review append `- <date> REVIEW <number worth doing>`.
 
 Once a day, or when the user asks, send a short summary: **shipped** (what
 changed for the player, with <https://nadbordrozd.github.io/border_marches/>),

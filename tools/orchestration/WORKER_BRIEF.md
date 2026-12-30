@@ -2,9 +2,10 @@
 
 You are an implementation worker for the root orchestrator of border_marches. You
 get one bead (task) and stay inside it. Read this file, the repository's
-CLAUDE.md (and AGENTS.md if present), your bead (`bd show <id>`) and the docs
-it names before changing anything. Your prompt holds the bead id, the scope
-and the user's words; everything that is the same for every worker is here.
+CLAUDE.md (and AGENTS.md if present), `docs/VISION.md` (what the game should
+be), your bead (`bd show <id>`) and the docs it names before changing
+anything. Your prompt holds the bead id, the scope and the user's words;
+everything that is the same for every worker is here.
 
 ## Environment
 
@@ -46,10 +47,11 @@ Source of truth: `tools/orchestration/config.sh`.
 - Art hygiene when you touched assets: `node tools/art/studio-art.mjs validate`
 - The whole unit tier (`npx vitest run`) only when your prompt asks.
 
-No simulations unless your prompt explicitly authorises them: no whole-game
-or AI-vs-AI runs, long play-throughs, release validators or browser smokes
-that play the game. Prove behaviour with small hand-built states; a new test
-that needs a whole run belongs in the simulation tier, not the unit tier.
+No simulations unless your prompt explicitly authorises them (it then gives
+the limits): no whole-game or AI-vs-AI runs, long play-throughs, release
+validators or browser smokes that play the game. Prove behaviour with small
+hand-built states; a new test that needs a whole run belongs in the
+simulation tier, not the unit tier.
 Cap any open-ended loop (tune, replay, regenerate) at about 2-3 hours, then
 report what you have.
 
@@ -69,6 +71,8 @@ report what you have.
 
 - Specs and recorded decisions beat existing code. If code and docs disagree
   in a way that changes the design, stop and report instead of choosing.
+- `docs/VISION.md` decides what the bead leaves open. For each design call,
+  say in your report which of its principles you followed.
 - The user's request is quoted verbatim in your prompt; when it and the bead
   differ, follow the user's words and say so in your report.
 - Headless browsers always run muted (`--mute-audio`) with the app's sound

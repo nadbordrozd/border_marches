@@ -141,3 +141,7 @@ Never force-push the tracker; on a conflict, stop and surface it.
 ## Autopilot
 
 When the user has asked for autonomous work on the game, the orchestrator follows [tools/orchestration/AUTOPILOT.md](tools/orchestration/AUTOPILOT.md): reread it at the start of a session and after every context summary.
+
+[docs/VISION.md](docs/VISION.md) says what the game should be; every design call follows it.
+
+On 2026-12-30 the user allowed simulations within the limits in AUTOPILOT.md. For autopilot work this replaces the "no simulations unless asked" rules above. A worker still runs one only when its prompt says so.

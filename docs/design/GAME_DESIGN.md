@@ -26,34 +26,12 @@ Related documents:
 
 ## 1. Vision
 
-A Heroes of Might and Magic-style strategy game: an adventure map, towns
-that recruit creatures, four resources, heroes who lead armies and level up,
-and turn-based battles on a hex field. Three things set it apart:
-
-1. **Pulp theme.** Factions come from different pulp genres: a Lost World of
-   cavemen and dinosaurs, goblins, undead, martians and more. Charming and
-   silly, never grim.
-2. **Deterministic combat.** No damage ranges, no luck, no morale rolls.
-   Every outcome can be computed in advance and the interface shows it
-   exactly before the player commits.
-3. **High-variance combos.** In the spirit of Slay the Spire, abilities (and
-   later spells, artifacts and skills) stack into large power spikes. The
-   spikes are bounded, but clearly bigger than in the Heroes series: the
-   right combination can let a player roll over an opponent. That is
-   accepted, even in multiplayer; the game is mostly single player.
-
-Visual target: Heroes of Might and Magic II-level pixel art. The adventure
-map must read as one natural landscape, not a grid (see
-[ART_DIRECTION.md](../art/ART_DIRECTION.md)).
+See [VISION.md](../VISION.md): what the game is and how to decide.
 
 ## 2. Pillars (how to decide)
 
-| Pillar               | Means                                                                    | Rules out                                       |
-| -------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- |
-| Readable certainty   | Every number shown is the number used; previews are exact                | Hidden rolls, "about 40-60 damage"              |
-| Combos over stats    | New content adds conditions that interact (adjacency, debuffs, movement) | Flat stat creep with no interaction             |
-| Bounded spikes       | Each multiplier has a cap; the damage multiplier caps at 4.0             | Unbounded stacking, infinite loops              |
-| Landscape, not board | Terrain looks continuous and hand-made                                   | Visible grid, straight borders, repeated stamps |
+Replaced by the principles in [VISION.md](../VISION.md#principles). The caps
+that keep combos bounded are in [section 10](#10-combos).
 
 ## 3. MVP scope
 
@@ -219,7 +197,7 @@ There is no weekly neutral growth in the MVP.
 
 ### 8.1 Roster
 
-Stats are on the same scale as the [Lost World tiers](FACTION_LOST_WORLD.md#2-roster).
+Stats are on the same scale as the [Lost World tiers](FACTION_LOST_WORLD.md#4-roster).
 Each has at most one simple, deterministic ability.
 
 The Goblin, Skeleton, Bomb Chucker, Wolf Rider, Ogre and Orc Warboss are
@@ -426,7 +404,7 @@ n = n - kills; the stack dies at n = 0
 Combos come from conditions that reward positioning and order: adjacency
 (Mob, Pack Hunter, War Drums), debuffs (Venom), movement (Charge) and denial
 (Terror). Worked examples with exact numbers are in
-[FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md#4-combos). Caps that keep the
+[FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md#6-combos). Caps that keep the
 spikes bounded:
 
 | Effect                      | Cap                                          |
