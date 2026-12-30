@@ -150,12 +150,12 @@ export const GOBLINS_BOOK: FactionBook = {
       mana: 10,
       target: "area1",
       hurtsOwn: true,
-      fuel: (m, p) => harmed(m * n(20, 11, p)),
-      scale: { base: 20, per: 11 },
+      fuel: (m, p) => harmed(m * n(15, 8, p)),
+      scale: { base: 15, per: 8 },
       text: (p) =>
-        `Deals ${n(20, 11, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
+        `Deals ${n(15, 8, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
       resolve(fx, _a, t, c) {
-        blast(fx, hexOf(t[0]), n(20, 11, c.power), c);
+        blast(fx, hexOf(t[0]), n(15, 8, c.power), c);
       },
     },
     {

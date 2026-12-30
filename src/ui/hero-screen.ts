@@ -25,7 +25,8 @@ import {
   manaRegen,
   maxMana,
   movementBreakdown,
-  patternStat,
+  levelStats,
+  MAGIC_SECOND_STAT_TO,
   pendingLevel,
   SCHOOL_RANK_POWER,
   schoolRank,
@@ -736,7 +737,7 @@ export function otherStatViews(h: HeroState): StatTileView[] {
         tipCard(
           `Level ${h.level} ${cls.name}`,
           [
-            "Each level: +1 to a primary stat from the class's pattern and a choice of skills. Every third level: a feat.",
+            `Each level: +1 to a primary stat from the class's pattern and a choice of skills. ${cls.leaning === "magic" ? `Every even level from 2 to ${MAGIC_SECOND_STAT_TO}: also +1 Attack or +1 Defense in turn. ` : ""}Every third level: a feat.`,
             h.pendingLevelUps > 0
               ? el(
                   "div.gm-tip-line.hs-tip-pending",
@@ -1876,6 +1877,13 @@ function featCard(id: string): HTMLElement {
   return card;
 }
 
+/** "+1 Power and +1 Attack", "+2 Attack": what a level gives. */
+export function gainWords(stats: readonly PrimaryStat[]): string {
+  return [...new Set(stats)]
+    .map((s) => `+${stats.filter((x) => x === s).length} ${STAT_NAMES[s]}`)
+    .join(" and ");
+}
+
 /**
  * The level-up draft (RULES_V2 3.3, 3.5): three cards; click one (or its
  * button). Resolves with the chosen index.
@@ -1893,7 +1901,7 @@ export function levelUpDialog(
   const stats = heroStats(hero);
   const intro =
     offer.step === "skill"
-      ? `${hero.name} reached level ${offer.level}: +1 ${STAT_NAMES[patternStat(cls, offer.level)]} from the ${cls.name}'s pattern. Choose a skill.`
+      ? `${hero.name} reached level ${offer.level}: ${gainWords(levelStats(cls, offer.level))} from the ${cls.name}'s pattern. Choose a skill.`
       : `Every third level brings a feat. Choose one; a vow binds the hero for good.`;
   const story = heroStory(hero.defId);
   // Who levels up at the left: the portrait, the special and the numbers.

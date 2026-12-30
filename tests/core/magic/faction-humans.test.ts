@@ -122,10 +122,10 @@ describe("the Realm's book", () => {
       "All your stacks get +5 Defense for 3 rounds.",
       "One of your stacks deals double damage with its next attack.",
       "Arrows deal 94 damage to one enemy stack.",
-      "Heals all your stacks for 50 HP, bringing back dead creatures, and ends every harmful effect on them.",
+      "Heals all your stacks for 36 HP, bringing back dead creatures, and ends every harmful effect on them.",
       "Calls 20 Squires to an empty hex to fight for you this battle.",
-      "All your stacks take 30% less damage from attacks for 3 rounds.",
-      "All your stacks heal 170 HP; dead creatures and even fallen stacks come back.",
+      "All your stacks take 25% less damage from attacks for 3 rounds.",
+      "All your stacks heal 135 HP; dead creatures and even fallen stacks come back.",
     ]);
   });
 });
@@ -179,7 +179,8 @@ describe("each spell", () => {
     ]);
     s0 = withConditions(s0, "d0", [{ kind: "burning", size: 5, clock: 3 }]);
     const s1 = cast(s0, "royal-pardon", []).state;
-    expect(stack(s1, "a1")).toMatchObject({ count: 8, topHp: 10 });
+    // 15 + 7 x 2 = 29 HP on 4 Pikemen of 10 HP.
+    expect(stack(s1, "a1")).toMatchObject({ count: 7, topHp: 9 });
     expect(kinds(s1, "a1")).toEqual(["shielded"]);
     expect(kinds(s1, "d0")).toEqual(["burning"]);
   });
@@ -196,23 +197,23 @@ describe("each spell", () => {
     expect(() => cast(s0, "reinforcements", [H(8, 5)])).toThrow();
   });
 
-  it("Shining Armour: attacks deal 30% less, spells as much as ever", () => {
+  it("Shining Armour: attacks deal 25% less, spells as much as ever", () => {
     const s0 = field(
       [{ hex: { col: 1, row: 5 } }, { hex: { col: 7, row: 5 }, count: 40 }],
       [{ hex: { col: 8, row: 5 }, count: 40 }],
     );
     const plain = strike(s0, "d0", "a1").hp;
     const s1 = cast(s0, "shining-armour", []).state;
-    expect(strike(s1, "d0", "a1").hp).toBe(Math.round(plain * 0.7));
+    expect(strike(s1, "d0", "a1").hp).toBe(Math.round(plain * 0.75));
     expect(stack(s1, "a0").conditions).toMatchObject([
-      { kind: "armoured", size: 30, clock: 3 },
+      { kind: "armoured", size: 25, clock: 3 },
     ]);
   });
 
   it("Miracle at Dawn: the living heal, the fallen stand up again", () => {
     const s0 = patch(fallen(), "a0", { count: 3, topHp: 2 });
     const s1 = cast(s0, "miracle-at-dawn", []).state;
-    // 140 HP, and no stack past the ten it started with.
+    // 110 HP, and no stack past the ten it started with.
     expect(stack(s1, "a0")).toMatchObject({ count: 10, topHp: 10 });
     const back = stack(s1, "a1");
     expect(back).toMatchObject({

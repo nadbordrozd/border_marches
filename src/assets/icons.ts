@@ -638,10 +638,12 @@ export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {};
 /**
  * Conditions of the factions' spellbooks (MAGIC_V3.md) that borrow the icon
  * of the condition nearest in meaning until they have one of their own: an
- * icon in the catalogue under the condition's id is taken first. Empty since
- * bead bzc.312: every condition has its own; kept for one added without art.
+ * icon in the catalogue under the condition's id is taken first.
  */
-export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {};
+export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {
+  // Nap Time's sleep, which nothing ends early (bead bzc.319).
+  napping: "asleep",
+};
 
 export interface IconRef {
   readonly kind: IconKind;

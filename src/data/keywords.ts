@@ -664,6 +664,13 @@ export const KEYWORDS: readonly KeywordDef[] = [
     "Misses its next turn, but still strikes back.",
     "bane",
   ),
+  condition(
+    "napping",
+    "Napping",
+    "Clock bane · Hold",
+    "Misses its next turn and cannot strike back. Nothing wakes it.",
+    "bane",
+  ),
 ];
 
 /**
@@ -709,6 +716,7 @@ const PLAIN_EFFECTS: Readonly<Record<string, string>> = {
     "Heals [{n}% of ]the damage its attacks deal, bringing back its dead.",
   terrified: "Cannot strike back.",
   dazed: "Misses its next turn, but still strikes back.",
+  napping: "Misses its next turn and cannot strike back. Nothing wakes it.",
 };
 
 /**

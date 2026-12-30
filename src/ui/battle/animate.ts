@@ -828,7 +828,7 @@ export class Animator {
           "#cfe6ff",
           { x: u.x, y: u.y - 64 },
         );
-        if (deco && e.condition === "asleep")
+        if (deco && (e.condition === "asleep" || e.condition === "napping"))
           sparkle(
             this.scene.fx,
             c,
@@ -1357,7 +1357,7 @@ export class Animator {
               320,
               i * 30,
             );
-        } else if (c.kind === "asleep")
+        } else if (c.kind === "asleep" || c.kind === "napping")
           sparkle(
             fx,
             this.clock,

@@ -94,15 +94,15 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "allFriendly",
-      fuel: (m, p) => healed(m * n(20, 10, p)),
-      scale: { base: 20, per: 10 },
+      fuel: (m, p) => healed(m * n(15, 7, p)),
+      scale: { base: 15, per: 7 },
       text: (p) =>
-        `Heals all your stacks for ${n(20, 10, p)} HP, bringing back dead creatures, and ends every harmful effect on them.`,
+        `Heals all your stacks for ${n(15, 7, p)} HP, bringing back dead creatures, and ends every harmful effect on them.`,
       more: () => "Sleep and frost end too.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side)) {
           endBanes(fx, id);
-          fx.heal(id, dbl(n(20, 10, c.power), c), { revive: true });
+          fx.heal(id, dbl(n(15, 7, c.power), c), { revive: true });
         }
       },
     },
@@ -135,14 +135,14 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 4,
       mana: 14,
       target: "allFriendly",
-      fuel: (m) => percent(m * 30, "less damage", "armoured"),
+      fuel: (m) => percent(m * 25, "less damage", "armoured"),
       text: () =>
-        "All your stacks take 30% less damage from attacks for 3 rounds.",
+        "All your stacks take 25% less damage from attacks for 3 rounds.",
       more: () =>
-        "Each stack is Armoured 30. Damage from spells and fire is not reduced.",
+        "Each stack is Armoured 25. Damage from spells and fire is not reduced.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side))
-          addSized(fx, id, "armoured", dbl(30, c), 3);
+          addSized(fx, id, "armoured", dbl(25, c), 3);
       },
     },
     {
@@ -152,14 +152,14 @@ export const HUMANS_BOOK: FactionBook = {
       tier: 5,
       mana: 20,
       target: "allFriendly",
-      fuel: (m, p) => healed(m * n(80, 30, p)),
-      scale: { base: 80, per: 30 },
+      fuel: (m, p) => healed(m * n(60, 25, p)),
+      scale: { base: 60, per: 25 },
       text: (p) =>
-        `All your stacks heal ${n(80, 30, p)} HP; dead creatures and even fallen stacks come back.`,
+        `All your stacks heal ${n(60, 25, p)} HP; dead creatures and even fallen stacks come back.`,
       more: () =>
         "A fallen stack stands up where it fell with that much HP. No stack grows past the size it started with.",
       resolve(fx, _a, _t, c) {
-        const x = dbl(n(80, 30, c.power), c);
+        const x = dbl(n(60, 25, c.power), c);
         for (const id of sideStacks(fx.state, c.side))
           fx.heal(id, x, { revive: true });
         for (const id of fallenOf(fx.state, c.side)) bringBack(fx, id, x);

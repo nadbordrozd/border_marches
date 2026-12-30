@@ -157,7 +157,7 @@ export function addSized(
 /**
  * The clock of a condition that must cover exactly the stack's next turn:
  * 1 when that turn is still to come this round, else 2 (clocks count down
- * at the round's end). Dazed and Nap Time's Asleep use it.
+ * at the round's end). Dazed and Nap Time's Napping use it.
  */
 export function nextTurnClock(state: BattleState, id: StackId): 1 | 2 {
   return state.queue.includes(id) || state.waiting.includes(id) ? 1 : 2;

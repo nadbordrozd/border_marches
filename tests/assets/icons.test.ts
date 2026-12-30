@@ -75,6 +75,16 @@ describe("content icons", () => {
     );
   });
 
+  it("draws Napping as Asleep, with no entry of its own (bead bzc.319)", () => {
+    expect(iconIds("condition")).not.toContain("napping");
+    for (const size of [16, 32] as const) {
+      const nap = iconFor("condition", "napping", size);
+      expect(nap.asset).toBe(iconFor("condition", "asleep", size).asset);
+      expect(nap.fallback).toBe(false);
+      expect(nap.asset.path).toContain("asleep");
+    }
+  });
+
   it("derives every icon file from a studio output at its size", () => {
     const outputs = iconOutputs();
     for (const asset of ALL_ICON_ASSETS) {

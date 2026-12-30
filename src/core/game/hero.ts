@@ -66,9 +66,29 @@ export function patternStat(cls: HeroClassDef, level: number): PrimaryStat {
   return cls.pattern[(((level - 2) % n) + n) % n] as PrimaryStat;
 }
 
+/** The last level at which a magic class gains a second stat. */
+export const MAGIC_SECOND_STAT_TO = 12;
+
+/**
+ * The stats a hero gains on reaching `level`: the pattern's, and for a magic
+ * class at every even level from 2 to 12 also +1 Attack or +1 Defense in turn,
+ * Attack first (bead bzc.319: magic heroes led their armies too weakly to
+ * win; a might hero still has more of both together).
+ */
+export function levelStats(cls: HeroClassDef, level: number): PrimaryStat[] {
+  const stats = [patternStat(cls, level)];
+  if (
+    cls.leaning === "magic" &&
+    level % 2 === 0 &&
+    level <= MAGIC_SECOND_STAT_TO
+  )
+    stats.push(level % 4 === 2 ? "attack" : "defense");
+  return stats;
+}
+
 /**
  * Adds XP to a hero in place (after its XP percentage, floored). Each level
- * gained adds the pattern stat, one pending choice and a "level-up" event.
+ * gained adds its stats ({@link levelStats}), one pending choice and a "level-up" event.
  */
 export function gainXp(
   hero: HeroState,
@@ -82,12 +102,13 @@ export function gainXp(
   const level = levelForXp(hero.xp);
   const cls = getHeroClass(hero.heroClass);
   for (let l = hero.level + 1; l <= level; l++) {
-    const stat = patternStat(cls, l);
-    hero[stat]++;
+    const stats = levelStats(cls, l);
+    for (const stat of stats) hero[stat]++;
     if (hero.pendingLevelUps === 0) hero.levelUpStep = "skill";
     hero.pendingLevelUps++;
     events.push({ type: "level-up", heroId: hero.id, level: l });
-    events.push({ type: "stat-gained", heroId: hero.id, stat });
+    for (const stat of stats)
+      events.push({ type: "stat-gained", heroId: hero.id, stat });
   }
   hero.level = Math.max(hero.level, level);
 }

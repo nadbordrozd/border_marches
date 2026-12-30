@@ -3004,3 +3004,174 @@ node tests/sim/pool.mjs r3 wonders --stage mid --blocks 2 --v -,watering-can    
 node tests/sim/magic-table.mjs factions r3 --pairs
 node tests/sim/magic-table.mjs worth r3 --from 2000
 ```
+
+## 23. Round 10: weak spells, and magic heroes against might (bzc.319)
+
+"Run balance" again, for what section 22.6 left. Battles only, no adventure
+map. All errors are one standard error; P is Power.
+
+### 23.1 The factions
+
+"Before" is 8f94256f (section 22), "after" the final code, both on the fresh
+seeds 6000-6039, which nothing was tuned on: the same 1200 battles a stage,
+400 a cell (±2.5). The change is measured battle by battle.
+
+| Full heroes  | Realm      | Restless   | Horde      | Kingdom    | Deepforge  | Lost World | magic v might |
+| ------------ | ---------- | ---------- | ---------- | ---------- | ---------- | ---------- | ------------- |
+| early before | 50         | 48         | 53         | 37         | 62         | 49         | 42 ± 2.0      |
+| early after  | 50         | 50         | 52         | **36**     | **64**     | 50         | 49 ± 2.0      |
+| change       | −0.8 ± 1.3 | +1.3 ± 1.6 | −1.5 ± 1.3 | −1.3 ± 1.1 | +1.5 ± 1.3 | +0.8 ± 1.2 |               |
+| mid before   | 54         | 32         | 44         | 63         | 50         | 57         | 33 ± 1.9      |
+| mid after    | 53         | **37**     | **41**     | **65**     | 52         | 53         | 42 ± 2.0      |
+| change       | −0.8 ± 1.9 | +5.0 ± 2.0 | −3.5 ± 1.9 | +1.3 ± 2.0 | +1.8 ± 2.0 | −3.8 ± 2.0 |               |
+| late before  | 60         | 37         | 53         | 36         | 62         | 52         | 44 ± 2.0      |
+| late after   | 55         | **35**     | 51         | 46         | 57         | 56         | **59 ± 2.0**  |
+| change       | −4.3 ± 2.2 | −2.0 ± 2.1 | −2.3 ± 1.8 | +9.3 ± 2.2 | −4.0 ± 1.9 | +3.3 ± 2.3 |               |
+
+Bold is outside 42-58. The late Kingdom gained most and is in the band; the
+late Deepforge came down into it, and the late Realm fell by about twice its
+error. The Restless gained mid but not late.
+
+The seeds matter as much as the changes. The same spells with the lever of
+levels 2 to 9 (23.4), on seeds 5000-5039, gave for Realm, Restless, Horde,
+Kingdom, Deepforge and Lost World: early 49 / 54 / 56 / 33 / 66 / 44, mid
+58 / 45 / 42 / 55 / 51 / 49, late 60 / 40 / 52 / 39 / 54 / 55.
+
+Pairings outside 30-70%, the first faction's win rate (±4 to 5):
+
+- early: Kingdom v Deepforge 14;
+- mid: Realm v Restless 71, Kingdom v Restless 74, Kingdom v Horde 73, Horde
+  v Lost World 28;
+- late: Realm v Restless 79, Kingdom v Deepforge 25.
+
+**The early Kingdom is an army matter.** Without any spells
+(`--hero nobook`, seeds 5000-5019, 200 battles a cell, ±3.5) it wins 36%
+early, 20% against the Deepforge, about what it wins with them. The early
+Deepforge wins 59% without spells. No spell was changed for either.
+
+### 23.2 What the changed spells are worth
+
+Measured as in 22.3 (field points, the mean of two stages). "Before" is the
+table of 22.3; "after" the fresh seeds 5000-5015, 320 battles a spell, played
+with the lever of levels 2 to 9 (23.4) and not played again.
+
+| Level | Spell             | Faction    | Before                     | After                                 | Worth before | Worth after | Half the level's median |
+| ----: | ----------------- | ---------- | -------------------------- | ------------------------------------- | -----------: | ----------: | ----------------------: |
+|     2 | Up Again          | Restless   | 100 + 60 P                 | 120 + 80 P                            |   10.8 ± 1.3 |  14.7 ± 1.5 |                     5.1 |
+|     2 | Blood Thirst      | Restless   | heals half, 3 rounds       | heals all the damage dealt, 4 rounds  |    3.5 ± 0.9 |   8.1 ± 1.2 |                     5.1 |
+|     2 | Gingerbread Guard | Kingdom    | 60 + 40 P                  | 60 + 30 P                             |   13.6 ± 1.7 |  15.6 ± 1.5 |                     5.1 |
+|     2 | Roar              | Lost World | 3 hexes, no strike back    | 3 hexes, 50% less damage for 2 rounds |   −2.0 ± 1.5 |   7.4 ± 2.2 |                     5.1 |
+|     3 | Royal Pardon      | Realm      | 20 + 10 P                  | 15 + 7 P                              |   13.4 ± 1.2 |  14.7 ± 1.2 |                     6.4 |
+|     3 | Terror            | Restless   | 3 rounds                   | 5 rounds                              |    5.2 ± 1.4 |  12.3 ± 1.5 |                     6.4 |
+|     3 | Boom Barrel       | Horde      | 20 + 11 P                  | 15 + 8 P                              |   27.2 ± 2.0 |  23.4 ± 2.1 |                     6.4 |
+|     3 | Brain Freeze      | Kingdom    | a missed turn              | 15 + 9 P damage and a missed turn     |    3.5 ± 1.3 |  14.3 ± 1.5 |                     6.4 |
+|     3 | Gumball Hail      | Kingdom    | 6 + 6 P                    | 5 + 5 P                               |   23.5 ± 1.9 |  20.5 ± 1.6 |                     6.4 |
+|     3 | Blood Frenzy      | Lost World | 30% and 2 hexes            | 30% and 1 hex                         |   28.0 ± 2.4 |  12.7 ± 2.5 |                     6.4 |
+|     4 | Shining Armour    | Realm      | 30%, 3 rounds              | 25%, 3 rounds                         |   16.9 ± 1.3 |  15.7 ± 1.4 |                    14.4 |
+|     5 | Miracle at Dawn   | Realm      | 80 + 30 P                  | 60 + 25 P                             |   27.9 ± 1.6 |  32.9 ± 1.7 |                    19.3 |
+|     5 | Nap Time          | Kingdom    | sleep that any damage ends | sleep that nothing ends               |   11.3 ± 1.4 |  23.7 ± 1.6 |                    19.3 |
+
+Before and after are other seeds, so a small difference means little: Royal
+Pardon, Gingerbread Guard and Miracle at Dawn heal or raise less than they
+did and still read higher here. Boom Barrel's fall is within twice its error;
+it is still 1.8 times its level's median.
+
+Nap Time has its own condition, **Napping**: a missed turn, no strike back,
+and no waking. Asleep itself is unchanged (damage still wakes it), because
+shared spells and creatures use it. Like every Hold it leaves the stack Wary,
+so none misses two turns in a row.
+
+### 23.3 The rounds, and what was put back
+
+Four sets of numbers, not three: a fourth was tried after the third, and part
+of it put back. Tuned on seeds 1000-1023, then checked on 3000-3039 and
+4000-4039.
+
+- **Nap Time with 25% more damage taken**: worth 24.8 against 22.3, not
+  needed. **Brain Freeze 30 + 18 P**: 17, more than a level 3 single blow
+  should be. **Roar at 40%**: 5.8, close to the floor.
+- **The computer keeps Terror until the armies meet** (an own weight in
+  `ai.ts`): on the same battles the Restless moved −4.2 ± 2.8 mid and
+  +3.0 ± 2.9 late. Dropped; Terror lasts 5 rounds instead, so an early cast
+  still counts.
+- **Boom Barrel 18 + 10 P and Clockwork Gunners 60 + 35 P**, for the mid
+  Horde and Deepforge: on seeds 4000-4019 no gain mid (+0.5 ± 3.0 and
+  +2.0 ± 3.2), and the early Deepforge, already too strong, rose by
+  4.0 ± 2.0. Both put back.
+
+### 23.4 Magic heroes against might heroes
+
+First, what the might hero's lead is made of. Mixed battles only (a might
+hero against a magic one), seeds 1000-1019, taking one thing from every might
+hero (`--lever`); the magic hero's win rate, early / mid / late, ±3:
+
+| Might heroes without                          | Magic wins   |
+| --------------------------------------------- | ------------ |
+| anything taken                                | 35 / 24 / 39 |
+| their extra Attack and Defense by level       | 43 / 43 / 56 |
+| their army skills (Offence, Armour and so on) | 59 / 66 / 79 |
+| their feats                                   | 35 / 29 / 44 |
+
+The army skills weigh most, then Attack and Defense; the feats hardly count.
+The lever is what a magic class gains by level, so might heroes keep all they
+have: **at every even level from 2 to 12 a magic hero gains, besides the
+pattern's stat, +1 Attack or +1 Defense in turn** (Attack at 2, 6 and 10,
+Defense at 4, 8 and 12; +3 and +3 in all; `levelStats`,
+`src/core/game/hero.ts`). A hero in an old save keeps the stats it has and
+gains the new ones from its next level on. Two rules set it: a fighter shows
+more Attack + Defense than a caster at every stage, and magic heroes win
+42-58%.
+
+| Mean Attack + Defense | level 5 (early) | level 11 (mid) | level 18 (late) |
+| --------------------- | --------------: | -------------: | --------------: |
+| might hero            |             7.5 |           12.2 |            18.7 |
+| magic hero, before    |             3.4 |            5.8 |             9.6 |
+| magic hero, now       |             5.4 |           10.7 |            15.6 |
+
+**Magic heroes now win 49 / 42 / 59%** (early / mid / late, ±2.0, 600 mixed
+battles a stage, seeds 6000-6039), against 42 / 33 / 44 before on the same
+battles. Mid is at the lower edge of the band and late one point above it,
+both within their error, so the last level stayed at 12.
+
+Tried:
+
+- one stat at every even level without an end: 42 / 45 / 59 (seeds
+  1000-1015);
+- +1 Power at every even level instead: 43 / 48 / 59, no better, and it feeds
+  the spells' level bands;
+- one stat at each of levels 2 to 7: 53 / 37 / 54 (2160 battles on seeds from
+  3000), too little mid;
+- one stat at each of levels 2 to 9, +4 and +4 in all: 46 / 54 / 56 on seeds
+  4000-4039 and 49 / 56 / 65 on 5000-5039 (±2). Too much late, and at level 11
+  the magic hero showed more Attack + Defense than the might hero (13.7
+  against 12.2).
+
+### 23.5 What is left
+
+- **The Kingdom early 36% and the Deepforge early 64%**: armies (23.1). Their
+  own pairing (14%) is most of it. Creatures or prices are the lever.
+- **The Restless mid 37% and late 35%.** Mid it was 45% on seeds 5000-5039
+  and 34% on 4000-4039; late 35 to 41% on every fresh set. The Realm beats
+  them 71-83% mid and late. The largest gap left that is not early.
+- **The Kingdom mid 65%** here, 55 and 62% on the two sets before. It wins 59%
+  there without spells, so much of it is the army again.
+- **The Horde mid 41%**, within its error of the band.
+- **Magic heroes** at both edges of the band: 42% mid, 59% late (23.4).
+- **Under half their level's median still**, not in this round: Plate Up and
+  Overheat, which the computer casts before the armies meet (22.6), and Iron
+  Wall.
+
+### 23.6 How the runs were made
+
+About 60,000 battles, illegal actions 0. New options of `magic.ts` and
+`pool.mjs`: `--has <faction>` (only its battles), `--leans mixed` (only might
+against magic) and `--lever <name>` (23.4; give each lever its own tag).
+`pool.mjs` now looks at the idle processor time, not the load average, before
+it falls back to three processes. A tag is a folder: on a Mac `R3` and `r3`
+are the same one, and results of two versions mix there.
+
+```text
+node tests/sim/pool.mjs l1 factions --stage early,mid,late --leans mixed --lever might-skills --blocks 5
+node tests/sim/pool.mjs fin factions --stage early,mid,late --blocks 10 --from 5000
+node tests/sim/pool.mjs fin spells --stage mid,late --of candy --v -,nap-time --blocks 4 --from 5000
+```

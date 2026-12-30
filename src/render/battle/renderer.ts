@@ -735,7 +735,7 @@ function drawIdleMarks(
 ): void {
   const hx = u.x + 12;
   const hy = top + 4;
-  if (hasPip(u, "asleep")) {
+  if (hasPip(u, "asleep") || hasPip(u, "napping")) {
     if (reduced) sprite(ctx, "z", SCHOOL_PALETTES.hush, hx, hy - 6, dim);
     else
       for (let i = 0; i < 3; i++) {

@@ -20,12 +20,33 @@ import {
   percent,
   plus,
 } from "../helpers.ts";
+import type { ConditionKindDef } from "../../battle/index.ts";
 import { hexOf, stackOf } from "../targets.ts";
 import { ownSpells } from "./types.ts";
 import type { FactionBook } from "./types.ts";
 
+/**
+ * Nap Time's sleep. Asleep (creatures, Lullaby, the Sleeping Cap) ends with
+ * any damage; this one does not.
+ */
+const CONDITIONS: readonly ConditionKindDef[] = [
+  {
+    id: "napping",
+    name: "Napping",
+    school: "clock",
+    polarity: "bane",
+    hold: true,
+    cannotAct: true,
+    cannotRetaliate: true,
+    defaultClock: 2,
+    text: () =>
+      "It misses its next turn and cannot strike back. Nothing wakes it.",
+  },
+];
+
 export const CANDY_BOOK: FactionBook = {
   faction: "candy",
+  conditions: CONDITIONS,
   spells: ownSpells("candy", [
     {
       id: "sugar-rush",
@@ -91,16 +112,16 @@ export const CANDY_BOOK: FactionBook = {
       summons: "gingerbread-man",
       fuel: (m, p) =>
         fuelPart(
-          rosterCount("gingerbread-man", m * n(60, 40, p)),
+          rosterCount("gingerbread-man", m * n(60, 30, p)),
           "Gingerbread Men",
         ),
-      scale: { base: 60, per: 40 },
+      scale: { base: 60, per: 30 },
       text: (p) =>
-        `Bakes ${rosterCount("gingerbread-man", n(60, 40, p))} Gingerbread Men on an empty hex to fight for you this battle.`,
+        `Bakes ${rosterCount("gingerbread-man", n(60, 30, p))} Gingerbread Men on an empty hex to fight for you this battle.`,
       more: (p) =>
-        `Gingerbread Men worth ${n(60, 40, p)} HP; they leave when the battle ends.`,
+        `Gingerbread Men worth ${n(60, 30, p)} HP; they leave when the battle ends.`,
       resolve(fx, _a, t, c) {
-        const budget = dbl(n(60, 40, c.power), c);
+        const budget = dbl(n(60, 30, c.power), c);
         summonRoster(fx, "gingerbread-man", budget, hexOf(t[0]), c.side);
       },
     },
@@ -111,12 +132,16 @@ export const CANDY_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "enemy",
-      fuel: null,
-      text: () => "One enemy stack, however big, misses its next turn.",
+      fuel: (m, p) => harmed(m * n(15, 9, p)),
+      scale: { base: 15, per: 9 },
+      text: (p) =>
+        `Deals ${n(15, 9, p)} damage to one enemy stack, however big, and it misses its next turn.`,
       more: () =>
         "The stack is Dazed; it still strikes back. One that has acted misses the next round's turn. None misses two in a row.",
-      resolve(fx, _a, t) {
-        loseNextTurn(fx, stackOf(t[0]));
+      resolve(fx, _a, t, c) {
+        const id = stackOf(t[0]);
+        fx.harm(id, n(15, 9, c.power), { fuelled: c.fuelled });
+        if (fx.isAlive(id)) loseNextTurn(fx, id);
       },
     },
     {
@@ -126,12 +151,12 @@ export const CANDY_BOOK: FactionBook = {
       tier: 3,
       mana: 10,
       target: "allEnemies",
-      fuel: (m, p) => harmed(m * n(6, 6, p)),
-      scale: { base: 6, per: 6 },
-      text: (p) => `Deals ${n(6, 6, p)} damage to every enemy stack.`,
+      fuel: (m, p) => harmed(m * n(5, 5, p)),
+      scale: { base: 5, per: 5 },
+      text: (p) => `Deals ${n(5, 5, p)} damage to every enemy stack.`,
       resolve(fx, _a, _t, c) {
         for (const id of foesOf(fx.state, c.side))
-          fx.harm(id, n(6, 6, c.power), { fuelled: c.fuelled });
+          fx.harm(id, n(5, 5, c.power), { fuelled: c.fuelled });
       },
     },
     {
@@ -165,13 +190,13 @@ export const CANDY_BOOK: FactionBook = {
       target: "allEnemies",
       fuel: null,
       text: () =>
-        "Every enemy stack falls asleep and misses its next turn; any damage wakes a stack up.",
+        "Every enemy stack falls asleep and misses its next turn; nothing wakes them.",
       more: () =>
-        "They do not strike back while Asleep. A stack that has acted misses the next round's turn. None misses two in a row.",
+        "Napping stacks do not strike back. A stack that has acted misses the next round's turn. None misses two in a row.",
       resolve(fx, _a, _t, c) {
         for (const id of foesOf(fx.state, c.side))
           fx.addCondition(id, {
-            kind: "asleep",
+            kind: "napping",
             clock: nextTurnClock(fx.state, id),
           });
       },

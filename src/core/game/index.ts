@@ -234,6 +234,8 @@ export {
   featWeight,
   gainXp,
   levelUpOffer,
+  levelStats,
+  MAGIC_SECOND_STAT_TO,
   patternStat,
   pendingLevel,
   satisfies,

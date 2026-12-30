@@ -18,6 +18,7 @@
  */
 import type { BattleState, Condition } from "../core/battle/index.ts";
 import { conditionKind, groundKind } from "../core/battle/index.ts";
+import { MAGIC_SECOND_STAT_TO } from "../core/game/hero.ts";
 import { SUMMONED_CREATURES, isSpell, spellInfo } from "../core/magic/index.ts";
 import { COMMANDS, HERO_CLASSES, NAMED_HEROES } from "../data/classes.ts";
 import { getCreature, isCreatureId } from "../data/creatures.ts";
@@ -225,7 +226,9 @@ function heroClassCard(id: string): TipBody {
         "div.gm-tip-line.gm-tip-dim",
         `Native terrain: ${cls.nativeTerrain}. Level-up pattern: ${cls.pattern
           .map((s) => STAT_NAMES[s])
-          .join(", ")}.`,
+          .join(
+            ", ",
+          )}${cls.leaning === "magic" ? `; at every even level from 2 to ${MAGIC_SECOND_STAT_TO} also +1 Attack or +1 Defense in turn` : ""}.`,
       ),
     ],
     {

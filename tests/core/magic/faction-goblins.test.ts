@@ -104,7 +104,7 @@ describe("the Horde's book", () => {
       "One of your stacks takes an extra turn this round.",
       "Every stack on a hex and the 6 around it, friend or foe, takes 23 damage and cannot shoot for 2 rounds.",
       "All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.",
-      "Deals 53 damage to every stack on a hex and the 6 around it, friend or foe.",
+      "Deals 39 damage to every stack on a hex and the 6 around it, friend or foe.",
       "All your stacks get +6 Attack and +2 Speed for 2 rounds and act first.",
       "For 3 rounds all your stacks deal double damage, but have 4 less Defense.",
     ]);
@@ -264,10 +264,10 @@ describe("each spell", () => {
     expect(kinds(s1, "d0")).toEqual([]);
   });
 
-  it("Boom Barrel: 20 + 11 P to all beside it, yours too", () => {
+  it("Boom Barrel: 15 + 8 P to all beside it, yours too", () => {
     const s0 = field([MINE[0]!, { hex: { col: 7, row: 5 }, count: 40 }]);
     const s1 = cast(s0, "boom-barrel", [H(8, 5)]).state;
-    for (const id of ["a1", "d0", "d1"]) expect(hpLost(s0, s1, id)).toBe(42);
+    for (const id of ["a1", "d0", "d1"]) expect(hpLost(s0, s1, id)).toBe(31);
     expect(hpLost(s0, s1, "a0")).toBe(0);
   });
 

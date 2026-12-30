@@ -36,8 +36,11 @@ const at = (lines, heading) => {
 const school = (s) => s.toLowerCase();
 /** Feats renamed since their icon and game id were made: the id stays. */
 const KEPT_IDS = { "Up in Arms": "mob-rule", "Return in Kind": "shield-wall" };
-/** Ground with no icon of its own: Iron Wall is drawn as the Deepforge's wall. */
-const NO_ICON = new Set(["iron-wall"]);
+/**
+ * Content with no icon of its own: the ground Iron Wall is drawn as the
+ * Deepforge's wall, the condition Napping as Asleep (CONDITION_ICON_ALIASES).
+ */
+const NO_ICON = new Set(["iron-wall", "Napping"]);
 
 const catalogue = { spell: {}, artifact: {}, condition: {}, ground: {}, skill: {}, feat: {}, vow: {}, stat: {}, school: {} };
 const add = (kind, name, frame, extra = {}) => {
@@ -55,7 +58,8 @@ for (const s of ["Bloom", "Accord", "Clock", "Hush", "Storm"]) {
 const adv = at(spells, "## 4. Adventure spells");
 for (const r of rows(spells, adv, adv + 30)) add("spell", r.name, school(r.cells[0]), { school: school(r.cells[0]), tier: Number(r.cells[1]), adventure: true });
 const cond = at(spells, "### 2.1 Conditions");
-for (const r of rows(spells, cond, at(spells, "### 2.2 Ground"))) add("condition", r.name, school(r.cells[0]), { school: school(r.cells[0]), polarity: r.cells[1] });
+for (const r of rows(spells, cond, at(spells, "### 2.2 Ground")))
+  if (!NO_ICON.has(r.name)) add("condition", r.name, school(r.cells[0]), { school: school(r.cells[0]), polarity: r.cells[1] });
 const ground = at(spells, "### 2.2 Ground");
 for (const r of rows(spells, ground, at(spells, "### 2.3 Makers"))) {
   if (NO_ICON.has(r.name)) continue;

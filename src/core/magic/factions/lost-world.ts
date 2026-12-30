@@ -113,19 +113,18 @@ export const LOST_WORLD_BOOK: FactionBook = {
       tier: 2,
       mana: 7,
       target: "enemy",
-      fuel: null,
+      fuel: (m) => percent(m * 50, "less damage", "mollified"),
       pushes: true,
       text: () =>
-        "One enemy stack is driven back 3 hexes and cannot strike back this round or the next.",
+        "One enemy stack is driven back 3 hexes and deals 50% less damage for 2 rounds.",
       more: () =>
-        "It goes straight away from your side and stops at a wall, a stack or the edge. It is Terrified. Fire on the way hurts it.",
+        "It goes straight away from your side and stops at a wall, a stack or the edge. It is Mollified 50. Fire on the way hurts it.",
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
         // Away from the hex behind it on the caster's side: straight back.
         const mine = c.side === "attacker" ? 3 : 0;
         fx.push(id, stepHex(fx.stack(id).hex, mine), 3);
-        if (fx.isAlive(id))
-          fx.addCondition(id, { kind: "terrified", clock: 2 });
+        if (fx.isAlive(id)) addSized(fx, id, "mollified", dbl(50, c), 2);
       },
     },
     {
@@ -137,12 +136,12 @@ export const LOST_WORLD_BOOK: FactionBook = {
       target: "friendly",
       fuel: (m) => percent(m * 30, "more damage"),
       text: () =>
-        "One of your stacks deals 30% more damage and moves 2 hexes further for 3 rounds.",
-      more: () => "The stack is Enraged 30 and Quickened 2.",
+        "One of your stacks deals 30% more damage and moves 1 hex further for 3 rounds.",
+      more: () => "The stack is Enraged 30 and Quickened 1.",
       resolve(fx, _a, t, c) {
         const id = stackOf(t[0]);
         addSized(fx, id, "enraged", dbl(30, c), 3);
-        addSized(fx, id, "quickened", 2, 3);
+        addSized(fx, id, "quickened", 1, 3);
       },
     },
     {

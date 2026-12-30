@@ -1227,6 +1227,7 @@ function conditionWorth(
       worth = 0.2 * t * rounds * value;
       break;
     case "dazed":
+    case "napping":
       // One lost turn, whatever its clock says.
       worth = 1.5 * t * value;
       break;

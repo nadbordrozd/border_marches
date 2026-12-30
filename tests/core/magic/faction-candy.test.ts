@@ -12,6 +12,7 @@ import {
   effectiveSpeed,
   turnOrder,
 } from "../../../src/core/battle/index.ts";
+import { harmed } from "../../../src/core/magic/helpers.ts";
 import { factionSpells } from "../../../src/core/magic/index.ts";
 import {
   BOW,
@@ -57,11 +58,11 @@ describe("the Candy Kingdom's book", () => {
       "One of your stacks moves 3 hexes further, gets +4 Attack and acts first for 3 rounds.",
       "One enemy stack cannot walk for 3 rounds.",
       "Heals one of your stacks for 125 HP, brings back its dead and ends every harmful effect on it.",
-      "Bakes 20 Gingerbread Men on an empty hex to fight for you this battle.",
-      "One enemy stack, however big, misses its next turn.",
-      "Deals 24 damage to every enemy stack.",
+      "Bakes 16 Gingerbread Men on an empty hex to fight for you this battle.",
+      "Deals 42 damage to one enemy stack, however big, and it misses its next turn.",
+      "Deals 20 damage to every enemy stack.",
       "For 3 rounds every enemy stack acts last, moves 2 hexes less and deals 40% less damage.",
-      "Every enemy stack falls asleep and misses its next turn; any damage wakes a stack up.",
+      "Every enemy stack falls asleep and misses its next turn; nothing wakes them.",
     ]);
   });
 });
@@ -122,20 +123,20 @@ describe("each spell", () => {
     expect(kinds(s1, "a1")).toEqual(["shielded"]);
   });
 
-  it("Gingerbread Guard: 60 + 40 P HP of them, gone after the battle", () => {
+  it("Gingerbread Guard: 60 + 30 P HP of them, gone after the battle", () => {
     const s1 = cast(field(), "gingerbread-guard", [H(4, 4)]).state;
-    // 140 HP at 9 a head.
+    // 120 HP at 9 a head.
     expect(
       s1.stacks.filter((s) => s.creature.id === "gingerbread-man"),
-    ).toMatchObject([{ count: 15, summoned: true, side: "attacker" }]);
+    ).toMatchObject([{ count: 13, summoned: true, side: "attacker" }]);
     expect(battleResult(s1, "eliminated").stacks).toHaveLength(4);
   });
 
-  it("Gumball Hail: 6 + 6 P to every enemy, none to you", () => {
+  it("Gumball Hail: 5 + 5 P to every enemy, none to you", () => {
     const s0 = field();
     const s1 = cast(s0, "gumball-hail", []).state;
     expect(["a0", "a1", "d0", "d1"].map((id) => hpLost(s0, s1, id))).toEqual([
-      0, 0, 18, 18,
+      0, 0, 15, 15,
     ]);
   });
 
@@ -195,6 +196,15 @@ describe("Brain Freeze and Nap Time: one missed turn, never two in a row", () =>
     expect(skipped(events.slice(next, after))).toEqual(["d0"]);
   });
 
+  it("Brain Freeze: 15 + 9 P damage as well, doubled by Fuel", () => {
+    const s0 = early();
+    const s1 = cast(s0, "brain-freeze", [S("d0")]).state;
+    expect(hpLost(s0, s1, "d0")).toBe(33);
+    expect(hpLost(s0, s1, "d1")).toBe(0);
+    const fuel = factionSpells("candy").find((s) => s.id === "brain-freeze");
+    expect(fuel?.fuel?.(2, 2)).toEqual(harmed(66));
+  });
+
   it("Brain Freeze takes a stack of any size, which still strikes back", () => {
     const s0 = field(
       [{ hex: { col: 7, row: 5 } }],
@@ -209,7 +219,7 @@ describe("Brain Freeze and Nap Time: one missed turn, never two in a row", () =>
   it("Nap Time: the whole enemy side misses one turn, early or late", () => {
     for (const s0 of [early(), late()]) {
       const s1 = cast(s0, "nap-time", []).state;
-      expect(kinds(s1, "d0")).toEqual(["asleep"]);
+      expect(kinds(s1, "d0")).toEqual(["napping"]);
       expect(kinds(s1, "a0")).toEqual([]);
       const { events, state } = defendRounds(s1, 5);
       expect(skipped(events).sort()).toEqual(["d0", "d1"]);
@@ -217,16 +227,38 @@ describe("Brain Freeze and Nap Time: one missed turn, never two in a row", () =>
     }
   });
 
-  it("damage wakes a sleeping stack in time for its turn", () => {
+  it("nothing wakes a napping stack: hit, it neither strikes back nor acts", () => {
     const s0 = field(
-      [{ hex: { col: 7, row: 5 } }],
+      [{ hex: { col: 7, row: 5 } }, { hex: { col: 1, row: 6 } }],
       [{ hex: { col: 8, row: 5 }, count: 40 }, THEIRS[1]!],
     );
     const s1 = cast(s0, "nap-time", []).state;
     const hit = strike(s1, "a0", "d0");
     expect(hit.events.some((e) => e.type === "retaliation")).toBe(false);
-    expect(kinds(hit.state, "d0")).toEqual([]);
-    expect(hit.state.activeStackId).toBe("d0");
+    expect(kinds(hit.state, "d0")).toEqual(["napping"]);
+    expect(skipped(defendRounds(hit.state, 1).events)).toContain("d0");
+    // Lullaby's sleep still ends with any damage.
+    const light = withConditions(s0, "d0", [{ kind: "asleep", clock: 1 }]);
+    expect(kinds(strike(light, "a0", "d0").state, "d0")).toEqual([]);
+  });
+
+  it("a battle saved while Nap Time still put to sleep loads and plays on", () => {
+    // Before bead bzc.319 the spell left Asleep, which any damage ends.
+    let old = field(
+      [{ hex: { col: 7, row: 5 } }, { hex: { col: 1, row: 6 } }],
+      [{ hex: { col: 8, row: 5 }, count: 40 }, THEIRS[1]!],
+    );
+    for (const id of ["d0", "d1"])
+      old = withConditions(old, id, [{ kind: "asleep", clock: 1 }]);
+    const loaded = JSON.parse(JSON.stringify(old)) as typeof old;
+    expect(loaded).toEqual(old);
+    const hit = strike(loaded, "a0", "d0").state;
+    expect(kinds(hit, "d0")).toEqual([]);
+    expect(kinds(hit, "d1")).toEqual(["asleep"]);
+    const { events, state } = defendRounds(hit, 3);
+    expect(skipped(events)).toEqual(["d1"]);
+    expect(kinds(state, "d1")).toEqual([]);
+    expect(state.round).toBeGreaterThan(loaded.round);
   });
 
   it("neither holds a stack that has just missed a turn", () => {

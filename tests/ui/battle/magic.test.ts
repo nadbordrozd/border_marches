@@ -280,13 +280,13 @@ describe("the cast preview", () => {
     const roar = (s: ReturnType<typeof field>) =>
       castPreview(s, castAction(s, { id: "roar", source: "page" }, [S("d0")]))
         .summary;
-    expect(roar(field())).toEqual(["Pikeman: pushed 3 hexes, +Terrified"]);
+    expect(roar(field())).toEqual(["Pikeman: pushed 3 hexes, +Mollified"]);
     const held = battle({
       mine: [{ hex: { col: 1, row: 5 } }],
       theirs: [{ hex: { col: 8, row: 5 } }, { hex: { col: 9, row: 5 } }],
     });
     expect(roar(held)).toEqual([
-      "Pikeman: +Terrified, not pushed: the way is blocked",
+      "Pikeman: +Mollified, not pushed: the way is blocked",
     ]);
   });
 });

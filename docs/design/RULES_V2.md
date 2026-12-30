@@ -843,6 +843,9 @@ For each level gained, in order:
    (L - 2) mod 10. A might class's pattern has seven Attack or Defense
    entries; a magic class's has seven Power or Lore entries; every pattern
    has all four stats at least once.
+   At every even level from 2 to 12 a hero of a magic class gains one stat
+   more: +1 Attack at 2, 6 and 10, +1 Defense at 4, 8 and 12 (`levelStats`, bead
+   bzc.319, [BALANCE.md](BALANCE.md) section 23).
 2. **Skill offer.** The player picks one of three offers (below).
 3. **Feat.** If L is a multiple of 3, the player then picks one of three
    feats (3.5).

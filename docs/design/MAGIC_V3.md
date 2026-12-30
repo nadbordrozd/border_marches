@@ -73,10 +73,10 @@ ok if they get more complicated later on."
    |           5 | -          | 80 + 34 P                  | -             |
 
    This was the first draft. Since bead bzc.317 the numbers come from
-   simulated battles ([BALANCE.md](BALANCE.md) section 22) and the table
+   simulated battles ([BALANCE.md](BALANCE.md) sections 22 and 23) and the table
    holds only roughly for one enemy. Damage to every enemy or a big area is
-   far smaller (level 3: 6 + 6 P; level 5: 20 + 14 P), most summons larger
-   (level 2: 60 + 40 P or 100 + 60 P; level 3: 80 + 50 P).
+   far smaller (level 3: 5 + 5 P; level 5: 20 + 14 P), most summons larger
+   (level 2: 60 + 40 P or 120 + 80 P; level 3: 80 + 50 P).
 
 Fuel doubles the damage, the heal or the summon where there is one, else the
 size where that is sane, else the spell cannot be Fuelled. Summoned creatures
@@ -92,20 +92,20 @@ The mana is by level: 4, 7, 10, 14, 20.
 
 ### The Realm (faith, banners, knights): built
 
-| Level | Spell           | School | What it does                                                                                                 |
-| ----: | --------------- | ------ | ------------------------------------------------------------------------------------------------------------ |
-|     1 | Mend            | Bloom  | Heals one stack for 30 + 15 P HP and brings back dead creatures.                                             |
-|     1 | Hold the Line   | Accord | All your stacks get +5 Defense for 3 rounds.                                                                 |
-|     2 | Charge!         | Accord | One of your stacks deals double damage with its next attack.                                                 |
-|     2 | Royal Volley    | Storm  | Arrows deal 40 + 18 P damage to one enemy stack.                                                             |
-|     3 | Royal Pardon    | Bloom  | Heals all your stacks for 20 + 10 P HP, bringing back dead creatures, and ends every harmful effect on them. |
-|     3 | Reinforcements  | Accord | Calls Squires worth 80 + 50 P HP to an empty hex to fight for you this battle.                               |
-|     4 | Shining Armour  | Accord | All your stacks take 30% less damage from attacks for 3 rounds.                                              |
-|     5 | Miracle at Dawn | Bloom  | All your stacks heal 80 + 30 P HP; dead creatures and even fallen stacks come back.                          |
+| Level | Spell           | School | What it does                                                                                                |
+| ----: | --------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
+|     1 | Mend            | Bloom  | Heals one stack for 30 + 15 P HP and brings back dead creatures.                                            |
+|     1 | Hold the Line   | Accord | All your stacks get +5 Defense for 3 rounds.                                                                |
+|     2 | Charge!         | Accord | One of your stacks deals double damage with its next attack.                                                |
+|     2 | Royal Volley    | Storm  | Arrows deal 40 + 18 P damage to one enemy stack.                                                            |
+|     3 | Royal Pardon    | Bloom  | Heals all your stacks for 15 + 7 P HP, bringing back dead creatures, and ends every harmful effect on them. |
+|     3 | Reinforcements  | Accord | Calls Squires worth 80 + 50 P HP to an empty hex to fight for you this battle.                              |
+|     4 | Shining Armour  | Accord | All your stacks take 25% less damage from attacks for 3 rounds.                                             |
+|     5 | Miracle at Dawn | Bloom  | All your stacks heal 60 + 25 P HP; dead creatures and even fallen stacks come back.                         |
 
 Two calls made while building it. Royal Pardon revives (the design did not
 say): a heal that does not can only fill the top creature of a stack, a few HP
-of the 50 the text promises. A fallen stack that Miracle at Dawn brings back
+of the 36 the text promises. A fallen stack that Miracle at Dawn brings back
 stands where it fell, uses up its own remains, and is kept after a won battle,
 as one that rose by Rise Again is.
 
@@ -115,9 +115,9 @@ as one that rose by Rise Again is.
 | ----: | -------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
 |     1 | Last Breath    | Hush   | Built: deals 20 + 10 P damage to one stack.                                                                                   |
 |     1 | Grave Chill    | Hush   | One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.                                                    |
-|     2 | Up Again       | Hush   | Skeletons worth 100 + 60 P HP rise for you from any fallen stack, friend or foe.                                              |
-|     2 | Blood Thirst   | Hush   | For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.                                       |
-|     3 | Terror         | Clock  | No enemy stack can strike back for 3 rounds.                                                                                  |
+|     2 | Up Again       | Hush   | Skeletons worth 120 + 80 P HP rise for you from any fallen stack, friend or foe.                                              |
+|     2 | Blood Thirst   | Hush   | For 4 rounds one of your stacks heals all the damage it deals, bringing back its dead.                                        |
+|     3 | Terror         | Clock  | No enemy stack can strike back for 5 rounds.                                                                                  |
 |     3 | Plague         | Hush   | One enemy stack loses 10 + 6 P HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.              |
 |     4 | Death's Door   | Hush   | Deals 80 + 35 P damage to one enemy stack; if it dies, it rises as Skeletons on your side.                                    |
 |     5 | The Long Night | Hush   | For 3 rounds, every enemy stack loses 6 + 4 P HP at the end of each round and your most wounded stack heals half of all that. |
@@ -145,7 +145,7 @@ Calls made while building it (bzc.304):
 |     2 | Hurry Up!         | Clock  | One of your stacks takes an extra turn this round.                                                           |
 |     2 | Stink Bomb        | Hush   | Every stack on a hex and the 6 around it, friend or foe, takes 8 + 5 P damage and cannot shoot for 2 rounds. |
 |     3 | Mob Rule          | Bloom  | All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.                            |
-|     3 | Boom Barrel       | Storm  | Deals 20 + 11 P damage to every stack on a hex and the 6 around it, friend or foe.                           |
+|     3 | Boom Barrel       | Storm  | Deals 15 + 8 P damage to every stack on a hex and the 6 around it, friend or foe.                            |
 |     4 | Big Loud Horn     | Storm  | All your stacks get +6 Attack and +2 Speed for 2 rounds and act first.                                       |
 |     5 | Smash Everything! | Storm  | For 3 rounds all your stacks deal double damage, but have 4 less Defense.                                    |
 
@@ -168,20 +168,24 @@ Calls made while building it (bzc.304):
 |     1 | Sugar Rush        | Clock  | One of your stacks moves 3 hexes further, gets +4 Attack and acts first for 3 rounds.                |
 |     1 | Sticky Toffee     | Clock  | One enemy stack cannot walk for 3 rounds.                                                            |
 |     2 | Slice of Cake     | Accord | Heals one of your stacks for 50 + 25 P HP, brings back its dead and ends every harmful effect on it. |
-|     2 | Gingerbread Guard | Accord | Bakes Gingerbread Men worth 60 + 40 P HP on an empty hex to fight for you this battle.               |
-|     3 | Brain Freeze      | Clock  | One enemy stack, however big, misses its next turn.                                                  |
-|     3 | Gumball Hail      | Clock  | Deals 6 + 6 P damage to every enemy stack.                                                           |
+|     2 | Gingerbread Guard | Accord | Bakes Gingerbread Men worth 60 + 30 P HP on an empty hex to fight for you this battle.               |
+|     3 | Brain Freeze      | Clock  | Deals 15 + 9 P damage to one enemy stack, however big, and it misses its next turn.                  |
+|     3 | Gumball Hail      | Clock  | Deals 5 + 5 P damage to every enemy stack.                                                           |
 |     4 | Sugar Crash       | Clock  | For 3 rounds every enemy stack acts last, moves 2 hexes less and deals 40% less damage.              |
-|     5 | Nap Time          | Clock  | Every enemy stack falls asleep and misses its next turn; any damage wakes a stack up.                |
+|     5 | Nap Time          | Clock  | Every enemy stack falls asleep and misses its next turn; nothing wakes them.                         |
 
 Calls made while building it (bead bzc.309):
 
 - **Slice of Cake revives**, as Royal Pardon does and for the same reason.
 - **One missed turn, never two in a row.** Brain Freeze is Dazed, Nap Time is
-  Asleep. Both take this round's turn when it is still to come and the next
+  Napping. Both take this round's turn when it is still to come and the next
   round's when the stack has acted, and both are Holds: a stack that has just
   missed a turn is Wary, so neither spell nor any other Hold takes it before
-  it has had a turn. A sleeper does not strike back; a dazed stack does.
+  it has had a turn. A napping stack does not strike back; a dazed one does.
+- **Nothing wakes a napping stack** (bead bzc.319): any damage did before, so
+  attacking the sleepers undid the spell. Napping is a condition of the book's
+  own, because damage still ends Asleep, which Lullaby, a creature and the
+  Sleeping Cap use. A battle saved with the old sleep keeps it.
 
 ### The Deepforge (sparks, plate, big guns): built
 
@@ -222,8 +226,8 @@ Calls made while building it (bead bzc.309):
 |     1 | Hot Rock      | Storm  | Deals 18 + 8 P damage to one enemy stack, and 6 + 3 P more at each of its next 2 turns.                              |
 |     1 | Thick Hide    | Bloom  | One of your stacks takes 30% less damage from attacks for 3 rounds.                                                  |
 |     2 | Call the Pack | Bloom  | Calls Raptors worth 40 + 20 P HP to an empty hex to fight for you this battle.                                       |
-|     2 | Roar          | Accord | One enemy stack is driven back 3 hexes and cannot strike back this round or the next.                                |
-|     3 | Blood Frenzy  | Bloom  | One of your stacks deals 30% more damage and moves 2 hexes further for 3 rounds.                                     |
+|     2 | Roar          | Accord | One enemy stack is driven back 3 hexes and deals 50% less damage for 2 rounds.                                       |
+|     3 | Blood Frenzy  | Bloom  | One of your stacks deals 30% more damage and moves 1 hex further for 3 rounds.                                       |
 |     3 | Tar Pit       | Accord | Stacks on a hex and the 6 around it, friend or foe, cannot walk for 2 rounds.                                        |
 |     4 | Trample       | Bloom  | A herd runs down a row and the rows beside it: 40 + 24 P damage to every enemy stack there.                          |
 |     5 | The Big One   | Storm  | A meteor: 90 + 42 P damage to every stack within 2 hexes of a hex, friend or foe, and the ground burns for 2 rounds. |
@@ -234,7 +238,7 @@ Calls made while building it (bead bzc.310):
   this round: a stack that has gets its Burning a round longer.
 - **Roar** pushes straight away from the caster's side, as Gust does, and
   stops before a wall, a rock, a stack or the edge. A stack with no way back
-  stays where it is and is Terrified all the same; the forecast says "not
+  stays where it is and is Mollified all the same; the forecast says "not
   pushed: the way is blocked" (`pushes` on the spell).
 - **The Big One**'s ground is Fire of 15 + 6 P for 2 rounds; it replaces
   remains, never a rock or a wall. Fuel doubles the blow, not the fire. The
@@ -275,7 +279,7 @@ the spellbooks, the wheel, the gallery and the AI read the file.
    | Every enemy; the enemies on some hexes    | `foesOf(state, c.side)`; `foesOn(state, c.side, hexes)`                       |
    | End every harmful effect                  | `endBanes(fx, id)`                                                            |
    | A condition with a size                   | `addSized(fx, id, kind, size, clock)`                                         |
-   | Miss the next turn; its clock             | `loseNextTurn(fx, id)`; `nextTurnClock(state, id)` (Asleep for Nap Time)      |
+   | Miss the next turn; its clock             | `loseNextTurn(fx, id)`; `nextTurnClock(state, id)` (Napping for Nap Time)     |
    | A roster creature on a free hex           | `summonRoster(fx, creature, budget, hex, c.side)`, `rosterCount` in the text  |
    | A roster creature out of remains          | `raiseRoster(fx, creature, budget, hex, c.side)`                              |
    | A fallen stack back                       | `fallenOf(state, side)` and `bringBack(fx, id, health)`                       |
@@ -285,19 +289,19 @@ the spellbooks, the wheel, the gallery and the AI read the file.
 4. **Reuse a condition before making one.** "For N rounds" is clock N; clocks
    count down at the end of each round.
 
-   | Effect                            | Kind                                |
-   | --------------------------------- | ----------------------------------- |
-   | More or less Defense              | `shielded`, `venomed`               |
-   | More Attack                       | `fired-up`                          |
-   | Faster, slower                    | `quickened`, `slowed`               |
-   | Acts first, acts last             | `hastened`, `delayed`               |
-   | Its attacks deal N% more, N% less | `enraged`, `mollified`              |
-   | Attacks deal N% less to it        | `armoured`                          |
-   | Its next attack deals double      | `double-blow`                       |
-   | Heals N% of the damage it deals   | `bloodthirsty`                      |
-   | Cannot strike back, walk, shoot   | `terrified`, `stuck`, `hushed`      |
-   | Damage at each of its turns       | `burning`                           |
-   | Misses its next turn              | `dazed`; `asleep` (damage wakes it) |
+   | Effect                            | Kind                                           |
+   | --------------------------------- | ---------------------------------------------- |
+   | More or less Defense              | `shielded`, `venomed`                          |
+   | More Attack                       | `fired-up`                                     |
+   | Faster, slower                    | `quickened`, `slowed`                          |
+   | Acts first, acts last             | `hastened`, `delayed`                          |
+   | Its attacks deal N% more, N% less | `enraged`, `mollified`                         |
+   | Attacks deal N% less to it        | `armoured`                                     |
+   | Its next attack deals double      | `double-blow`                                  |
+   | Heals N% of the damage it deals   | `bloodthirsty`                                 |
+   | Cannot strike back, walk, shoot   | `terrified`, `stuck`, `hushed`                 |
+   | Damage at each of its turns       | `burning`                                      |
+   | Misses its next turn              | `dazed`; `napping`; `asleep` (damage wakes it) |
 
    A kind that only one spell needs (Plague's catching) goes in the same
    file's `conditions`, with an entry in `src/data/keywords.ts`, an icon or an
@@ -334,6 +338,12 @@ The Restless' own two (bzc.304), in their file:
 | ---------- | --------------------------------------------------------------------------------------------------------- | ----------- |
 | Plague     | It loses its size in HP at the start of each of its turns; stacks of its side next to it catch it.        | the spell's |
 | Long Night | It loses its size in HP at the end of each round; the other side's most wounded stack heals half of that. | the spell's |
+
+The Kingdom's own (bzc.319), in its file:
+
+| Condition | What it says                                                      | Icon     |
+| --------- | ----------------------------------------------------------------- | -------- |
+| Napping   | It misses its next turn and cannot strike back. Nothing wakes it. | Asleep's |
 
 HP lost to a condition shows the condition's name above the number. Both
 show their spell's 64 px painting as the badge until they have 16 px icons of

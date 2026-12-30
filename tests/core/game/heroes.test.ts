@@ -13,6 +13,7 @@ import {
   eligibleFeats,
   featOffers,
   gainXp,
+  levelStats,
   heroIncome,
   heroStats,
   levelUpOffer,
@@ -125,6 +126,36 @@ describe("XP and levels (RULES_V2 3.2, 3.3)", () => {
     ]);
     expect(h).toMatchObject({ attack: 4, defense: 3, power: 1, lore: 1 });
     expect(events.filter((e) => e.type === "stat-gained")).toHaveLength(3);
+  });
+
+  it("gives a magic class Attack and Defense in turn at every even level to 12", () => {
+    const magic = HERO_CLASSES["enchanter"]!;
+    expect([2, 3, 4].map((l) => levelStats(magic, l))).toEqual([
+      ["power", "attack"],
+      ["lore"],
+      ["power", "defense"],
+    ]);
+    const second = Array.from({ length: 19 }, (_, i) => i + 2).flatMap((l) =>
+      levelStats(magic, l)
+        .slice(1)
+        .map((stat) => [l, stat]),
+    );
+    expect(second).toEqual([
+      [2, "attack"],
+      [4, "defense"],
+      [6, "attack"],
+      [8, "defense"],
+      [10, "attack"],
+      [12, "defense"],
+    ]);
+    expect(levelStats(WARLORD, 2)).toEqual(["attack"]);
+    const s = plain();
+    const h = { ...hero(s), heroClass: "enchanter", ...magic.stats };
+    const events: GameEvent[] = [];
+    gainXp(h, xpForLevel(5), events);
+    // 1, 1, 2, 2; the pattern's P, L, P, D, then +1 Attack and +1 Defense.
+    expect(h).toMatchObject({ attack: 2, defense: 3, power: 4, lore: 3 });
+    expect(events.filter((e) => e.type === "stat-gained")).toHaveLength(6);
   });
 
   it("applies XP percentages to each gain, floored", () => {

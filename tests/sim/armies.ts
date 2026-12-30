@@ -26,7 +26,7 @@ import {
 import { CREATURES } from "../../src/data/creatures.ts";
 import type { CreatureDef, CreatureId } from "../../src/data/types.ts";
 import { newHeroState } from "../../src/core/game/players.ts";
-import { patternStat } from "../../src/core/game/hero.ts";
+import { levelStats } from "../../src/core/game/hero.ts";
 import { maxMana } from "../../src/core/game/effects.ts";
 import { heroBattleProfile } from "../../src/core/game/battle-profile.ts";
 import type {
@@ -245,7 +245,7 @@ function levelUp(hero: HeroState, level: number, seed: number): HeroState {
   const cls = getHeroClass(hero.heroClass);
   for (let l = 2; l <= level; l++) {
     const h = state.heroes[0] as HeroState;
-    h[patternStat(cls, l)] += 1;
+    for (const stat of levelStats(cls, l)) h[stat] += 1;
     h.level = l;
     h.pendingLevelUps = 1;
     h.levelUpStep = "skill";
@@ -360,8 +360,7 @@ export function buildHero(
   const hero = newHeroState(`sim-${faction}`, def, 0, 0, 0);
   const cls = getHeroClass(classId);
   for (let l = 2; l <= level; l++) {
-    const stat = patternStat(cls, l);
-    hero[stat] += 1;
+    for (const stat of levelStats(cls, l)) hero[stat] += 1;
   }
   hero.level = level;
   const weights = FACTION_SCHOOL_WEIGHTS[faction]?.weights;

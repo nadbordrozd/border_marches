@@ -239,7 +239,7 @@ function describe(
       ) {
         const cues: FxEvent[] = ["battle.condition.land"];
         if (k === "frozen") cues.push("battle.hold.frozen");
-        if (k === "asleep") cues.push("battle.hold.asleep");
+        if (k === "asleep" || k === "napping") cues.push("battle.hold.asleep");
         if (k === "heartened") cues.push("battle.heartened");
         if (k === "lucky") cues.push("battle.lucky");
         return {

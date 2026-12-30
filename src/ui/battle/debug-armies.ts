@@ -14,7 +14,7 @@ import type {
   BattleSide as GameBattleSide,
 } from "../../core/game/battle.ts";
 import { maxMana } from "../../core/game/effects.ts";
-import { patternStat } from "../../core/game/hero.ts";
+import { levelStats } from "../../core/game/hero.ts";
 import { newHeroState } from "../../core/game/players.ts";
 import type { Terrain } from "../../core/map/types.ts";
 import { NAMED_HEROES, getHeroClass } from "../../data/classes.ts";
@@ -56,7 +56,8 @@ function side(
   if (!def) throw new Error(`no ${lean} hero of ${faction}`);
   const hero = newHeroState(`debug-${faction}-${owner}`, def, owner, 0, 0);
   const cls = getHeroClass(def.heroClass);
-  for (let l = 2; l <= 6; l++) hero[patternStat(cls, l)] += 1;
+  for (let l = 2; l <= 6; l++)
+    for (const stat of levelStats(cls, l)) hero[stat] += 1;
   hero.level = 6;
   if (lean === "magic")
     hero.pages = [...new Set([...hero.pages, ...PAGES[faction]])];

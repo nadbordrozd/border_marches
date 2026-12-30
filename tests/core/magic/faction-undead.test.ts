@@ -122,9 +122,9 @@ describe("the Restless' book", () => {
     expect(factionSpells("undead").map((s) => s.text(3))).toEqual([
       "Deals 50 damage to one stack.",
       "One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.",
-      "Raises 21 Skeletons from any fallen stack, friend or foe, to fight for you this battle.",
-      "For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.",
-      "No enemy stack can strike back for 3 rounds.",
+      "Raises 27 Skeletons from any fallen stack, friend or foe, to fight for you this battle.",
+      "For 4 rounds one of your stacks heals all the damage it deals, bringing back its dead.",
+      "No enemy stack can strike back for 5 rounds.",
       "One enemy stack loses 28 HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.",
       "Deals 185 damage to one enemy stack; if it dies, it rises as Skeletons on your side.",
       "For 3 rounds, every enemy stack loses 18 HP at the end of each round and your most wounded stack heals half of all that.",
@@ -154,10 +154,10 @@ describe("each spell", () => {
     const at = { col: 8, row: 5 };
     expect(groundAt(s0, at)?.class).toBe("remains");
     const s1 = cast(s0, "up-again", [H(8, 5)]).state;
-    // 220 HP at 13 a head.
+    // 280 HP at 13 a head.
     const up = s1.stacks.filter((s) => s.creature.id === "skeleton");
     expect(up).toMatchObject([
-      { count: 16, side: "attacker", summoned: true, hex: at },
+      { count: 21, side: "attacker", summoned: true, hex: at },
     ]);
     expect(groundAt(s1, at)).toBeNull();
     expect(
@@ -199,7 +199,7 @@ describe("each spell", () => {
     ).toThrow(/ten stacks/);
   });
 
-  it("Blood Thirst: heals half of what it deals", () => {
+  it("Blood Thirst: heals all it deals, for 4 rounds", () => {
     const s0 = patch(
       field([{ hex: { col: 7, row: 5 }, count: 40 }, MINE[1]!]),
       "a0",
@@ -211,16 +211,19 @@ describe("each spell", () => {
     const s2 = strike(s1, "a0", "d0").state;
     const dealt = hpLost(s1, s2, "d0");
     expect(dealt).toBeGreaterThan(10);
-    expect(hp(s2, "a0") - hp(s1, "a0")).toBe(Math.floor(dealt / 2));
+    expect(hp(s2, "a0") - hp(s1, "a0")).toBe(dealt);
+    expect(stack(s1, "a0").conditions).toMatchObject([
+      { kind: "bloodthirsty", size: 100, clock: 4 },
+    ]);
   });
 
-  it("Terror: no enemy strikes back for 3 rounds", () => {
+  it("Terror: no enemy strikes back for 5 rounds", () => {
     const s0 = field([{ hex: { col: 7, row: 5 } }, MINE[1]!]);
     expect(hpLost(s0, strike(s0, "a0", "d0").state, "a0")).toBeGreaterThan(0);
     const s1 = cast(s0, "terror", []).state;
     for (const id of ["d0", "d1"])
       expect(stack(s1, id).conditions).toMatchObject([
-        { kind: "terrified", clock: 3 },
+        { kind: "terrified", clock: 5 },
       ]);
     expect(kinds(s1, "a0")).toEqual([]);
     expect(hpLost(s1, strike(s1, "a0", "d0").state, "a0")).toBe(0);

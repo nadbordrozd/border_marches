@@ -110,8 +110,8 @@ describe("the Lost World's book", () => {
       "Deals 42 damage to one enemy stack, and 15 more at each of its next 2 turns.",
       "One of your stacks takes 30% less damage from attacks for 3 rounds.",
       "Calls 5 Raptors to an empty hex to fight for you this battle.",
-      "One enemy stack is driven back 3 hexes and cannot strike back this round or the next.",
-      "One of your stacks deals 30% more damage and moves 2 hexes further for 3 rounds.",
+      "One enemy stack is driven back 3 hexes and deals 50% less damage for 2 rounds.",
+      "One of your stacks deals 30% more damage and moves 1 hex further for 3 rounds.",
       "Stacks on a hex and the 6 around it, friend or foe, cannot walk for 2 rounds.",
       "A herd runs down a row and the rows beside it: 112 damage to every enemy stack there.",
       "A meteor deals 216 damage to every stack within 2 hexes of a hex, friend or foe, and the ground there burns for 2 rounds.",
@@ -164,7 +164,7 @@ describe("each spell", () => {
     expect(() => cast(s0, "call-the-pack", [H(8, 5)])).toThrow();
   });
 
-  it("Blood Frenzy: 30% more damage and 2 more Speed for 3 rounds", () => {
+  it("Blood Frenzy: 30% more damage and 1 more Speed for 3 rounds", () => {
     const s0 = field(
       [{ hex: at(1, 5) }, { hex: at(7, 5) }],
       [{ hex: at(8, 5), count: 40 }],
@@ -174,7 +174,7 @@ describe("each spell", () => {
     expect(strike(s1, "a1", "d0").hp).toBe(Math.round(plain * 1.3));
     expect(stack(s1, "a1").conditions).toMatchObject([
       { kind: "enraged", size: 30, clock: 3 },
-      { kind: "quickened", size: 2, clock: 3 },
+      { kind: "quickened", size: 1, clock: 3 },
     ]);
   });
 
@@ -205,11 +205,11 @@ describe("each spell", () => {
 });
 
 describe("Roar", () => {
-  it("drives the stack 3 hexes back and stops it striking back", () => {
+  it("drives the stack 3 hexes back and it hits softer", () => {
     const s1 = cast(field(), "roar", [S("d0")]).state;
     expect(stack(s1, "d0").hex).toEqual(at(11, 5));
     expect(stack(s1, "d0").conditions).toMatchObject([
-      { kind: "terrified", clock: 2 },
+      { kind: "mollified", size: 50, clock: 2 },
     ]);
   });
 
@@ -228,16 +228,17 @@ describe("Roar", () => {
     expect(stack(s1, "a0").hex).toEqual(at(3, 5));
   });
 
-  it("the stack it frightens does not strike back", () => {
+  it("the stack it frightens deals 50% less, striking back too", () => {
     const s0 = field(
       [{ hex: at(1, 5) }, { hex: at(7, 5) }],
       [{ hex: at(8, 5), count: 40 }, { hex: at(9, 5) }],
     );
-    expect(strike(s0, "a1", "d0").struckBack).toBe(true);
+    const plain = strike(s0, "d0", "a1").hp;
     // d1 behind it holds it in place: it stays, and is afraid all the same.
     const s1 = cast(s0, "roar", [S("d0")]).state;
     expect(stack(s1, "d0").hex).toEqual(at(8, 5));
-    expect(strike(s1, "a1", "d0").struckBack).toBe(false);
+    expect(strike(s1, "d0", "a1").hp).toBe(Math.round(plain * 0.5));
+    expect(strike(s1, "a1", "d0").struckBack).toBe(true);
   });
 
   it("stops before a rock, a stack and the edge", () => {

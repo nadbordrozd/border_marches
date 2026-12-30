@@ -13,14 +13,15 @@
  * .orchestration/sim/<tag>/magic.mjs, and later runs of the tag play that
  * bundle, so editing the source does not disturb a run. A part is one block
  * of seeds of one stage, hero mode, faction and spell; its file is
- * .orchestration/sim/<tag>/<part>.jsonl. With a load average above 20 only
+ * .orchestration/sim/<tag>/<part>.jsonl. When others use the processor only
  * three processes run. --bundle <tag> plays another tag's bundle (the same
- * rules under another --ai).
+ * rules under another --ai). --has, --leans and --lever go to every part and are
+ * not in its name: give each a tag of its own with --bundle.
  */
 /* global process, console, setTimeout */
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
-import { loadavg } from "node:os";
+import { cpus } from "node:os";
 import { join, resolve } from "node:path";
 import { build } from "vite";
 
@@ -69,6 +70,9 @@ for (let b = 0; b < num("blocks", 5); b++)
             ...["--from", from, "--seeds", num("seeds", 4)],
             ...["--own", own, "--foe", foe, "--ai", opt.get("ai") ?? "v2"],
             ...(of === "all" ? [] : ["--of", of]),
+            ...["has", "leans", "lever"].flatMap((k) =>
+              opt.has(k) ? [`--${k}`, opt.get(k)] : [],
+            ),
           ].map(String);
           const scale = own === "1" && foe === "1" ? "" : `_${own}x${foe}`;
           const name = `${what}_${stage}_${hero}_${of}_${v === "-" ? "none" : v}_${from}${scale}`;
@@ -77,13 +81,29 @@ for (let b = 0; b < num("blocks", 5); b++)
 const todo = parts.filter((p) => !existsSync(join(dir, `${p.name}.jsonl`)));
 console.log(`${tag}: ${todo.length} of ${parts.length} parts to play`);
 const t0 = Date.now();
+/** The processor time all cores spent idle, and in all, since the last call. */
+let last = [0, 0];
+function idleShare() {
+  let idle = 0;
+  let all = 0;
+  for (const { times } of cpus()) {
+    idle += times.idle;
+    all += times.user + times.nice + times.sys + times.irq + times.idle;
+  }
+  const share = (idle - last[0]) / Math.max(1, all - last[1]);
+  last = [idle, all];
+  return share;
+}
+idleShare();
 let running = 0;
 let done = 0;
 let bad = 0;
 await new Promise((finish) => {
   const next = () => {
     if (todo.length === 0 && running === 0) return finish();
-    const most = Math.min(num("procs", 5), loadavg()[0] > 20 ? 3 : 5);
+    // Under load from others (a load average alone also counts processes
+    // that wait for the disk) no more than three play.
+    const most = running >= 3 && idleShare() < 0.2 ? 3 : num("procs", 5);
     while (running < most && todo.length > 0) {
       const p = todo.shift();
       const child = spawn(

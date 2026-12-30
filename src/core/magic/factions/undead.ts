@@ -154,14 +154,14 @@ export const UNDEAD_BOOK: FactionBook = {
       target: "anyRemains",
       summons: "skeleton",
       fuel: (m, p) =>
-        fuelPart(rosterCount("skeleton", m * n(100, 60, p)), "Skeletons"),
-      scale: { base: 100, per: 60 },
+        fuelPart(rosterCount("skeleton", m * n(120, 80, p)), "Skeletons"),
+      scale: { base: 120, per: 80 },
       text: (p) => {
-        const k = rosterCount("skeleton", n(100, 60, p));
+        const k = rosterCount("skeleton", n(120, 80, p));
         return `Raises ${k} Skeletons from any fallen stack, friend or foe, to fight for you this battle.`;
       },
       more: (p) =>
-        `Skeletons worth ${n(100, 60, p)} HP. The remains are used up, and the Skeletons leave when the battle ends.`,
+        `Skeletons worth ${n(120, 80, p)} HP. The remains are used up, and the Skeletons leave when the battle ends.`,
       check(state, actorId, t) {
         if (!isFreeHex(state, hexOf(t[0]))) return "a stack stands on it";
         const side = casterSide(state, actorId);
@@ -171,7 +171,7 @@ export const UNDEAD_BOOK: FactionBook = {
         return living < MOST_STACKS ? null : "you already have ten stacks";
       },
       resolve(fx, _a, t, c) {
-        skeletons(fx, dbl(n(100, 60, c.power), c), hexOf(t[0]), c.side);
+        skeletons(fx, dbl(n(120, 80, c.power), c), hexOf(t[0]), c.side);
       },
     },
     {
@@ -181,13 +181,13 @@ export const UNDEAD_BOOK: FactionBook = {
       tier: 2,
       mana: 7,
       target: "friendly",
-      fuel: (m) => percent(m * 50, "of the damage healed", "bloodthirsty"),
+      fuel: null,
       text: () =>
-        "For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.",
+        "For 4 rounds one of your stacks heals all the damage it deals, bringing back its dead.",
       more: () =>
-        "Shots and strikes back count too. The stack is Bloodthirsty 50 and never grows past the size it started with.",
-      resolve(fx, _a, t, c) {
-        addSized(fx, stackOf(t[0]), "bloodthirsty", dbl(50, c), 3);
+        "Shots and strikes back count too. The stack is Bloodthirsty 100 and never grows past the size it started with.",
+      resolve(fx, _a, t) {
+        addSized(fx, stackOf(t[0]), "bloodthirsty", 100, 4);
       },
     },
     {
@@ -198,11 +198,11 @@ export const UNDEAD_BOOK: FactionBook = {
       mana: 10,
       target: "allEnemies",
       fuel: null,
-      text: () => "No enemy stack can strike back for 3 rounds.",
+      text: () => "No enemy stack can strike back for 5 rounds.",
       more: () => "Each enemy stack is Terrified.",
       resolve(fx, _a, _t, c) {
         for (const id of foesOf(fx.state, c.side))
-          fx.addCondition(id, { kind: "terrified", clock: 3 });
+          fx.addCondition(id, { kind: "terrified", clock: 5 });
       },
     },
     {
