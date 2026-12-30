@@ -67,28 +67,6 @@
     padding: 4px 6px;
   }
 
-  /* The magic wheel's button is 40 px tall and hangs over its line: clear
-     of the header's rule. */
-  .gm-menu .gm-new {
-    padding-top: 18px;
-  }
-
-  /* The setup (bead bzc.285): its Options fold is a target too. (This file
-     loads before game.css, hence the longer selectors.) */
-  .gm-new-bar .gm-options summary {
-    align-items: center;
-    min-height: 44px;
-    box-sizing: border-box;
-  }
-
-  @media (max-height: 800px) {
-    .gm-menu > .gm-menu-box {
-      gap: 8px;
-      padding-top: 8px;
-      padding-bottom: 8px;
-    }
-  }
-
   /* No keyboard until a real key is pressed (touch.ts, bead bzc.286): no
      key badges, no key lists. */
   html:not(.bm-keyboard)
@@ -176,11 +154,6 @@
     background: var(--gm-trim-light);
     border: 2px solid var(--gm-ink);
     border-radius: 50%;
-  }
-
-  /* Beside the title and Continue on the smallest tablets. */
-  .gm-menu .gm-menu-head .gm-sound {
-    width: 350px;
   }
 
   /* The battle help: its parts share one column of names. */

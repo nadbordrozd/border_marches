@@ -146,6 +146,9 @@ Changes:
 3. P3 The seed and the computer difficulty move under an "Options" fold;
    defaults stay as now. (UI2-16)
 4. The faction cards gave way to a row of players (bead bzc.292), see below.
+5. Replaced on 2026-12-30 (bead bzc.322.5) by two painted screens, the title
+   and the war table: [ui.md](../art/classes/ui.md#the-title). Points 1 and 3
+   are history; point 2 holds, and the rules of the row of players too.
 
 #### The row of players (bead bzc.292)
 
@@ -157,13 +160,15 @@ seat, in its colour, with a creature of its faction for a crest.
 | -------------------------------------------------- | -------------------------------------------------------------------------- |
 | Click or tap a shield                              | The next faction, and Random after the last; right- or Shift-click go back |
 | Click or tap the badge under another seat's shield | You play that colour; the factions stay where they are                     |
+| Click or tap a faction's painting                  | The player last touched gets that faction                                  |
+| `+`, and the small cross on the last shield        | One player more or fewer (random maps)                                     |
 | Hover (long-press by touch)                        | The faction's card: army, play style, trait, magic                         |
 
 - The only text is the faction's name and "You"; a gold rim marks your seat.
 - Any mix goes, repeats included. Random is drawn from the game's seed when
   the game starts, and is a faction nobody else has while one is left.
 - On a named map the poster shows each start in its seat's colour, and raises
-  the one whose shield is under the pointer. A random map has no picture yet.
+  the one whose shield is under the pointer. A random map is drawn too.
 - A map may lock seats: `NamedMapDef.locks`, one `{ faction?, kind? }` or null
   per seat. A locked shield or badge shows a padlock, does not change, and its
   card says why. No shipped map locks any.

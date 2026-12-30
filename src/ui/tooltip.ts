@@ -216,13 +216,14 @@ function fill(
   return p;
 }
 
-/** What a node's card stands to the left of, when there is room. */
+/** What a node's card stands to the left of, or under. */
 const besides = new WeakMap<Element, Element>();
 
 /**
  * `node`'s card opens to the left of `anchor`, at its top, instead of at the
- * pointer, so it covers neither the node nor its neighbours (the setup's row
- * of players); where there is no room on the left it opens as usual.
+ * pointer, so it covers neither the node nor its neighbours (the war table's
+ * players and factions); with no room on the left it opens under `anchor`,
+ * and with none there either as usual.
  */
 export function setTipBeside<T extends Element>(node: T, anchor: Element): T {
   besides.set(node, anchor);
@@ -244,6 +245,13 @@ function position(
       const lowest = window.innerHeight - MARGIN - r.height;
       p.style.left = `${Math.round(left)}px`;
       p.style.top = `${Math.round(Math.max(MARGIN, Math.min(at.top, lowest)))}px`;
+      return;
+    }
+    const under = at.bottom + MARGIN;
+    if (under + r.height <= window.innerHeight - MARGIN) {
+      const right = window.innerWidth - MARGIN - r.width;
+      p.style.left = `${Math.round(Math.max(MARGIN, Math.min(x - r.width / 2, right)))}px`;
+      p.style.top = `${Math.round(under)}px`;
       return;
     }
   }

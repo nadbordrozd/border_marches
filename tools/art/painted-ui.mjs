@@ -15,27 +15,40 @@
 // layout out); such a file does not validate.
 //
 // A layout: { "size": [w, h], "background": "#hex"?, "output": "public/...webp",
+//             "cuts": [{ "output": "public/...webp", "box": [x, y, w, h] }...]? (in place of
+//             "output": a large picture in parts, each loaded where it shows),
+//             "shades": n? (every channel to a multiple of n: takes of a few hundred
+//             nearly equal colours come to less than half the bytes),
 //             "pieces": { name: piece }, "layers": [layer], "page": [page...]? }
 // A piece:  { "from": "<set>/<id>#<n>", "cols": [span...], "rows": [span...],
-//             "tone": [r, g, b]?, "round": true?, "flip": true?, "clear": ["#hex"...]?, "within": [[x, y, w, h]...]? }
+//             "tone": [r, g, b]?, "round": true?, "clear": ["#hex"...]?, "within": [[x, y, w, h]...]?,
+//             "key": { "colour", "cut", ... }?, "fade": [left, top, right, bottom]?, "flip": true?,
+//             "erase": [[x, y, w, h]...]? }
 //   A span is [a, b) of the master, or [a, b, n]: that stretch repeated until
 //   it is n long (forth and back, so a grain or a shine has no jump); the
 //   spans follow one another. No spans: the whole side. "tone" multiplies the
-//   colours, "round" cuts an ellipse out, "flip" mirrors it left to right, "clear" makes those colours, and
+//   colours, "round" cuts an ellipse out, "flip" mirrors it left to right (before all
+//   that follows), "clear" makes those colours, and
 //   any within 24 of one, transparent where they touch the piece's edge (only
-//   inside the "within" boxes, when there are any).
+//   inside the "within" boxes, when there are any). "key" cuts it out of a flat
+//   bright background (keyColour in lib/png.mjs). "fade" lets the piece run out
+//   in a fine grain of dots over that many pixels at each side, so that two
+//   skies meet without a line. "erase" empties boxes of it.
 // A page:   { "paper": [x, y, w, h], "edge": n, "fold": ["left" | "right", n]? }
 //   Clears a painted sheet for writing. "paper" is a plain box in the middle
 //   of it: the light sheet round the box keeps its darker torn border only
 //   "edge" to "edge" + 4 px wide (and "fold" px towards the spine of a book),
 //   the rest and the inner ends of its tears are filled with the paper.
-// A layer:  { "piece": name, "at": [x, y], "grid": [nx, ny, dx, dy]? }
+// A layer:  { "piece": name, "at": [x, y], "grid": [nx, ny, dx, dy]?, "seam": [left, top, right, bottom]? }
+//   "seam" lets the piece begin, within that many pixels of each side, where
+//   it is most like what already lies there: a join along a cloud's edge or a
+//   blade of grass. Better than "fade" between two paintings of one thing.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { loadConfig, readJson, writeFileAtomic } from "./lib/common.mjs";
-import { blank, composite, decodePng, encodePng, parseColour, pixelSha256 } from "./lib/png.mjs";
+import { blank, composite, crop, decodePng, encodePng, keyColour, parseColour, pixelSha256 } from "./lib/png.mjs";
 import { decodeWebpLossless } from "./lib/webp.mjs";
 
 const cfg = loadConfig();
@@ -75,6 +88,86 @@ export function cutPiece(src, piece) {
     }),
   );
   if (piece.clear !== undefined) clearEdge(out, piece.clear.map(parseColour), piece.within);
+  const cut = piece.key === undefined ? out : keyColour(out, piece.key);
+  for (const [x, y, w, h] of piece.erase ?? [])
+    for (let row = y; row < y + h; row++) cut.data.fill(0, (row * cut.width + x) * 4, (row * cut.width + x + w) * 4);
+  if (piece.fade !== undefined) fadeEdges(cut, piece.fade);
+  return cut;
+}
+
+/** An 8 x 8 Bayer matrix, 0..63: which dot of a grain goes first. */
+const GRAIN = Array.from({ length: 64 }, (_, i) => {
+  const [x, y] = [i % 8, Math.floor(i / 8)];
+  let v = 0;
+  for (let bit = 0; bit < 3; bit++) {
+    const [a, b] = [(x >> bit) & 1, (y >> bit) & 1];
+    v += ((a ^ b) * 2 + b) << (2 * (2 - bit));
+  }
+  return v;
+});
+
+/** Thins a piece out towards its sides: whole pixels go, none turns pale. */
+function fadeEdges(raster, [left, top, right, bottom]) {
+  const { width: w, height: h, data } = raster;
+  const part = (at, over) => (over > 0 ? Math.min(1, (at + 0.5) / over) : 1);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const stays = Math.min(part(x, left), part(w - 1 - x, right)) * Math.min(part(y, top), part(h - 1 - y, bottom));
+      if (stays < 1 && stays * 64 <= GRAIN[(y % 8) * 8 + (x % 8)] + 0.5) data.fill(0, (y * w + x) * 4, (y * w + x) * 4 + 4);
+    }
+}
+
+/**
+ * Joins a piece to what lies under it: inside `depth` pixels of each side
+ * [left, top, right, bottom] the piece begins along the line where the two
+ * pictures differ least, so the join runs along clouds and blades of grass
+ * and not straight across them. `at` is the piece's place on `under`.
+ */
+export function seamEdges(piece, under, [ax, ay], depth) {
+  const { width: w, height: h } = piece;
+  const out = { width: w, height: h, data: piece.data.slice() };
+  depth.forEach((deep, side) => {
+    if (!deep) return;
+    const across = side % 2 === 1;
+    const long = across ? w : h;
+    const last = (across ? h : w) - 1;
+    const pixel = (i, d) => {
+      const k = side < 2 ? d : last - d;
+      return across ? [i, k] : [k, i];
+    };
+    const unlike = (i, d) => {
+      const [x, y] = pixel(i, d);
+      const s = (y * w + x) * 4;
+      if (piece.data[s + 3] === 0) return 0;
+      const [ux, uy] = [x + ax, y + ay];
+      if (ux < 0 || uy < 0 || ux >= under.width || uy >= under.height) return 0;
+      const u = (uy * under.width + ux) * 4;
+      if (under.data[u + 3] === 0) return 3 * 255;
+      return [0, 1, 2].reduce((sum, k) => sum + Math.abs(piece.data[s + k] - under.data[u + k]), 0);
+    };
+    // The cheapest way along the side, one step in or out at a time.
+    const cost = [];
+    const from = [];
+    for (let i = 0; i < long; i++) {
+      cost.push(new Float64Array(deep));
+      from.push(new Int32Array(deep));
+      for (let d = 0; d < deep; d++) {
+        let best = d;
+        if (i > 0)
+          for (const n of [d - 1, d + 1]) if (n >= 0 && n < deep && cost[i - 1][n] + 2 < cost[i - 1][best] + (best === d ? 0 : 2)) best = n;
+        from[i][d] = best;
+        cost[i][d] = unlike(i, d) + (i > 0 ? cost[i - 1][best] + (best === d ? 0 : 2) : 0);
+      }
+    }
+    let d = cost[long - 1].indexOf(Math.min(...cost[long - 1]));
+    for (let i = long - 1; i >= 0; i--) {
+      for (let k = 0; k < d; k++) {
+        const [x, y] = pixel(i, k);
+        out.data.fill(0, (y * w + x) * 4, (y * w + x) * 4 + 4);
+      }
+      d = from[i][d];
+    }
+  });
   return out;
 }
 
@@ -172,11 +265,14 @@ function paint(layout, raw = false) {
   };
   const out = blank(...layout.size, layout.background === undefined ? [0, 0, 0, 0] : parseColour(layout.background));
   for (const layer of layout.layers) {
-    const piece = pieceOf(layer.piece);
+    const whole = pieceOf(layer.piece);
+    const piece = layer.seam === undefined ? whole : seamEdges(whole, out, layer.at, layer.seam);
     const [nx, ny, dx, dy] = layer.grid ?? [1, 1, 0, 0];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) composite(out, piece, layer.at[0] + i * dx, layer.at[1] + j * dy);
   }
   for (const page of layout.page ?? []) clearPage(out, page);
+  if (layout.shades !== undefined)
+    for (let i = 0; i < out.data.length; i++) if (i % 4 !== 3) out.data[i] = Math.min(255, Math.round(out.data[i] / layout.shades) * layout.shades);
   return out;
 }
 
@@ -186,7 +282,7 @@ function encode(raster) {
     const from = path.join(dir, "in.png");
     const to = path.join(dir, "out.webp");
     fs.writeFileSync(from, encodePng(raster));
-    execFileSync("cwebp", ["-quiet", "-lossless", "-z", "6", "-metadata", "none", from, "-o", to]);
+    execFileSync("cwebp", ["-quiet", "-lossless", "-z", "9", "-metadata", "none", from, "-o", to]);
     return fs.readFileSync(to);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -204,14 +300,17 @@ function main() {
   for (const name of args.length > 0 ? args : names()) {
     const list = [readJson(path.join(LAYOUTS, `${name}.json`))].flat();
     for (const layout of list) {
-      const file = path.join(cfg.root, layout.output);
-      const raster = paint(layout, raw);
-      const same = fs.existsSync(file) && pixelSha256(decodeWebpLossless(fs.readFileSync(file))) === pixelSha256(raster);
-      files += 1;
-      if (same) continue;
-      if (command === "validate") throw new Error(`${layout.output} is not what art/ui/${name}.json gives: node tools/art/painted-ui.mjs bake ${name}`);
-      writeFileAtomic(file, encode(raster));
-      console.log(`wrote ${layout.output} ${raster.width}x${raster.height} ${fs.statSync(file).size} bytes`);
+      const whole = paint(layout, raw);
+      for (const { output, box } of layout.cuts ?? [{ output: layout.output }]) {
+        const file = path.join(cfg.root, output);
+        const raster = box === undefined ? whole : crop(whole, ...box);
+        const same = fs.existsSync(file) && pixelSha256(decodeWebpLossless(fs.readFileSync(file))) === pixelSha256(raster);
+        files += 1;
+        if (same) continue;
+        if (command === "validate") throw new Error(`${output} is not what art/ui/${name}.json gives: node tools/art/painted-ui.mjs bake ${name}`);
+        writeFileAtomic(file, encode(raster));
+        console.log(`wrote ${output} ${raster.width}x${raster.height} ${fs.statSync(file).size} bytes`);
+      }
     }
   }
   console.log(`painted-ui: ${files} file(s) ${command === "bake" ? "baked" : "verified"}`);

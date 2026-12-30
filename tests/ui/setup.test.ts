@@ -27,7 +27,7 @@ import {
   readWaterSetting,
   waterFor,
   writeWaterSetting,
-} from "../../src/ui/app.ts";
+} from "../../src/ui/setup.ts";
 import { randomMap, randomMapPicture } from "../../src/ui/random-map.ts";
 import { readSave, saveGame } from "../../src/ui/save.ts";
 import { factionShowcase } from "../../src/ui/seat-row.ts";

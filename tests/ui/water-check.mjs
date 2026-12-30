@@ -1,5 +1,5 @@
 // Screenshots of Water in new-game setup and a new Islands game (bead
-// border_marches-bzc.155). Not a simulation: the setup screen, one new
+// border_marches-bzc.155). Not a simulation: the New game screen, one new
 // game started, no turn ends and no battles.
 //
 //   node tests/ui/water-check.mjs [--out=<dir>] [--size=1280x800]
@@ -12,7 +12,7 @@
 import {
   check,
   evaluate,
-  go,
+  openNewGame,
   idle,
   run,
   sleep,
@@ -26,24 +26,19 @@ const shot = async (name) => {
 };
 
 async function main() {
-  await go("?mute=1&size=M&players=2&seed=11&water=islands");
-  await waitFor("document.querySelector('.gm-menu-new')", "the setup screen");
+  await openNewGame("?mute=1&size=M&players=2&seed=11&water=islands");
   const row = await evaluate(`(() => {
     const field = document.querySelector('.gm-water');
     if (!field) return null;
-    return [...field.querySelectorAll('button')].map((b) => b.textContent + (b.classList.contains('gm-selected') ? '*' : '') + (b.disabled ? '-' : ''));
+    return [...field.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') + (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + (b.getAttribute('aria-disabled') === 'true' ? '-' : ''));
   })()`);
   check(
     JSON.stringify(row) ===
       JSON.stringify(["None", "Coast", "Inland Sea", "Islands*"]),
     `water row ${JSON.stringify(row)}`,
   );
-  await evaluate(`(() => {
-    const field = document.querySelector('.gm-water');
-    field.scrollIntoView({ block: 'center' });
-  })()`);
   await shot("setup");
-  await evaluate("document.querySelector('.gm-menu-new').click()");
+  await evaluate("document.querySelector('.wt-start').click()");
   await waitFor("window.__bmGame", "adventure screen", 60000);
   await idle();
   const s = await evaluate(`(() => {

@@ -1,0 +1,137 @@
+{
+  "vista-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.051Z"
+  },
+  "sky-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.159Z"
+  },
+  "sky-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.263Z"
+  },
+  "night-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.369Z"
+  },
+  "west-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.475Z"
+  },
+  "east-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.590Z"
+  },
+  "hill-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.692Z"
+  },
+  "hill-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.796Z"
+  },
+  "hill-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:38.900Z"
+  },
+  "firs-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:39.009Z"
+  },
+  "palms-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Part of the title scene: same evening light and pixel size as its neighbours, seams lost in the grain; seen native and enlarged in the finished scene.",
+    "at": "2026-12-30T22:10:39.116Z"
+  },
+  "board-left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clean board with an arrow end and room for a word.",
+    "at": "2026-12-30T22:10:39.220Z"
+  },
+  "board-right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clean board, lit by the lantern, room for a word.",
+    "at": "2026-12-30T22:10:39.328Z"
+  },
+  "post-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Strong post with a lantern; the foot is blended into the meadow by the layout.",
+    "at": "2026-12-30T22:10:39.431Z"
+  },
+  "knight-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Whole rider seen from behind, looking at the castle; the pennant is waved by code.",
+    "at": "2026-12-30T22:10:39.538Z"
+  },
+  "goblin-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Funny goblin peeking from behind a stone; the cut right side is thinned by the layout.",
+    "at": "2026-12-30T22:10:39.642Z"
+  },
+  "cloud-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Good drifting cloud; its cut side is thinned and two stray wisps erased by the layout.",
+    "at": "2026-12-30T22:10:39.747Z"
+  },
+  "vista-b#0": {
+    "verdict": "REJECTED",
+    "notes": "A second castle and weaker shapes than vista-a.",
+    "at": "2026-12-30T22:10:39.839Z"
+  },
+  "west-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Brings its own sun: two suns in one sky.",
+    "at": "2026-12-30T22:10:39.935Z"
+  },
+  "east-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Brings its own sun.",
+    "at": "2026-12-30T22:10:40.035Z"
+  },
+  "east-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Still a sun of its own.",
+    "at": "2026-12-30T22:10:40.135Z"
+  },
+  "hill-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The crest is too curved to join the neighbours.",
+    "at": "2026-12-30T22:10:40.231Z"
+  },
+  "post-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Boards too small for words and a glow painted into the background.",
+    "at": "2026-12-30T22:10:40.325Z"
+  },
+  "knight-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Cropped at the picture's edge.",
+    "at": "2026-12-30T22:10:40.429Z"
+  },
+  "thicket-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Tree tops cut off.",
+    "at": "2026-12-30T22:10:40.521Z"
+  },
+  "thicket-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Tree tops cut off.",
+    "at": "2026-12-30T22:10:40.624Z"
+  },
+  "goblin-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Reads as an egg, and the goblin is too small.",
+    "at": "2026-12-30T22:10:40.722Z"
+  }
+}

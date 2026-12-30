@@ -1,7 +1,7 @@
 /* global Buffer, URLSearchParams, WebSocket, console, fetch, process, setTimeout */
 // What a player's first load costs (bead border_marches-bzc.284): one cold
-// load of a production build in headless Chrome, from the click on New game
-// (or Continue) to the playable map, on a slowed connection. Not a
+// load of a production build in headless Chrome: what the title needs, then
+// from the click on Start (or Continue) to the playable map, on a slowed connection. Not a
 // simulation: a new game is made, nothing is played.
 //
 //   npm run build && node tests/ui/load-check.mjs [options]
@@ -11,7 +11,9 @@
 //                       served; the live site serves HTTP/2 as we do)
 //   --kbps=4000         download speed, kilobits a second (0: not limited)
 //   --latency=100       added to every request, ms
-//   --query=<k=v&...>   the game's address (default seed=7&size=M)
+//   --query=<k=v&...>   the game's address (default: the title,
+//                       New game, then Start with seed 7; an address with a
+//                       seed and the like opens the New game screen itself)
 //   --continue          press Continue (a game is made and saved first)
 //   --dwell=0           ms on the menu before the click, as a player choosing
 //   --fail=<text>       requests whose address holds this fail until the
@@ -48,6 +50,8 @@ const flags = Object.fromEntries(
   }),
 );
 const DIST = resolve(flags.dist ?? "dist");
+/** The most the title may need before it is whole (measured: see ui.md). */
+const FIRST_KB = 760;
 const KBPS = Number(flags.kbps ?? 4000);
 const LATENCY = Number(flags.latency ?? 100);
 const DWELL = Number(flags.dwell ?? 0);
@@ -284,7 +288,7 @@ async function shot(name) {
 const PROBE = `(() => {
   const t = (window.__load = { click: null, feedback: null, playable: null, tasks: [] });
   addEventListener("click", (e) => {
-    if (t.click === null && e.target.closest?.(".gm-menu-main")) t.click = e.timeStamp;
+    if (t.click === null && e.target.closest?.(".wt-start, .gm-menu-continue")) t.click = e.timeStamp;
   }, true);
   new PerformanceObserver((list) => {
     for (const e of list.getEntries())
@@ -336,16 +340,27 @@ async function main() {
     await send("Emulation.setEmulatedMedia", {
       features: [{ name: "prefers-reduced-motion", value: "reduce" }],
     });
-  const query = new URLSearchParams(flags.query ?? "seed=7&size=M");
+  const query = new URLSearchParams(flags.query ?? "");
   query.set("mute", "1");
   const address = `${base}?${query}`;
   const start =
-    flags.continue === undefined ? ".gm-menu-new" : ".gm-menu-continue";
+    flags.continue === undefined ? ".wt-start" : ".gm-menu-continue";
+  const toTable = async () => {
+    await evaluate(`document.querySelector(".gm-menu-new").click()`);
+    await waitFor(`document.querySelector(".wt-start")`, "the war table");
+    if (flags.query === undefined)
+      await evaluate(`(() => {
+        const seed = document.querySelector(".wt-seed");
+        seed.value = "7";
+        seed.dispatchEvent(new Event("input"));
+      })()`);
+  };
   if (flags.continue !== undefined) {
     // Make and save the game first; its files are then dropped again.
     await send("Page.navigate", { url: address });
     await waitFor(`document.querySelector(".gm-menu-new")`, "the menu");
-    await evaluate(`document.querySelector(".gm-menu-new").click()`);
+    await toTable();
+    await evaluate(`document.querySelector(".wt-start").click()`);
     await waitFor(`localStorage.getItem("border-marches.save")`, "the save");
     await send("Page.navigate", { url: "about:blank" });
     await send("Network.clearBrowserCache");
@@ -361,11 +376,27 @@ async function main() {
   if (flags.fail !== undefined)
     await send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
   await send("Page.navigate", { url: address });
-  await waitFor(`document.querySelector("${start}")`, "the menu");
+  await waitFor(`document.querySelector(".tl-board")`, "the title");
   await waitFor(
     `[...document.images].every((i) => i.complete)`,
-    "the menu's pictures",
+    "the title's pictures",
   );
+  // What came before the title was whole: the player's first download. On a
+  // fast line the game's own files are already coming in behind the title by
+  // the time this looks, so its last picture is the end of the count.
+  const loaded = [...requests.values()].filter((r) => r.end !== null);
+  const whole = Math.max(
+    ...loaded.filter((r) => r.url.includes("/ui/title/")).map((r) => r.end),
+  );
+  if (!Number.isFinite(whole))
+    pageErrors.push("the title loaded no picture: nothing to measure");
+  const first = loaded.filter((r) => r.end <= whole);
+  const firstKB = Math.round(first.reduce((n, r) => n + r.bytes, 0) / 1000);
+  if (firstKB > FIRST_KB)
+    pageErrors.push(`the title needs ${firstKB} KB, more than ${FIRST_KB}`);
+  await shot("title");
+  if (flags.continue === undefined) await toTable();
+  await waitFor(`document.querySelector("${start}")`, start);
   await sleep(DWELL);
   await shot("menu");
   sinceClick = true;
@@ -414,6 +445,8 @@ async function main() {
     protocol: all[0]?.protocol,
     kbps: KBPS,
     latency: LATENCY,
+    firstKB,
+    firstRequests: first.length,
     menuRequests: all.length - after.length,
     menuKB: kb(all.filter((r) => !r.click)),
     requests: real.length,

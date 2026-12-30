@@ -1,0 +1,245 @@
+{
+  "set": "title-screen",
+  "bead": "border_marches-bzc.322.5",
+  "class": "ui",
+  "exploration": false,
+  "_doc": "The title picture (a crossroads at sunset, a signpost whose boards are the menu) and the war table of a new game. Class contract: docs/art/classes/ui.md; painterly, drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted"
+  },
+  "recipes": [
+    {
+      "id": "vista-a",
+      "concept": "THE VIEW, all in one: mood and composition",
+      "width": 768,
+      "height": 340,
+      "seed": 32501,
+      "subject": "A wide fairy-tale landscape at golden sunset, seen from a hilltop: in the middle a storybook castle with blue cone roofs and warm lit windows on a green hill, to the right a jungle with a long-necked dinosaur and a smoking volcano, far to the right pink candy hills with lollipop trees, to the left a crooked graveyard chapel under dead trees and a snowy mountain with brass chimneys puffing steam. A winding dirt road leads to them all. Big glowing orange and violet clouds. Cute and adventurous, no people. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "vista-b",
+      "concept": "THE VIEW, tall take for the middle",
+      "width": 512,
+      "height": 512,
+      "seed": 32502,
+      "subject": "A storybook castle with blue cone roofs, red banners and warm lit windows on a green hill, seen from another hill at golden sunset, a winding dirt road leading to it through fields and woods, a river with a stone bridge, snowy mountains far behind, a huge sky of glowing orange and violet clouds filling the upper half. Cute and adventurous, no people. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "sky-a",
+      "concept": "THE SKY over the view",
+      "width": 768,
+      "height": 340,
+      "seed": 32511,
+      "subject": "Only a sky at sunset, nothing else: heavy rolling violet and plum clouds with glowing orange undersides, darker violet at the top with a few first small stars, glowing orange at the bottom edge. No land, no sun, no birds. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "west-a",
+      "concept": "THE VIEW, further left: the Restless and the Deepforge",
+      "width": 576,
+      "height": 340,
+      "seed": 32512,
+      "subject": "A wide fairy-tale landscape at golden sunset, seen from a hilltop: a crooked old chapel with violet lit windows and leaning gravestones among bare dead trees on a grey-green hill, behind it a big snowy mountain with a dwarven gate, brass chimneys and pipes puffing steam. Dark green meadows, big glowing orange and violet clouds. Cute and adventurous, no people. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "east-a",
+      "concept": "THE VIEW, further right: the Candy Kingdom and the Horde",
+      "width": 576,
+      "height": 340,
+      "seed": 32513,
+      "subject": "A wide fairy-tale landscape at golden sunset, seen from a hilltop: pink candy hills with lollipop trees and a gingerbread palace with icing roofs, and further right a goblin camp of patched hide tents with crooked wooden palisades, bone totems and a campfire on rusty badlands rocks. Big glowing orange and violet clouds. Cute and adventurous, no people. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "hill-a",
+      "concept": "THE HILL in front, with the crossroads; cut out along its top",
+      "width": 768,
+      "height": 340,
+      "seed": 32514,
+      "subject": "The rounded top of a dark green grassy hill in the foreground at dusk, seen from just above, filling the lower three quarters of the picture, with wild flowers, tufts of grass and mossy stones, and in the middle a sandy dirt crossroads where four paths meet. Everything above the hill is one flat plain pure cyan #00ffff background, no sky, no clouds, no trees. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "post-a",
+      "concept": "THE SIGNPOST with blank boards",
+      "width": 400,
+      "height": 400,
+      "seed": 32515,
+      "subject": "One big old wooden signpost at a crossroads seen straight from the front: a thick weathered oak post with iron bands, on it four wide blank wooden arrow boards one above the other, pointing alternately left and right, each a long carved plank with iron nails and nothing written, a small glowing lantern hanging from the top, grass and stones at its foot. Behind it one flat plain pure cyan #00ffff background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "knight-a",
+      "concept": "THE HERO on the hill, from behind",
+      "width": 240,
+      "height": 272,
+      "seed": 32516,
+      "subject": "A small brave knight in shining armour with a red cape sitting on a white horse, seen from behind at three quarters, looking away into the distance, holding a tall lance upright with a long red pennant streaming to the right. Cute, rounded, sunset light on the edges. Whole horse and lance inside the picture. Behind them one flat plain pure cyan #00ffff background, no ground. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "sky-b",
+      "concept": "THE SKY further left and right",
+      "width": 768,
+      "height": 340,
+      "seed": 32521,
+      "subject": "Only a sky at sunset, nothing else: long rolling violet and plum clouds with glowing orange undersides, dark violet at the top with a few first small stars, glowing orange at the bottom edge. No land, no sun, no moon, no birds. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "west-b",
+      "concept": "THE VIEW, further left: the Restless; no second sun",
+      "width": 576,
+      "height": 340,
+      "seed": 32522,
+      "subject": "A wide fairy-tale landscape at late sunset, seen from a hilltop: a crooked old chapel with violet lit windows and leaning gravestones among bare dead trees on a grey-green hill, behind it violet mountains and an orange sky with big violet clouds. The sun itself is not in the picture. Darker towards the left. Cute and adventurous, no people. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "east-b",
+      "concept": "THE VIEW, further right: the last candy hills and the Horde; no second sun",
+      "width": 768,
+      "height": 340,
+      "seed": 32523,
+      "subject": "A wide fairy-tale landscape at late sunset, seen from a hilltop: at the left edge pink candy hills with lollipop trees, in the middle a goblin camp of patched hide tents with a crooked wooden palisade, bone totems and a campfire, at the right tall rusty badlands rocks. Orange sky with big violet clouds. The sun itself is not in the picture. Darker towards the right. Cute and adventurous, no people. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "hill-b",
+      "concept": "THE HILL in front, nearly flat on top",
+      "width": 768,
+      "height": 340,
+      "seed": 32524,
+      "subject": "A dark green grassy hilltop in the foreground at dusk, seen from just above, filling the whole picture from edge to edge except a narrow strip along the top, its top edge almost level from the left side to the right side, with wild flowers, tufts of grass and mossy stones, and a sandy dirt road that comes from the bottom left and forks in the middle into two paths. The narrow strip above the grass is one flat plain pure cyan #00ffff background, no sky, no clouds, no trees. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "thicket-a",
+      "concept": "THE HILL's left end: a dark thicket that frames the picture",
+      "width": 576,
+      "height": 448,
+      "seed": 32525,
+      "subject": "A dark foreground thicket at dusk at the left side of a picture: two big old fir trees and a mossy oak trunk at the left, getting lower to the right into ferns, red toadstools and dark grass, the lower half all dark grassy ground from edge to edge. Orange rim light from the right. Everything above and behind is one flat plain pure cyan #00ffff background, no sky, no clouds. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "thicket-b",
+      "concept": "THE HILL's right end: rocks and a cactus-like thicket",
+      "width": 576,
+      "height": 448,
+      "seed": 32526,
+      "subject": "A dark foreground thicket at dusk at the right side of a picture: big jungle ferns, a leaning palm and mossy boulders with a half-buried dinosaur skull at the right, getting lower to the left into dark grass and wild flowers, the lower half all dark grassy ground from edge to edge. Orange rim light from the left. Everything above and behind is one flat plain pure cyan #00ffff background, no sky, no clouds. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "board-left-a",
+      "concept": "A BOARD of the signpost, pointing left",
+      "width": 288,
+      "height": 72,
+      "seed": 32527,
+      "noBackground": true,
+      "subject": "One long wide blank wooden signpost board seen straight from the front, a single thick weathered oak plank cut to an arrow point at its left end, straight at its right end, carved edge, iron nails, warm sunset light from the upper left, nothing written on it, filling the picture from side to side. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "board-right-a",
+      "concept": "A BOARD of the signpost, pointing right",
+      "width": 288,
+      "height": 72,
+      "seed": 32528,
+      "noBackground": true,
+      "subject": "One long wide blank wooden signpost board seen straight from the front, a single thick weathered oak plank cut to an arrow point at its right end, straight at its left end, carved edge, iron nails, warm sunset light from the upper left, nothing written on it, filling the picture from side to side. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "post-b",
+      "concept": "THE SIGNPOST's post, no boards, with a lantern",
+      "width": 144,
+      "height": 452,
+      "seed": 32529,
+      "noBackground": true,
+      "subject": "One tall thick weathered oak post of an old signpost seen straight from the front, bare, without any boards, iron bands, a short branch at the top right with a small glowing brass lantern hanging from it, spreading roots, grass and stones at its foot. Warm sunset light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "knight-b",
+      "concept": "THE HERO on the hill, whole, from behind",
+      "width": 220,
+      "height": 296,
+      "seed": 32530,
+      "noBackground": true,
+      "subject": "A small brave knight in shining armour with a short red cape sitting on a sturdy white horse, the whole horse from ears to hooves and tail, seen from behind at three quarters, both looking away to the right into the distance, the knight holding up a tall lance with a long red pennant. Cute, rounded, big head, golden sunset light on the right edges. Everything whole inside the picture, feet at the bottom edge. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "goblin-a",
+      "concept": "A GOBLIN spying on the hero from behind a stone",
+      "width": 128,
+      "height": 112,
+      "seed": 32531,
+      "noBackground": true,
+      "subject": "A cute mischievous little green goblin with big ears peeking out from behind a mossy boulder, only its head and fingers showing, looking to the left with big yellow eyes, grass at the foot of the boulder. Sunset light from the left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "hill-c",
+      "concept": "THE HILL in front, its right part where the signpost stands",
+      "width": 768,
+      "height": 340,
+      "seed": 32541,
+      "subject": "A dark green grassy hilltop in the foreground at dusk, seen from just above, filling the whole picture from edge to edge except a narrow strip along the top, its top edge almost level from the left side to the right side, open grass with a few wild flowers, tufts and small mossy stones, a trodden sandy patch in the middle. No trees, no trunks, no road. The narrow strip above the grass is one flat plain pure cyan #00ffff background, no sky, no clouds. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "night-a",
+      "concept": "THE SKY above the clouds, for tall windows",
+      "width": 768,
+      "height": 300,
+      "seed": 32542,
+      "subject": "Only a dark night sky, nothing else: deep violet and plum with many small stars and a few long thin dim violet clouds without any orange, the same dark violet along the top, bottom and side edges. No land, no moon, no sun, no birds. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "east-c",
+      "concept": "THE VIEW, further right: candy hills and the Horde, under a sky without a sun",
+      "width": 768,
+      "height": 340,
+      "seed": 32551,
+      "subject": "A wide fairy-tale landscape in the evening, seen from a hilltop: at the left edge pink candy hills with lollipop trees, in the middle a goblin camp of patched hide tents with a crooked wooden palisade, bone totems and a campfire, behind it a long ridge of rusty badlands rocks right across the picture, at the right tall rock towers. Above the rocks a dull orange sky covered with big violet clouds. Cute and adventurous, no people. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "hill-d",
+      "concept": "THE HILL in front, plain grass for both ends",
+      "width": 768,
+      "height": 340,
+      "seed": 32552,
+      "subject": "A dark green meadow in the foreground at dusk, seen from just above, plain even grass from the left edge to the right edge, with a level row of grass blades along its top, small tufts, a few tiny wild flowers here and there. No trees, no roots, no road, no path, no bare earth, no big stones. A narrow strip along the top above the grass is one flat plain pure cyan #00ffff background, no sky, no clouds. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "firs-a",
+      "concept": "THE FRAME, left: tall firs with their tips in the picture",
+      "width": 400,
+      "height": 600,
+      "seed": 32553,
+      "subject": "Three tall dark old fir trees at dusk standing at the left, the tallest at the left edge, each lower towards the right, their pointed tips well inside the picture with empty space above them, ferns and red toadstools at their feet, a strip of dark grass along the bottom. Orange rim light on their right sides. Everything above and behind is one flat plain pure cyan #00ffff background, no sky, no clouds, no other trees. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "palms-a",
+      "concept": "THE FRAME, right: tall palms, a dinosaur skull at their feet",
+      "width": 400,
+      "height": 600,
+      "seed": 32554,
+      "subject": "Two tall leaning jungle palms with big drooping crowns at dusk standing at the right, the taller at the right edge, their whole crowns well inside the picture with empty space above them, big ferns, mossy boulders and a half-buried dinosaur skull at their feet, a strip of dark grass along the bottom. Orange rim light on their left sides. Everything above and behind is one flat plain pure cyan #00ffff background, no sky, no clouds, no other trees. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "cloud-a",
+      "concept": "A CLOUD that drifts",
+      "width": 304,
+      "height": 88,
+      "seed": 32561,
+      "noBackground": true,
+      "subject": "One long low violet and plum evening cloud with rolling round tops and glowing orange undersides, thin pointed wisps at its left and right ends, alone. Only the cloud, no sky, no land. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "goblin-b",
+      "concept": "A GOBLIN spying on the hero, the whole stone in the picture",
+      "width": 144,
+      "height": 112,
+      "seed": 32571,
+      "noBackground": true,
+      "subject": "A cute mischievous little green goblin with big ears peeking out over a round mossy boulder, only its head and fingers showing, looking to the left with big yellow eyes. The whole boulder inside the picture with empty space around it, a few blades of grass at its foot. Sunset light from the left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    }
+  ],
+  "outputs": []
+}

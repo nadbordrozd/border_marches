@@ -512,11 +512,27 @@ export const clickText = (selector, text) =>
     return true;
   })()`);
 
-/** The main menu, once it can be used. */
+/** The title, once its choices can be used. */
 export async function openMenu(search = "?mute=1") {
   await go(search);
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
+  await waitFor("document.querySelector('.gm-menu .tl-board')", "main menu");
 }
+/**
+ * The New game screen with its map drawn. An address that names a seed, a
+ * size and the like opens it itself; else the title's board does.
+ */
+export async function openNewGame(search = "?mute=1") {
+  await openMenu(search);
+  await evaluate("document.querySelector('.gm-menu-new').click()");
+  await tableReady();
+}
+/** Waits until the New game screen's map is drawn. */
+export const tableReady = () =>
+  waitFor(
+    "document.querySelector('.wt-map-box:not(.wt-waiting) .wt-map-paint')",
+    "the war table's map",
+    30000,
+  );
 /** Edits the stored save in the page (a function body over `s`). */
 export const editSave = (body) =>
   evaluate(`(async () => {

@@ -23,7 +23,8 @@
 //                                  screen for cut text and the like
 //
 // Screens (file <name>-<size>.png):
-//   menu, menu-named, menu-options, menu-continue,
+//   menu (the title), menu-options, menu-new (the war table), menu-named,
+//   menu-back, menu-continue (the title with a save),
 //   gallery-<tab> (every tab), gallery-hover, gallery-keyword,
 //   gallery-filter (the creature tier 4 chip on),
 //   adventure, adventure-hover-object, adventure-pickup (grab cursor),
@@ -73,7 +74,6 @@ import {
   OUT,
   TAG,
   TOUCH,
-  W,
   clickText,
   editSave,
   evaluate,
@@ -86,6 +86,7 @@ import {
   note,
   quiet,
   openMenu,
+  openNewGame,
   pressContinue,
   run,
   send,
@@ -150,6 +151,12 @@ async function continueSaved(shotName = null) {
   await openMenu();
   if (shotName !== null && want(shotName)) {
     await sleep(500);
+    const [first = ""] = await evaluate(
+      "[...document.querySelectorAll('.gm-menu-continue')].map((b) => b.textContent.trim())",
+    );
+    if (!/^Continue day \d+$/.test(first))
+      fail(shotName, `the first board says "${first}"`);
+    await titleFits(shotName, [first, "New game", "Gallery", "Options"]);
     await shot(shotName);
   }
   await pressContinue();
@@ -459,74 +466,119 @@ async function meetingWalkScreens() {
 
 // --------------------------------------------------------------- steps
 async function menuScreens() {
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
+  await openMenu();
   await evaluate("localStorage.clear()");
-  await go("?mute=1&seed=4242&size=S&players=3&faction=humans");
-  await waitFor("document.querySelector('.gm-menu')", "main menu");
-  await sleep(700); // posters paint one per tick
+  await openMenu();
+  await sleep(700);
   if (want("menu")) {
-    await menuFits("menu");
+    await titleFits("menu", ["New game", "Gallery", "Options"]);
     await shot("menu");
   }
-  if (want("menu-named")) {
-    const picked = await evaluate(`(() => {
-      const b = [...document.querySelectorAll('.gm-map-choice, .gm-menu button')]
-        .find((n) => n.querySelector('.gm-map-name') && !n.querySelector('.gm-map-random') && !n.textContent.includes('Random'));
-      if (!b) return null;
-      b.click();
-      return b.querySelector('.gm-map-name').textContent;
-    })()`);
-    if (picked === null) skip("menu-named", "no named map in the list");
-    else {
-      note(`named map: ${picked}`);
-      await sleep(500);
-      await menuFits("menu-named");
-      await shot("menu-named");
-    }
-  }
   if (want("menu-options")) {
-    const open = await evaluate(`(() => {
-      const d = document.querySelector('.gm-options');
-      if (!d) return false;
-      d.open = true;
-      return true;
-    })()`);
-    if (!open) skip("menu-options", "no Options fold");
+    await evaluate("document.querySelector('.gm-menu-options').click()");
+    if (!(await waitMaybe("document.querySelector('.tl-options')", 3000)))
+      fail("menu-options", "Options did not open");
     else {
       await sleep(300);
       await shot("menu-options");
+      await key("Escape");
+      await sleep(300);
     }
   }
+  if (want("menu-new")) {
+    await openNewGame("?mute=1&seed=4242&size=S&players=3&faction=humans");
+    await sleep(700);
+    await tableFits("menu-new");
+    await shot("menu-new");
+  }
+  if (want("menu-named")) {
+    await openNewGame("?mute=1&seed=4242&map=keepers-toll");
+    await sleep(500);
+    await tableFits("menu-named");
+    await shot("menu-named");
+  }
   if (wantFamily("wheel")) {
-    // The wheel beside the setup's row of players; the card hovers go with it.
-    await wheelScreen("wheel-menu", ".gm-side-head .mw-open", true);
+    // The wheel on the war table; the card hovers go with it.
+    await openNewGame("?mute=1&seed=4242&size=S&players=3&faction=humans");
+    await wheelScreen("wheel-menu", ".wt-wheel", true);
+    if (!(await evaluate("document.querySelector('.wt') !== null")))
+      fail("wheel-menu", "Escape closed the war table too");
+  }
+  if (want("menu-back")) {
+    await openNewGame();
+    await key("Escape");
+    await sleep(200);
+    const back = await evaluate(
+      "document.querySelector('.wt') === null && document.activeElement.className",
+    );
+    if (!String(back).includes("gm-menu-new"))
+      fail("menu-back", `Escape leads to ${back}, not to the title`);
+    await shot("menu-back");
   }
 }
 
 /**
- * Bead bzc.219: on a two-column screen (1100 px wide or more) at least 768
- * px tall, New game shows without scrolling the page, and the players and the
- * map beside them stay above the bar.
+ * The title (bead bzc.322.5): exactly these boards, the first one lit and
+ * focused, each wholly in the window with nothing over it, and the name.
  */
-async function menuFits(name) {
-  if (W < 1100 || H < 768) return;
-  const fit = await evaluate(`(() => {
-    const menu = document.querySelector('.gm-menu');
-    const bar = document.querySelector('.gm-new-bar').getBoundingClientRect();
-    const go = document.querySelector('.gm-menu-new').getBoundingClientRect();
-    const cards = document.querySelector('.gm-new-side').getBoundingClientRect();
-    const list = document.querySelector('.gm-map-row');
-    return { pageScrolls: menu.scrollHeight > menu.clientHeight + 1,
-      newBottom: Math.round(go.bottom), cardsBottom: Math.round(cards.bottom),
-      barTop: Math.round(bar.top), h: innerHeight,
-      listScrolls: list.scrollHeight > list.clientHeight + 1,
-      listHeight: list.clientHeight,
-      boxBottom: Math.round(document.querySelector('.gm-menu-box').getBoundingClientRect().bottom) };
+async function titleFits(name, boards) {
+  const seen = await evaluate(`(() => {
+    const inside = (r) => r.width > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+    const boards = [...document.querySelectorAll('.tl-board')];
+    return {
+      labels: boards.map((b) => b.textContent.trim()),
+      out: boards.filter((b) => {
+        const r = b.getBoundingClientRect();
+        return !inside(r) || !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }).length,
+      lit: boards.map((b) => b.classList.contains('gm-primary')).lastIndexOf(true),
+      focused: boards.indexOf(document.activeElement),
+      name: [...document.querySelectorAll('.tl-logo-gold')].every((t) => inside(t.getBoundingClientRect())),
+      pictures: [...document.querySelectorAll('.tl img')].every((i) => i.complete && i.naturalWidth > 0),
+    };
   })()`);
-  note(`${name} fit: ${JSON.stringify(fit)}`);
-  if (fit.pageScrolls || fit.newBottom > fit.h || fit.cardsBottom > fit.barTop)
-    fail(name, `New game is not on screen: ${JSON.stringify(fit)}`);
+  note(`${name}: ${JSON.stringify(seen)}`);
+  if (
+    JSON.stringify(seen.labels) !== JSON.stringify(boards) ||
+    seen.out > 0 ||
+    seen.lit !== 0 ||
+    seen.focused !== 0 ||
+    !seen.name ||
+    !seen.pictures
+  )
+    fail(name, `the title is not whole: ${JSON.stringify(seen)}`);
+}
+
+/**
+ * The New game screen: everything on the table is in the window without
+ * scrolling, and the six factions, the maps and Start show without a click
+ * (beads bzc.219, bzc.321.12).
+ */
+async function tableFits(name) {
+  const seen = await evaluate(`(() => {
+    const free = (n) => {
+      const r = n.getBoundingClientRect();
+      return r.width > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight &&
+        n.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    };
+    const all = (s) => [...document.querySelectorAll(s)];
+    return {
+      factions: all('.wt-land').filter(free).map((n) => n.dataset.faction).sort(),
+      maps: all('.wt-map').length,
+      hidden: all('.wt-map, .seat, .wt-level, .wt-start, .wt-close').filter((n) => !free(n)).length,
+      large: all('.wt-stage').some((n) => { const r = n.getBoundingClientRect(); return r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth; }),
+      story: all('.wt-story, .wt-random').filter((n) => n.scrollHeight > n.clientHeight + 1).length,
+    };
+  })()`);
+  note(`${name}: ${JSON.stringify(seen)}`);
+  if (
+    seen.factions.length !== 6 ||
+    seen.maps < 9 ||
+    seen.hidden > 0 ||
+    seen.large ||
+    seen.story > 0
+  )
+    fail(name, `the war table is not whole: ${JSON.stringify(seen)}`);
 }
 
 /**

@@ -100,6 +100,89 @@ export function heroScenePictures(
   ];
 }
 
+// ------------------------------------------------------------ the title
+
+function title(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/title/${name}.webp`, w, h };
+}
+
+/** The whole title scene; its parts are placed in it by pixel. */
+export const TITLE_SCENE = { w: 1920, h: 1080 } as const;
+
+/**
+ * The title's scene in four parts: the middle is all that a window of
+ * 1280x800 shows, so only larger windows fetch the others.
+ */
+export const TITLE_PARTS = [
+  { x: 320, y: 280, picture: title("scene-middle", 1280, 800) },
+  { x: 320, y: 0, picture: title("scene-top", 1280, 280) },
+  { x: 0, y: 0, picture: title("scene-left", 320, 1080) },
+  { x: 1600, y: 0, picture: title("scene-right", 320, 1080) },
+] as const;
+
+export const TITLE_KNIGHT = title("knight", 220, 296);
+export const TITLE_CLOUD = title("cloud", 304, 88);
+/** The signpost's boards: pointing to the left and to the right. */
+export const TITLE_BOARDS = {
+  left: title("board-left", 250, 48),
+  right: title("board-right", 272, 58),
+} as const;
+
+// ------------------------------------------------------------ the war table
+
+function war(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/war-table/${name}.webp`, w, h };
+}
+
+export const WAR_TABLE = {
+  wood: war("wood", 384, 360),
+  cloth: war("cloth", 980, 212),
+  sheet: war("sheet", 384, 384),
+  /** What lies on the sheet's middle, over the map: weight, dagger, folds. */
+  sheetOver: war("sheet-over", 288, 288),
+  scrap: war("scrap", 92, 92),
+  scroll: war("scroll", 300, 384),
+  start: war("start", 272, 88),
+  wheel: war("wheel", 104, 104),
+  dice: war("dice", 64, 40),
+  quill: war("quill", 64, 64),
+} as const;
+
+/** The computer players' difficulty as chess pieces. */
+export const WAR_LEVELS = {
+  easy: war("easy", 64, 80),
+  normal: war("normal", 64, 80),
+  hard: war("hard", 64, 80),
+} as const;
+
+export const WAR_SIZES = {
+  S: war("size-s", 64, 64),
+  M: war("size-m", 64, 64),
+  L: war("size-l", 64, 64),
+} as const;
+
+export const WAR_WATERS = {
+  none: war("water-none", 64, 64),
+  coast: war("water-coast", 64, 64),
+  inland: war("water-inland", 64, 64),
+  islands: war("water-islands", 64, 64),
+} as const;
+
+/** A faction's land as a small painting. */
+export function factionPainting(faction: string): PaintedPicture {
+  return war(`land-${sceneFaction(faction)}`, 128, 74);
+}
+
+/** Everything the New game screen is made of. */
+export const WAR_TABLE_PICTURES: readonly PaintedPicture[] = [
+  ...Object.values(WAR_TABLE),
+  ...Object.values(WAR_LEVELS),
+  ...Object.values(WAR_SIZES),
+  ...Object.values(WAR_WATERS),
+  ...TOWN_ART_FACTIONS.map(factionPainting),
+  SCENE_CLOSE,
+];
+
 // ------------------------------------------------------- the open book
 
 function book(name: string, w: number, h: number): PaintedPicture {
@@ -160,6 +243,11 @@ export const TREASURE_MAP = {
 /** Every painted picture (the test checks the files). */
 export const PAINTED_PICTURES: readonly PaintedPicture[] = [
   ...heroScenePictures(TOWN_ART_FACTIONS),
+  ...TITLE_PARTS.map((p) => p.picture),
+  TITLE_KNIGHT,
+  TITLE_CLOUD,
+  ...Object.values(TITLE_BOARDS),
+  ...WAR_TABLE_PICTURES,
   ...bookPictures(TOWN_ART_FACTIONS),
   ...Object.values(TREASURE_MAP),
 ];

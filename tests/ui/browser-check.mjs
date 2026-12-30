@@ -152,7 +152,7 @@ async function main() {
     localStorage.setItem('border-marches.save', JSON.stringify(raw));
   })()`);
   await openMenu();
-  if (!(await clickText(".gm-menu-main", "Continue (day 2)"))) {
+  if (!(await clickText(".gm-menu-main", "Continue day 2"))) {
     throw new Error("no Continue button");
   }
   await waitFor("window.__bmGame", "adventure screen");

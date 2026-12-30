@@ -28,7 +28,7 @@ import { getCreature } from "../../../src/data/creatures.ts";
 import { townTree } from "../../../src/data/factions.ts";
 import { getHeroClass } from "../../../src/data/hero.ts";
 import { rosterFor } from "../../../src/data/players.ts";
-import { playerSetups } from "../../../src/ui/app.ts";
+import { playerSetups } from "../../../src/ui/setup.ts";
 import type { GameState } from "../../../src/core/game/types.ts";
 import type { CreatureId, FactionId } from "../../../src/data/types.ts";
 import { buildMap, field, heroStart, monster, ok, town } from "./helpers.ts";

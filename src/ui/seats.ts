@@ -2,7 +2,7 @@
  * The seats of a new game (bead bzc.292): a seat is a player colour with its
  * own start on the map; one seat is the human's, the others the computer's,
  * and each has a faction or Random. A named map may lock parts of a seat.
- * Pure, without the page: seat-row.ts draws the seats, app.ts keeps them.
+ * Pure, without the page: seat-row.ts draws the seats, setup.ts keeps them.
  */
 import type { SeatSetup } from "../core/game/index.ts";
 import type { SeatLock } from "../core/map/named.ts";
@@ -119,6 +119,21 @@ export function cycleFaction(
   return {
     ...seating,
     factions: seating.factions.map((f, i) => (i === seat ? next : f)),
+  };
+}
+
+/** The seat takes this faction (its picture was clicked), unless locked. */
+export function giveFaction(
+  seating: Seating,
+  seat: number,
+  faction: SeatFaction,
+  locks: SeatLocks = [],
+): Seating {
+  if (locks[seat]?.faction !== undefined || seating.factions[seat] === faction)
+    return seating;
+  return {
+    ...seating,
+    factions: seating.factions.map((f, i) => (i === seat ? faction : f)),
   };
 }
 

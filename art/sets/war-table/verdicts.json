@@ -1,0 +1,142 @@
+{
+  "sheet-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Fine parchment with a brass weight and a dagger, a quiet middle for the map.",
+    "at": "2026-12-30T22:10:40.826Z"
+  },
+  "cloth-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Crimson velvet with gold braid; the middle stretches well.",
+    "at": "2026-12-30T22:10:40.929Z"
+  },
+  "start-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Gilded red plaque with room for one word.",
+    "at": "2026-12-30T22:10:41.034Z"
+  },
+  "pawn-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Small plain pony: Easy at a glance.",
+    "at": "2026-12-30T22:10:41.135Z"
+  },
+  "horse-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Ivory horse: Normal.",
+    "at": "2026-12-30T22:10:41.238Z"
+  },
+  "king-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Crowned black horse with red eyes: Hard at a glance.",
+    "at": "2026-12-30T22:10:41.346Z"
+  },
+  "dice-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clear at its own size.",
+    "at": "2026-12-30T22:10:41.446Z"
+  },
+  "quill-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clear at its own size.",
+    "at": "2026-12-30T22:10:41.554Z"
+  },
+  "scrap-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clean scrap; its middle takes a small map.",
+    "at": "2026-12-30T22:10:41.658Z"
+  },
+  "size-s-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "One castle on a small island of land: Small.",
+    "at": "2026-12-30T22:10:41.759Z"
+  },
+  "size-m-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Reads larger than Small beside it.",
+    "at": "2026-12-30T22:10:41.858Z"
+  },
+  "size-l-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Many lands in one disc: Large.",
+    "at": "2026-12-30T22:10:41.966Z"
+  },
+  "water-coast-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Half land, half sea.",
+    "at": "2026-12-30T22:10:42.067Z"
+  },
+  "water-inland-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Land ringing a sea.",
+    "at": "2026-12-30T22:10:42.175Z"
+  },
+  "water-islands-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Islands in the sea.",
+    "at": "2026-12-30T22:10:42.276Z"
+  },
+  "water-none-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Meadows and fields without any water.",
+    "at": "2026-12-30T22:10:42.377Z"
+  },
+  "table-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Plain boards; one dark board is repeated in four tones by the layout.",
+    "at": "2026-12-30T22:10:42.483Z"
+  },
+  "land-humans-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The faction's land in one glance at 128 pixels.",
+    "at": "2026-12-30T22:10:42.587Z"
+  },
+  "land-undead-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The faction's land in one glance at 128 pixels.",
+    "at": "2026-12-30T22:10:42.691Z"
+  },
+  "land-goblins-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The faction's land in one glance at 128 pixels.",
+    "at": "2026-12-30T22:10:42.810Z"
+  },
+  "land-candy-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The faction's land in one glance at 128 pixels.",
+    "at": "2026-12-30T22:10:42.913Z"
+  },
+  "land-dwarves-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The faction's land in one glance at 128 pixels.",
+    "at": "2026-12-30T22:10:43.032Z"
+  },
+  "land-lost-world-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The faction's land in one glance at 128 pixels.",
+    "at": "2026-12-30T22:10:43.138Z"
+  },
+  "table-a#0": {
+    "verdict": "REJECTED",
+    "notes": "A whole table with chairs instead of its top.",
+    "at": "2026-12-30T22:10:43.242Z"
+  },
+  "table-b#0": {
+    "verdict": "REJECTED",
+    "notes": "A spotlight in rings and doubled plank ends; does not repeat.",
+    "at": "2026-12-30T22:10:43.341Z"
+  },
+  "mat-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The gold border leaves too little room.",
+    "at": "2026-12-30T22:10:43.441Z"
+  },
+  "land-humans-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Black bars at both sides.",
+    "at": "2026-12-30T22:10:43.541Z"
+  },
+  "water-none-a#0": {
+    "verdict": "REJECTED",
+    "notes": "A motorway across the meadow.",
+    "at": "2026-12-30T22:10:43.650Z"
+  }
+}

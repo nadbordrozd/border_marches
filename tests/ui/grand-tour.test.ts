@@ -28,7 +28,7 @@ import { getCreature } from "../../src/data/creatures.ts";
 import { playableFactions, townTree } from "../../src/data/factions.ts";
 import { findHeroDef } from "../../src/data/players.ts";
 import type { FactionId } from "../../src/data/types.ts";
-import { createGame, namedMapHint, playerSetups } from "../../src/ui/app.ts";
+import { createGame, namedMapHint, playerSetups } from "../../src/ui/setup.ts";
 import { readSave, saveGame, type SaveStorage } from "../../src/ui/save.ts";
 import { buildAction, buildRule } from "../../src/ui/town-build.ts";
 import { buildSummary } from "../../src/ui/town-hall.ts";

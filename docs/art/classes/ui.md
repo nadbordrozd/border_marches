@@ -117,7 +117,9 @@ place unscaled; the red cross is struck when the map is whole.
    `art/ui/<name>.json`: spans cut out of masters and set side by side, 1:1
    (`tools/art/painted-ui.mjs`, its header explains the format). This is how
    a 996 x 744 picture is made of takes of at most 768 px a side, and how
-   parts sit on exact pixels.
+   parts sit on exact pixels. A piece may also be cut out of a flat key
+   colour, mirrored, emptied in boxes or run out in a grain at its sides, and
+   one layout may be stored in several files (`cuts`).
 2. `node tools/art/painted-ui.mjs bake <name>`; `studio-art.mjs validate`
    re-derives the files.
 3. List the pictures with their sizes in `src/assets/painted-ui.ts`.
@@ -186,6 +188,58 @@ What did not:
 Two other concepts were tried and rejected: a campaign tent (no place for 28
 compartments that looked natural) and a table seen from above (the figure
 and the army could not stand on it).
+
+## The title
+
+`src/ui/title.ts`, set `art/sets/title-screen`, layout
+`art/ui/title-screen.json`. One evening land with a piece of every faction in
+it; the choices are the boards of a signpost, the lit one is the way on
+(Continue with a saved game, else New game).
+
+- The scene is a stage of **1920 x 1080** that covers the window and stands
+  on its foot; nothing a player needs lies outside x 448-1472, y 312-1080,
+  which is what a 1024 x 768 window shows (`titleFit`).
+- It is stored in four parts. A 1280 x 800 window fetches only the middle
+  one (208 KB). **The first screen may need at most 760 KB in all**
+  (`FIRST_KB` in `tests/ui/load-check.mjs`; measured 521, 692 at 1920x1080, the old menu 740):
+  the war table, the game's code and the map's art are fetched after the
+  title's pictures. Never import `game.ts`, `setup.ts` or `war-table.ts`
+  into `app.ts` other than by `import()`.
+- The name is text on an arc (SVG), gold with a dark edge.
+- What moves: the knight's pennant (columns of its own picture shifted on a
+  canvas), one cloud, stars, the lights of windows, fire, crater and lantern,
+  a goblin's blink. All of it stops under reduced motion.
+- Joining takes into one land: ask for each strip on a flat key colour
+  (`key`) and lay it with **`seam`**: within that many pixels of its side it
+  begins along the line where it is most like what lies under it, so a join
+  runs along clouds and blades of grass. Two paintings of one thing never
+  meet in a straight band of dots (`fade`), and grass is never made longer by
+  mirroring one strip: lay several short pieces of the plain parts of the
+  hills, then flowers and stones over them. `clear` takes a flat sky away
+  from round a tree or a spire. Ask for "evening" and never for "sunset" in
+  the parts beside the middle one: they come back with a sun of their own.
+
+## New game: the war table
+
+`src/ui/war-table.ts`, set `art/sets/war-table`, layout
+`art/ui/war-table.json`. A stage of 996 x 744 on a table that fills the
+window.
+
+| Thing | Means |
+| --- | --- |
+| Shields on the cloth | the players: a press goes to the next faction, the crown under it takes the seat, `+` and the small cross change their number, a padlock is the map's |
+| Six small paintings | the factions; a press gives one to the player last touched (underlined; its colour is on the painting's corner). The line below says how it plays |
+| Scraps of parchment | the maps, drawn from their real cells |
+| The large sheet | the chosen map with every player's start |
+| The scroll | the named map's story, or a random map's size, water, dice (another map) and quill (its seed: the one rare option, behind a press) |
+| Three chess horses | the computer's skill |
+| The plaque | Start, the only thing that breathes |
+
+`src/ui/map-painter.ts` draws a map by hand from the minimap's one pixel a
+cell: washes, inked coasts, hills, woods, dotted roads, towns. It is laid
+over the sheet by multiplying; the weight, the dagger and the folds lie on
+top as a picture of their own (`sheet-over`). A new terrain needs a wash
+there.
 
 The meeting of two heroes still has the old look. It uses the same slots and
 army band but not the cabinet: two sets of worn things, backpacks and scroll

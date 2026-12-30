@@ -767,8 +767,8 @@ named maps in muted headless Chrome with the human only ending its turns.
 
 ### Difficulty
 
-`src/core/ai/difficulty.ts`, chosen in the new-game setup ("Computer
-players: Easy / Normal / Hard", Normal selected; `?difficulty=` in the
+`src/core/ai/difficulty.ts`, chosen on the New game screen (three
+chess pieces: Easy, Normal, Hard; Normal selected; `?difficulty=` in the
 URL) and kept in `GameState.difficulty` (absent in older saves: Normal;
 no save version change). `AdventureAi` reads it at every decision.
 

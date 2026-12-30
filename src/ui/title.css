@@ -1,0 +1,402 @@
+/*
+ * The title (src/ui/title.ts): one painted scene of 1920x1080 picture
+ * pixels; everything on it is placed in those pixels.
+ */
+.tl {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* The scene's own evening, until it is here. */
+  background: linear-gradient(#1c1030, #5c2a4c 45%, #d9803c 68%, #16301f 72%);
+}
+
+.tl-scene {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  scale: var(--ps-scale, 1);
+  transform-origin: 0 0;
+}
+
+.tl-part,
+.tl-knight,
+.tl-cloud,
+.tl-stars,
+.tl-glow,
+.tl-blink {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ the name */
+
+.tl-logo {
+  position: absolute;
+  left: 600px;
+  width: 720px;
+  height: 190px;
+  margin: 0;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.tl-logo svg {
+  display: block;
+  width: 720px;
+  height: 190px;
+  overflow: visible;
+}
+
+.tl-logo text {
+  font:
+    bold 80px Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -1px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.tl-logo-shade {
+  fill: rgb(20 6 24 / 60%);
+  stroke: rgb(20 6 24 / 60%);
+  stroke-width: 18px;
+  transform: translateY(8px);
+}
+
+.tl-logo-edge {
+  fill: #2a0f14;
+  stroke: #2a0f14;
+  stroke-width: 16px;
+}
+
+.tl-logo-rim {
+  fill: #ffe9a8;
+  stroke: #8a3f16;
+  stroke-width: 7px;
+  transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------ the boards */
+
+.tl-board {
+  position: absolute;
+  display: block;
+  padding: 0;
+  color: #ffe9b8;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 4px 2px rgb(20 8 10 / 50%));
+}
+
+.tl-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px 3px 0;
+  font:
+    bold 25px/1 Georgia,
+    "Times New Roman",
+    serif;
+  text-shadow:
+    0 0 2px #2b1206,
+    0 1px 0 #2b1206,
+    0 2px 0 #2b1206,
+    0 -1px 0 #2b1206,
+    1px 0 0 #2b1206,
+    -1px 0 0 #2b1206;
+  white-space: nowrap;
+}
+
+.tl-left .tl-word {
+  padding: 0 0 3px 22px;
+}
+
+.tl-word small {
+  font-size: 16px;
+  color: #ffd98a;
+}
+
+/* The way on is lit. */
+.tl-board.gm-primary .tl-word {
+  color: #fff3b8;
+}
+
+.tl-board.gm-primary {
+  filter: brightness(1.18) drop-shadow(0 0 10px rgb(255 190 84 / 75%));
+}
+
+.tl-board:hover,
+.tl-board:focus-visible {
+  z-index: 1;
+  filter: brightness(1.32) drop-shadow(0 0 12px rgb(255 206 110 / 90%));
+  translate: 4px -1px;
+}
+
+.tl-left:hover,
+.tl-left:focus-visible {
+  translate: -4px -1px;
+}
+
+.tl-board:active {
+  translate: 0 1px;
+}
+
+.tl-board:focus-visible {
+  outline: 2px solid var(--gm-focus);
+  outline-offset: 2px;
+}
+
+.tl-status {
+  position: absolute;
+  top: 1000px;
+  left: 965px;
+  width: 460px;
+  margin: 0;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  font:
+    15px/1.35 Georgia,
+    serif;
+  color: #ffe9b8;
+  text-align: center;
+  background: rgb(20 10 12 / 78%);
+  border-radius: 6px;
+}
+
+.tl-status:empty {
+  display: none;
+}
+
+/* ------------------------------------------------------------ what moves */
+
+.tl-cloud {
+  top: 332px;
+  left: -304px;
+  opacity: 0.9;
+  transform: translateX(1000px);
+  animation: tl-drift 240s steps(2240) -108s infinite;
+}
+
+@keyframes tl-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(2240px);
+  }
+}
+
+.tl-stars {
+  inset: 0 0 auto;
+  height: 520px;
+}
+
+.tl-stars,
+.tl-stars::after {
+  background-image:
+    linear-gradient(#fff6da, #fff6da), linear-gradient(#ffe2f2, #ffe2f2),
+    linear-gradient(#fff6da, #fff6da), linear-gradient(#e8dcff, #e8dcff),
+    linear-gradient(#fff6da, #fff6da);
+  background-repeat: no-repeat;
+  background-position:
+    520px 330px,
+    1392px 318px,
+    1120px 40px,
+    756px 298px,
+    1490px 180px;
+  background-size: 2px 2px;
+  animation: tl-twinkle 5.2s steps(5) infinite alternate;
+}
+
+.tl-stars::after {
+  position: absolute;
+  inset: 0;
+  background-position:
+    610px 420px,
+    1300px 80px,
+    1010px 306px,
+    470px 390px,
+    1550px 340px;
+  animation-duration: 3.4s;
+  content: "";
+}
+
+@keyframes tl-twinkle {
+  from {
+    opacity: 0.1;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Lit windows, a fire, a crater, a lantern: warm light that breathes. */
+.tl-glow {
+  mix-blend-mode: screen;
+}
+
+.tl-glow i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(closest-side, var(--light), transparent);
+  animation: tl-breathe var(--time, 3s) steps(6) infinite alternate;
+}
+
+.tl-glow-castle {
+  --light: rgb(255 176 64 / 55%);
+  --time: 3.7s;
+
+  top: 640px;
+  left: 690px;
+  width: 176px;
+  height: 90px;
+}
+
+.tl-glow-chapel {
+  --light: rgb(214 92 255 / 65%);
+  --time: 2.9s;
+
+  top: 670px;
+  left: 296px;
+  width: 96px;
+  height: 64px;
+}
+
+.tl-glow-fire {
+  --light: rgb(255 140 40 / 75%);
+  --time: 0.7s;
+
+  top: 700px;
+  left: 1310px;
+  width: 124px;
+  height: 110px;
+}
+
+.tl-glow-lava {
+  --light: rgb(255 96 30 / 75%);
+  --time: 1.9s;
+
+  top: 540px;
+  left: 940px;
+  width: 130px;
+  height: 120px;
+}
+
+.tl-glow-lantern {
+  --light: rgb(255 210 110 / 80%);
+  --time: 1.3s;
+
+  top: 590px;
+  left: 1178px;
+  width: 124px;
+  height: 124px;
+}
+
+@keyframes tl-breathe {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* The goblin behind the stone blinks. */
+.tl-blink i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #4f8f34;
+  opacity: 0;
+  animation: tl-blink 6.3s step-end infinite;
+}
+
+@keyframes tl-blink {
+  0%,
+  72%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+
+  70%,
+  73.5% {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------ options */
+
+.gm-modal.tl-options {
+  width: 430px;
+  min-width: 0;
+  padding: 40px 34px 34px;
+  font:
+    14px/1.4 Georgia,
+    serif;
+  color: #3a2413;
+  background: linear-gradient(#f0dcab, #e6cd96);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 2px #2a1810,
+    inset 0 0 0 2px #fbeecb,
+    inset 0 0 34px rgb(140 84 34 / 45%),
+    0 16px 40px rgb(0 0 0 / 70%);
+}
+
+.tl-options .gm-modal-title {
+  color: #5a2413;
+  text-align: center;
+  text-shadow: none;
+  border-color: rgb(90 50 20 / 40%);
+}
+
+.tl-options .gm-sound {
+  color: inherit;
+  font-size: 13px;
+  border: 0;
+}
+
+.tl-options .gm-modal-buttons {
+  justify-content: center;
+  border-color: rgb(90 50 20 / 40%);
+}
+
+.tl-keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  list-style: none;
+  border-top: 1px solid rgb(90 50 20 / 40%);
+}
+
+.tl-keys li:first-child {
+  grid-column: 1 / -1;
+}
+
+.tl-keys .gm-kbd {
+  color: #ffe9b8;
+  background: #4a2e18;
+  border-color: #2a1810;
+  opacity: 1;
+}
+
+.tl-options .gm-sound-toggle {
+  padding: 7px 6px;
+  font-size: 13px;
+}
+
+.tl-touch {
+  margin: 14px 0 0;
+}

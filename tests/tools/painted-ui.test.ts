@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 // prettier-ignore
 // @ts-expect-error -- untyped tool module
-import { clearPage, cutPiece, spanPixels } from "../../tools/art/painted-ui.mjs";
+import { clearPage, cutPiece, seamEdges, spanPixels } from "../../tools/art/painted-ui.mjs";
 
 const RED = [255, 0, 0, 255];
 const BLUE = [0, 0, 255, 255];
@@ -53,6 +53,64 @@ describe("painted-ui pieces", () => {
   it("tone multiplies the colours", () => {
     const cut = cutPiece(raster(1, [[RED]]), { tone: [0.5, 1, 1] });
     expect([...cut.data]).toEqual([128, 0, 0, 255]);
+  });
+
+  it("key takes a colour out wherever it is", () => {
+    const src = raster(3, [
+      [BLUE, BLUE, BLUE],
+      [BLUE, RED, BLUE],
+      [BLUE, BLUE, BLUE],
+    ]);
+    const cut = cutPiece(src, { key: { colour: "#ff0000", speck: 0 } });
+    expect(alphas(cut)[4]).toBe(0);
+    expect(alphas(cut).filter((a) => a === 0)).toHaveLength(1);
+  });
+
+  it("flip mirrors and erase empties a box", () => {
+    const src = raster(2, [[RED, BLUE]]);
+    expect([...cutPiece(src, { flip: true }).data]).toEqual([...BLUE, ...RED]);
+    expect(alphas(cutPiece(src, { erase: [[0, 0, 1, 1]] }))).toEqual([0, 255]);
+  });
+
+  it("fade thins a side out in a grain, never in half-clear pixels", () => {
+    const row = Array.from({ length: 32 }, () => RED);
+    const src = raster(
+      32,
+      Array.from({ length: 8 }, () => row),
+    );
+    const cut = alphas(cutPiece(src, { fade: [16, 0, 0, 0] }));
+    expect(new Set(cut)).toEqual(new Set([0, 255]));
+    const kept = (from: number, to: number) =>
+      cut.filter((a, i) => i % 32 >= from && i % 32 < to && a === 255).length;
+    expect(kept(0, 8)).toBeLessThan(kept(8, 16));
+    expect(kept(16, 32)).toBe(16 * 8);
+  });
+
+  it("seam begins a piece where it is most like what lies under it", () => {
+    const under = raster(4, [
+      [RED, BLUE, RED, RED],
+      [RED, RED, BLUE, RED],
+      [RED, BLUE, RED, RED],
+    ]);
+    const piece = raster(4, [
+      [BLUE, BLUE, BLUE, BLUE],
+      [BLUE, BLUE, BLUE, BLUE],
+      [BLUE, BLUE, BLUE, BLUE],
+    ]);
+    // The line may move one step a row: it follows the blue of both.
+    const joined = seamEdges(piece, under, [0, 0], [3, 0, 0, 0]);
+    expect(alphas(joined)).toEqual([
+      0, 255, 255, 255, 0, 0, 255, 255, 0, 255, 255, 255,
+    ]);
+    expect(alphas(piece)).toEqual(Array(12).fill(255));
+    // The same from the other side, and nothing without a depth.
+    const right = seamEdges(piece, under, [0, 0], [0, 0, 3, 0]);
+    expect(alphas(right)).toEqual([
+      255, 255, 0, 0, 255, 255, 255, 0, 255, 255, 0, 0,
+    ]);
+    expect(seamEdges(piece, under, [0, 0], [0, 0, 0, 0]).data).toEqual(
+      piece.data,
+    );
   });
 });
 

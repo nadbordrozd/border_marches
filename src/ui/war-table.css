@@ -1,0 +1,619 @@
+/*
+ * The New game screen (src/ui/war-table.ts): a war table of 996x744 picture
+ * pixels; everything on it is placed in those pixels.
+ */
+.wt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #1c1210;
+}
+
+/* The table goes on to the window's edges. */
+.wt-wood {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100vw / var(--ps-scale, 1) + 8px);
+  height: calc(100vh / var(--ps-scale, 1) + 8px);
+  background-position: 50% 50%;
+  image-rendering: pixelated;
+  scale: var(--ps-scale, 1);
+  translate: -50% -50%;
+}
+
+/* A lamp over the middle of it. */
+.wt-wood::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 860px 620px at 50% 46%,
+    rgb(255 196 110 / 16%),
+    rgb(10 4 8 / 12%) 50%,
+    rgb(10 4 8 / 90%) 100%
+  );
+  content: "";
+}
+
+.wt-stage {
+  position: relative;
+  flex: none;
+  width: 996px;
+  height: 744px;
+  font:
+    13px/1.4 Georgia,
+    "Times New Roman",
+    serif;
+  scale: var(--ps-scale, 1);
+}
+
+.wt-stage button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.wt-stage [hidden] {
+  display: none !important;
+}
+
+.wt-stage button:focus-visible {
+  outline: 2px solid var(--gm-focus);
+  outline-offset: 2px;
+}
+
+/* The screen's name is for those who cannot see it. */
+.wt-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ------------------------------------------------------------ the cloth */
+
+.wt-cloth {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  filter: drop-shadow(0 6px 4px rgb(0 0 0 / 55%));
+}
+
+.wt-stage .seat-row {
+  position: absolute;
+  top: 24px;
+  left: 28px;
+}
+
+.wt-stage .seat-name {
+  color: #e2c08c;
+}
+
+.wt-stage .seat-mine .seat-name {
+  color: #ffe08a;
+}
+
+/* The seat the faction pictures belong to. */
+.wt-stage .seat-picked .seat-name {
+  text-decoration: underline;
+  text-decoration-color: #ffd65c;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.wt-lands {
+  position: absolute;
+  top: 24px;
+  left: 536px;
+  display: grid;
+  grid-template-columns: repeat(3, 128px);
+  gap: 6px 7px;
+}
+
+.wt-land {
+  position: relative;
+  width: 128px;
+  height: 74px;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+  box-shadow:
+    0 0 0 1px #14060a,
+    0 0 0 3px #7d5426,
+    0 0 0 4px #14060a,
+    0 4px 5px rgb(0 0 0 / 60%);
+}
+
+.wt-land-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 9px 5px 3px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.1;
+  color: #fff0c8;
+  text-shadow: 0 1px 0 #000;
+  white-space: nowrap;
+  background: linear-gradient(transparent, rgb(12 6 10 / 88%) 48%);
+}
+
+.wt-land:not([aria-disabled="true"]):hover {
+  z-index: 1;
+  filter: brightness(1.15);
+}
+
+.wt-land.wt-on {
+  z-index: 1;
+  box-shadow:
+    0 0 0 1px #14060a,
+    0 0 0 4px #ffd65c,
+    0 0 0 5px #14060a,
+    0 0 14px 5px rgb(255 206 84 / 60%);
+}
+
+/* The picked player's colour on a corner of its land. */
+.wt-land.wt-on::after {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 18px;
+  background: var(--seat);
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+  outline: 0;
+  content: "";
+}
+
+.wt-land[aria-disabled="true"] {
+  cursor: default;
+}
+
+.wt-land[aria-disabled="true"]:not(.wt-on) {
+  filter: saturate(0.4) brightness(0.55);
+}
+
+.wt-line {
+  position: absolute;
+  top: 184px;
+  left: 526px;
+  width: 416px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  color: #ffe2ae;
+  text-align: center;
+  text-shadow: 0 1px 0 #1a0508;
+  white-space: nowrap;
+}
+
+.wt-demo {
+  position: absolute;
+  top: 88px;
+  left: 60px;
+  width: 876px;
+  margin: 0;
+  font-size: 26px;
+  color: #ffe2ae;
+  text-align: center;
+  text-shadow: 0 2px 0 #1a0508;
+}
+
+/* ------------------------------------------------------------ the maps */
+
+.wt-maps {
+  position: absolute;
+  top: 226px;
+  left: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 94px);
+  gap: 3px 3px;
+}
+
+.wt-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 125px;
+  padding: 0;
+  color: #e8cf9f;
+  background: none;
+  border: 0;
+}
+
+.wt-scrap {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 60%));
+}
+
+.wt-thumb {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+}
+
+.wt-unknown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 62px;
+  font-weight: bold;
+  color: #7a4a26;
+}
+
+.wt-map-name {
+  display: block;
+  font-size: 13px;
+  line-height: 15px;
+  text-shadow: 0 1px 0 #000;
+}
+
+.wt-map:hover .wt-scrap {
+  filter: brightness(1.1) drop-shadow(0 5px 3px rgb(0 0 0 / 60%));
+  translate: 0 -2px;
+}
+
+.wt-map.wt-on {
+  color: #ffe08a;
+}
+
+.wt-map.wt-on .wt-scrap {
+  filter: brightness(1.08) drop-shadow(0 0 2px #ffd65c)
+    drop-shadow(0 0 7px rgb(255 206 84 / 90%));
+}
+
+/* ------------------------------------------------------- the chosen map */
+
+.wt-sheet {
+  position: absolute;
+  top: 224px;
+  left: 304px;
+  filter: drop-shadow(0 6px 5px rgb(0 0 0 / 60%));
+}
+
+.wt-map-box {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  width: 288px;
+  height: 288px;
+}
+
+.wt-map-paint {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+  transition: opacity 160ms ease-out;
+}
+
+.wt-waiting .wt-map-paint {
+  opacity: 0.35;
+}
+
+.wt-sheet-over {
+  position: absolute;
+  inset: 0;
+}
+
+.wt-map-box .wt-unknown {
+  font-size: 170px;
+}
+
+/* A start: a small shield in its player's colour (bead bzc.292). */
+.gm-start {
+  position: absolute;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.gm-start-shield {
+  position: absolute;
+  top: -11px;
+  left: -9px;
+  width: 18px;
+  height: 21px;
+  background: var(--gm-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+  transition: transform 120ms ease-out;
+}
+
+.gm-start-shield::before,
+.gm-start-shield::after {
+  position: absolute;
+  inset: 1px 1px 1.5px;
+  background: #d8cdb4;
+  clip-path: inherit;
+  content: "";
+}
+
+.gm-start-shield::after {
+  inset: 3px 3px 4px;
+  background: var(--seat);
+}
+
+.gm-start-mine {
+  z-index: 2;
+}
+
+.gm-start-mine .gm-start-shield {
+  transform: scale(1.3);
+}
+
+.gm-start-mine .gm-start-shield::before {
+  background: #ffd65c;
+}
+
+.gm-start-lit {
+  z-index: 3;
+}
+
+.gm-start-lit .gm-start-shield {
+  transform: scale(1.75);
+}
+
+.gm-start-lit::before {
+  position: absolute;
+  top: -27px;
+  left: -27px;
+  width: 54px;
+  height: 54px;
+  box-sizing: border-box;
+  border: 3px solid #ffd65c;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    inset 0 0 0 1px var(--gm-ink);
+  animation: gm-start-ring 260ms ease-out;
+  content: "";
+}
+
+@keyframes gm-start-ring {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* ------------------------------------------------------------ the scroll */
+
+.wt-scroll {
+  position: absolute;
+  top: 224px;
+  left: 692px;
+  color: #3a2413;
+  filter: drop-shadow(0 6px 5px rgb(0 0 0 / 60%));
+}
+
+.wt-random,
+.wt-story {
+  position: absolute;
+  inset: 34px 18px 30px;
+}
+
+.wt-story {
+  padding: 4px 10px 0;
+}
+
+.wt-story h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.15;
+  color: #6a2413;
+}
+
+.wt-hint {
+  margin: 3px 0 9px;
+  font-size: 13px;
+  font-style: italic;
+  color: #7a5430;
+}
+
+.wt-story-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.42;
+}
+
+.wt-row {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.wt-random {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wt-token {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.wt-word {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.wt-token > img {
+  filter: drop-shadow(0 3px 1px rgb(40 20 8 / 45%));
+}
+
+.wt-token:not(.wt-on) > img {
+  opacity: 0.88;
+}
+
+.wt-token:not([aria-disabled="true"]):hover > img {
+  opacity: 1;
+  filter: brightness(1.12) drop-shadow(0 5px 2px rgb(40 20 8 / 45%));
+  translate: 0 -2px;
+}
+
+/* What is chosen stands in a ring of light. */
+.wt-token.wt-on > img {
+  opacity: 1;
+  filter: drop-shadow(0 0 1px #fff2b0) drop-shadow(0 0 1px #c8640c)
+    drop-shadow(0 0 5px #ffae1c);
+}
+
+.wt-on .wt-word {
+  font-weight: bold;
+}
+
+.wt-token[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.wt-draw {
+  align-items: flex-end;
+}
+
+.wt-draw .wt-token {
+  min-width: 90px;
+}
+
+.wt-seed {
+  position: absolute;
+  right: 12px;
+  bottom: -4px;
+  left: 12px;
+  height: 30px;
+  padding: 2px 8px;
+  box-sizing: border-box;
+  font:
+    17px Georgia,
+    serif;
+  color: #3a2413;
+  text-align: center;
+  user-select: text;
+  background: rgb(255 246 214 / 80%);
+  border: 0;
+  border-bottom: 2px solid #8a5a2c;
+}
+
+/* ------------------------------------------------------------ the foot */
+
+.wt-levels {
+  position: absolute;
+  top: 624px;
+  left: 14px;
+  gap: 8px;
+  color: #e8cf9f;
+  text-shadow: 0 1px 0 #000;
+}
+
+.wt-level {
+  width: 88px;
+}
+
+.wt-levels .wt-on {
+  color: #ffe08a;
+}
+
+.wt-wheel {
+  position: absolute;
+  top: 616px;
+  left: 444px;
+  color: #e8cf9f;
+  text-shadow: 0 1px 0 #000;
+}
+
+.wt-start {
+  position: absolute;
+  top: 632px;
+  left: 706px;
+  padding: 0;
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 6px 4px rgb(0 0 0 / 60%));
+}
+
+.wt-start span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+  font-size: 34px;
+  font-weight: bold;
+  color: #ffe9a8;
+  text-shadow:
+    0 0 3px #3a0508,
+    0 2px 0 #3a0508,
+    0 -1px 0 #3a0508;
+}
+
+/* The one thing that waits for the player. */
+.wt-start::before {
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border-radius: 14px;
+  box-shadow: 0 0 22px 9px rgb(255 190 70 / 60%);
+  animation: wt-wait 1.6s ease-in-out infinite alternate;
+  content: "";
+}
+
+@keyframes wt-wait {
+  from {
+    opacity: 0.25;
+  }
+}
+
+.wt-start:hover {
+  filter: brightness(1.2) drop-shadow(0 7px 5px rgb(0 0 0 / 60%));
+  translate: 0 -1px;
+}
+
+.wt-start:active {
+  translate: 0 1px;
+}
+
+.wt-stage .wt-close {
+  position: absolute;
+  top: -2px;
+  right: 0;
+}
+
+.wt-status {
+  position: absolute;
+  bottom: 0;
+  left: 566px;
+  width: 420px;
+  margin: 0;
+  color: #ffe08a;
+  text-align: center;
+  text-shadow: 0 1px 0 #000;
+}
+
+/* No hover on glass: what is pressed goes down a little. */
+@media (hover: none) and (pointer: coarse) {
+  .wt-token:active > img,
+  .wt-land:active,
+  .wt-map:active .wt-scrap {
+    translate: 0 1px;
+  }
+}

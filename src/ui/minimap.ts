@@ -65,12 +65,12 @@ export const TERRAIN_COLOURS: Readonly<Record<Terrain, Rgb>> = {
   swamp: [0x5e, 0x5c, 0x36],
   water: [0x2d, 0x5f, 0x9a],
 };
-const DEEP_WATER: Rgb = [0x1d, 0x3f, 0x72];
-const MOUNTAIN: Rgb = [0x6a, 0x5a, 0x4a];
-const FOREST: Rgb = [0x1d, 0x45, 0x1d];
+export const DEEP_WATER: Rgb = [0x1d, 0x3f, 0x72];
+export const MOUNTAIN: Rgb = [0x6a, 0x5a, 0x4a];
+export const FOREST: Rgb = [0x1d, 0x45, 0x1d];
 /** A sea reef (bead bzc.176): pale rock dots in the water, no land colour. */
 export const REEF_ROCK: Rgb = [0x93, 0xa6, 0xae];
-const ROAD: Rgb = [0xc8, 0xb0, 0x80];
+export const ROAD: Rgb = [0xc8, 0xb0, 0x80];
 /** A stream (bead bzc.182): lighter than any lake; its bridges show as road. */
 export const STREAM: Rgb = [0x6c, 0xbc, 0xe4];
 /** A lava lake and a lava stream (bead bzc.183): bright on the dark ground. */

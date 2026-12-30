@@ -1,17 +1,13 @@
 /*
- * The setup's row of players (bead bzc.292): shields in the player colours
- * on a sunk wooden shelf. The human's shield has the gold rim and the glow,
- * the computers' an iron one.
+ * The war table's row of players (bead bzc.292): shields in the player
+ * colours on the crimson cloth. The human's shield has the gold rim and the
+ * glow, the computers' an iron one.
  */
 
 .seat-row {
   display: flex;
-  justify-content: space-evenly;
-  gap: 4px;
-  padding: 12px 6px 9px;
-  background:
-    linear-gradient(rgb(0 0 0 / 35%), transparent 40%), rgb(10 8 5 / 55%);
-  box-shadow: var(--gm-inset-shadow);
+  justify-content: flex-start;
+  gap: 8px;
 }
 
 .seat-row[hidden] {
@@ -20,7 +16,7 @@
 
 .seat {
   position: relative;
-  flex: 0 1 136px;
+  flex: 0 0 116px;
   min-width: 0;
 }
 
@@ -334,9 +330,89 @@
   color: var(--gm-trim-light);
 }
 
-/* A phone held upright: smaller shields. */
-@media (max-width: 560px) {
-  .seat-row {
-    zoom: 0.72;
-  }
+/* ------------------------------------------------ one more, one fewer */
+
+.seat-more {
+  flex: none;
+  align-self: flex-start;
+  padding: 0 2px;
+  font: inherit;
+  color: #f0c66a;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  opacity: 0.55;
+}
+
+.seat-more:hover,
+.seat-more:focus-visible {
+  opacity: 1;
+}
+
+.seat-more .seat-rim-ink {
+  stroke-width: 4px;
+}
+
+.seat-more .seat-rim-metal {
+  stroke: #d59b45;
+  stroke-width: 2px;
+  stroke-dasharray: 9 6;
+}
+
+.seat-more .seat-rim-light {
+  display: none;
+}
+
+.seat-plus {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 12px;
+  font:
+    bold 52px Georgia,
+    serif;
+  text-shadow: 0 2px 0 #1a0508;
+}
+
+/* A small cross on the last shield's corner; its target is 44 px. */
+.seat-fewer {
+  position: absolute;
+  top: -12px;
+  right: -7px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.seat-fewer span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto;
+  font:
+    bold 19px/21px Georgia,
+    serif;
+  color: #ffe0b0;
+  background: #6a1a16;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px #d59b45,
+    0 0 0 3px var(--gm-ink);
+}
+
+.seat-fewer:hover span {
+  background: #a02a20;
+}
+
+/* A locked last seat has its padlock there. */
+.seat-fixed .seat-fewer {
+  right: auto;
+  left: -7px;
 }

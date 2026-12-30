@@ -1,5 +1,5 @@
 /**
- * The row of players on the setup screen (bead bzc.292), after the player
+ * The row of players on the war table (bead bzc.292), after the player
  * icons of Heroes II: one shield per seat in its player colour with the
  * faction's crest. A click on a shield goes to the next faction, a
  * right-click or Shift-click to the one before; the badge at its foot says
@@ -40,7 +40,7 @@ import { isTouch } from "./touch.ts";
 import "./seat-row.css";
 
 /** One line on how each faction fights: a word, then what it means. */
-const PLAY_STYLE: Readonly<Partial<Record<FactionId, string>>> = {
+export const PLAY_STYLE: Readonly<Partial<Record<FactionId, string>>> = {
   humans: "Steady: paired stacks share heals and swap places.",
   undead: "Attrition: the fallen rise once; outlast the enemy.",
   goblins: "Swarm: surround one target; every friend by it adds Attack.",
@@ -89,18 +89,18 @@ const MARKS = {
     ".#########.",
     "...........",
   ],
-  // A computer on its stand, as in Heroes II.
+  // The same crown, empty: anybody's, and a click takes it.
   ai: [
     "...........",
-    "###########",
+    ".....#.....",
+    "#....#....#",
+    "##..#.#..##",
+    "#.##...##.#",
     "#.........#",
-    "#.###.....#",
     "#.........#",
-    "#.#####...#",
-    "#.........#",
-    "###########",
-    "....###....",
-    "..#######..",
+    ".#########.",
+    "...........",
+    ".#########.",
     "...........",
   ],
   lock: [
@@ -139,28 +139,17 @@ function shieldRim(): SVGSVGElement {
 
 const colourName = (seat: number): string => playerColour(seat).name;
 
-/** The card of a seat's faction. */
-function factionTip(
-  seating: Seating,
-  seat: number,
-  locks: SeatLocks,
+/** A faction's card: a hero and three creatures, how it plays, its gift. */
+export function factionCard(
+  faction: SeatFaction,
+  subtitle: string,
+  foot: Node,
 ): HTMLElement {
-  const faction = seating.factions[seat] ?? "random";
-  const who = `${colourName(seat)}, ${seat === seating.human ? "you" : "computer"}`;
-  const lock = locks[seat];
-  const foot = el(
-    "div.gm-tip-line.gm-tip-dim",
-    lock?.faction !== undefined
-      ? factionLockLine(seat, lock)
-      : isTouch()
-        ? "Tap: next faction."
-        : "Click: next faction. Right-click: the one before.",
-  );
   if (faction === "random")
     return tipCard(
       "Random",
       ["The faction is drawn when the game starts.", foot],
-      { subtitle: who },
+      { subtitle },
     );
   const def = findFaction(faction);
   const show = factionShowcase(faction);
@@ -170,12 +159,8 @@ function factionTip(
     ...show.creatures.map((id) => img(unitArt(id).key)),
   );
   const wheel = magicWheelModel();
-  const magic = wheel.factions.find((f) => f.id === faction);
-  const schools = (magic?.schools ?? [])
-    .map(
-      (s) =>
-        `${wheel.schools.find((x) => x.id === s)?.name ?? s} ${magic?.weights[s] ?? 0}`,
-    )
+  const schools = (wheel.factions.find((f) => f.id === faction)?.schools ?? [])
+    .map((s) => wheel.schools.find((x) => x.id === s)?.name ?? s)
     .join(", ");
   const birthright = def?.birthright;
   return tipCard(
@@ -195,7 +180,28 @@ function factionTip(
         : el("div.gm-tip-line", el("b", "Magic: "), schools),
       foot,
     ],
-    { subtitle: who, className: "seat-tip gm-tip-plain" },
+    { subtitle, className: "seat-tip gm-tip-plain" },
+  );
+}
+
+/** The card of a seat's faction. */
+function factionTip(
+  seating: Seating,
+  seat: number,
+  locks: SeatLocks,
+): HTMLElement {
+  const lock = locks[seat];
+  return factionCard(
+    seating.factions[seat] ?? "random",
+    `${colourName(seat)}, ${seat === seating.human ? "you" : "computer"}`,
+    el(
+      "div.gm-tip-line.gm-tip-dim",
+      lock?.faction !== undefined
+        ? factionLockLine(seat, lock)
+        : isTouch()
+          ? "Tap: next faction."
+          : "Click: next faction. Right-click: the one before.",
+    ),
   );
 }
 
@@ -209,8 +215,17 @@ function badgeTip(seating: Seating, seat: number, locks: SeatLocks): string {
 
 export interface SeatRow {
   readonly root: HTMLElement;
-  /** Draws these seats (as many as there are factions). */
-  show(seating: Seating, locks: SeatLocks): void;
+  /**
+   * Draws these seats (as many as there are factions). `picked` is the
+   * seat the faction pictures belong to; `range` the least and the most
+   * players the map takes.
+   */
+  show(
+    seating: Seating,
+    locks: SeatLocks,
+    picked: number,
+    range: readonly [number, number],
+  ): void;
 }
 
 interface SeatNodes {
@@ -221,17 +236,35 @@ interface SeatNodes {
 export interface SeatRowEvents {
   /** The player changed the seats. */
   change(next: Seating): void;
+  /** The player touched this seat. */
+  pick(seat: number): void;
+  /** One player more or fewer. */
+  resize(players: number): void;
   /** The pointer or the focus is on this seat, or on none. */
   light(seat: number | null): void;
 }
 
-export function createSeatRow(on: SeatRowEvents): SeatRow {
+/** `clear` is what the seats' cards leave uncovered (default: the row). */
+export function createSeatRow(on: SeatRowEvents, clear?: Element): SeatRow {
   const root = el("div.seat-row");
+  const beside = clear ?? root;
   root.setAttribute("role", "group");
   root.setAttribute("aria-label", "Players");
   let seating: Seating = { human: 0, factions: [] };
   let locks: SeatLocks = [];
   let seats: SeatNodes[] = [];
+  const more = el(
+    "button.seat-more",
+    el("span.seat-shield", shieldRim(), el("span.seat-plus", "+")),
+  );
+  more.type = "button";
+  more.setAttribute("aria-label", "One more player");
+  setTip(more, "One more player");
+  more.addEventListener("click", () => on.resize(seats.length + 1));
+  const fewer = el("button.seat-fewer", el("span", "\u00d7"));
+  fewer.type = "button";
+  setTip(fewer, "One player fewer");
+  fewer.addEventListener("click", () => on.resize(seats.length - 1));
 
   const build = (seat: number): SeatNodes => {
     const head = el("img.seat-head");
@@ -268,6 +301,7 @@ export function createSeatRow(on: SeatRowEvents): SeatRow {
     node.style.setProperty("--seat", playerColour(seat).hex);
 
     const turn = (step: 1 | -1, e: MouseEvent): void => {
+      on.pick(seat);
       const next = cycleFaction(seating, seat, step, locks);
       if (next !== seating) {
         on.change(next);
@@ -283,13 +317,14 @@ export function createSeatRow(on: SeatRowEvents): SeatRow {
     crest.addEventListener("click", (e) => turn(e.shiftKey ? -1 : 1, e));
     setRightClick(crest, (e) => turn(-1, e));
     setTip(crest, () => factionTip(seating, seat, locks));
-    setTipBeside(crest, root);
+    setTipBeside(crest, beside);
     badge.addEventListener("click", () => {
+      on.pick(seat);
       const next = takeSeat(seating, seat, locks);
       if (next !== seating) on.change(next);
     });
     setTip(badge, () => badgeTip(seating, seat, locks));
-    setTipBeside(badge, root);
+    setTipBeside(badge, beside);
 
     node.addEventListener("pointerenter", () => on.light(seat));
     node.addEventListener("pointerleave", (e) => {
@@ -329,7 +364,7 @@ export function createSeatRow(on: SeatRowEvents): SeatRow {
 
   return {
     root,
-    show(next, nextLocks) {
+    show(next, nextLocks, picked, [least, most]) {
       seating = next;
       locks = nextLocks;
       const count = seating.factions.length;
@@ -340,7 +375,16 @@ export function createSeatRow(on: SeatRowEvents): SeatRow {
       }
       for (const gone of seats.slice(count)) gone.root.remove();
       seats = seats.slice(0, count);
-      for (const seat of seats) seat.update();
+      seats.forEach((seat, i) => {
+        seat.update();
+        seat.root.classList.toggle("seat-picked", i === picked);
+      });
+      if (count < most) root.append(more);
+      else more.remove();
+      if (count > least) {
+        fewer.setAttribute("aria-label", `Without ${colourName(count - 1)}`);
+        seats[count - 1]?.root.append(fewer);
+      } else fewer.remove();
     },
   };
 }

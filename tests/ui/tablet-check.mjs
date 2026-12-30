@@ -62,6 +62,8 @@ import {
   go as open,
   idle,
   note,
+  openMenu,
+  openNewGame,
   quiet,
   run,
   send,
@@ -296,41 +298,37 @@ const pinned = () =>
 const SETUP = "?mute=1&seed=4242&size=S&players=2&faction=humans";
 
 /**
- * The setup as it stands: New game wholly on screen, nothing to scroll and
- * a one-line title, for every map, every number of players of a random map
- * and every faction of the first seat; no crest or name runs out of the row
- * of players. `what` names the state.
+ * The war table as it stands: Start wholly on screen, nothing to scroll, and
+ * no crest, name or story running out of its place, for every map, every
+ * number of players of a random map and every faction of the first seat.
+ * `what` names the state.
  */
 async function setupFits(what) {
   const bad = await evaluate(`(async () => {
     const out = new Set();
-    const menu = document.querySelector('.gm-menu');
-    const newGame = document.querySelector('.gm-menu-new');
-    const title = document.querySelector('.gm-title');
+    const table = document.querySelector('.wt');
     const row = document.querySelector('.seat-row');
+    const start = document.querySelector('.wt-start');
     const see = async (name) => {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const r = newGame.getBoundingClientRect();
+      const r = start.getBoundingClientRect();
       if (r.height === 0 || r.top < 0 || r.bottom > innerHeight)
-        out.add(name + ': New game at y ' + Math.round(r.top) + '-' + Math.round(r.bottom) + ' of ' + innerHeight);
-      const over = menu.scrollHeight - menu.clientHeight;
-      if (over > 0) out.add(name + ': scrolls ' + over + ' px');
-      const wide = menu.scrollWidth - menu.clientWidth;
-      if (wide > 0) out.add(name + ': ' + wide + ' px too wide');
-      const box = row.getBoundingClientRect();
+        out.add(name + ': Start at y ' + Math.round(r.top) + '-' + Math.round(r.bottom) + ' of ' + innerHeight);
+      const s = table.querySelector('.wt-stage').getBoundingClientRect();
+      if (s.top < 0 || s.left < 0 || s.bottom > innerHeight || s.right > innerWidth)
+        out.add(name + ': the table is larger than the window');
+      const cloth = document.querySelector('.wt-cloth').getBoundingClientRect();
+      const lands = document.querySelector('.wt-lands').getBoundingClientRect();
       for (const n of row.querySelectorAll('.seat-shield, .seat-name')) {
         const s = n.getBoundingClientRect();
-        if (s.left < box.left || s.right > box.right || s.bottom > box.bottom)
-          out.add(name + ': ' + (n.textContent || 'a shield') + ' runs out of the row');
+        if (s.width > 0 && (s.left < cloth.left || s.right > lands.left || s.bottom > cloth.bottom))
+          out.add(name + ': ' + (n.textContent || 'a shield') + ' runs out of its place');
       }
-      const bar = document.querySelector('.gm-new-bar').getBoundingClientRect();
-      for (const n of document.querySelectorAll('.gm-map-intro, .gm-map-random-box, .gm-map-row, .gm-map-big')) {
-        const s = n.getBoundingClientRect();
-        if (s.height > 0 && s.bottom > bar.top) out.add(name + ': ' + n.className + ' runs under the bar');
-      }
+      const line = document.querySelector('.wt-line');
+      if (line.scrollWidth > line.clientWidth) out.add(name + ': the line "' + line.textContent + '" is cut');
+      for (const n of document.querySelectorAll('.wt-story, .wt-random'))
+        if (n.scrollHeight > n.clientHeight + 1) out.add(name + ': the scroll is too short');
     };
-    const lines = title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight);
-    if (lines > 1.5) out.add('title on ' + Math.round(lines) + ' lines');
     const maps = [...document.querySelectorAll('.gm-map-choice')];
     const name = (b, s) => b.querySelector(s).textContent;
     await see('as opened');
@@ -347,14 +345,17 @@ async function setupFits(what) {
       await cycle(name(m, '.gm-map-name'));
     }
     maps[0].click();
-    const press = (text) => [...document.querySelectorAll('.gm-map-random-box .gm-size')].find((b) => b.textContent.startsWith(text)).click();
-    press('Medium');
+    const size = (text) => [...document.querySelectorAll('.wt-size')].find((b) => b.textContent.startsWith(text)).click();
+    size('Medium');
     for (const n of [3, 4]) {
-      press(n + ' players');
+      row.querySelector('.seat-more').click();
       await cycle(n + ' players');
     }
-    press('Small');
-    press('2 players');
+    if (row.querySelector('.seat-more') !== null) out.add('a fifth player is offered');
+    row.querySelector('.seat-fewer').click();
+    row.querySelector('.seat-fewer').click();
+    if (row.querySelector('.seat-fewer') !== null) out.add('one player alone is offered');
+    size('Small');
     return [...out];
   })()`);
   check(
@@ -382,15 +383,14 @@ const litStart = () =>
 /**
  * The row of players (bead bzc.292), by the input of the device: a press on
  * a shield changes its faction, one on another seat's badge takes the seat;
- * a map's locks hold; the start of the seat in hand is raised on the poster;
+ * a map's locks hold; the start of the seat in hand is raised on the map;
  * a demo map has no row.
  */
 async function seatRow(size) {
   const CROWN = "?mute=1&seed=4242&map=quartered-crown";
   const open = async (search) => {
-    await go(search);
-    await waitFor("document.querySelector('.seat')", "the row of players");
-    await sleep(600);
+    await openNewGame(search);
+    await sleep(400);
   };
   const at = async (seat, part, press) => {
     const p = await seatPoint(seat, part);
@@ -414,7 +414,24 @@ async function seatRow(size) {
     "humans you, candy, lost-world, undead",
     "a press on a shield brings the next faction",
   );
-  check((await litStart()) === 1, "and raises that seat's start on the poster");
+  check((await litStart()) === 1, "and raises that seat's start on the map");
+  // The faction pictures give the seat last touched its faction.
+  const land = (faction) =>
+    evaluate(`(() => {
+      const r = document.querySelector('.wt-land[data-faction="${faction}"]').getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    })()`);
+  const give = async (faction) => {
+    const p = await land(faction);
+    await press(p.x, p.y);
+    return (await seats()).join(", ");
+  };
+  is(
+    await give("dwarves"),
+    "humans you, dwarves, lost-world, undead",
+    "a press on a faction's picture gives it to that seat",
+  );
+  await give("candy");
   is(
     await at(2, ".seat-badge", press),
     "humans, candy, lost-world you, undead",
@@ -500,6 +517,8 @@ async function seatRow(size) {
   is((await seats()).join(", "), locked, "a map's locks hold from the start");
   is(await at(0, ".seat-shield", press), locked, "a locked shield stays");
   is(await at(3, ".seat-badge", press), locked, "a locked seat stays");
+  await at(0, ".seat-shield", press);
+  is(await give("candy"), locked, "a locked seat takes no picture's faction");
   check(
     (await evaluate(
       "[...document.querySelectorAll('.seat-lock, .seat-mark-lock')].filter((n) => n.getClientRects().length > 0).length",
@@ -507,8 +526,7 @@ async function seatRow(size) {
     "each lock shows its padlock",
   );
   await shot("seats-locked");
-  await go("?mute=1&map=grand-tour");
-  await waitFor("document.querySelector('.gm-menu')", "menu");
+  await openNewGame("?mute=1&map=grand-tour");
   check(
     await evaluate(
       "document.querySelector('.seat-row').getClientRects().length === 0",
@@ -520,13 +538,11 @@ async function seatRow(size) {
 }
 
 async function setupScreen(size) {
-  await go("?mute=1");
-  await waitFor("document.querySelector('.gm-menu')", "menu");
+  await openMenu();
   await evaluate("localStorage.clear()");
-  await go(SETUP);
-  await waitFor("document.querySelector('.gm-menu')", "menu");
+  await openMenu();
   await sleep(700);
-  await shot("setup");
+  await shot("title");
   const portrait = size.h > size.w;
   if (size.touch) {
     check(await touchMedia(), "the touch media query matches");
@@ -535,55 +551,43 @@ async function setupScreen(size) {
       portrait ? "rotate card shown upright" : "no rotate card sideways",
     );
   } else check(!(await rotateShown()), "no rotate card with a mouse");
-  // Upright the rotate card covers the page, which still fits under it.
-  await setupFits("without a save");
-  if (portrait) return;
   const small = async (what) => {
     if (!size.touch) return;
     const list = await smallTargets(true);
     if (list.length > 0)
-      fail(
-        `small touch targets on setup ${what}: ${list.slice(0, 8).join(", ")}`,
-      );
-    else note(`ok: setup buttons ${what} at least 40 px`);
+      fail(`small touch targets on ${what}: ${list.slice(0, 8).join(", ")}`);
+    else note(`ok: buttons on ${what} at least 40 px`);
   };
-  if (size.touch)
-    check(
-      !(await evaluate(
-        "/\\bclick\\b|Space/i.test(document.querySelector('.gm-keys').textContent)",
-      )),
-      "the setup's controls line speaks of touch",
-    );
-  await small("without a save");
+  if (!portrait) {
+    await small("the title");
+    await titleOptions(size);
+  }
+  // Upright the rotate card covers the page, which still fits under it.
+  await openNewGame(SETUP);
+  await sleep(400);
+  await shot("setup");
+  await setupFits("without a save");
+  if (portrait) return;
+  await small("the war table");
+  if (size.touch) await noKeys("setup");
   await seatRow(size);
-  await go(SETUP);
-  await waitFor("document.querySelector('.gm-menu')", "menu");
-  await sleep(700);
-  if (size.touch) {
-    await noKeys("setup");
-    await sliders("setup");
-    await shot("setup-sliders");
-    // A character typed into the seed field may come from the on-screen
-    // keyboard; one pressed anywhere else does not.
-    await evaluate(`(() => {
-      document.querySelector('.gm-options').open = true;
-      document.querySelector('.gm-options input').focus();
+  // Two presses from the title to a new game.
+  await openMenu();
+  const press = size.touch ? tap : mouseClick;
+  const middle = (selector) =>
+    evaluate(`(() => {
+      const r = document.querySelector('${selector}').getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
     })()`);
-    await realKey("7");
-    check((await badges()).length === 0, "a key typed into a field is no key");
-    await evaluate(`(() => {
-      document.activeElement.blur();
-      document.querySelector('.gm-options').open = false;
-    })()`);
-    await realKey("z");
-    check((await badges()).length >= 5, "a real key brings the setup's keys");
-    await setupFits("with a keyboard");
-    await shot("setup-keyboard");
-  } else check((await badges()).length >= 5, "the setup shows its keys");
-  // A saved game adds Continue to the header (bead bzc.287): a new game
-  // saves itself; day 100 is the same save with its day changed.
-  await go(`${SETUP}&autostart=1`);
-  await waitFor("window.__bmGame", "adventure map", 30000);
+  const board = await middle(".gm-menu-new");
+  await press(board.x, board.y);
+  await waitFor("document.querySelector('.wt-start')", "the war table");
+  await sleep(300);
+  const start = await middle(".wt-start");
+  await press(start.x, start.y);
+  await waitFor("window.__bmGame", "adventure map", 60000);
+  note("ok: two presses lead from the title into a game");
+  // A new game saves itself; day 100 is the same save with its day changed.
   await idle();
   for (const day of [1, 100]) {
     await evaluate(`(() => {
@@ -591,20 +595,58 @@ async function setupScreen(size) {
       raw.state.day = ${day};
       localStorage.setItem('border-marches.save', JSON.stringify(raw));
     })()`);
-    await go(SETUP);
-    await waitFor("document.querySelector('.gm-menu')", "menu");
+    await openMenu();
     await sleep(700);
     const label = await evaluate(
       "document.querySelector('.gm-menu-continue')?.textContent ?? ''",
     );
-    check(label === `Continue (day ${day})`, `a save offers "${label}"`);
-    await shot(`setup-save-day${day}`);
-    await setupFits(`with a day ${day} save`);
-    await small(`with a day ${day} save`);
+    check(label === `Continue day ${day}`, `a save offers "${label}"`);
+    await shot(`title-save-day${day}`);
+    await small(`the title with a day ${day} save`);
   }
-  await evaluate("document.querySelectorAll('.gm-map-choice')[1].click()");
+  await openNewGame();
   await sleep(300);
-  await shot("setup-save-named-map");
+  await shot("setup-save");
+}
+
+/** The title's Options: sliders for a finger, and keys only with a keyboard. */
+async function titleOptions(size) {
+  const open = async () => {
+    await evaluate("document.querySelector('.gm-menu-options').click()");
+    await waitFor("document.querySelector('.tl-options')", "Options");
+    await sleep(300);
+  };
+  await open();
+  if (!size.touch) {
+    check((await badges()).length >= 5, "Options shows the keys");
+    await shot("title-options");
+    await scriptKey("Escape");
+    return;
+  }
+  check(
+    !(await evaluate(
+      "/\\bclick\\b|Space/i.test(document.querySelector('.tl-options').innerText)",
+    )),
+    "the Options' controls line speaks of touch",
+  );
+  await noKeys("options");
+  await sliders("options");
+  await shot("title-options");
+  await scriptKey("Escape");
+  // A character typed into the seed field may come from the on-screen
+  // keyboard; one pressed anywhere else does not.
+  await openNewGame(SETUP);
+  await evaluate("document.querySelector('.wt-quill').click()");
+  await realKey("7");
+  check((await badges()).length === 0, "a key typed into a field is no key");
+  await evaluate("document.activeElement.blur()");
+  await realKey("z");
+  await openMenu();
+  await realKey("z");
+  await open();
+  check((await badges()).length >= 5, "a real key brings the Options' keys");
+  await shot("title-options-keyboard");
+  await scriptKey("Escape");
 }
 
 /** A free cell two or three steps from the selected hero. */
