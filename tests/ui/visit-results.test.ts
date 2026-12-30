@@ -19,10 +19,11 @@ import {
   digResult,
   isPlainPrize,
   siteResult,
+  spoilsNews,
   visitShow,
   type VisitResult,
 } from "../../src/ui/visit-results.ts";
-import { field, gameOn, ok } from "../core/game/helpers.ts";
+import { field, gameOn, heroStart, ok } from "../core/game/helpers.ts";
 
 function site(
   id: string,
@@ -201,5 +202,32 @@ describe("areas and digs", () => {
     expect(digResult(null).show).toBe("dialog");
     expect(digResult(null).note).toMatch(/whole day/);
     expect(digResult("The Keystone").show).toBe("dialog");
+  });
+});
+
+describe("artifacts taken in a battle", () => {
+  const s = gameOn(field(4, 1), [heroStart(2, 0, 1)]);
+  const [mine, theirs] = [0, 1].map((p) =>
+    s.heroes.find((h) => h.owner === p)!,
+  );
+  const taken = {
+    type: "artifacts-won" as const,
+    heroId: mine!.id,
+    fromHeroId: theirs!.id,
+    artifacts: ["galoshes"],
+  };
+
+  it("shows the winner the cards and tells the loser what is gone", () => {
+    const text = `${mine!.name} takes Galoshes from ${theirs!.name}.`;
+    expect(spoilsNews(s, taken, 0)).toMatchObject({
+      text,
+      won: { icons: [{ kind: "artifact", id: "galoshes" }] },
+    });
+    expect(spoilsNews(s, taken, 1)).toEqual({ text, won: null });
+  });
+
+  it("says nothing to a player who has no part in it, nor of no artifacts", () => {
+    expect(spoilsNews(s, taken, 2)).toBeNull();
+    expect(spoilsNews(s, { ...taken, artifacts: [] }, 0)).toBeNull();
   });
 });

@@ -261,3 +261,27 @@ Set `art/sets/battle-towns`; files `public/assets/battle/towns/<family>/`
   a diagonal run of fence) still reads in the column.
 - **The town behind the wall** is the faction's town-screen buildings
   (`chunky-buildings`), already in the same style: no new art.
+
+## The window after a battle (bzc.321.9)
+
+Set `art/sets/battle-results`; files `public/assets/battle/results/`, listed
+in `src/assets/battle-results.ts`, laid out by
+`src/ui/battle/result-window.ts` and `result.css`.
+
+| Kind | Size (px) | Endpoint | Layers |
+| --- | --- | --- | --- |
+| Field: `won` (golden hour), `lost` (rain at dusk; defeat and retreat) | generated 784 x 336, cropped to 768 x 336 | `generate-image-v2`, the town panoramas' `painted-style.png` as style image without its palette | class-battle-result, town-painted-style (or its dusk version) |
+| Standard with a white cloth | generated 248 x 264, trimmed, 46 rows of cloth added: 216 x 310 | `create-image-pixen`, transparent | class-battle-standard |
+
+- **One pixel size.** The painting, the portrait (160 x 192, 144 x 176 of it
+  shown), faces (96), creature pictures (48) and artifact icons (64) are all
+  shown 1:1; `tests/ui/battle-result-check.mjs` measures it. A town won or
+  held shows its own panorama, also 1:1.
+- **The cloth is dyed at run time** in the player's colour with the map
+  flag's ramp (`recolourFlag`), so it must stay a light unsaturated grey.
+- The left third of a field lies behind the standard, the middle behind
+  words: details that tell the story belong to the far edges and the sky.
+- Small helmets seen from the front read as skulls at 1:1. Two were painted
+  over in the bake; ask for shields, spears and wheels instead.
+- Pixen draws the cloth much narrower than asked: only one take in five was
+  wide enough, and only on a nearly square canvas.

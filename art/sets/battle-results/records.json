@@ -1,0 +1,304 @@
+{
+  "won-a": {
+    "id": "won-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f2d2e99b-d150-4b4a-9972-cc2bacc74727",
+    "submittedAt": "2026-12-30T18:01:09.566Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-result.txt",
+          "text": "Class: one wide painted scene for the window that ends a battle in a fantasy strategy game, like the paintings of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top half; below them a broad open ground plane where nobody is left. The left third is open sky over open ground and the middle is calm: pictures and words are laid over them. The lowest strip is plain dark earth."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A won battlefield at golden hour: a wide trampled green meadow on a low hill, light breaking through big glowing golden and rose clouds with broad sunbeams, hazy blue hills far away. At the far right and far left edges a few spears stuck upright in the ground, a dropped round shield, a helmet, a broken cart wheel; two thin wisps of smoke far off; small white birds in the sky. Triumphant, warm, peaceful."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf",
+        "usage": "copy the painterly brushwork, the fine pixel clusters and the pixel size only; not the layout, not the buildings"
+      },
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 321901,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one wide painted scene for the window that ends a battle in a fantasy strategy game, like the paintings of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top half; below them a broad open ground plane where nobody is left. The left third is open sky over open ground and the middle is calm: pictures and words are laid over them. The lowest strip is plain dark earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. A won battlefield at golden hour: a wide trampled green meadow on a low hill, light breaking through big glowing golden and rose clouds with broad sunbeams, hazy blue hills far away. At the far right and far left edges a few spears stuck upright in the ground, a dropped round shield, a helmet, a broken cart wheel; two thin wisps of smoke far off; small white birds in the sky. Triumphant, warm, peaceful. Must not include: people, soldiers, corpses, blood, gore, skulls, animals, faces, text, letters, frame, border, user interface, sun disc behind the middle, building, castle."
+    },
+    "at": "2026-12-30T18:02:01.615Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "won-a-0.png",
+        "sha256": "21578d6faccaebb49fe4a450827a648a72a7fd013479ca9bd3cc04a11baab984",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "lost-a": {
+    "id": "lost-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9b7f83a0-2f27-429b-a0fd-1a890bc61598",
+    "submittedAt": "2026-12-30T18:02:01.858Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-result.txt",
+          "text": "Class: one wide painted scene for the window that ends a battle in a fantasy strategy game, like the paintings of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top half; below them a broad open ground plane where nobody is left. The left third is open sky over open ground and the middle is calm: pictures and words are laid over them. The lowest strip is plain dark earth."
+        },
+        {
+          "source": "fragments/town-painted-style-dusk.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A lost battlefield at rainy dusk: a wide muddy trampled meadow with puddles on a low hill, heavy slate-blue clouds with a pale gap of cold light on the horizon, thin rain, hazy dark hills far away. At the far right and far left edges a few broken spears leaning in the mud, a cracked round shield, a dropped helmet, a broken cart wheel, crows circling small in the sky. Along the middle a muddy path with footprints leads away to the horizon. Sad and quiet but not scary, dark but clearly readable."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf",
+        "usage": "copy the painterly brushwork, the fine pixel clusters and the pixel size only; not the layout, not the buildings"
+      },
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 321911,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one wide painted scene for the window that ends a battle in a fantasy strategy game, like the paintings of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top half; below them a broad open ground plane where nobody is left. The left third is open sky over open ground and the middle is calm: pictures and words are laid over them. The lowest strip is plain dark earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines. A lost battlefield at rainy dusk: a wide muddy trampled meadow with puddles on a low hill, heavy slate-blue clouds with a pale gap of cold light on the horizon, thin rain, hazy dark hills far away. At the far right and far left edges a few broken spears leaning in the mud, a cracked round shield, a dropped helmet, a broken cart wheel, crows circling small in the sky. Along the middle a muddy path with footprints leads away to the horizon. Sad and quiet but not scary, dark but clearly readable. Must not include: people, soldiers, corpses, blood, gore, skulls, animals, faces, text, letters, frame, border, user interface, sun disc behind the middle, building, castle."
+    },
+    "at": "2026-12-30T18:03:08.920Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "lost-a-0.png",
+        "sha256": "9e30c2b44789274695475f70fb59a8956f3222d9eb88dedc999afe91176f95ba",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "standard-a": {
+    "id": "standard-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-1bb5ef62-cdfe-480d-b8e9-1fac64e01c58",
+    "submittedAt": "2026-12-30T18:03:18.476Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-standard.txt",
+          "text": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a white linen war banner with soft grey folds #c8c8c8, a narrow gold fringe along its swallow-tailed lower edge, golden tassels at both ends of the dark brown crossbar and a golden spear tip on the pole above it. Lit from the left."
+        }
+      ],
+      "image_size": {
+        "width": 200,
+        "height": 320
+      },
+      "no_background": true,
+      "seed": 321921,
+      "outline": "selective outline",
+      "detail": "medium detail",
+      "view": "side",
+      "description": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: a white linen war banner with soft grey folds #c8c8c8, a narrow gold fringe along its swallow-tailed lower edge, golden tassels at both ends of the dark brown crossbar and a golden spear tip on the pole above it. Lit from the left. Must not include: emblem, crest, cross, stripes, pattern, face, text, letters, person, hand, ground, grass, base, second flag, cast shadow."
+    },
+    "at": "2026-12-30T18:03:18.478Z",
+    "usageUsd": 0.005968350410461426,
+    "candidates": [
+      {
+        "file": "standard-a-0.png",
+        "sha256": "9523f6f75af1d7bf6a20ac5a5f3afe66cb37a529998e877c9bfd843b7d5fe38b",
+        "width": 200,
+        "height": 320
+      }
+    ]
+  },
+  "standard-b": {
+    "id": "standard-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0d8854e0-92cb-44a1-85d4-7551471ee985",
+    "submittedAt": "2026-12-30T18:03:27.173Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-standard.txt",
+          "text": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a white linen war banner with soft grey folds #c8c8c8, a narrow gold fringe along its swallow-tailed lower edge, golden tassels at both ends of the dark brown crossbar and a golden spear tip on the pole above it. Lit from the left."
+        }
+      ],
+      "image_size": {
+        "width": 200,
+        "height": 320
+      },
+      "no_background": true,
+      "seed": 321922,
+      "outline": "selective outline",
+      "detail": "medium detail",
+      "view": "side",
+      "description": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: a white linen war banner with soft grey folds #c8c8c8, a narrow gold fringe along its swallow-tailed lower edge, golden tassels at both ends of the dark brown crossbar and a golden spear tip on the pole above it. Lit from the left. Must not include: emblem, crest, cross, stripes, pattern, face, text, letters, person, hand, ground, grass, base, second flag, cast shadow."
+    },
+    "at": "2026-12-30T18:03:27.174Z",
+    "usageUsd": 0.005876336892445882,
+    "candidates": [
+      {
+        "file": "standard-b-0.png",
+        "sha256": "0bb8e3b78f2034bf7b98679d99aec214857ce7786317ec7679ee5147e61eeb96",
+        "width": 200,
+        "height": 320
+      }
+    ]
+  },
+  "standard-c": {
+    "id": "standard-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d42f96a6-b5dc-43bc-abd9-aca828ddb18b",
+    "submittedAt": "2026-12-30T18:04:03.075Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-standard.txt",
+          "text": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a very wide, almost square white linen war banner that fills the whole image from its left edge to its right edge, flat in the middle with soft grey folds #c8c8c8 only at its sides, a narrow gold fringe along its lower edge with two short swallow tails, golden tassels at both ends of the dark brown crossbar, a small golden spear tip above it; only a very short piece of pole shows below the cloth. Lit from the left."
+        }
+      ],
+      "image_size": {
+        "width": 248,
+        "height": 264
+      },
+      "no_background": true,
+      "seed": 321931,
+      "outline": "selective outline",
+      "detail": "medium detail",
+      "view": "side",
+      "description": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: a very wide, almost square white linen war banner that fills the whole image from its left edge to its right edge, flat in the middle with soft grey folds #c8c8c8 only at its sides, a narrow gold fringe along its lower edge with two short swallow tails, golden tassels at both ends of the dark brown crossbar, a small golden spear tip above it; only a very short piece of pole shows below the cloth. Lit from the left. Must not include: emblem, crest, cross, stripes, pattern, face, text, letters, person, hand, ground, grass, base, second flag, cast shadow."
+    },
+    "at": "2026-12-30T18:04:03.078Z",
+    "usageUsd": 0.005937741120656332,
+    "candidates": [
+      {
+        "file": "standard-c-0.png",
+        "sha256": "00647a9ea0b9cd4c781e6888b34ff2794054f8aab6804805ff920249d6747f40",
+        "width": 248,
+        "height": 264
+      }
+    ]
+  },
+  "standard-d": {
+    "id": "standard-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-cea4c8be-cdc7-47ee-a215-e90144548b4a",
+    "submittedAt": "2026-12-30T18:04:12.333Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-standard.txt",
+          "text": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a very wide, almost square white linen war banner that fills the whole image from its left edge to its right edge, flat in the middle with soft grey folds #c8c8c8 only at its sides, a narrow gold fringe along its lower edge with two short swallow tails, golden tassels at both ends of the dark brown crossbar, a small golden spear tip above it; only a very short piece of pole shows below the cloth. Lit from the left."
+        }
+      ],
+      "image_size": {
+        "width": 248,
+        "height": 264
+      },
+      "no_background": true,
+      "seed": 321932,
+      "outline": "selective outline",
+      "detail": "medium detail",
+      "view": "side",
+      "description": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: a very wide, almost square white linen war banner that fills the whole image from its left edge to its right edge, flat in the middle with soft grey folds #c8c8c8 only at its sides, a narrow gold fringe along its lower edge with two short swallow tails, golden tassels at both ends of the dark brown crossbar, a small golden spear tip above it; only a very short piece of pole shows below the cloth. Lit from the left. Must not include: emblem, crest, cross, stripes, pattern, face, text, letters, person, hand, ground, grass, base, second flag, cast shadow."
+    },
+    "at": "2026-12-30T18:04:12.334Z",
+    "usageUsd": 0.005923279921213786,
+    "candidates": [
+      {
+        "file": "standard-d-0.png",
+        "sha256": "227b584e4ca8deb7610cdf1c10207eae8057bceacccf5d49276f03619564f578",
+        "width": 248,
+        "height": 264
+      }
+    ]
+  },
+  "standard-e": {
+    "id": "standard-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-61b15937-74e8-44c1-ae8e-5906edc6cb2b",
+    "submittedAt": "2026-12-30T18:04:24.120Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-standard.txt",
+          "text": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a very wide, almost square white linen war banner that fills the whole image from its left edge to its right edge, flat in the middle with soft grey folds #c8c8c8 only at its sides, a narrow gold fringe along its lower edge with two short swallow tails, golden tassels at both ends of the dark brown crossbar, a small golden spear tip above it; only a very short piece of pole shows below the cloth. Lit from the left."
+        }
+      ],
+      "image_size": {
+        "width": 248,
+        "height": 264
+      },
+      "no_background": true,
+      "seed": 321933,
+      "outline": "selective outline",
+      "detail": "medium detail",
+      "view": "side",
+      "description": "Class: one war standard for a fantasy strategy game, seen straight from the front: a tall wooden pole with a wooden crossbar near its top, and one big rectangular cloth hanging from the crossbar down to near the pole's foot. The cloth is wide, flat and completely blank, because a portrait is laid over its middle. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: a very wide, almost square white linen war banner that fills the whole image from its left edge to its right edge, flat in the middle with soft grey folds #c8c8c8 only at its sides, a narrow gold fringe along its lower edge with two short swallow tails, golden tassels at both ends of the dark brown crossbar, a small golden spear tip above it; only a very short piece of pole shows below the cloth. Lit from the left. Must not include: emblem, crest, cross, stripes, pattern, face, text, letters, person, hand, ground, grass, base, second flag, cast shadow."
+    },
+    "at": "2026-12-30T18:04:24.121Z",
+    "usageUsd": 0.006182380570305719,
+    "candidates": [
+      {
+        "file": "standard-e-0.png",
+        "sha256": "b6e968cc2a628e71236e30c149bc4b14586c77d181a8fde46909ff26e3dac592",
+        "width": 248,
+        "height": 264
+      }
+    ]
+  }
+}

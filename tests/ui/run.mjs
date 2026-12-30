@@ -62,6 +62,13 @@ const GATE = [
   ...TOUR,
   // Twelve stacks that all touch: marks, turn order, forecast, extra turn.
   ["crowded-battle", "crowded-battle-check", "--size=1280x800,1024x768t"],
+  // After a battle: the level, the spoils, where a beaten hero is, what next.
+  [
+    "battle-result",
+    "battle-result-check",
+    "--only=level,hero,defeat-hero,retreat",
+    "--size=1280x800,1024x768t",
+  ],
   [
     "casting-mouse",
     "casting-check",
@@ -79,6 +86,7 @@ const ALL = [
   ["tablet-hero", "tablet-check", "--only=hero"],
   ["casting", "casting-check"],
   ["crowded-battle", "crowded-battle-check"],
+  ["battle-result", "battle-result-check"],
   ["fx", "fx-check"],
   ["map-view", "map-view-check"],
   ["aim-frames", "aim-frames-check"],

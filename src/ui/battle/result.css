@@ -1,0 +1,473 @@
+/* The window after a battle (bead bzc.321.9; result-window.ts): a painting
+   768 px wide at its own size, the hero's standard and the words over it,
+   the losses on the dark earth at its foot. The frame round it is every
+   dialog's (game.css). */
+
+.gm-modal.gm-battle-result {
+  --br-earth: #17110d;
+
+  position: relative;
+  /* The painting inside the frame's 3 px inner line. */
+  width: min(774px, calc(100vw - 32px));
+  max-width: none;
+  padding: 3px 3px 13px;
+  background: var(--br-earth);
+}
+
+.gm-battle-result.br-lost,
+.gm-battle-result.br-retreated {
+  --br-earth: #12121a;
+}
+
+/* The title stands in the sky, right of the standard. */
+.gm-battle-result > .gm-modal-title {
+  position: absolute;
+  top: 14px;
+  right: 24px;
+  left: 256px;
+  z-index: 1;
+  padding: 0;
+  margin: 0;
+  font-size: 58px;
+  line-height: 1;
+  color: #ffd75e;
+  letter-spacing: 1px;
+  border: 0;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 7px #3a1c08;
+  text-shadow: 0 4px 0 #1d0d03;
+}
+
+/* No hero fought: no standard to stand clear of. */
+.gm-battle-result:not(:has(.br-who)) > .gm-modal-title {
+  left: 24px;
+}
+
+.gm-battle-result.br-lost > .gm-modal-title {
+  color: #ee6a4c;
+  -webkit-text-stroke-color: #1b0d12;
+  text-shadow: 0 4px 0 #0b0609;
+}
+
+.gm-battle-result.br-retreated > .gm-modal-title {
+  color: #d9c9a0;
+  -webkit-text-stroke-color: #171522;
+  text-shadow: 0 4px 0 #0b0a12;
+}
+
+.gm-battle-result > .gm-modal-body {
+  margin: 0;
+}
+
+.gm-battle-result .br-body p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ the scene */
+
+.br-scene {
+  position: relative;
+  display: flex;
+  min-height: 336px;
+}
+
+/* The painting, ending in the earth the losses lie on. */
+.br-land {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 336px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--br-earth) center top no-repeat;
+  image-rendering: pixelated;
+}
+
+.br-land::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 56px;
+  content: "";
+  background: linear-gradient(transparent, var(--br-earth));
+}
+
+.br-town {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Thin rain, one tile of streaks sliding down its own height. */
+.br-rain {
+  position: absolute;
+  inset: -96px 0 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="96" shape-rendering="crispEdges" fill="%23b9c8e6" fill-opacity=".38"><path d="M12 4h1v5h-1zM11 9h1v5h-1zM43 26h1v5h-1zM42 31h1v5h-1zM25 52h1v5h-1zM24 57h1v5h-1zM57 74h1v5h-1zM56 79h1v5h-1z"/></svg>');
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .br-rain {
+    animation: br-rain 700ms linear infinite;
+  }
+}
+
+@keyframes br-rain {
+  to {
+    transform: translate(-16px, 96px);
+  }
+}
+
+/* ------------------------------------------------------------ the hero */
+
+.br-who {
+  position: relative;
+  flex: none;
+  width: 216px;
+  height: 330px;
+  margin: 6px 12px 0 20px;
+}
+
+.br-cloth {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+/* The portrait at its own size, a strip of it behind the frame's edge so
+   that the cloth's colour shows round it. */
+.br-who .br-portrait {
+  --hp-moulding: 3px;
+
+  position: absolute;
+  top: 50px;
+  left: 32px;
+  width: 144px;
+  height: 176px;
+}
+
+.br-portrait .hp-paint {
+  width: 144px;
+  height: 176px;
+}
+
+.br-portrait .hp-img {
+  flex: none;
+}
+
+/* A beaten hero: the painting and the cloth in evening light. */
+.br-lost .br-portrait .hp-img,
+.br-retreated .br-portrait .hp-img {
+  filter: saturate(0.5) brightness(0.78);
+}
+
+.br-lost .br-cloth,
+.br-retreated .br-cloth {
+  filter: saturate(0.6) brightness(0.62);
+}
+
+.br-ribbon {
+  position: absolute;
+  right: -8px;
+  bottom: 6px;
+  left: -8px;
+  padding: 6px 8px 7px;
+  text-align: center;
+  background: #1d130c;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 3px var(--gm-trim),
+    0 0 0 4px var(--gm-ink);
+}
+
+.br-name {
+  font:
+    bold 17px/1.15 Georgia,
+    serif;
+  color: var(--gm-gold);
+}
+
+.br-rank {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--gm-gold-dim);
+}
+
+/* ------------------------------------------------------------ the story */
+
+.br-story {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 88px 28px 16px 20px;
+}
+
+.br-lead {
+  margin-bottom: auto !important;
+  font:
+    bold 24px/1.2 Georgia,
+    serif;
+  color: #fff3cf;
+  text-align: center;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 5px #24140a;
+}
+
+/* All words over the painting share one dark, soft-edged wash. */
+.br-words {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 8px;
+  font:
+    16px/1.4 Georgia,
+    serif;
+  color: #f3e6c8;
+  background: rgb(18 11 7 / 74%);
+  box-shadow: 0 0 10px 10px rgb(18 11 7 / 74%);
+}
+
+.br-foe {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.br-foe-face {
+  flex: none;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 4px var(--br-owner, var(--gm-trim-dark)),
+    0 0 0 5px var(--gm-ink);
+}
+
+.br-won .br-foe-face {
+  filter: saturate(0.5) brightness(0.8);
+}
+
+.br-foe-side {
+  flex: 1;
+  min-width: 0;
+}
+
+.br-foe .gm-result-icons {
+  gap: 6px 10px;
+  justify-content: flex-start;
+  margin: 8px 0 0;
+}
+
+.br-fate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.br-gain {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #b8e08a;
+}
+
+/* -------------------------------------------------------- experience */
+
+.br-xp-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  margin-bottom: 7px;
+  font-size: 15px;
+  color: #d9c08a;
+}
+
+.br-xp-gain {
+  font-size: 24px;
+  color: var(--gm-gold);
+}
+
+/* This level, the bar, the next. */
+.br-bar-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font:
+    bold 17px Georgia,
+    serif;
+  color: #d9c08a;
+}
+
+.br-bar {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  overflow: hidden;
+  background: #0f0b07;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 3px var(--gm-trim-dark),
+    0 0 0 4px var(--gm-ink);
+}
+
+.br-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(#ffe48a, #e0a93a 45%, #a8701c);
+  box-shadow: 1px 0 0 #fff3c0;
+}
+
+.br-level {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.br-level-word {
+  font-size: 30px;
+  line-height: 1;
+  color: #ffe48a;
+  text-shadow:
+    0 2px 0 #000,
+    0 0 14px rgb(255 200 80 / 55%);
+}
+
+.br-level-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.br-stat {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: bold;
+  color: #b8e08a;
+}
+
+/* ------------------------------------------------------------ motion */
+
+/* The standard is planted; the level waits for the bar, then lands. */
+.br-playing .br-who {
+  animation: br-plant 380ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.br-playing .br-waiting {
+  visibility: hidden;
+}
+
+.br-playing .br-arrived {
+  animation: br-arrive 320ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes br-plant {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+
+@keyframes br-arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* ------------------------------------------------------------ losses */
+
+.br-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* On the earth under the painting. */
+.br-body > .br-sides {
+  padding: 12px 24px 4px;
+}
+
+.br-side-head {
+  margin-bottom: 4px;
+  font:
+    bold 15px Georgia,
+    serif;
+  color: var(--gm-gold-dim);
+}
+
+.br-losses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.br-none {
+  font-size: 14px;
+  color: var(--gm-dim);
+}
+
+button.br-loss {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  min-width: 50px;
+  padding: 1px 0;
+  font: inherit;
+  color: #f08a6c;
+  cursor: help;
+  background: transparent;
+  border: 0;
+}
+
+button.br-loss:hover .br-creature,
+button.br-loss:focus-visible .br-creature {
+  outline: 2px solid var(--gm-gold);
+}
+
+.br-loss b {
+  font:
+    bold 15px Verdana,
+    sans-serif;
+}
+
+/* What the enemy lost is no bad news. */
+.br-side-enemy .br-loss {
+  color: var(--gm-parchment);
+}
+
+.br-creature {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.gm-battle-result > .gm-modal-buttons {
+  padding: 8px 24px 0;
+  border: 0;
+}
+
+/* "Lead Sir Cuthbert the Unhorsed" on one line. */
+.gm-battle-result > .gm-modal-buttons .gm-btn {
+  min-width: 104px;
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* The way on, for a finger (bead bzc.285). */
+@media (hover: none) and (pointer: coarse) {
+  .gm-battle-result > .gm-modal-buttons .gm-btn {
+    min-height: 44px;
+  }
+}

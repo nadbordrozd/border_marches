@@ -1735,3 +1735,10 @@
 {"at":"2026-12-29T04:33:47.807Z","set":"icons-conditions-books","id":"books-a-16","endpoint":"generate-image-v2","usd":0.08055255164040459}
 {"at":"2026-12-29T07:31:54.242Z","set":"icons-conditions-night","id":"night-a-16","endpoint":"generate-image-v2","usd":0.08047912038697137}
 {"at":"2026-12-29T07:52:28.091Z","set":"icons-conditions-night","id":"night-a","endpoint":"generate-image-v2","usd":0.08245488288667467}
+{"at":"2026-12-30T18:02:01.615Z","set":"battle-results","id":"won-a","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-30T18:03:08.920Z","set":"battle-results","id":"lost-a","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-30T18:03:18.479Z","set":"battle-results","id":"standard-a","endpoint":"create-image-pixen","usd":0.005968350410461426}
+{"at":"2026-12-30T18:03:27.175Z","set":"battle-results","id":"standard-b","endpoint":"create-image-pixen","usd":0.005876336892445882}
+{"at":"2026-12-30T18:04:03.079Z","set":"battle-results","id":"standard-c","endpoint":"create-image-pixen","usd":0.005937741120656332}
+{"at":"2026-12-30T18:04:12.335Z","set":"battle-results","id":"standard-d","endpoint":"create-image-pixen","usd":0.005923279921213786}
+{"at":"2026-12-30T18:04:24.122Z","set":"battle-results","id":"standard-e","endpoint":"create-image-pixen","usd":0.006182380570305719}

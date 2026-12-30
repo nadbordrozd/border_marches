@@ -43,6 +43,7 @@ import {
 } from "../core/game/index.ts";
 import type {
   BattleResult,
+  BattleSetup,
   CommandError,
   CommandResult,
   GameEvent,
@@ -72,13 +73,21 @@ import type {
   MapView,
   PathStep as PreviewStep,
 } from "../render/map/map-view.ts";
-import { SHIP_BELL_DELAY, pickupCue, siteCue, stepCue } from "../audio/cues.ts";
+import {
+  SHIP_BELL_DELAY,
+  pickupCue,
+  siteCue,
+  stepCue,
+  victoryCue,
+} from "../audio/cues.ts";
 import { playSound } from "../audio/sound.ts";
 import { fxEvent } from "../audio/fx.ts";
 import { burst as fxBurst, sparkle as fxSparkle } from "../render/fx/emit.ts";
 import { PALETTES } from "../render/fx/pixels.ts";
 import { onMotionChange, reducedMotion, terrainAnimated } from "./motion.ts";
 import { bump, countUp, dayBanner, floatText, flyTo } from "./anim.ts";
+import { showResult } from "./battle/result-window.ts";
+import { resultModel, type NextStep, type TimeUp } from "./battle/result.ts";
 import { openBattleScreen } from "./battle/screen.ts";
 import { sideColoursOf } from "./battle/hero-looks.ts";
 import { openAdventureBook, type BookChoice } from "./spellbook.ts";
@@ -102,6 +111,7 @@ import {
   onModalChange,
   paintBehind,
   resourceIcon,
+  clearMapMessages,
   toast,
   wait,
 } from "./dom.ts";
@@ -148,7 +158,7 @@ import {
   areaCells,
   digResult,
   siteResult,
-  spoilsResult,
+  spoilsNews,
   type VisitArea,
   type VisitResult,
 } from "./visit-results.ts";
@@ -178,6 +188,7 @@ import { PRIMARY_STATS, STAT_NAMES } from "../data/effects.ts";
 import { browserStorage, deleteSave, readSave, saveGame } from "./save.ts";
 import { displayObjects, objectsSignature } from "./objects.ts";
 import { openTownScreen } from "./town.ts";
+import { openTavern } from "./town-shops.ts";
 import { openKingdom } from "./kingdom.ts";
 import {
   DOUBLE_CLICK_MS,
@@ -1898,8 +1909,16 @@ class GameScreen {
     }
   }
 
-  /** Toasts and sounds for events that concern the human. */
-  private announce(events: readonly GameEvent[], sites = true): void {
+  /**
+   * Toasts and sounds for events that concern the human. `told`: the
+   * window after a battle has just said it, so experience, spoils, heroes
+   * beaten and towns taken only go to the log (bead bzc.321.9).
+   */
+  private announce(
+    events: readonly GameEvent[],
+    sites = true,
+    told = false,
+  ): void {
     for (const e of events) {
       switch (e.type) {
         case "pickup":
@@ -1947,7 +1966,8 @@ class GameScreen {
         case "xp":
           if (
             this.state.heroes.find((h) => h.id === e.heroId)?.owner ===
-            this.human
+              this.human &&
+            !told
           )
             this.noteAtHero(`+${e.amount} experience`, "gain", e.heroId);
           break;
@@ -1956,9 +1976,12 @@ class GameScreen {
           this.flagRaised(e.townId);
           if (e.owner === this.human) {
             playSound("new-week");
-            this.note(`${name} captured!`, "gain");
+            this.note(`${name} captured!`, told ? "quiet" : "gain");
           } else if (e.from === this.human) {
-            this.note(`${name} has fallen to ${playerColour(e.owner).name}!`);
+            this.note(
+              `${name} has fallen to ${playerColour(e.owner).name}!`,
+              told ? "quiet" : "info",
+            );
           }
           break;
         }
@@ -1970,31 +1993,23 @@ class GameScreen {
             this.note(
               e.type === "hero-retreated"
                 ? `${h.name} retreats to the tavern`
-                : `${h.name} has fallen`,
+                : `${h.name} is beaten and leaves the map`,
+              told ? "quiet" : "info",
             );
           } else {
             this.note(
               `${h.name} of ${playerColour(h.owner).name} is beaten`,
-              "gain",
+              told ? "quiet" : "gain",
             );
           }
           break;
         }
         case "artifacts-won": {
-          if (e.artifacts.length === 0) break;
-          const winner = this.state.heroes.find((x) => x.id === e.heroId);
+          const news = spoilsNews(this.state, e, this.human);
+          if (news === null) break;
           // The player's spoils open as inspectable cards (bead bzc.108).
-          if (winner?.owner === this.human) {
-            const loser = this.state.heroes.find((x) => x.id === e.fromHeroId);
-            this.present(
-              spoilsResult(
-                winner.name,
-                loser?.name ?? "the beaten hero",
-                e.artifacts,
-              ),
-              e.heroId,
-            );
-          } else this.note(`${e.artifacts.length} artifacts taken`, "gain");
+          if (news.won !== null && !told) this.present(news.won, e.heroId);
+          else this.note(news.text, told ? "quiet" : "info");
           break;
         }
         case "site": {
@@ -2376,6 +2391,8 @@ class GameScreen {
 
   /** Fights pending battles the human takes part in, one after another. */
   private async battles(): Promise<void> {
+    const after: { step: NextStep | null } = { step: null };
+    clearMapMessages();
     while (
       this.state.pendingBattle !== null &&
       this.state.status === "playing"
@@ -2396,7 +2413,15 @@ class GameScreen {
         !(await retreatDialog(retreatModel(this.state, setup, humanSide)))
       )
         choice = await preBattleDialog(model);
+      // Again: a battle before this one may have left its own.
+      clearMapMessages();
       let result: BattleResult;
+      const tell = async (
+        r: BattleResult,
+        time: TimeUp | null = null,
+      ): Promise<void> => {
+        after.step = await this.battleResult(setup, r, humanSide, time);
+      };
       if (choice === "retreat") {
         result = {
           winner: humanSide === "attacker" ? "defender" : "attacker",
@@ -2404,12 +2429,14 @@ class GameScreen {
           defender: setup.defender.stacks.map((s) => s.count),
           retreat: humanSide,
         };
+        await tell(result);
       } else {
         this.screenOpen = true;
         result = await openBattleScreen(this.host, setup, {
           autoResolve: choice === "auto",
           playerSides: [humanSide],
           sideColours: sideColoursOf(this.state, setup),
+          onResult: tell,
         });
         this.screenOpen = false;
       }
@@ -2422,7 +2449,7 @@ class GameScreen {
       }
       this.state = applied.state;
       this.refresh();
-      this.announce(applied.events);
+      this.announce(applied.events, true, true);
       // A battle that wins the game still offers its level-ups first.
       if (this.state.status === "won") await this.levelUps();
       if (this.checkEnd()) return;
@@ -2438,6 +2465,61 @@ class GameScreen {
       // During an AI turn, the AI settles its own follow-ups.
       if (this.state.currentPlayer !== this.human) return;
     }
+    if (after.step !== null) await this.followUp(after.step);
+  }
+
+  /**
+   * The window after a battle of the human's (bead bzc.321.9), told from
+   * the state the battle is about to leave (the same applyBattleResult);
+   * resolves with the next step the player chose after a defeat.
+   */
+  private battleResult(
+    setup: BattleSetup,
+    result: BattleResult,
+    side: "attacker" | "defender",
+    time: TimeUp | null,
+  ): Promise<NextStep | null> {
+    const applied = applyBattleResult(this.state, result);
+    playSound(
+      result.winner === side ? victoryCue(setup[side].faction) : "defeat",
+    );
+    return showResult(
+      resultModel({
+        setup,
+        result,
+        side,
+        time,
+        game: applied.ok
+          ? {
+              before: this.state,
+              after: applied.state,
+              events: applied.events,
+              player: this.human,
+            }
+          : null,
+      }),
+    );
+  }
+
+  /** What the player chose to do after a defeat: tavern, hero or town. */
+  private async followUp(step: NextStep): Promise<void> {
+    if (step.kind === "hero") return this.selectHero(step.id);
+    if (step.kind === "town") return this.openTown(step.id);
+    preloadHeroPortraits(tavernOffer(this.state, this.human));
+    await openTavern(
+      {
+        state: () => this.state,
+        run: (r) => this.run(r) !== null,
+        resourceBar: () => this.resourceBar(),
+      },
+      step.id,
+      () => this.refresh(),
+    );
+    const gate = this.state.map.objects.find((o) => o.id === step.id);
+    const hired = heroesOf(this.state, this.human).find(
+      (h) => h.x === gate?.x && h.y === gate.y,
+    );
+    if (hired !== undefined) this.selectHero(hired.id);
   }
 
   // ------------------------------------------------------------ turns

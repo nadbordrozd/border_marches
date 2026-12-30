@@ -160,6 +160,17 @@ export function toast(
   setTimeout(() => node.remove(), kind === "week" ? 3200 : 2200);
 }
 
+/**
+ * Takes the map's passing messages off the screen (toasts, floating lines,
+ * the day's banner): what they said is over once a battle opens. The log
+ * keeps them.
+ */
+export function clearMapMessages(): void {
+  document
+    .querySelectorAll(".gm-toast, .gm-float, .gm-daybanner")
+    .forEach((n) => n.remove());
+}
+
 export function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

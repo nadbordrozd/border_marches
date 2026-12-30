@@ -36,6 +36,7 @@
  * fog-lift-v7.ts).
  */
 import MAP_PACKS from "./map-packs.json";
+import { BATTLE_RESULT_ASSETS } from "./battle-results";
 import { FOREST_FAMILY, FOREST_GROUNDS, GROUND_FAMILY } from "./ground-family";
 import type { ForestGround } from "./ground-family";
 import type { ResourceId, Terrain } from "../core/map/types";
@@ -105,6 +106,7 @@ export type AssetCategory =
   | "frame"
   | "battle-piece"
   | "battle-scenery"
+  | "battle-result"
   | "reef";
 
 /** One PNG under public/. */
@@ -1495,6 +1497,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ...BATTLE_SCENERY_ASSETS,
   ...BATTLE_TOWN_ASSETS,
   ...REEF_ASSETS,
+  ...BATTLE_RESULT_ASSETS,
 ];
 
 const BY_KEY: ReadonlyMap<string, ImageAsset> = new Map(

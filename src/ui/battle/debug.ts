@@ -111,6 +111,7 @@ import {
 import { factionBattleSetup } from "./debug-armies.ts";
 import { navalSampleBattle } from "./debug-naval.ts";
 import { runBattleScreen } from "./screen.ts";
+import "../game.css";
 import { installTooltips } from "../tooltip.ts";
 import { installMagicWheel } from "../magic-wheel.ts";
 import { decorateScenario, giveTurn, scenarioSetup } from "./scenarios.ts";

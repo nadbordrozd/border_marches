@@ -12,7 +12,6 @@
 import {
   DEFAULT_MAX_ROUNDS,
   fightValueLeft,
-  roundLimitOf,
   activeStack,
   applyAction,
   autoDeploy,
@@ -115,8 +114,8 @@ import { hoverIntent, indexLegalActions, pointAtField } from "./intent.ts";
 import type { HoverIntent, LegalIndex } from "./intent.ts";
 import { conjugate, creatureName, summarizePreview } from "./preview.ts";
 import { effectLogLine } from "./effect-log.ts";
-import { aftermathLines, battleLosses, NO_LOSSES } from "./losses.ts";
-import { getCreature } from "../../data/creatures.ts";
+import { showResult } from "./result-window.ts";
+import { resultModel, type TimeUp } from "./result.ts";
 import {
   castAction,
   castPreview,
@@ -316,6 +315,15 @@ export interface BattleScreenOptions {
   readonly autoResolve?: boolean;
   /** Show the result dialog (default true). */
   readonly showResult?: boolean;
+  /**
+   * Shows the window after the battle in place of the screen's own, which
+   * knows only the battle: the game says what became of the hero. `time`
+   * is set when the round limit ended it.
+   */
+  readonly onResult?: (
+    result: GameBattleResult,
+    time: TimeUp | null,
+  ) => Promise<void>;
   /** Initial animation speed (default 1). */
   readonly speed?: Speed;
   /**
@@ -3982,102 +3990,33 @@ class BattleScreen {
 
   // -------------------------------------------------------------- result
 
-  private showResult(
+  /**
+   * The window after the battle (result.ts, result-window.ts): the game's
+   * own when the host shows it, else what the battle alone knows.
+   */
+  private async showResult(
     engine: EngineBattleResult,
     result: GameBattleResult,
   ): Promise<void> {
-    const player: BattleSide =
+    const side: BattleSide =
       this.playerSides.has("defender") && !this.playerSides.has("attacker")
         ? "defender"
         : "attacker";
-    const won = engine.winner === player;
-    // The winner's faction sting (the generic one for neutral armies).
-    playSound(won ? victoryCue(this.setup[player].faction) : "defeat");
-    const dlg = el("div", "bm-result");
-    const box = el("div", `bm-result-box ${won ? "bm-won" : "bm-lost"}`);
-    box.append(
-      el("div", "bm-result-title", won ? "Victory!" : "Defeat"),
-      el(
-        "div",
-        "bm-dim",
-        engine.reason === "roundLimit"
-          ? `The round limit (${roundLimitOf(this.state)} rounds) was reached: ${
-              won ? "you" : "the enemy"
-            } had more fight value left (${fightValueLeft(this.state, engine.winner ?? "defender")} to ${fightValueLeft(this.state, engine.winner === "attacker" ? "defender" : "attacker")}), and the other side's survivors are lost.`
-          : `After ${engine.rounds} round${engine.rounds === 1 ? "" : "s"}.`,
-      ),
+    const enemy: BattleSide = side === "attacker" ? "defender" : "attacker";
+    const own = fightValueLeft(this.state, side);
+    const theirs = fightValueLeft(this.state, enemy);
+    // A last stack that falls in the last round is no matter of time.
+    const time: TimeUp | null =
+      engine.reason === "roundLimit" && own > 0 && theirs > 0
+        ? { own, enemy: theirs }
+        : null;
+    if (this.options.onResult !== undefined) {
+      await this.options.onResult(result, time);
+      return;
+    }
+    playSound(
+      result.winner === side ? victoryCue(this.setup[side].faction) : "defeat",
     );
-    // One row per creature type that lost units, its stacks summed, with
-    // just the number killed (beads bzc.92, bzc.104).
-    const losses = battleLosses(this.setup, result);
-    const cols = el("div", "bm-result-cols");
-    for (const side of ["attacker", "defender"] as const) {
-      const col = el("div", "bm-result-col");
-      col.append(
-        el(
-          "div",
-          "bm-result-side",
-          side === player ? "Your casualties" : "Enemy casualties",
-        ),
-      );
-      for (const r of losses[side]) {
-        const row = el("div", "bm-result-row");
-        const img = el("img", "bm-portrait");
-        img.src = creaturePortraitUrl(r.creature);
-        img.alt = "";
-        row.append(img);
-        const def = getCreature(r.creature);
-        row.append(
-          el("span", "", r.lost === 1 ? def.name : def.plural),
-          el("span", "bm-num", String(r.lost)),
-        );
-        col.append(row);
-      }
-      if (losses[side].length === 0) col.append(el("div", "bm-dim", NO_LOSSES));
-      cols.append(col);
-    }
-    box.append(cols);
-    if (engine.winner === "attacker" && this.setup.attacker.hero) {
-      box.append(
-        el(
-          "div",
-          "bm-result-xp",
-          `Your hero gains ${engine.killedHp.attacker} experience.`,
-        ),
-      );
-    }
-    // Creatures back, Skeletons, gold (bead bzc.307).
-    const gains = aftermathLines(this.setup, result, player);
-    if (gains.length > 0) {
-      const list = el("div", "bm-result-gains");
-      for (const g of gains) {
-        const row = el("div", "bm-result-gain");
-        if (g.creature !== null) {
-          const img = el("img", "bm-portrait");
-          img.src = creaturePortraitUrl(g.creature);
-          img.alt = "";
-          row.append(img);
-        }
-        row.append(el("span", "", g.text));
-        list.append(row);
-      }
-      box.append(list);
-    }
-    const ok = el("button", "bm-btn bm-ok", "OK");
-    box.append(ok);
-    dlg.append(box);
-    this.root.append(dlg);
-    ok.focus();
-    return new Promise((resolve) => {
-      const done = (): void => {
-        window.removeEventListener("keydown", key);
-        resolve();
-      };
-      const key = (e: KeyboardEvent): void => {
-        if (e.key === "Enter" || e.key === "Escape") done();
-      };
-      ok.addEventListener("click", done);
-      window.addEventListener("keydown", key);
-    });
+    await showResult(resultModel({ setup: this.setup, result, side, time }));
   }
 }

@@ -673,95 +673,6 @@
   text-align: right;
 }
 
-.bm-result {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(10, 8, 5, 0.55);
-}
-
-.bm-result-box {
-  min-width: 460px;
-  padding: 16px 22px;
-  background: #241c13;
-  border: 3px solid #8a6c3a;
-  border-radius: 8px;
-  text-align: center;
-  box-shadow: 0 4px 0 #000;
-}
-
-.bm-result-title {
-  font:
-    bold 32px Georgia,
-    serif;
-}
-
-.bm-won .bm-result-title {
-  color: #ffd65c;
-}
-
-.bm-lost .bm-result-title {
-  color: #ff6a4d;
-}
-
-.bm-result-cols {
-  display: flex;
-  gap: 24px;
-  margin: 12px 0;
-  text-align: left;
-}
-
-.bm-result-col {
-  flex: 1;
-}
-
-.bm-result-side {
-  font:
-    bold 14px Georgia,
-    serif;
-  color: #f0e6c8;
-  border-bottom: 1px solid #5c4626;
-  margin-bottom: 4px;
-}
-
-.bm-result-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1px 0;
-}
-
-.bm-result-row > span:first-of-type {
-  flex: 1;
-}
-
-.bm-result-gains {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 10px 0 14px;
-}
-
-.bm-result-gain {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #9fe08a;
-}
-
-.bm-result-xp {
-  margin: 6px 0 10px;
-  font-size: 15px;
-  color: #ffd65c;
-}
-
-.bm-ok {
-  min-width: 120px;
-}
-
 /* Battle grammar (RULES_V2 1): condition and ground tooltips, the chain. */
 .bm-tip-cond {
   width: 320px;
@@ -1179,11 +1090,6 @@
 @media (hover: none) and (pointer: coarse) {
   .bm-battle .bm-btn {
     min-height: 40px;
-  }
-
-  /* The result's OK is the only way on (bead bzc.285). */
-  .bm-battle .bm-ok {
-    min-height: 44px;
   }
 
   .bm-strip-buttons .bm-btn,

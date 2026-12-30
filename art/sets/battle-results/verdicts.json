@@ -1,0 +1,37 @@
+{
+  "won-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "triumphant golden sky, calm middle for words, edges tell of a battle; the two helmets read as skulls at 1:1 and are painted over in the bake",
+    "at": "2026-12-30T18:05:54.298Z"
+  },
+  "lost-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sombre rain, the path leads away, props at the edges, readable",
+    "at": "2026-12-30T18:05:54.413Z"
+  },
+  "standard-a#0": {
+    "verdict": "REJECTED",
+    "notes": "cloth too narrow for a 160 px portrait",
+    "at": "2026-12-30T18:05:54.521Z"
+  },
+  "standard-b#0": {
+    "verdict": "REJECTED",
+    "notes": "cloth too narrow for a 160 px portrait",
+    "at": "2026-12-30T18:05:54.631Z"
+  },
+  "standard-c#0": {
+    "verdict": "REJECTED",
+    "notes": "cloth 142 px wide: too narrow for the portrait",
+    "at": "2026-12-30T18:05:54.746Z"
+  },
+  "standard-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "widest flat cloth (170 px), folds at the sides only, gold fringe",
+    "at": "2026-12-30T18:05:54.861Z"
+  },
+  "standard-e#0": {
+    "verdict": "REJECTED",
+    "notes": "ragged side tails and a second gold band fight with the portrait",
+    "at": "2026-12-30T18:05:54.976Z"
+  }
+}

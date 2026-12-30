@@ -7,7 +7,7 @@
  * plain models (unit-tested in tests/ui/visit-results.test.ts); game.ts
  * floats or shows them, dialog-kinds.ts draws the dialog.
  */
-import type { GameState, HeroState } from "../core/game/index.ts";
+import type { GameEvent, GameState, HeroState } from "../core/game/index.ts";
 import { auroraSkill, objectName, objectTypeOf } from "../core/game/index.ts";
 import {
   sweetShopStock,
@@ -319,6 +319,29 @@ export function spoilsResult(
     note: "They are in the backpack; wear them from the hero sheet.",
     area: null,
   };
+}
+
+/**
+ * What a player hears of artifacts changing hands after a battle: the
+ * winner the cards of what was taken, the loser what is gone, and a player
+ * with no part in it nothing (null; bead bzc.321.9).
+ */
+export function spoilsNews(
+  state: GameState,
+  event: Extract<GameEvent, { type: "artifacts-won" }>,
+  player: number,
+): { readonly text: string; readonly won: VisitResult | null } | null {
+  if (event.artifacts.length === 0) return null;
+  const winner = state.heroes.find((h) => h.id === event.heroId);
+  const loser = state.heroes.find((h) => h.id === event.fromHeroId);
+  const result = spoilsResult(
+    winner?.name ?? "The winner",
+    loser?.name ?? "the beaten hero",
+    event.artifacts,
+  );
+  if (winner?.owner === player) return { text: result.text, won: result };
+  if (loser?.owner === player) return { text: result.text, won: null };
+  return null;
 }
 
 /** "A, B and C". */
