@@ -1,8 +1,8 @@
 /**
  * Spellbook v3 (bead border_marches-bzc.99): the open book's school ribbons
- * and Combat / Adventure tabs filter the spells, a spread holds twelve and
- * more turn the page, and a school's frame is gilded when the hero has rank
- * in it. The DOM is checked by the screen tour; this covers what the book
+ * and Combat / Adventure tabs filter the spells, two pages hold a
+ * spread and more turn the page, and a spell is gilded when the hero has rank
+ * in its school. The DOM is checked by the screen tour; this covers what the book
  * is built from.
  */
 
@@ -18,13 +18,13 @@ import { battleCards, ON_THE_MAP } from "../../src/ui/battle/spellbook.ts";
 import type { BookView } from "../../src/ui/battle/spellbook.ts";
 import type { BookEntry, EntryStatus } from "../../src/ui/battle/magic.ts";
 import {
+  arrowTarget,
   BOOK_SCHOOLS,
-  cardFrame,
   FRAME_SIZE,
   HOLES,
   mastered,
   masteryText,
-  PER_SPREAD,
+  perSpread,
   RIBBONS,
   spreadAt,
   spreadCards,
@@ -199,20 +199,38 @@ describe("the battle book's ribbons and tabs", () => {
 });
 
 describe("paging", () => {
-  it("holds twelve spells a spread and turns to the rest", () => {
+  it("holds two pages of spells a spread and turns to the rest", () => {
     const list = Array.from({ length: 13 }, (_, i) => i);
-    expect(PER_SPREAD).toBe(12);
-    expect(spreadCount(0)).toBe(1);
-    expect(spreadCount(12)).toBe(1);
-    expect(spreadCount(13)).toBe(2);
-    expect(spreadAt(list, 0)).toHaveLength(12);
-    expect(spreadAt(list, 1)).toEqual([12]);
+    // The painted book (bzc.322.3): 3 x 3 a page, low in battle 3 x 2.
+    expect(perSpread("full")).toBe(18);
+    const per = perSpread("low");
+    expect(per).toBe(12);
+    expect(spreadCount(0, per)).toBe(1);
+    expect(spreadCount(12, per)).toBe(1);
+    expect(spreadCount(13, per)).toBe(2);
+    expect(spreadAt(list, 0, per)).toHaveLength(12);
+    expect(spreadAt(list, 1, per)).toEqual([12]);
     // Out of range: the last spread.
-    expect(spreadAt(list, 5)).toEqual([12]);
+    expect(spreadAt(list, 5, per)).toEqual([12]);
+  });
+
+  it("moves the arrow keys over both pages as one field", () => {
+    // Low book: cells 0-5 on the left page, 6-11 on the right.
+    expect(arrowTarget(2, "ArrowRight", 6)).toBe(6);
+    expect(arrowTarget(6, "ArrowLeft", 6)).toBe(2);
+    expect(arrowTarget(5, "ArrowRight", 6)).toBe(9);
+    expect(arrowTarget(1, "ArrowDown", 6)).toBe(4);
+    expect(arrowTarget(4, "ArrowDown", 6)).toBe(-1);
+    expect(arrowTarget(7, "ArrowUp", 6)).toBe(-1);
+    expect(arrowTarget(8, "ArrowRight", 6)).toBe("next");
+    expect(arrowTarget(0, "ArrowLeft", 6)).toBe("back");
+    expect(arrowTarget(0, "Home", 6)).toBeNull();
+    // Full book: nine a page.
+    expect(arrowTarget(8, "ArrowRight", 9)).toBe(15);
   });
 });
 
-describe("the mastery frame", () => {
+describe("the gold line of mastery", () => {
   const ranks: SchoolRanks = {
     bloom: 2,
     accord: 0,
@@ -220,26 +238,11 @@ describe("the mastery frame", () => {
     hush: 0,
     storm: 3,
   };
-  const card = (school: SpreadCard["school"]): SpreadCard => ({
-    key: String(school),
-    id: "x",
-    icon: "spell",
-    name: "x",
-    school,
-    context: "combat",
-    tier: 1,
-    cost: "4 mana",
-    reason: null,
-  });
-
   it("is gilded when the hero has any rank in the school", () => {
     expect(mastered(ranks, "bloom")).toBe(true);
     expect(mastered(ranks, "clock")).toBe(true);
     expect(mastered(ranks, "accord")).toBe(false);
     expect(mastered(ranks, null)).toBe(false);
-    expect(cardFrame(card("storm"), ranks)).toBe("frame-spell-storm-gilded");
-    expect(cardFrame(card("hush"), ranks)).toBe("frame-spell-hush");
-    expect(cardFrame(card(null), ranks)).toBeNull();
   });
 
   it("follows the hero's school skills", () => {
@@ -252,17 +255,17 @@ describe("the mastery frame", () => {
     );
     const m = heroMagic(hero(s));
     const cards = bookCards(bookPages(s, hero(s)));
-    const frame = (id: string): string | null =>
-      cardFrame(cards.find((c) => c.id === id) as SpreadCard, m.schoolRanks);
-    expect(frame("nettle")).toBe("frame-spell-bloom-gilded");
-    expect(frame("jolt")).toBe("frame-spell-storm-gilded");
-    expect(frame("lullaby")).toBe("frame-spell-hush");
+    const gilded = (id: string): boolean =>
+      mastered(m.schoolRanks, cards.find((c) => c.id === id)?.school ?? null);
+    expect(gilded("nettle")).toBe(true);
+    expect(gilded("jolt")).toBe(true);
+    expect(gilded("lullaby")).toBe(false);
   });
 
-  it("explains the frame in words", () => {
-    expect(masteryText("hush", 0)).toMatch(/^Plain Hush frame: no Hush rank/);
+  it("says in words what the rank gives", () => {
+    expect(masteryText("hush", 0)).toMatch(/^No Hush rank\./);
     expect(masteryText("storm", 3)).toBe(
-      "Gilded Storm frame: Storm rank 3 (learns levels 1-5, +4 Power).",
+      "Storm rank 3: learns levels 1-5, +4 Power. Its spells have a gold line round them.",
     );
   });
 

@@ -132,6 +132,8 @@ import {
   stepPrompt,
 } from "./magic.ts";
 import type { BookEntry, CastPreview, ConditionOption } from "./magic.ts";
+import { BOOK_STAGE, manaLeft } from "../painted-book.ts";
+import { stageScale } from "../painted-scene.ts";
 import { renderBook, renderCastStrip, switchButton } from "./spellbook.ts";
 import type { StripSwitch } from "./spellbook.ts";
 import {
@@ -754,7 +756,8 @@ class BattleScreen {
     const h = this.stageWrap.clientHeight;
     if (w === 0 || h === 0) return;
     const dpr = window.devicePixelRatio || 1;
-    this.view = stageView(w, h, dpr);
+    // An open book lies over the foot of the ground: the field draws back.
+    this.view = stageView(w, h - this.bookHeight(), dpr);
     this.backing = canvasBacking(this.view.zoom, dpr);
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
@@ -768,6 +771,43 @@ class BattleScreen {
     this.placeTip();
     // The queue shows as many portraits as the new width holds.
     this.renderTop(false);
+  }
+
+  /** How much of the stage the open book covers, from below. */
+  private bookHeight(): number {
+    if (this.book.hidden) return 0;
+    const scale = stageScale(
+      { w: innerWidth, h: innerHeight },
+      BOOK_STAGE.full,
+      window.devicePixelRatio || 1,
+    );
+    this.book.style.setProperty("--ps-scale", String(scale));
+    this.book.classList.toggle("ps-shrunk", scale < 1);
+    return BOOK_STAGE.low.h * scale;
+  }
+
+  /**
+   * The book lies down at the foot of the field, over the action bar, or is
+   * taken away. The field draws back to make room, both armies in view, and
+   * comes near again; the short glide between the two is for the eye only.
+   */
+  private showBook(open: boolean): void {
+    if (this.book.hidden !== open) return;
+    const from = this.view;
+    this.book.hidden = !open;
+    this.root.classList.toggle("bm-reading", open);
+    this.layout();
+    if (reducedMotion() || typeof this.canvas.animate !== "function") return;
+    const k = from.zoom / this.view.zoom;
+    this.canvas.animate(
+      [
+        {
+          transform: `translate(${from.x - this.view.x * k}px, ${from.y - this.view.y * k}px) scale(${k})`,
+        },
+        { transform: "none" },
+      ],
+      { duration: 180, easing: "ease-out" },
+    );
   }
 
   /** CSS pixel position of a stage point, relative to the stage wrapper. */
@@ -3213,13 +3253,15 @@ class BattleScreen {
       {
         title: `${(side && this.setup[side]?.hero?.name) || "Hero"}'s spellbook`,
         status: magic
-          ? `Mana ${magic.mana} · ${
+          ? manaLeft(
+              magic.mana,
+              undefined,
               this.state.sides[side as BattleSide].castRound ===
-              this.state.round
-                ? "already cast this round"
-                : "one cast this round"
-            }`
-          : "No book.",
+                this.state.round
+                ? "already cast"
+                : "one cast left",
+            )
+          : el("span", "sb-mana", "No book."),
         pages: pages.filter((p) => p.source === "page"),
         scrolls: pages.filter((p) => p.source === "scroll"),
         // Item acts are used from the action bar (one flow), not the book.
@@ -3265,7 +3307,7 @@ class BattleScreen {
       },
     );
     this.syncBookSwitches();
-    this.book.hidden = false;
+    this.showBook(true);
     this.refreshButtons();
   }
 
@@ -3274,7 +3316,7 @@ class BattleScreen {
    * follows (`keep`).
    */
   private closeBook(keep = false): void {
-    this.book.hidden = true;
+    this.showBook(false);
     this.bookView = null;
     if (!keep && this.casting === null) this.resetSwitches();
     this.refreshButtons();

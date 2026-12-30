@@ -311,7 +311,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       const town = state.towns[townId];
       if (town === undefined) return;
       const view = guildView(state, town, heroInTownOf(state, town));
-      if (view !== null) void guildDialog(town.name, view);
+      if (view !== null) void guildDialog(town, view);
     };
 
     const visitTavern = (): void => void openTavern(host, townId, render);

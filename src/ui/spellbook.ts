@@ -1,20 +1,18 @@
 /**
- * The adventure spellbook (RULES_V2 2.8), as a Heroes book (bead bzc.63,
- * UI2-13): two tabs, "Adventure" first and "Battle"; school chips that
- * narrow the page; the pages as a grid of big icons with name, cost and
- * effect in a line under them, the castable adventure pages first and the
- * greyed ones saying why in two words. Pointing at a page shows it in the
- * detail pane beside the grid: the effect at the hero's Power with its
- * keywords, the target type and the full reason it cannot be cast (no
- * valid target included, bead bzc.47).
+ * The adventure spellbook (RULES_V2 2.8): a painted screen (bead
+ * bzc.322.3), the open book on a lectern of the hero's faction. Two halves,
+ * Adventure and Battle, the castable adventure pages first and the faded
+ * ones saying why in two words. Pointing at a spell writes it on the strip
+ * of paper: the effect at the hero's Power, the target type and the full
+ * reason it cannot be cast (no valid target included, bead bzc.47).
  *
- * A click on a castable page picks it (bead bzc.234, no Cast button): a
- * spell with no target is cast at once; one aimed on the map (a neutral
- * stack within 2 cells, an enemy hero or sealed site, an explored cell)
- * closes the book and its valid targets glow for the next click, which
- * casts. Only a spell with a second choice keeps the book open: an amount
- * (Saved Hour) or a destination (Tow Line) is chosen in the pane. Battle
- * pages are for reference: they are cast from the battle's action bar.
+ * A click on a castable page picks it (bead bzc.234, no Cast button; a
+ * finger's first tap reads it): a spell with no target is cast at once; one
+ * aimed on the map (a neutral stack within 2 cells, an enemy hero or sealed
+ * site, an explored cell) closes the book and its valid targets glow for the
+ * next click, which casts. Only a spell with a second choice keeps the book
+ * open: an amount (Saved Hour) or a destination (Tow Line) is chosen on the
+ * strip. Battle pages are for reference: they are cast in battle.
  */
 
 import type { School } from "../core/battle/index.ts";
@@ -25,29 +23,32 @@ import {
   adventureManaCost,
   adventurePower,
   battlePageMana,
-  battlePagePower,
   heroMagic,
   isAdventureSpell,
   isBattleSpell,
   isFreeAdventureCast,
   spellDef,
+  spellInfo,
   storeOf,
 } from "../core/magic/index.ts";
 import type {
   AdventureSpellDef,
   AdventureTarget,
 } from "../core/magic/index.ts";
+import { getHeroClass } from "../data/classes.ts";
 import { el, modal } from "./dom.ts";
-import { iconElement } from "./icons.ts";
+import { setTip } from "./tooltip.ts";
+import { isTouch } from "./touch.ts";
+import { BOOK_STAGE, fitTitle, manaLeft, readOut } from "./painted-book.ts";
+import { enterScene } from "./painted-scene.ts";
 import { targetLine } from "./target-icon.ts";
 import { spellTargetKind } from "./battle/spell-targets.ts";
-import { effectLine } from "./battle/spellbook.ts";
 import { adventureTargetKind, adventureUsable } from "./adventure-targets.ts";
 import type { AdventureAim, AdventureUsable } from "./adventure-targets.ts";
 import { spellLines, spellMeta, spellTip, spellView } from "./spell-card.ts";
-import { SCHOOL_COLOURS, SCHOOL_NAMES } from "./battle/magic.ts";
+import { SCHOOL_NAMES } from "./battle/magic.ts";
 import { spellOwner } from "./spell-owner.ts";
-import { medallion, renderSpread } from "./spellbook-spread.ts";
+import { renderSpread } from "./spellbook-spread.ts";
 import type { BookContext, SpreadCard } from "./spellbook-spread.ts";
 
 const SCHOOLS: readonly School[] = [
@@ -58,8 +59,6 @@ const SCHOOLS: readonly School[] = [
   "storm",
 ];
 const NAMES = SCHOOL_NAMES;
-/** The icons' frame colours, shared with the battle book. */
-const COLOURS = SCHOOL_COLOURS;
 
 export type BookChoice =
   | {
@@ -182,7 +181,8 @@ export function shortReason(reason: string): string {
   if (/no effect/i.test(reason)) return "no effect";
   if (/mana/i.test(reason)) return "no mana";
   if (/today/i.test(reason)) return "cast today";
-  if (/rank/i.test(reason)) return "needs rank";
+  // "Needs Greencraft 1": a rank of the school's skill.
+  if (/^needs [A-Z]\w+ \d$/i.test(reason)) return "needs rank";
   if (/not on this map/i.test(reason)) return "not here";
   if (/pylon/i.test(reason)) return "needs pylon";
   if (/movement/i.test(reason)) return "no movement";
@@ -206,7 +206,6 @@ export const IN_BATTLE =
 export function bookCards(
   pages: Record<BookTab, BookPage[]>,
   pin?: (p: BookPage) => () => string | Node,
-  line?: (p: BookPage) => string,
 ): SpreadCard[] {
   const card = (p: BookPage, context: BookContext): SpreadCard => {
     const reason =
@@ -229,7 +228,6 @@ export function bookCards(
       short: reason === null ? null : shortReason(reason),
       away: context === "combat",
       className: `gm-book-cell${reason !== null ? " gm-book-off" : ""}`,
-      ...(line ? { line: line(p) } : {}),
       data: {
         ...(p.scroll ? { scroll: "true" } : {}),
         aim: pickKind(p),
@@ -277,156 +275,150 @@ export function openAdventureBook(
   return new Promise((resolve) => {
     let done: ((c: BookChoice) => void) | null = null;
     const finish = (c: BookChoice): void => done?.(c);
-    const body = el("div.gm-book");
-    body.append(
-      el(
-        "div.gm-book-status",
-        `Mana ${m.mana} / ${m.maxMana} · Power ${m.power} · ` +
-          `${m.scrolls.length} of ${m.scrollCase} scrolls` +
-          (cast.length > 0 ? ` · cast today: ${cast.join(", ")}` : ""),
-      ),
+    const tired =
+      cast.length === 0
+        ? ""
+        : ` Cast today: ${cast.map((id) => spellInfo(id).name).join(", ")}.`;
+    const mana = manaLeft(m.mana, m.maxMana);
+    setTip(
+      mana,
+      `Mana ${m.mana} of ${m.maxMana}. Power ${m.power}. Scrolls ${m.scrolls.length} of ${m.scrollCase}.${tired}`,
     );
 
-    /** The pane's cast controls for an adventure page. */
-    const actions = (s: AdventureSpellDef, p: BookPage): HTMLElement => {
+    /** What the strip holds for a spell with a second choice. */
+    const choice = (s: AdventureSpellDef, p: BookPage): HTMLElement => {
       const box = el("div.gm-book-actions");
-      const usable = p.usable ?? { reason: "", aims: null };
-      const off = usable.reason !== null || readOnly;
-      if (readOnly) {
-        box.append(
-          el(
-            "div.gm-book-how.gm-book-readonly",
-            "Read only here: cast from the map on your turn (M).",
-          ),
-        );
-      }
-      const scroll = p.scroll;
-      const pick = (target: AdventureTarget, label = "Cast"): void => {
-        const b = el("button.gm-btn.gm-primary.gm-book-cast", label);
-        b.type = "button";
-        b.disabled = off;
-        b.addEventListener("click", () =>
-          finish({ kind: "cast", spell: s.id, scroll, target }),
-        );
-        box.append(b);
-      };
-      if (s.target === "none") {
-        if (!off) box.append(el("div.gm-book-how", "Click the page to cast."));
-      } else if (AIMED_ON_MAP.has(s.target)) {
-        const n = usable.aims?.length ?? 0;
-        const how =
-          s.target === "exploredCell"
-            ? "Click the page, then a glowing cell in reach on the map: that click casts."
-            : `Click the page, then one of the ${n} glowing target${n === 1 ? "" : "s"} on the map: that click casts.`;
-        if (!off) box.append(el("div.gm-book-how", how));
-      } else if (s.target === "amount") {
-        const power = adventurePower(hero, s.id, scroll);
+      if (s.target === "amount") {
+        const power = adventurePower(hero, s.id, p.scroll);
         const input = el("input.gm-book-amount");
         input.type = "number";
         input.min = "1";
         const max = Math.min(hero.mp, 200 + 50 * power);
         input.max = String(max);
         input.value = String(max);
-        const b = el("button.gm-btn.gm-primary.gm-book-cast", "Save");
+        input.setAttribute("aria-label", "Movement to save");
+        const b = el("button.gm-btn.gm-book-cast", "Save");
         b.type = "button";
-        b.disabled = off || max < 1;
+        b.disabled = max < 1;
         b.addEventListener("click", () =>
           finish({
             kind: "cast",
             spell: s.id,
-            scroll,
+            scroll: p.scroll,
             target: { amount: Number(input.value) },
           }),
         );
         box.append(input, b);
-      } else if (s.target === "pylon") {
-        // Destinations may lie anywhere on the map: chosen from a list.
-        if (!off)
-          box.append(el("div.gm-book-how", "Click a destination to cast."));
-        for (const o of usable.aims ?? []) pick(o.target, `To the ${o.label}`);
+      }
+      // Destinations may lie anywhere on the map: chosen by their place.
+      if (s.target === "pylon") {
+        box.append("To the pylon at");
+        for (const o of p.usable?.aims ?? []) {
+          const b = el(
+            "button.gm-btn.gm-book-cast",
+            o.label.replace(/^pylon at /, ""),
+          );
+          b.type = "button";
+          b.setAttribute("aria-label", `To the ${o.label}`);
+          b.addEventListener("click", () =>
+            finish({
+              kind: "cast",
+              spell: s.id,
+              scroll: p.scroll,
+              target: o.target,
+            }),
+          );
+          box.append(b);
+        }
       }
       return box;
     };
 
-    /** The Power a page is cast at (its card and the detail pane). */
-    const pagePower = (p: BookPage): number =>
-      isAdventureSpell(p.id) &&
-      p.usable !== null &&
-      ADVENTURE_SPELLS.some((x) => x.id === p.id)
-        ? adventurePower(hero, p.id, p.scroll)
-        : battlePagePower(hero, p.id, p.scroll);
+    /** What a click on a castable page does, in a line. */
+    const how = (p: BookPage, tapped: boolean): string => {
+      const again = tapped ? "Tap again" : isTouch() ? "Tap twice" : "Click";
+      const n = p.usable?.aims?.length ?? 0;
+      switch (pickKind(p)) {
+        case "cast":
+          return `${again} to cast.`;
+        case "map":
+          return ADVENTURE_SPELLS.find((x) => x.id === p.id)?.target ===
+            "exploredCell"
+            ? `${again}, then a glowing cell on the map.`
+            : `${again}, then ${n === 1 ? "the" : "a"} glowing target on the map.`;
+        case "pane":
+          return `${again} to choose.`;
+        case "battle":
+          return "";
+      }
+    };
 
-    /** The detail pane: the whole page, its target, why not, the cast. */
-    const detail = el("div.gm-book-detail");
-    const showDetail = (p: BookPage, art?: HTMLElement): void => {
-      detail.replaceChildren();
-      detail.style.setProperty("--school", COLOURS[p.school]);
-      detail.dataset["spell"] = p.id;
-      const adventure = isAdventureSpell(p.id) && p.usable !== null;
-      const s = adventure ? ADVENTURE_SPELLS.find((x) => x.id === p.id) : null;
+    /** The page whose second choice the strip holds. */
+    let choosing: BookPage | null = null;
+    const read = (slip: HTMLElement, p: BookPage, tapped: boolean): void => {
       const view = spellView(p.id, hero, p.scroll);
       if (view === null) return;
-      detail.append(
-        el(
-          "div.gm-book-detail-head",
-          art ?? iconElement("spell", p.id, { scale: 2 }),
-          el(
-            "div",
-            el(
-              "div.gm-book-detail-name",
-              p.name + (p.scroll ? " (scroll)" : ""),
-            ),
-            el("div.gm-dim", spellMeta(view)),
-          ),
-        ),
-        ...spellLines(
-          view,
-          { text: "gm-book-detail-text", more: "gm-book-detail-more" },
-          true,
-        ),
-      );
-      if (s) {
-        detail.append(
-          targetLine(adventureTargetKind(s.target), "gm-book-target"),
-        );
-        const reason = p.usable?.reason ?? null;
-        if (reason) detail.append(el("div.gm-book-why", reason));
-        detail.append(actions(s, p));
-      } else {
-        const kind = spellTargetKind(p.id);
-        if (kind) detail.append(targetLine(kind, "gm-book-target"));
-        detail.append(
-          el(
-            "div.gm-book-battle-note",
-            "Cast in battle from the action bar (B).",
-          ),
-        );
-      }
+      const s =
+        p.usable === null
+          ? undefined
+          : ADVENTURE_SPELLS.find((x) => x.id === p.id);
+      const reason = s === undefined ? null : (p.usable?.reason ?? null);
+      const kind =
+        s === undefined ? spellTargetKind(p.id) : adventureTargetKind(s.target);
+      const foot =
+        s === undefined
+          ? null
+          : readOnly
+            ? "Cast it on the map, on your turn."
+            : reason !== null
+              ? null
+              : how(p, tapped);
+      readOut(slip, {
+        name: p.name + (p.scroll ? " (scroll)" : ""),
+        meta: spellMeta(view),
+        side: [
+          reason !== null
+            ? el("div.sb-read-why", reason)
+            : kind
+              ? targetLine(kind, "sb-read-target", "")
+              : null,
+        ],
+        text: [
+          // A choice takes the place of the details.
+          ...spellLines(
+            view,
+            { text: "sb-read-line", more: "sb-read-more" },
+            true,
+          ).slice(0, choosing === p ? 1 : undefined),
+          s !== undefined && choosing === p
+            ? choice(s, p)
+            : foot === null
+              ? null
+              : el(
+                  `div.sb-read-how${s !== undefined && !readOnly ? ".sb-read-act" : ""}`,
+                  foot,
+                ),
+        ],
+        spell: p.id,
+      });
     };
 
     const pageOf = new Map<string, BookPage>();
     for (const t of ["adventure", "battle"] as const)
       for (const p of pages[t]) pageOf.set(pageKey(p), p);
-    const host = el("div.gm-book-spread");
-    const main = el("div.gm-book-main", host, detail);
-    renderSpread(host, {
-      title: "",
-      status: "",
+    const faction = getHeroClass(hero.heroClass).faction;
+    const body = el("div.gm-book");
+    let strip: HTMLElement | null = null;
+    renderSpread(body, {
+      shape: "full",
+      faction,
+      status: mana,
       cards: bookCards(
         pages,
         (p) => () => spellTip(p.id, { hero, scroll: p.scroll }),
-        (p) => {
-          const s = ADVENTURE_SPELLS.find((x) => x.id === p.id);
-          const power = pagePower(p);
-          return effectLine(
-            s && p.usable !== null ? s.text(power) : spellDef(p.id).text(power),
-          );
-        },
       ),
       ranks: m.schoolRanks,
       context: "adventure",
-      // Bead bzc.234: pointing shows a page, a click picks it.
-      mode: "hover",
       tabCount: (t, list) =>
         t === "adventure" && list.length > 0
           ? `${list.filter((c) => c.reason === null).length} of ${list.length} ready`
@@ -437,18 +429,16 @@ export function openAdventureBook(
           : t === "adventure"
             ? "No adventure spells yet: a Magic Guild or a shrine teaches them."
             : "No combat spells yet: a Magic Guild or a shrine teaches them.",
-      onShow: (card) => {
+      onShow: (card, slip, tapped) => {
+        strip = slip;
+        choosing = null;
         const p = card === null ? undefined : pageOf.get(card.key);
-        if (p && card) showDetail(p, medallion(card, m.schoolRanks));
-        else
-          detail.replaceChildren(
-            el("div.gm-dim", "Choose a spell on the pages."),
-          );
+        if (p) read(slip, p, tapped);
+        else slip.replaceChildren();
       },
       onPick: (card) => {
         const p = pageOf.get(card.key);
         if (!p || readOnly || !castable(p)) return false;
-        const usable = p.usable ?? { reason: null, aims: null };
         switch (pickKind(p)) {
           case "cast":
             finish({ kind: "cast", spell: p.id, scroll: p.scroll, target: {} });
@@ -458,21 +448,23 @@ export function openAdventureBook(
               kind: "aim",
               spell: p.id,
               scroll: p.scroll,
-              aims: usable.aims ?? [],
+              aims: p.usable?.aims ?? [],
             });
             return false;
           case "pane":
-            // An amount or a destination: the pane holds the choice.
-            detail.querySelector<HTMLElement>(".gm-book-amount")?.focus();
+            // An amount or a destination: the strip holds the choice.
+            choosing = p;
+            if (strip !== null) read(strip, p, false);
+            strip?.querySelector<HTMLElement>(".gm-book-amount")?.focus();
             return true;
           case "battle":
             return false;
         }
       },
     });
-    body.append(main);
 
     let picked: BookChoice = null;
+    let leave: () => void = () => undefined;
     void modal<BookChoice>({
       title: `${hero.name}'s spellbook`,
       className: "gm-book-dialog",
@@ -481,6 +473,8 @@ export function openAdventureBook(
       buttons: [{ label: "Close", value: null }],
       cancel: null,
       onOpen: (buttons) => {
+        leave = enterScene(body, buttons[0], BOOK_STAGE.full, faction);
+        fitTitle(body.closest(".ps-stage"));
         done = (c) =>
           buttons[0]?.dispatchEvent(new CustomEvent("bm-pick", { detail: c }));
         buttons[0]?.addEventListener("bm-pick", (ev) => {
@@ -491,6 +485,9 @@ export function openAdventureBook(
         // Keyboard: start on the shown spell (arrows move, Page keys turn).
         body.querySelector<HTMLElement>(".sb-cell.sb-shown")?.focus();
       },
-    }).then(() => resolve(picked));
+    }).then(() => {
+      leave();
+      resolve(picked);
+    });
   });
 }

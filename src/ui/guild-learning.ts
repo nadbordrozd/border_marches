@@ -89,7 +89,7 @@ export function guildStateText(st: GuildSpellState): string {
     case "learnt":
       return "Learnt";
     case "learns":
-      return "Learns it at the next day's start here";
+      return "Learns it here tomorrow";
     case "needs-rank":
       return `Needs ${SCHOOL_NAMES[st.school]} rank ${st.rank}`;
     case "needs-level":
@@ -102,6 +102,26 @@ export function guildStateText(st: GuildSpellState): string {
       return "Not built";
     case "no-hero":
       return "A hero who visits learns it";
+  }
+}
+
+/** The state in the two or three words that stand under a picture. */
+export function guildStateShort(st: GuildSpellState): string {
+  switch (st.kind) {
+    case "learnt":
+      return "learnt";
+    case "learns":
+      return "new tomorrow";
+    case "needs-rank":
+      return `needs ${SCHOOL_NAMES[st.school]} ${st.rank}`;
+    case "needs-level":
+      return `needs level ${st.level}`;
+    case "barred":
+    case "capped":
+      return "a vow forbids it";
+    case "not-built":
+    case "no-hero":
+      return "";
   }
 }
 

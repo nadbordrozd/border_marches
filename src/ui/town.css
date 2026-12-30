@@ -1553,15 +1553,6 @@
 
 /* ------------------------------------------------------------ shops */
 
-.gm-modal.gm-guild-dialog {
-  max-width: 720px;
-}
-
-.gm-guild-level-head,
-.gm-guild-dialog .gm-guild-howto {
-  font-size: 13px;
-}
-
 .gm-market-col {
   min-width: 190px;
 }

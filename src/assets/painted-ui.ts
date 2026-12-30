@@ -100,6 +100,56 @@ export function heroScenePictures(
   ];
 }
 
+// ------------------------------------------------------- the open book
+
+function book(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/spellbook/${name}.webp`, w, h };
+}
+
+/** The open spellbook: whole on its lectern, and low for the battlefield. */
+export const OPEN_BOOK = {
+  full: book("open", 956, 602),
+  low: book("open-low", 956, 326),
+} as const;
+/** The strip of paper the pointed spell is read on. */
+export const BOOK_SLIP = book("slip", 880, 96);
+/** The drawing on a page without spells. */
+export const BOOK_CHART = book("chart", 264, 300);
+/** The folded corners that turn the page. */
+export const BOOK_CORNERS = {
+  back: book("corner-back", 36, 32),
+  next: book("corner-next", 36, 32),
+} as const;
+
+/** The silk bookmarks: a school's, every school's, the wheel's, a half's. */
+export const BOOK_RIBBONS = {
+  all: book("ribbon-all", 70, 34),
+  bloom: book("ribbon-bloom", 70, 34),
+  accord: book("ribbon-accord", 70, 34),
+  clock: book("ribbon-clock", 70, 34),
+  hush: book("ribbon-hush", 70, 34),
+  storm: book("ribbon-storm", 70, 34),
+  wheel: book("ribbon-wheel", 70, 34),
+  tab: book("ribbon-tab", 70, 34),
+} as const;
+
+/** The foot of the lectern a faction's book lies on. */
+export function lecternLedge(faction: string): PaintedPicture {
+  return book(`ledge-${sceneFaction(faction)}`, 996, 144);
+}
+
+/** The pictures of the spellbooks and guilds of these factions. */
+export function bookPictures(factions: Iterable<string>): PaintedPicture[] {
+  return [
+    ...Object.values(OPEN_BOOK),
+    BOOK_SLIP,
+    BOOK_CHART,
+    ...Object.values(BOOK_CORNERS),
+    ...Object.values(BOOK_RIBBONS),
+    ...[...factions].map(lecternLedge),
+  ];
+}
+
 /** The treasure map of the obelisks (src/ui/treasure-map.ts). */
 export const TREASURE_MAP = {
   sheet: { path: "assets/ui/treasure-map/sheet.webp", w: 960, h: 645 },
@@ -110,6 +160,7 @@ export const TREASURE_MAP = {
 /** Every painted picture (the test checks the files). */
 export const PAINTED_PICTURES: readonly PaintedPicture[] = [
   ...heroScenePictures(TOWN_ART_FACTIONS),
+  ...bookPictures(TOWN_ART_FACTIONS),
   ...Object.values(TREASURE_MAP),
 ];
 

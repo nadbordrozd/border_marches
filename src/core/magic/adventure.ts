@@ -43,6 +43,7 @@ import {
 } from "../game/naval.ts";
 import { subtractResources } from "../game/resources.ts";
 import { SHIP_PRICE } from "../../data/naval.ts";
+import { schoolSkillOf } from "../../data/skills.ts";
 import {
   callTheBoat,
   fairWindGain,
@@ -58,6 +59,7 @@ import type { AdventureSpellDef } from "./catalog.ts";
 import { guildLevelOf, learnableFromGuild, townGuild } from "./guild.ts";
 import {
   canLearn,
+  rankForTier,
   learnBlock,
   heroMagic,
   mutableStore,
@@ -173,7 +175,7 @@ export function adventureCastError(
   } else if (!isFreeAdventureCast(hero, spellId)) {
     if (!m.knownSpells.includes(spellId)) return "the hero does not know it";
     if (!canLearn(m, s.school, s.tier))
-      return `needs ${s.school} rank for tier ${s.tier}`;
+      return `needs ${schoolSkillOf(s.school).name} ${rankForTier(s.tier)}`;
     const cost = adventureManaCost(hero, spellId);
     if (m.mana < cost) return `needs ${cost} mana, the hero has ${m.mana}`;
   }

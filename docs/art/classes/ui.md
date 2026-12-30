@@ -191,3 +191,38 @@ The meeting of two heroes still has the old look. It uses the same slots and
 army band but not the cabinet: two sets of worn things, backpacks and scroll
 cases are up to 78 icons, more than fit on one stage at 64 px, so it needs a
 layout of its own.
+
+## The open book
+
+One book in three places (bead `border_marches-bzc.322.3`): the map's
+spellbook and the Magic Guild, on a lectern of the hero's or the town's
+faction, and the battle spellbook, the same book low at the foot of the
+field. `src/ui/painted-book.ts` draws it; layout `art/ui/spellbook.json`, set
+`art/sets/spellbook-screen` (19 calls, US$0.118).
+
+| File in `public/assets/ui/spellbook/` | Size | What |
+| --- | --- | --- |
+| `open`, `open-low` | 956 x 602, 956 x 326 | the book, from one take of its left half |
+| `ledge-<faction>` | 996 x 144 | the foot of the lectern |
+| `slip` | 880 x 96 | the strip of paper a spell is read on |
+| `ribbon-<school>`, `-all`, `-wheel`, `-tab` | 70 x 34 | bookmarks, one take dyed by `tone` |
+| `corner-next`, `corner-back` | 36 x 32 | what turns the page |
+| `chart` | 264 x 300 | the drawing on a page without spells |
+
+What later screens can take from it:
+
+- **Half an object, mirrored** (`"flip": true` on a piece): a symmetrical
+  thing needs one take of at most 768 px and its halves always match. Keep
+  lettering and one-sided light out of it.
+- **One place to read.** Pictures carry a name and a number; the whole text
+  of the one pointed at stands on a painted strip that never moves or grows.
+  Measure it with every text there is (`stripFits` in
+  `tests/ui/screens-check.mjs`), at its longest state. No hover card then
+  covers the pictures; right-click still pins the full card.
+- **By finger the first tap reads, the second does it**, and the strip says
+  so ("Tap again to cast").
+- **Over a live picture** (the battle) the object is as low as it can be, and
+  the picture draws back to make room: nothing the player needs lies under it.
+- **Ink stands on clear paper only.** `"page"` in a layout cuts the torn
+  border of a sheet down to a few pixels and fills its tears; `stripFits`
+  measures in the picture itself that no word or button leaves the paper.

@@ -1,14 +1,13 @@
 /**
  * The battle spellbook and the cast strip (DOM only; the rules are in
- * magic.ts and the input rules in cast-flow.ts). The book docks beside the
- * field (bead bzc.63, UI2-13) and is an open book since bzc.99
- * (spellbook-spread.ts): school ribbons, Combat and Adventure tabs, each
- * page on a medallion in its school's frame (gilded with rank) with its
- * name, cost and effect in a line, the castable ones first and the dimmed
- * ones saying why; then a detail strip with the pointed page's effect at
- * this cast's Power, its target, the reason it cannot be cast, and for a
- * spell with no target what the click will do. Scrolls, item acts and a
- * creature caster's own pages are tagged on their medallions.
+ * magic.ts and the input rules in cast-flow.ts). The book is the painted one
+ * (painted-book.ts, bead bzc.322.3), opened low at the foot of the field,
+ * which draws back so that both armies stay in view above it: a picture, a
+ * name and a cost for each spell, the castable ones first and the faded ones
+ * with the reason on a tag; and the strip of paper with the pointed spell at
+ * this cast's Power, its target, why it cannot be cast, and for a spell with
+ * no target what the click will do. Scrolls, item acts and a creature
+ * caster's own pages stand among the spells of their school.
  *
  * Then the cast strip (bead bzc.234) over the sky above the field: the
  * spell, what to click, the chips of a choice the field cannot show, the
@@ -21,6 +20,9 @@ import { iconElement } from "../icons.ts";
 import { targetLine } from "../target-icon.ts";
 import { spellTargetKind } from "./spell-targets.ts";
 import { rulesText } from "../keywords.ts";
+import { SCENE_CLOSE } from "../../assets/painted-ui.ts";
+import { readOut } from "../painted-book.ts";
+import { painted } from "../painted-scene.ts";
 import { spellCard, spellLines, spellMeta } from "../spell-card.ts";
 import type { SpellView } from "../spell-card.ts";
 import { pinTipAt, setTip, tipCard } from "../tooltip.ts";
@@ -28,18 +30,9 @@ import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps, isOwnLoss } from "./magic.ts";
 import type { BookEntry } from "./magic.ts";
 import type { SwitchKind } from "./switches.ts";
 import { spellOwner } from "../spell-owner.ts";
-import { cardMeta, renderSpread } from "../spellbook-spread.ts";
+import { cardMeta, NO_RANKS, renderSpread } from "../spellbook-spread.ts";
 import { isTouch, words } from "../touch.ts";
 import type { SchoolRanks, SpreadCard } from "../spellbook-spread.ts";
-
-/** No rank in any school: every frame plain. */
-const NO_RANKS: SchoolRanks = {
-  bloom: 0,
-  accord: 0,
-  clock: 0,
-  hush: 0,
-  storm: 0,
-};
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -54,8 +47,8 @@ function el<K extends keyof HTMLElementTagNameMap>(
 
 export interface BookView {
   readonly title: string;
-  /** "Mana 34 / 40 · cast this round: ready" and similar. */
-  readonly status: string;
+  /** The hero's mana, and whether a cast is left this round. */
+  readonly status: Node | string;
   readonly pages: readonly BookEntry[];
   readonly scrolls: readonly BookEntry[];
   /** Item acts of the hero's worn artifacts (once per battle each). */
@@ -203,72 +196,105 @@ export function pageCard(e: BookEntry): HTMLElement {
 }
 
 /**
- * A page's effect in one line: the first sentence of its text (the whole
- * text when it is one sentence), for the book's cards.
+ * A spell with no target strikes a dozen stacks: the strip says in a breath
+ * whom it kills and who comes back; what every one of them gets is in the
+ * spell's own sentence. Lines about no stack (the ground burns, a fallen
+ * stack returns) stay as they are. `lines`: CastPreview.summary.
  */
-export function effectLine(text: string): string {
-  const t = text.trim().replace(/\s+/g, " ");
-  const m = /^.+?[.!?](?=\s+[A-Z(]|$)/.exec(t);
-  return m ? m[0] : t;
+export function shortForecast(lines: readonly string[]): string {
+  const kills: string[] = [];
+  const back: string[] = [];
+  const other: string[] = [];
+  for (const line of lines) {
+    const at = line.indexOf(": ");
+    const who = line.slice(0, at);
+    const killed = /(\d+) killed/.exec(line)?.[1];
+    const risen = /(\d+) back/.exec(line)?.[1];
+    if (killed) kills.push(`${who} ${killed}`);
+    else if (risen) back.push(`${who} ${risen}`);
+    else if (at < 0 || !/^: [+−-]/.test(line.slice(at))) other.push(line);
+  }
+  return [
+    ...(kills.length > 0 ? [`Kills: ${kills.join(", ")}`] : []),
+    ...(back.length > 0 ? [`Back: ${back.join(", ")}`] : []),
+    ...other,
+  ].join(". ");
+}
+
+/** What it costs your own stacks, those of one fate together. */
+function lossLine(lines: readonly string[]): string {
+  const names = new Map<string, string[]>();
+  for (const line of lines) {
+    const at = line.indexOf(": ");
+    const who = names.get(line.slice(at)) ?? [];
+    who.push(who.length === 0 ? line.slice(0, at) : line.slice(5, at));
+    names.set(line.slice(at), who);
+  }
+  return [...names].map(([fate, who]) => who.join(", ") + fate).join("; ");
 }
 
 /**
- * The detail strip: the whole page, its target, why it is greyed, and for
- * a ready spell with no target what the click does (`forecast`).
+ * A page on the strip of paper: its target or why it is greyed, and for a
+ * ready spell with no target what the click does (`forecast`).
  */
-function pageDetail(
-  box: HTMLElement,
+function readPage(
+  slip: HTMLElement,
   t: BookTile,
   forecast: readonly string[] | null,
   armed: readonly string[],
-  tapped = false,
+  tapped: boolean,
 ): void {
   const e = t.entry;
   const item = e.source === "item";
-  box.replaceChildren();
-  box.style.setProperty("--school", t.group.colour);
-  box.dataset["spell"] = e.id;
-  const head = el("div", "bm-spell-head");
-  head.append(
-    iconElement(item ? "artifact" : "spell", e.id, {
-      className: "bm-spell-icon",
-    }),
-    el("span", "bm-spell-name", nameOf(e)),
-    el("span", "bm-spell-meta", item ? ITEM_USE : spellMeta(entryView(e))),
-  );
-  box.append(
-    head,
-    ...(item
-      ? [rulesText(e.text, { tag: "div", className: "bm-spell-text" })]
-      : spellLines(
-          entryView(e),
-          { text: "bm-spell-text", more: "bm-spell-more" },
-          true,
-        )),
-  );
   const kind = spellTargetKind(e.id);
-  if (kind) box.append(targetLine(kind, "bm-spell-target"));
-  // What the lit Fuel or Echo does to this spell (bead bzc.313).
-  if (!e.reason)
-    for (const line of armed) box.append(el("div", "bm-cast-effect", line));
-  if (e.reason) box.append(el("div", "bm-spell-why", e.reason));
-  else if (forecast !== null) {
-    const go = el(
-      "div",
-      "bm-book-go",
-      tapped
-        ? "No aiming: tap it again to cast. "
-        : "No aiming: the click casts it. ",
-    );
+  const more: HTMLElement[] = [];
+  if (!e.reason) {
+    // What the lit Fuel or Echo does to this spell (bead bzc.313).
+    for (const line of armed) more.push(el("div", "bm-cast-effect", line));
     // What it costs your own stacks first, in red (The Big Red Button).
-    const own = forecast.filter(isOwnLoss);
-    const rest = forecast.filter((s) => !isOwnLoss(s));
-    if (own.length > 0)
-      go.append(el("span", "bm-book-loss", `${own.join("; ")}. `));
-    if (rest.length > 0)
-      go.append(el("span", "bm-book-forecast", rest.join("; ")));
-    box.append(go);
+    const own = (forecast ?? []).filter(isOwnLoss);
+    const rest = (forecast ?? []).filter((s) => !isOwnLoss(s));
+    if (tapped || forecast !== null) {
+      const go = el(
+        "div",
+        "bm-book-go",
+        tapped
+          ? forecast === null
+            ? "Tap again, then its target."
+            : "Tap again to cast. "
+          : isTouch()
+            ? "Tap twice to cast. "
+            : "Click to cast. ",
+      );
+      if (own.length > 0)
+        go.append(el("span", "bm-book-loss", `${lossLine(own)}. `));
+      if (rest.length > 0)
+        go.append(el("span", "bm-book-forecast", shortForecast(rest)));
+      more.push(go);
+    }
   }
+  readOut(slip, {
+    name: nameOf(e),
+    meta: item ? ITEM_USE : spellMeta(entryView(e)),
+    side: [
+      e.reason
+        ? el("div", "sb-read-why", e.reason)
+        : kind
+          ? targetLine(kind, "sb-read-target", "")
+          : null,
+    ],
+    text: [
+      ...(item
+        ? [rulesText(e.text, { tag: "div", className: "sb-read-line" })]
+        : spellLines(
+            entryView(e),
+            { text: "sb-read-line", more: "sb-read-more" },
+            true,
+          )),
+      ...more,
+    ],
+    spell: e.id,
+  });
 }
 
 /** An adventure page the hero knows, listed (dimmed) on the Adventure tab. */
@@ -289,7 +315,7 @@ export const ON_THE_MAP =
  * The book's spells (bead bzc.99): the combat pages castable first, each
  * with its group (school, scroll, item act or the creature's own page),
  * then the hero's adventure pages, dimmed lightly: they are cast on the
- * map. Keys map back to the tiles for the detail strip.
+ * map. Keys map back to the tiles for the strip of paper.
  */
 export function battleCards(view: BookView): {
   cards: SpreadCard[];
@@ -311,7 +337,6 @@ export function battleCards(view: BookView): {
       context: "combat",
       tier: item ? null : e.tier,
       cost: ready ? pageCaption(e) : costText(e),
-      line: effectLine(e.text),
       // Bead bzc.234: a page with no target casts on its click.
       data: { aim: item || castSteps(e.id).length > 0 ? "field" : "none" },
       note:
@@ -354,16 +379,15 @@ export interface BookOptions {
   readonly forecast?: (e: BookEntry) => readonly string[] | null;
   /** What the lit Echo and Fuel will do to a ready page. */
   readonly armed?: (e: BookEntry) => readonly string[];
-  /** Controls beside Close in the head (the Echo and Fuel switches). */
+  /** On the right page's head (the Echo and Fuel switches). */
   readonly head?: readonly Node[];
 }
 
 /**
- * Fills `box` with the book (bead bzc.99): the open book with its school
- * ribbons and Combat / Adventure tabs, and the detail strip of the pointed
- * page (the first castable one until the pointer moves). Clicking a bright
- * page picks it (bead bzc.234: a page with no target casts on that click).
- * `refresh` redraws the detail strip (a switch changed its forecast).
+ * Fills `box` with the book. Clicking a bright page picks it (bead bzc.234:
+ * a page with no target casts on that click); a finger's first tap only
+ * reads it. `refresh` writes the strip again (a switch changed what the
+ * spell does).
  */
 export function renderBook(
   box: HTMLElement,
@@ -372,37 +396,26 @@ export function renderBook(
   onClose: () => void,
   options: BookOptions = {},
 ): { refresh(): void } {
-  const close = el("button", "bm-btn bm-book-close", "Close (Esc)");
+  const close = el("button", "gm-btn ps-close bm-book-close");
   close.type = "button";
+  close.setAttribute("aria-label", "Close (Esc)");
+  close.append(painted(SCENE_CLOSE));
   close.addEventListener("click", onClose);
-  const headBox = el("span", "bm-book-headbox");
-  headBox.append(...(options.head ?? []), close);
-  let shownTile: BookTile | null = null;
-  /** The costly page a finger has tapped once (bead bzc.309). */
-  let tapped: string | null = null;
-  const forecastOf = (t: BookTile): readonly string[] | null =>
-    t.entry.status === "ready" ? (options.forecast?.(t.entry) ?? null) : null;
-  const armedOf = (t: BookTile): readonly string[] =>
-    options.armed?.(t.entry) ?? [];
+  const head = el("span", "bm-book-headbox");
+  head.append(...(options.head ?? []));
   const { cards, tiles } = battleCards(view);
+  let again: (() => void) | null = null;
   const host = el("div", "bm-book-spread");
-  const detail = el("div", "bm-book-detail");
-  box.replaceChildren(host, detail);
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-label", view.title);
+  box.replaceChildren(host, close);
   renderSpread(host, {
-    title: view.title,
+    shape: "low",
     status: view.status,
-    cards: cards.map((c) => ({
-      ...c,
-      loss: () => {
-        const t = tiles.get(c.key);
-        const own = t ? (forecastOf(t) ?? []).filter(isOwnLoss) : [];
-        return own.length > 0 ? own.join("; ") : null;
-      },
-    })),
+    cards,
     ranks: view.ranks ?? NO_RANKS,
     context: "combat",
-    mode: "hover",
-    headExtra: headBox,
+    headExtra: head,
     tabCount: (t, list) =>
       t === "combat" && list.length > 0
         ? `${list.filter((c) => c.reason === null).length} of ${list.length} ready`
@@ -413,58 +426,38 @@ export function renderBook(
         : ribbon === "all"
           ? "No pages, no scrolls."
           : `No ${SCHOOL_NAMES[ribbon]} pages or scrolls.`,
-    onShow: (card) => {
+    onShow: (card, slip, tapped) => {
       const t = card === null ? undefined : tiles.get(card.key);
-      shownTile = t ?? null;
-      tapped = null;
-      if (t) {
-        detail.hidden = false;
-        pageDetail(detail, t, forecastOf(t), armedOf(t));
-      } else if (card !== null) {
-        detail.hidden = false;
-        const head = el("div", "bm-spell-head");
-        head.append(
-          iconElement("spell", card.id, { className: "bm-spell-icon" }),
-          el("span", "bm-spell-name", card.name),
-          el("span", "bm-spell-meta", cardMeta(card)),
-        );
-        detail.replaceChildren(
-          head,
-          el("div", "bm-spell-why", card.reason ?? ""),
-        );
-        detail.style.setProperty(
-          "--school",
-          card.school ? SCHOOL_COLOURS[card.school] : "#c9a227",
-        );
-      } else detail.hidden = true;
+      again = null;
+      if (card === null) slip.replaceChildren();
+      else if (t === undefined)
+        readOut(slip, {
+          name: card.name,
+          meta: cardMeta(card),
+          text: [el("div", "sb-read-line", card.reason ?? "")],
+          spell: card.id,
+        });
+      else {
+        again = () =>
+          readPage(
+            slip,
+            t,
+            t.entry.status === "ready"
+              ? (options.forecast?.(t.entry) ?? null)
+              : null,
+            options.armed?.(t.entry) ?? [],
+            tapped,
+          );
+        again();
+      }
     },
     onPick: (card) => {
       const t = tiles.get(card.key);
-      if (!t || t.entry.status !== "ready") return undefined;
-      // A finger never hovered: a page that costs its own side (The Big Red
-      // Button) shows what first, and casts on the second tap.
-      const forecast = forecastOf(t) ?? [];
-      if (isTouch() && tapped !== card.key && forecast.some(isOwnLoss)) {
-        tapped = card.key;
-        pageDetail(detail, t, forecast, armedOf(t), true);
-        return undefined;
-      }
-      onPick(t.entry);
+      if (t?.entry.status === "ready") onPick(t.entry);
       return undefined;
     },
   });
-  return {
-    refresh: () => {
-      if (shownTile !== null)
-        pageDetail(
-          detail,
-          shownTile,
-          forecastOf(shownTile),
-          armedOf(shownTile),
-          tapped !== null,
-        );
-    },
-  };
+  return { refresh: () => again?.() };
 }
 
 /** A chip of the strip: a condition, +2 or -2, or both. */

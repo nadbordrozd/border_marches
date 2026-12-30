@@ -125,7 +125,7 @@ describe("the adventure book", () => {
   it("says why a page is greyed in two words", () => {
     expect(shortReason("Needs 7 mana, the hero has 2")).toBe("no mana");
     expect(shortReason("Already cast today")).toBe("cast today");
-    expect(shortReason("Needs bloom rank for tier 3")).toBe("needs rank");
+    expect(shortReason("Needs Greencraft 2")).toBe("needs rank");
     expect(shortReason("Needs 300 movement")).toBe("no movement");
     expect(shortReason("Stand on a pylon")).toBe("needs pylon");
     expect(

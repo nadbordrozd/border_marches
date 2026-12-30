@@ -191,10 +191,10 @@ describe("a hero in its own faction's guild (MAGIC_V3 rule 5)", () => {
     expect(v.levels).toHaveLength(5);
     const own = v.levels.flatMap((l) => l.spells).filter((x) => x.owner);
     expect(own.map((x) => [x.name, x.owner, x.text])).toEqual([
-      ["Mend", "Realm", "Learns it at the next day's start here"],
-      ["Hold the Line", "Realm", "Learns it at the next day's start here"],
-      ["Charge!", "Realm", "Learns it at the next day's start here"],
-      ["Royal Volley", "Realm", "Learns it at the next day's start here"],
+      ["Mend", "Realm", "Learns it here tomorrow"],
+      ["Hold the Line", "Realm", "Learns it here tomorrow"],
+      ["Charge!", "Realm", "Learns it here tomorrow"],
+      ["Royal Volley", "Realm", "Learns it here tomorrow"],
       ["Royal Pardon", "Realm", "Needs hero level 4"],
       ["Reinforcements", "Realm", "Needs hero level 4"],
       ["Shining Armour", "Realm", "Needs hero level 6"],

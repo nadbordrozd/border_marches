@@ -312,6 +312,7 @@
   top: 0;
   display: block;
   image-rendering: pixelated;
+  transform-origin: 0 0;
 }
 
 .bm-tip {
@@ -370,8 +371,7 @@
 }
 
 /* What a cast costs your own stacks (Cannon Shot, The Big Red Button). */
-.bm-tip-loss,
-.bm-book-loss {
+.bm-tip-loss {
   color: #ff8f80;
   font-weight: bold;
 }
@@ -762,28 +762,29 @@
 /* Spellbook and cast strip (src/ui/battle/spellbook.ts, RULES_V2 2.4). */
 
 /*
- * Docked to the left of the field (bead bzc.63, UI2-13): about half the
- * window at 1280 and a third at 1920, over the canvas, which keeps its
- * size and zoom, so the field stays visible while choosing.
+ * The open book (src/ui/spellbook.css, bead bzc.322.3) lies at the foot of
+ * the field, over the action bar; the field draws back above it (showBook in
+ * screen.ts), so nobody stands under it. Laid out in its own pixels and
+ * scaled whole, as every painted screen.
  */
 .bm-book {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  box-sizing: border-box;
-  width: max-content;
-  max-width: calc(100% - 16px);
-  overflow: auto;
-  max-height: calc(100% - 16px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
   z-index: 5;
-  padding: 8px 10px;
-  background: rgba(30, 23, 15, 0.97);
-  border: 2px solid #8a6c3a;
-  border-radius: 6px;
-  box-shadow: 0 4px 0 #000;
+  bottom: 0;
+  left: 50%;
+  width: 996px;
+  height: 358px;
+  margin-left: -498px;
+  scale: var(--ps-scale, 1);
+  transform-origin: 50% 100%;
+  animation: bm-book-up 180ms ease-out;
+}
+
+@keyframes bm-book-up {
+  from {
+    translate: 0 120px;
+    opacity: 0;
+  }
 }
 
 .bm-book[hidden],
@@ -791,148 +792,34 @@
   display: none;
 }
 
-.bm-book-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 12px;
-  padding-right: 96px;
+.bm-reading > .bm-actionbar,
+.bm-reading > .bm-status {
+  display: none;
 }
 
-.bm-book-title {
-  font:
-    bold 18px Georgia,
-    serif;
-  color: #ffd65c;
-}
-
-.bm-book-status {
-  font-size: 12px;
-}
-
-.bm-book-close {
+.bm-battle .bm-book-close {
   position: absolute;
-  top: 6px;
-  right: 8px;
-  min-width: 0;
-  padding: 3px 8px;
+  z-index: 4;
+  top: 0;
+  right: 0;
 }
 
-/*
- * Bead bzc.99: the pages are an open book (src/ui/spellbook.css) with
- * school ribbons and Combat / Adventure tabs; the detail strip follows.
- */
-.bm-book-spread {
-  flex: none;
+:root[data-motion="reduced"] .bm-book {
+  animation: none;
 }
 
-.bm-book .sb-head {
-  align-items: center;
-}
-
-.bm-book .sb-title {
-  font-size: 17px;
-}
-
-/*
- * On a short window the frame legend gives its room to the detail strip;
- * every spell's tooltip and a school's page head still say what a gilded
- * frame means.
- */
-@media (max-height: 900px) {
-  .bm-book .sb-legend {
-    display: none;
-  }
-}
-
-/*
- * Bead bzc.234: the cards carry their effect in a line, so the pages are
- * taller; on a short window (1280x800, a 1024x768 tablet) the detail strip
- * goes beside the pages instead of under them, where it would be cut off.
- * The head puts the status under the title so the switches and Close fit
- * above the pages; the detail column is as tall as the book and scrolls
- * inside itself.
- */
-@media (max-height: 900px) and (min-width: 960px) {
+@media (prefers-reduced-motion: reduce) {
   .bm-book {
-    top: 4px;
-    max-height: calc(100% - 8px);
-    padding: 5px 8px;
-    flex-direction: row;
-    align-items: stretch;
-  }
-
-  .bm-book .sb-book {
-    gap: 2px;
-  }
-
-  .bm-book > .bm-book-detail {
-    width: 250px;
-    max-height: none;
-    contain: size;
-  }
-
-  .bm-book .sb-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 10px;
-  }
-
-  .bm-book .sb-title {
-    grid-area: 1 / 1;
-  }
-
-  .bm-book .sb-status {
-    grid-area: 2 / 1;
-  }
-
-  .bm-book .bm-book-headbox {
-    grid-area: 1 / 2 / 3 / 3;
-    margin-left: 0;
+    animation: none;
   }
 }
-/* The pointed page in full: name, cost, effect, target, why not. */
-.bm-book-detail {
-  flex: none;
-  max-height: 42%;
-  overflow-y: auto;
-  padding: 6px 8px;
-  background: #241c13;
-  border: 1px solid #5c4626;
-  border-left: 4px solid var(--school, #8a6c3a);
-  border-radius: 4px;
-}
 
-.bm-book-detail .bm-spell-head {
-  flex-wrap: wrap;
-}
-
-.bm-book-detail .bm-spell-name {
-  font:
-    bold 15px Georgia,
-    serif;
-}
-
-.bm-book-detail .bm-spell-text {
-  margin-top: 3px;
-  font-size: 13px;
-}
-
-.bm-book-go {
-  margin-top: 3px;
-  font-size: 11px;
-  color: #8ff5e6;
-}
-
-.bm-spell-head,
 .bm-cast-head {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.bm-spell-name,
 .bm-cast-name {
   font-weight: bold;
   color: #fff;
@@ -944,27 +831,9 @@
     serif;
 }
 
-.bm-spell-meta,
-.bm-spell-why {
-  font-size: 11px;
-  color: #a89a80;
-}
-
-.bm-spell-why {
-  color: #e0a070;
-}
-
 .bm-spell-text {
   font-size: 12px;
   color: #e8dcc0;
-}
-
-/* The details line under the sentence (bead bzc.235), smaller. */
-.bm-spell-more {
-  margin-top: 2px;
-  font-size: 11px;
-  line-height: 1.35;
-  color: #b8ad98;
 }
 
 /* The target-type line: a pictogram and plain words. */
@@ -980,11 +849,6 @@
 .bm-target-icon {
   flex: none;
   color: #c8e8e0;
-}
-
-.bm-spell-why {
-  margin-top: 3px;
-  font-weight: bold;
 }
 
 .bm-cast-valid {
@@ -1092,29 +956,10 @@
   }
 
   .bm-strip-buttons .bm-btn,
-  .bm-cast-strip .bm-toggle,
-  .bm-book .bm-cast-switch,
-  .bm-book .bm-book-close {
+  .bm-cast-strip .bm-toggle {
     min-height: 40px;
     padding: 4px 12px;
   }
-}
-
-/* The book head's Echo and Fuel beside Close. */
-.bm-book-headbox {
-  display: flex;
-  margin-left: auto;
-  align-items: center;
-  gap: 6px;
-}
-
-.bm-book-headbox .bm-book-close {
-  position: static;
-}
-
-.bm-book-forecast {
-  color: #ffb070;
-  font-weight: bold;
 }
 
 .bm-cast-preview {

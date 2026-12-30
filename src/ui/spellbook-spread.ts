@@ -1,30 +1,39 @@
 /**
- * The spellbook as an open book (bead bzc.99, Spellbook v3): two parchment
- * pages, a coloured ribbon per school of magic plus an "All" ribbon down
- * the right edge, Combat and Adventure tabs at the bottom, and each spell
- * on a parchment medallion inside its school's ornate frame. The frame is
- * gilded when the hero has rank in the school (mastery); the legend under
- * the pages and every spell's tooltip say so. Spells that cannot be cast
- * now are dimmed with the reason on a tag and in the tooltip. Twelve spells
- * a spread; more turn the page.
+ * What stands on the pages of the two spellbooks (Spellbook v3, bead
+ * bzc.99; a painted book since bzc.322.3, painted-book.ts): each spell as a
+ * picture with its name and mana, a silk bookmark per school down the right
+ * edge ("every school" and the magic wheel above them), Combat and Adventure
+ * bookmarks on the left. A spell of a school the hero has rank in has a gold
+ * line round it. Spells that cannot be cast now are faded, with the reason in
+ * two words on a tag. What a spell does stands on the strip of paper under
+ * the pages, for the one pointed at.
  *
- * Shared by the adventure book (spellbook.ts, a dialog) and the battle book
- * (battle/spellbook.ts, docked over the field). The pure parts (filtering,
- * paging, mastery) are exported for tests; `renderSpread` draws the DOM.
+ * Shared by the adventure book (spellbook.ts, a painted screen) and the
+ * battle book (battle/spellbook.ts, low, at the foot of the field). The pure
+ * parts (filtering, paging, mastery) are exported for tests; `renderSpread`
+ * draws the DOM.
  *
- * A later bead (bzc.100, the magic wheel) hooks in with
- * {@link setSchoolsOfMagic}: the book then shows a "Schools of magic"
- * ribbon above the school ribbons that calls it.
+ * The magic wheel (magic-wheel.ts) hooks in with {@link setSchoolsOfMagic}:
+ * the book then has its bookmark.
  */
 
 import type { School } from "../core/battle/index.ts";
-import { el, imageUrl } from "./dom.ts";
+import { BOOK_CHART, BOOK_CORNERS } from "../assets/painted-ui.ts";
+import { SCHOOL_NAMES } from "./battle/magic.ts";
+import { el } from "./dom.ts";
 import { iconElement } from "./icons.ts";
-import { reducedMotion } from "./motion.ts";
-import { setPinTip, setTip, tipCard } from "./tooltip.ts";
-import { SCHOOL_COLOURS, SCHOOL_NAMES } from "./battle/magic.ts";
+import {
+  bookmark,
+  miniature,
+  paintedBook,
+  turnLeaf,
+  wheelSign,
+  type BookShape,
+} from "./painted-book.ts";
+import { painted } from "./painted-scene.ts";
 import frames from "./spell-frames.json";
-import "./spellbook.css";
+import { setPinTip, setTip, tipCard } from "./tooltip.ts";
+import { isTouch } from "./touch.ts";
 
 /** The schools in book order (the ribbons, top to bottom, after All). */
 export const BOOK_SCHOOLS: readonly School[] = [
@@ -41,12 +50,17 @@ export type BookContext = "combat" | "adventure";
 export type Ribbon = School | "all";
 export const RIBBONS: readonly Ribbon[] = ["all", ...BOOK_SCHOOLS];
 
-/** Spells on one page and on a two-page spread. */
-export const PER_PAGE = 6;
-export const PER_SPREAD = PER_PAGE * 2;
+/** Spells side by side on a page, and the rows of each shape of the book. */
+export const PAGE_COLS = 3;
+export const PAGE_ROWS: Readonly<Record<BookShape, number>> = {
+  full: 3,
+  low: 2,
+};
 
-/** The "All" ribbon's colour (the gold of the book's trim). */
-export const ALL_COLOUR = "#c9a227";
+/** Spells on the two open pages. */
+export function perSpread(shape: BookShape): number {
+  return 2 * PAGE_COLS * PAGE_ROWS[shape];
+}
 
 /** One spell (or scroll, creature page or item act) in the book. */
 export interface SpreadCard {
@@ -64,18 +78,8 @@ export interface SpreadCard {
   readonly cost: string;
   /** A small tag over the name: "scroll", "Gravecallers", "item". */
   readonly note?: string | null;
-  /**
-   * The effect in one line under the cost (bead bzc.234): the first
-   * sentence of the page's text, clamped to two short lines on the card.
-   */
-  readonly line?: string | null;
   /** Why it cannot be cast now (dimmed), or null when it can. */
   readonly reason: string | null;
-  /**
-   * What a click costs the player's own stacks, or null (bead bzc.309):
-   * said on the hover card, which may cover the detail pane.
-   */
-  readonly loss?: () => string | null;
   /** The reason in two words, on the tag across the medallion. */
   readonly short?: string | null;
   /** Extra classes on the cell (the screens' own selectors). */
@@ -103,19 +107,28 @@ export function spreadCards(
 }
 
 /** How many spreads `n` spells fill (at least one, even when empty). */
-export function spreadCount(n: number): number {
-  return Math.max(1, Math.ceil(n / PER_SPREAD));
+export function spreadCount(n: number, per: number): number {
+  return Math.max(1, Math.ceil(n / per));
 }
 
 /** The spells on spread `i` (clamped), left page first. */
-export function spreadAt<T>(list: readonly T[], i: number): T[] {
-  const at = Math.max(0, Math.min(spreadCount(list.length) - 1, i));
-  return list.slice(at * PER_SPREAD, (at + 1) * PER_SPREAD);
+export function spreadAt<T>(list: readonly T[], i: number, per: number): T[] {
+  const at = Math.max(0, Math.min(spreadCount(list.length, per) - 1, i));
+  return list.slice(at * per, (at + 1) * per);
 }
 
 export type SchoolRanks = Readonly<Record<School, number>>;
 
-/** Whether the hero's frame of this school is gilded: any rank in it. */
+/** Nobody's ranks. */
+export const NO_RANKS: SchoolRanks = {
+  bloom: 0,
+  accord: 0,
+  clock: 0,
+  hush: 0,
+  storm: 0,
+};
+
+/** Whether the hero has any rank in this school: its spells are gilded. */
 export function mastered(ranks: SchoolRanks, school: School | null): boolean {
   return school !== null && (ranks[school] ?? 0) >= 1;
 }
@@ -128,24 +141,17 @@ const RANK_GIVES = [
   "learns levels 1-5, +4 Power",
 ];
 
-/** The frame's sentence for a school at a rank (tooltips and the legend). */
+/** What a rank in a school is good for (the bookmark's card). */
 export function masteryText(school: School, rank: number): string {
   const name = SCHOOL_NAMES[school];
   if (rank <= 0)
-    return `Plain ${name} frame: no ${name} rank. Pages already in the book still cast at the hero's Power.`;
-  return `Gilded ${name} frame: ${name} rank ${rank} (${RANK_GIVES[Math.min(3, rank)]}).`;
+    return `No ${name} rank. Pages already in the book still cast at the hero's Power.`;
+  return `${name} rank ${rank}: ${RANK_GIVES[Math.min(3, rank)]}. Its spells have a gold line round them.`;
 }
 
 /** The manifest key of a school's frame, plain or gilded. */
 export function frameKey(school: School, gilded: boolean): string {
   return `frame-spell-${school}${gilded ? "-gilded" : ""}`;
-}
-
-/** The frame a card's medallion gets: its school's, gilded with rank; none for an item. */
-export function cardFrame(card: SpreadCard, ranks: SchoolRanks): string | null {
-  return card.school === null
-    ? null
-    : frameKey(card.school, mastered(ranks, card.school));
 }
 
 /** The frame's native size and each school's hole (the parchment). */
@@ -172,10 +178,12 @@ export function setSchoolsOfMagic(
 // --------------------------------------------------------------- the DOM
 
 export interface SpreadOptions {
-  /** "Aldric's spellbook". */
-  readonly title: string;
-  /** Mana, Power and the like, beside the title. */
-  readonly status: string;
+  /** `full` on the lectern, `low` at the foot of the battlefield. */
+  readonly shape: BookShape;
+  /** Whose lectern a full book lies on. */
+  readonly faction?: string;
+  /** The hero's mana and the like, on the right page's head. */
+  readonly status: Node | string;
   readonly cards: readonly SpreadCard[];
   readonly ranks: SchoolRanks;
   /** The context selected first (where the book is opened). */
@@ -185,20 +193,22 @@ export interface SpreadOptions {
   /** The empty page's words. */
   readonly empty: (context: BookContext, ribbon: Ribbon) => string;
   /**
-   * "hover": pointing or focusing a spell shows it, a click picks it (both
-   * books since bead bzc.234). "select": a click or focus selects and shows
-   * it, a double click picks it (the hero sheet's read-only book).
+   * A spell is pointed at, focused or tapped (null: none on the page): write
+   * it on `slip`. `tapped`: a finger's first tap, the next one picks it.
    */
-  readonly mode: "hover" | "select";
-  /** A spell is shown (null: none on the page). */
-  readonly onShow: (card: SpreadCard | null) => void;
+  readonly onShow: (
+    card: SpreadCard | null,
+    slip: HTMLElement,
+    tapped: boolean,
+  ) => void;
   /**
-   * A castable spell is picked. Return true when its choice waits in the
-   * detail pane (an amount, a destination): the spell then stays shown
-   * while the pointer crosses other spells, until another is clicked.
+   * A castable spell is picked: clicked, or tapped twice. Return true when
+   * its choice waits on the strip (an amount, a destination): the spell then
+   * stays shown while the pointer crosses other spells, until another is
+   * clicked.
    */
   readonly onPick: (card: SpreadCard) => boolean | undefined;
-  /** Buttons at the right of the head (the battle book's Close). */
+  /** Buttons on the right page's head (the battle book's switches). */
   readonly headExtra?: Node | null;
 }
 
@@ -211,40 +221,6 @@ export interface SpreadHandle {
   turn(delta: number): void;
 }
 
-/** The medallion: parchment, the school's frame, the icon on top. */
-export function medallion(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
-  const m = el("span.sb-medal");
-  const size = FRAME_SIZE;
-  m.style.width = `${size}px`;
-  m.style.height = `${size}px`;
-  const school = card.school;
-  if (school !== null) {
-    const hole = HOLES[school];
-    const parch = el("span.sb-parch");
-    parch.style.left = `${hole.x}px`;
-    parch.style.top = `${hole.y}px`;
-    parch.style.width = `${hole.width}px`;
-    parch.style.height = `${hole.height}px`;
-    const frame = el("img.sb-frame");
-    frame.src = imageUrl(cardFrame(card, ranks) ?? frameKey(school, false));
-    frame.width = size;
-    frame.height = size;
-    frame.alt = "";
-    frame.draggable = false;
-    m.append(parch, frame);
-  } else m.classList.add("sb-medal-plain");
-  const icon = iconElement(card.icon, card.id, {
-    scale: 2,
-    className: "sb-icon",
-    framed: false,
-  });
-  icon.removeAttribute("title");
-  m.append(icon);
-  if (card.reason !== null && card.short && !card.away)
-    m.append(el("span.sb-why", card.short));
-  return m;
-}
-
 /** The line under the name: level, school and cost, as on the spell card. */
 export function cardMeta(card: SpreadCard): string {
   return [
@@ -254,141 +230,87 @@ export function cardMeta(card: SpreadCard): string {
   ].join(" · ");
 }
 
-/**
- * The hover card: name, school, tier, cost, why not (or that a click
- * casts), then the frame's meaning. The effect is on the card itself and
- * in the detail pane (bead bzc.234).
- */
-export function cardTip(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
-  const school = card.school;
-  const loss = card.reason === null ? (card.loss?.() ?? null) : null;
-  return tipCard(
-    card.name,
-    [
-      card.reason !== null
-        ? el("div.gm-tip-line.gm-tip-bad", card.reason)
-        : el("div.gm-tip-line.gm-tip-dim", "Click to cast."),
-      loss !== null ? el("div.gm-tip-line.gm-tip-bad", loss) : null,
-      school !== null
-        ? el(
-            "div.gm-tip-line.gm-tip-dim.sb-tip-frame",
-            masteryText(school, ranks[school]),
-          )
-        : null,
-    ],
-    {
-      subtitle: cardMeta(card) + (card.note ? ` · ${card.note}` : ""),
-      // The pane beside it explains the spell: no boxes over it (bzc.313).
-      className: "gm-tip-plain",
-    },
-  );
-}
-
-function ribbonColour(r: Ribbon): string {
-  return r === "all" ? ALL_COLOUR : SCHOOL_COLOURS[r];
-}
+const CONTEXTS = ["combat", "adventure"] as const;
+const CONTEXT_NAMES = { combat: "Combat", adventure: "Adventure" } as const;
 
 /** Draws the book into `host` (replacing its children). */
 export function renderSpread(
   host: HTMLElement,
   options: SpreadOptions,
 ): SpreadHandle {
-  const { cards, ranks } = options;
+  const { cards, ranks, shape } = options;
+  const per = perSpread(shape);
+  const perPage = per / 2;
   let context: BookContext = options.context;
   let ribbon: Ribbon = "all";
   let spread = 0;
   let shown: HTMLElement | null = null;
-  /** A picked spell whose choice waits in the pane (hover mode). */
+  /** A picked spell whose choice waits on the strip. */
   let held: HTMLElement | null = null;
+  /** The key of the spell a finger has tapped once. */
+  let tapped: string | null = null;
 
-  const root = el("div.sb-book");
-  root.dataset["context"] = context;
-  const head = el(
-    "div.sb-head",
-    options.title ? el("div.sb-title", options.title) : null,
-    el("div.sb-status", options.status),
-    options.headExtra ?? null,
-  );
-
-  const pageHead = [el("div.sb-page-head"), el("div.sb-page-head")] as const;
+  const { root, pages, slip } = paintedBook(shape, options.faction);
+  const title = el("span.sb-page-title");
+  const note = el("span.sb-page-note");
   const grids = [el("div.sb-grid"), el("div.sb-grid")] as const;
   const folios = [el("span.sb-folio"), el("span.sb-folio")] as const;
-  const back = el("button.sb-turn.sb-turn-back", "◀");
-  back.type = "button";
-  back.setAttribute("aria-label", "Previous pages (Page Up)");
-  back.setAttribute("aria-keyshortcuts", "PageUp");
-  const next = el("button.sb-turn.sb-turn-next", "▶");
-  next.type = "button";
-  next.setAttribute("aria-label", "Next pages (Page Down)");
-  next.setAttribute("aria-keyshortcuts", "PageDown");
-  const pages = [
-    el(
-      "div.sb-page.sb-page-left",
-      pageHead[0],
-      grids[0],
-      el("div.sb-page-foot", back, folios[0]),
-    ),
-    el(
-      "div.sb-page.sb-page-right",
-      pageHead[1],
-      grids[1],
-      el("div.sb-page-foot", folios[1], next),
-    ),
-  ] as const;
+  const turner = (forwards: boolean): HTMLButtonElement => {
+    const b = el(
+      `button.sb-turn.sb-turn-${forwards ? "next" : "back"}`,
+      painted(BOOK_CORNERS[forwards ? "next" : "back"], "sb-corner"),
+      el("span.sb-arrow", forwards ? "▶" : "◀"),
+    );
+    b.type = "button";
+    b.setAttribute(
+      "aria-label",
+      forwards ? "Next pages (Page Down)" : "Previous pages (Page Up)",
+    );
+    b.setAttribute("aria-keyshortcuts", forwards ? "PageDown" : "PageUp");
+    return b;
+  };
+  const back = turner(false);
+  const next = turner(true);
+  const chart = painted(BOOK_CHART, "sb-chart");
+  pages[0].append(
+    el("div.sb-head", title, note),
+    grids[0],
+    el("div.sb-foot", back, folios[0]),
+  );
+  pages[1].append(
+    chart,
+    el("div.sb-head", options.status, options.headExtra ?? null),
+    grids[1],
+    el("div.sb-foot", folios[1], next),
+  );
 
   const ribbons = el("div.sb-ribbons");
   ribbons.setAttribute("role", "tablist");
   ribbons.setAttribute("aria-orientation", "vertical");
   ribbons.setAttribute("aria-label", "Schools of magic");
-  // Bead bzc.100's place: the magic wheel's ribbon goes here.
-  const slot = el("div.sb-schools-slot");
-  if (schoolsOfMagic !== null) {
-    const open = schoolsOfMagic;
-    // The wheel's sign: the five school colours round a dark hub.
-    const b = el(
-      "button.sb-ribbon.sb-ribbon-wheel",
-      el("span.sb-wheel-mark"),
-      el("span.sb-ribbon-name", "Schools of magic"),
-    );
-    b.setAttribute("aria-label", "Schools of magic");
-    b.type = "button";
-    b.addEventListener("click", () => open(ranks));
-    setTip(b, () => {
-      const card = tipCard("Schools of magic", [
-        "The wheel: which schools are allied and which opposed, and where each faction's Magic Guild leans.",
-      ]);
-      // One card, no keyword boxes beside it (as the wheel's own cards).
-      card.setAttribute("data-kw-skip", "");
-      return card;
-    });
-    slot.append(b);
-  }
-  ribbons.append(slot);
+  const wheel = wheelBookmark(ranks);
+  if (wheel !== null) root.append(wheel);
   const ribbonButtons = new Map<Ribbon, HTMLButtonElement>();
   for (const r of RIBBONS) {
-    const b = el("button.sb-ribbon");
-    b.type = "button";
-    b.dataset["ribbon"] = r;
-    b.setAttribute("role", "tab");
-    b.style.setProperty("--ribbon", ribbonColour(r));
     const rank = r === "all" ? 0 : ranks[r];
-    b.append(
+    const b = bookmark(
+      r,
       r === "all"
         ? iconElement("stat", "spellbook", { className: "sb-ribbon-icon" })
         : iconElement("school", r, {
             className: "sb-ribbon-icon",
             framed: false,
           }),
-      el("span.sb-ribbon-name", r === "all" ? "All" : SCHOOL_NAMES[r]),
+      r === "all" ? "All" : SCHOOL_NAMES[r],
     );
+    b.dataset["ribbon"] = r;
+    b.setAttribute("role", "tab");
     if (rank > 0) {
       const pips = el("span.sb-pips");
       for (let i = 0; i < Math.min(3, rank); i++)
         pips.append(el("span.sb-pip"));
       b.append(pips);
     }
-    for (const icon of b.querySelectorAll(".gm-icon"))
-      icon.removeAttribute("title");
     setTip(b, () =>
       r === "all"
         ? "Every school's spells"
@@ -401,10 +323,7 @@ export function renderSpread(
         : `${SCHOOL_NAMES[r]}${rank > 0 ? `, rank ${rank}` : ", no rank"}`,
     );
     b.addEventListener("click", () => {
-      if (ribbon === r) return;
-      ribbon = r;
-      spread = 0;
-      fill(true);
+      if (ribbon !== r) setRibbon(r);
     });
     ribbonButtons.set(r, b);
     ribbons.append(b);
@@ -414,72 +333,53 @@ export function renderSpread(
   tabs.setAttribute("role", "tablist");
   tabs.setAttribute("aria-label", "Combat or adventure spells");
   const tabButtons = new Map<BookContext, HTMLButtonElement>();
-  for (const t of ["combat", "adventure"] as const) {
+  const countOf = (t: BookContext): string => {
     const all = spreadCards(cards, t, "all");
-    const b = el(
-      "button.sb-tab",
+    return options.tabCount?.(t, all) ?? String(all.length);
+  };
+  for (const t of CONTEXTS) {
+    const b = bookmark(
+      "tab",
       iconElement("stat", t === "combat" ? "attack" : "movement", {
-        className: "sb-tab-icon",
+        className: "sb-ribbon-icon",
       }),
-      el("span.sb-tab-name", t === "combat" ? "Combat" : "Adventure"),
-      el("span.sb-tab-n", options.tabCount?.(t, all) ?? String(all.length)),
+      `${CONTEXT_NAMES[t]} ${countOf(t)}`,
     );
-    for (const icon of b.querySelectorAll(".gm-icon"))
-      icon.removeAttribute("title");
-    b.type = "button";
+    b.classList.add("sb-tab");
     b.dataset["tab"] = t;
     b.setAttribute("role", "tab");
     b.addEventListener("click", () => setContext(t));
+    setTip(b, () =>
+      tipCard(`${CONTEXT_NAMES[t]} spells`, [
+        t === "combat" ? "Cast in battle." : "Cast on the map.",
+        countOf(t),
+      ]),
+    );
     tabButtons.set(t, b);
     tabs.append(b);
   }
-
-  const legendFrame = (gilded: boolean): HTMLElement => {
-    const i = el("img.sb-legend-frame");
-    i.src = imageUrl(frameKey("bloom", gilded));
-    i.width = FRAME_SIZE / 2;
-    i.height = FRAME_SIZE / 2;
-    i.alt = "";
-    return i;
-  };
-  const legend = el(
-    "div.sb-legend",
-    legendFrame(false),
-    el("span", "Plain frame: no rank in the school"),
-    legendFrame(true),
-    el(
-      "span",
-      "Gilded frame: the hero has rank (mastery) in it: more Power, higher levels",
-    ),
-  );
-
-  const spreadBox = el("div.sb-spread", pages[0], el("div.sb-spine"), pages[1]);
-  const body = el("div.sb-body", spreadBox, ribbons);
-  root.append(head, body, tabs, legend);
+  root.append(tabs, ribbons);
   host.replaceChildren(root);
 
-  const show = (cell: HTMLElement, card: SpreadCard): void => {
-    if (shown === cell) return;
-    shown?.classList.remove("sb-shown", "gm-book-sel", "bm-shown");
+  const show = (cell: HTMLElement, card: SpreadCard, tap = false): void => {
+    if (shown === cell && !tap && tapped === null) return;
+    shown?.classList.remove("sb-shown");
     cell.classList.add("sb-shown");
-    if (options.mode === "select") cell.classList.add("gm-book-sel");
-    else cell.classList.add("bm-shown");
     shown = cell;
-    options.onShow(card);
+    tapped = tap ? card.key : null;
+    options.onShow(card, slip, tap);
   };
 
   const cell = (card: SpreadCard): HTMLButtonElement => {
     const off = card.reason !== null;
+    const gilded = mastered(ranks, card.school);
     const b = el("button.sb-cell");
     if (card.className) b.className += ` ${card.className}`;
     b.type = "button";
     b.dataset["spell"] = card.id;
     b.dataset["key"] = card.key;
-    if (card.school !== null) {
-      b.dataset["school"] = card.school;
-      b.style.setProperty("--school", SCHOOL_COLOURS[card.school]);
-    }
-    b.dataset["mastered"] = String(mastered(ranks, card.school));
+    if (card.school !== null) b.dataset["school"] = card.school;
+    b.dataset["mastered"] = String(gilded);
     for (const [k, v] of Object.entries(card.data ?? {})) b.dataset[k] = v;
     if (off) {
       b.classList.add("sb-off");
@@ -489,49 +389,40 @@ export function renderSpread(
     b.setAttribute(
       "aria-label",
       `${card.name}${card.note ? ` (${card.note})` : ""}, ${cardMeta(card)}` +
-        (card.school !== null
-          ? mastered(ranks, card.school)
-            ? ", gilded frame"
-            : ""
-          : "") +
         (off ? `. ${card.reason}` : ""),
     );
     b.append(
-      medallion(card, ranks),
-      ...(card.note ? [el("span.sb-note", card.note)] : []),
+      miniature(card.id, {
+        icon: card.icon,
+        school: card.school,
+        gilded,
+        tag: off && !card.away ? (card.short ?? null) : null,
+      }),
       el(
         `span.sb-name${card.name.length > 15 ? ".sb-name-long" : ""}`,
         card.name,
       ),
       el("span.sb-meta", card.cost),
-      ...(card.line ? [el("span.sb-line", card.line)] : []),
     );
-    setTip(b, () => cardTip(card, ranks));
     if (card.pin) setPinTip(b, card.pin);
-    if (options.mode === "hover") {
-      b.addEventListener("pointerenter", () => {
-        if (held === null) show(b, card);
-      });
-      b.addEventListener("focus", () => {
-        if (held === null || held === b) show(b, card);
-      });
-      b.addEventListener("click", () => {
-        held = null;
-        show(b, card);
-        if (!off && options.onPick(card) === true) held = b;
-      });
-    } else {
-      b.addEventListener("focus", () => show(b, card));
-      b.addEventListener("click", () => show(b, card));
-      b.addEventListener("dblclick", () => {
-        show(b, card);
-        if (!off) options.onPick(card);
-      });
-    }
+    b.addEventListener("pointerenter", (e) => {
+      if (held === null && !isTouch(e)) show(b, card);
+    });
+    b.addEventListener("focus", () => {
+      if (held === null || held === b) show(b, card, tapped === card.key);
+    });
+    b.addEventListener("click", (e) => {
+      held = null;
+      // A finger never hovered: its first tap reads, the second casts.
+      if (!off && isTouch(e) && e.detail !== 0 && tapped !== card.key)
+        return show(b, card, true);
+      if (off || shown !== b) show(b, card);
+      if (!off && options.onPick(card) === true) held = b;
+    });
     return b;
   };
 
-  const fill = (animate = false): void => {
+  const fill = (): void => {
     const focused = document.activeElement;
     const hadCellFocus =
       focused instanceof HTMLElement &&
@@ -539,48 +430,48 @@ export function renderSpread(
       root.contains(focused);
     root.dataset["context"] = context;
     root.dataset["ribbon"] = ribbon;
-    root.style.setProperty("--ribbon", ribbonColour(ribbon));
     const list = spreadCards(cards, context, ribbon);
-    const total = spreadCount(list.length);
+    const total = spreadCount(list.length, per);
     spread = Math.max(0, Math.min(total - 1, spread));
-    const here = spreadAt(list, spread);
+    const here = spreadAt(list, spread, per);
     shown = null;
     held = null;
-    grids[0].replaceChildren(...here.slice(0, PER_PAGE).map(cell));
-    grids[1].replaceChildren(...here.slice(PER_PAGE).map(cell));
+    tapped = null;
+    grids[0].replaceChildren(...here.slice(0, perPage).map(cell));
+    grids[1].replaceChildren(...here.slice(perPage).map(cell));
     if (list.length === 0)
       grids[0].append(el("div.sb-empty", options.empty(context, ribbon)));
-    // The page heads: the ribbon on the left, the context on the right.
-    const r = ribbon;
-    pageHead[0].replaceChildren(
-      el("span.sb-page-title", r === "all" ? "All schools" : SCHOOL_NAMES[r]),
-      ...(r === "all"
-        ? []
-        : [
-            el(
-              "span.sb-page-rank",
-              ranks[r] > 0 ? `rank ${ranks[r]}, gilded` : "no rank",
-            ),
-          ]),
-    );
-    pageHead[1].replaceChildren(
-      el(
-        "span.sb-page-title",
-        context === "combat" ? "Combat spells" : "Adventure spells",
-      ),
-    );
+    // A page without a spell shows the drawing of the five schools.
+    chart.hidden = here.length > perPage;
+    title.textContent =
+      ribbon === "all"
+        ? `${CONTEXT_NAMES[context]} spells`
+        : `${SCHOOL_NAMES[ribbon]}, ${context}`;
+    note.textContent =
+      ribbon === "all"
+        ? list.length === 0
+          ? ""
+          : countOf(context)
+        : ranks[ribbon] > 0
+          ? `rank ${ranks[ribbon]}`
+          : "no rank";
     folios[0].textContent = String(spread * 2 + 1);
-    folios[1].textContent = `${spread * 2 + 2} of ${total * 2}`;
+    // The low book has one number for both pages.
+    folios[1].textContent =
+      shape === "low"
+        ? `${spread + 1} of ${total}`
+        : `${spread * 2 + 2} of ${total * 2}`;
     back.disabled = spread === 0;
     next.disabled = spread >= total - 1;
     back.hidden = total === 1;
     next.hidden = total === 1;
-    for (const [r2, b] of ribbonButtons) {
-      const on = r2 === ribbon;
+    for (const f of folios) f.hidden = total === 1;
+    for (const [r, b] of ribbonButtons) {
+      const on = r === ribbon;
       b.setAttribute("aria-selected", String(on));
       b.tabIndex = on ? 0 : -1;
       b.classList.toggle("sb-on", on);
-      const n = spreadCards(cards, context, r2).length;
+      const n = spreadCards(cards, context, r).length;
       b.classList.toggle("sb-ribbon-empty", n === 0);
       b.dataset["count"] = String(n);
     }
@@ -589,34 +480,39 @@ export function renderSpread(
       b.setAttribute("aria-selected", String(on));
       b.classList.toggle("sb-on", on);
     }
-    if (animate && !reducedMotion() && typeof spreadBox.animate === "function")
-      spreadBox.animate([{ opacity: 0.35 }, { opacity: 1 }], {
-        duration: 140,
-        easing: "ease-out",
-      });
     // Show the first castable spell, else the first; none on an empty page.
     const ready = here.findIndex((c) => c.reason === null);
     const at = ready >= 0 ? ready : 0;
     const pick = root.querySelectorAll<HTMLElement>(".sb-cell")[at];
     const c = here[at];
     if (pick && c) show(pick, c);
-    else options.onShow(null);
+    else options.onShow(null, slip, false);
     // A turned page took the focused spell with it: focus the shown one.
     if (hadCellFocus) (pick ?? next).focus();
   };
 
   const setContext = (t: BookContext): void => {
     if (t === context) return;
+    const forwards = CONTEXTS.indexOf(t) > CONTEXTS.indexOf(context);
     context = t;
     spread = 0;
-    fill(true);
+    fill();
+    turnLeaf(root, forwards);
+  };
+  const setRibbon = (r: Ribbon): void => {
+    const forwards = RIBBONS.indexOf(r) > RIBBONS.indexOf(ribbon);
+    ribbon = r;
+    spread = 0;
+    fill();
+    turnLeaf(root, forwards);
   };
   const turn = (delta: number): void => {
-    const total = spreadCount(spreadCards(cards, context, ribbon).length);
-    const to = Math.max(0, Math.min(total - 1, spread + delta));
+    const n = spreadCards(cards, context, ribbon).length;
+    const to = Math.max(0, Math.min(spreadCount(n, per) - 1, spread + delta));
     if (to === spread) return;
     spread = to;
-    fill(true);
+    fill();
+    turnLeaf(root, delta > 0);
   };
   back.addEventListener("click", () => turn(-1));
   next.addEventListener("click", () => turn(1));
@@ -637,45 +533,28 @@ export function renderSpread(
     }
     if (e.key === "PageDown") turn(1);
     else if (e.key === "PageUp") turn(-1);
-    else if (
-      target.classList.contains("sb-ribbon") &&
-      target.dataset["ribbon"]
-    ) {
+    else if (target.dataset["ribbon"]) {
       const i = RIBBONS.indexOf(target.dataset["ribbon"] as Ribbon);
       const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
       if (d === 0) done = false;
       else {
         const r = RIBBONS[(i + d + RIBBONS.length) % RIBBONS.length] ?? "all";
-        ribbon = r;
-        spread = 0;
-        fill(true);
+        setRibbon(r);
         ribbonButtons.get(r)?.focus();
       }
-    } else if (target.classList.contains("sb-tab")) {
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    } else if (target.dataset["tab"]) {
+      if (/^Arrow(Left|Right|Up|Down)$/.test(e.key)) {
         const t = context === "combat" ? "adventure" : "combat";
         setContext(t);
         tabButtons.get(t)?.focus();
       } else done = false;
     } else if (target.classList.contains("sb-cell")) {
       const cells = [...root.querySelectorAll<HTMLElement>(".sb-cell")];
-      const i = cells.indexOf(target);
-      // Visual grid: four columns (two a page), three rows.
-      const page = i >= PER_PAGE ? 1 : 0;
-      const j = i - page * PER_PAGE;
-      const col = page * 2 + (j % 2);
-      const row = Math.floor(j / 2);
-      const at = (c: number, r: number): number =>
-        (c >= 2 ? PER_PAGE : 0) + r * 2 + (c % 2);
-      let to = -1;
-      if (e.key === "ArrowRight") to = col < 3 ? at(col + 1, row) : -2;
-      else if (e.key === "ArrowLeft") to = col > 0 ? at(col - 1, row) : -3;
-      else if (e.key === "ArrowDown") to = at(col, row + 1);
-      else if (e.key === "ArrowUp") to = row > 0 ? at(col, row - 1) : -1;
-      else done = false;
-      if (to === -2) turn(1);
-      else if (to === -3) turn(-1);
-      else if (to >= 0) cells[to]?.focus();
+      const to = arrowTarget(cells.indexOf(target), e.key, perPage);
+      if (to === null) done = false;
+      else if (to === "next") turn(1);
+      else if (to === "back") turn(-1);
+      else cells[to]?.focus();
     } else done = false;
     if (done) {
       e.preventDefault();
@@ -688,11 +567,57 @@ export function renderSpread(
     root,
     state: () => ({ context, ribbon, spread }),
     setContext,
-    setRibbon: (r) => {
-      ribbon = r;
-      spread = 0;
-      fill();
-    },
+    setRibbon,
     turn,
   };
+}
+
+/**
+ * Where an arrow key goes from cell `i`: the two pages are one field of six
+ * columns; past its sides the page turns. -1: nowhere; null: not an arrow.
+ */
+export function arrowTarget(
+  i: number,
+  key: string,
+  perPage: number,
+): number | "next" | "back" | null {
+  const page = i >= perPage ? 1 : 0;
+  const j = i - page * perPage;
+  const col = page * PAGE_COLS + (j % PAGE_COLS);
+  const row = Math.floor(j / PAGE_COLS);
+  const rows = perPage / PAGE_COLS;
+  const at = (c: number, r: number): number =>
+    r < 0 || r >= rows
+      ? -1
+      : (c >= PAGE_COLS ? perPage : 0) + r * PAGE_COLS + (c % PAGE_COLS);
+  switch (key) {
+    case "ArrowRight":
+      return col < 2 * PAGE_COLS - 1 ? at(col + 1, row) : "next";
+    case "ArrowLeft":
+      return col > 0 ? at(col - 1, row) : "back";
+    case "ArrowDown":
+      return at(col, row + 1);
+    case "ArrowUp":
+      return at(col, row - 1);
+    default:
+      return null;
+  }
+}
+
+/** The bookmark that opens the magic wheel, or null without one. */
+export function wheelBookmark(ranks: SchoolRanks): HTMLButtonElement | null {
+  if (schoolsOfMagic === null) return null;
+  const open = schoolsOfMagic;
+  const b = bookmark("wheel", wheelSign(), "Schools of magic");
+  b.classList.add("sb-ribbon-wheel");
+  b.addEventListener("click", () => open(ranks));
+  setTip(b, () => {
+    const card = tipCard("Schools of magic", [
+      "The wheel: which schools are allied and which opposed, and where each faction's Magic Guild leans.",
+    ]);
+    // One card, no keyword boxes beside it (as the wheel's own cards).
+    card.setAttribute("data-kw-skip", "");
+    return card;
+  });
+  return b;
 }

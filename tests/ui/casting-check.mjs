@@ -236,17 +236,17 @@ async function battleFlow(f, size) {
       if (!p) return skip("no Spells button");
       await input("tap Spells", "click", p, size);
     } else await input("key B (book)", "key", "b", size);
-    // The detail pane is seen without scrolling the book (bzc.234 review).
+    // The strip of paper is seen whole, inside the window (bzc.322.3).
     const fit = await evaluate(`(() => {
       const b = document.querySelector('.bm-book');
-      const d = document.querySelector('.bm-book-detail');
-      if (!b || !d || d.hidden) return null;
-      const br = b.getBoundingClientRect(), dr = d.getBoundingClientRect();
-      return { over: b.scrollHeight - b.clientHeight, top: dr.top, bottom: br.bottom };
+      const d = document.querySelector('.bm-book .sb-slip');
+      if (!b || !d) return null;
+      const r = d.getBoundingClientRect();
+      return { top: Math.round(r.top), bottom: Math.round(r.bottom), window: innerHeight };
     })()`);
-    if (fit && (fit.over > 1 || fit.top >= fit.bottom - 40))
+    if (!fit || fit.top < 0 || fit.bottom > fit.window + 1)
       fail(
-        `${TAG} ${f.name}: the book's detail is not in view (${JSON.stringify(fit)})`,
+        `${TAG} ${f.name}: the book's strip is not in view (${JSON.stringify(fit)})`,
       );
     // The spell's page: turn pages until it shows.
     let cell = null;
@@ -273,9 +273,8 @@ async function battleFlow(f, size) {
       await shot(`hover ${f.chosen}`);
     }
     await input(`pick ${f.chosen}`, "click", cell, size);
-    // By finger a page that costs your own stacks says so first (bzc.309).
-    if (size.touch && (await centre(".bm-book .bm-book-loss")))
-      await input(`tap again ${f.chosen}`, "click", cell, size);
+    // By finger the first tap reads the spell, the second picks it.
+    if (size.touch) await input(`tap again ${f.chosen}`, "click", cell, size);
   }
   const spell = f.chosen ?? spells[0];
   const source = f.bar?.startsWith("item:")
@@ -476,6 +475,8 @@ async function mapFlow(f, size) {
     await shot(`hover ${f.spell}`);
   }
   await input(`pick ${f.spell}`, "click", cell, size);
+  // By finger the first tap reads the spell, the second picks it.
+  if (size.touch) await input(`tap again ${f.spell}`, "click", cell, size);
   for (let guard = 0; guard < 4; guard++) {
     if (await spent()) break;
     const dialog = await evaluate(

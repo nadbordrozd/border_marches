@@ -1086,11 +1086,103 @@ const openBookTab = (label) =>
   })()`);
 
 /**
- * The map spellbook against the window (bead bzc.316): a hero who knows
- * every spell, every page of both tabs turned and every spell shown in the
- * side pane. Close must be whole and on top, the dialog must neither leave
- * the window nor scroll, and the pane must show the longest text whole.
- * Shot on each tab with its longest text open.
+ * Every spell of the open book (`selector`) on every page of it: its name in
+ * its place, and its whole text on the strip of paper, which never grows; and
+ * every word and button of the pages on clear paper, looked up in the picture
+ * of the book itself. The longest text is left open for the picture.
+ */
+async function stripFits(name, selector) {
+  const report = await evaluate(`(async () => {
+    const d = document.querySelector(${JSON.stringify(selector)});
+    const open = d.querySelector('.sb-open');
+    await open.decode();
+    const pen = new OffscreenCanvas(open.naturalWidth, open.naturalHeight).getContext('2d');
+    pen.drawImage(open, 0, 0);
+    const paint = pen.getImageData(0, 0, open.naturalWidth, open.naturalHeight);
+    /** How many of the picture's pixels under a box are not clear paper. */
+    const offPaper = (r) => {
+      const o = open.getBoundingClientRect();
+      const k = o.width / paint.width;
+      let n = 0;
+      for (let y = Math.floor((r.top - o.top) / k); y < (r.bottom - o.top) / k; y++)
+        for (let x = Math.floor((r.left - o.left) / k); x < (r.right - o.left) / k; x++) {
+          const i = (y * paint.width + x) * 4;
+          if (!(x >= 0 && y >= 0 && x < paint.width && paint.data[i] >= 225 && paint.data[i + 1] >= 205 && paint.data[i + 2] >= 160)) n++;
+        }
+      return n;
+    };
+    const inkOffPaper = () => {
+      const out = [];
+      const see = (n, r, what) => {
+        if (r.width > 0 && n.checkVisibility() && offPaper(r) > 0) out.push('"' + what + '" is not on clear paper');
+      };
+      for (const root of [d.querySelector('.gm-modal-title'), ...d.querySelectorAll('.sb-page')]) {
+        if (!root) continue;
+        const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          const n = walk.currentNode;
+          // The tag lies on its picture.
+          if (!n.data.trim() || n.parentElement.closest('.sb-why')) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const r of range.getClientRects()) see(n.parentElement, r, n.data.trim());
+        }
+        for (const n of root.querySelectorAll('.sb-medal, .bm-cast-switch, .sb-visitor-face, .sb-mana .gm-icon'))
+          see(n, n.getBoundingClientRect(), n.closest('.sb-cell')?.dataset.spell ?? n.textContent ?? n.className);
+      }
+      return out;
+    };
+    const strip = d.querySelector('.sb-slip');
+    const scale = strip.getBoundingClientRect().height / strip.offsetHeight;
+    const bad = [];
+    let shown = 0, page = 0;
+    let longest = { key: '', page: 0, h: 0 };
+    const next = d.querySelector('.sb-turn-next');
+    const back = d.querySelector('.sb-turn-back');
+    const keyOf = (c) => c.dataset.key ?? c.dataset.spell;
+    const show = (c) => { c.focus(); c.dispatchEvent(new PointerEvent('pointerenter')); };
+    for (;;) {
+      bad.push(...inkOffPaper());
+      for (const cell of d.querySelectorAll('.sb-cell')) {
+        show(cell);
+        shown++;
+        const s = strip.getBoundingClientRect();
+        if (s.left < -1 || s.right > innerWidth + 1 || s.bottom > innerHeight + 1)
+          bad.push(keyOf(cell) + ': the strip leaves the window');
+        // 8 px of torn edge above and below stay free of ink.
+        const parts = [...strip.querySelectorAll('.sb-read-head, .sb-read-text')].map((n) => n.getBoundingClientRect());
+        const top = (Math.min(...parts.map((r) => r.top)) - s.top) / scale;
+        const h = Math.max(...parts.map((r) => r.height)) / scale;
+        if (parts.length < 2 || top < 8 || top + h > strip.offsetHeight - 7)
+          bad.push(keyOf(cell) + ': its text does not fit the strip (' + Math.round(h) + ' px)');
+        const ink = document.createRange();
+        ink.selectNodeContents(cell.querySelector('.sb-name'));
+        if (ink.getBoundingClientRect().width / scale > cell.offsetWidth + 1)
+          bad.push(keyOf(cell) + ': its name is wider than its place');
+        if (h > longest.h) longest = { key: keyOf(cell), page, h: Math.round(h) };
+      }
+      if (!next || next.hidden || next.disabled) break;
+      next.click();
+      page++;
+    }
+    for (let i = page; i > longest.page; i--) back.click();
+    const at = [...d.querySelectorAll('.sb-cell')].find((c) => keyOf(c) === longest.key);
+    if (at) show(at);
+    return { bad, shown, pages: page + 1, longest };
+  })()`);
+  if (report.shown === 0) fail(name, "no spell in the book");
+  for (const why of report.bad.slice(0, 5)) fail(name, why);
+  if (report.bad.length > 5)
+    fail(name, `and ${report.bad.length - 5} more spells`);
+  note(
+    `${name}: ${report.shown} spells on ${report.pages} spreads; longest ${report.longest.key} (${report.longest.h} px)`,
+  );
+  await sleep(300);
+}
+
+/**
+ * The map spellbook of a hero who knows every spell (beads bzc.316 and
+ * bzc.322.3): Close whole and on top, and every text of both tabs whole.
  */
 async function bookFits() {
   await evaluate(`(async () => {
@@ -1110,60 +1202,15 @@ async function bookFits() {
       fail(name, `no ${label} tab in the book`);
       continue;
     }
-    const report = await evaluate(`(() => {
-      const d = document.querySelector('.gm-book-dialog');
-      const pane = d.querySelector('.gm-book-detail');
-      const close = [...d.querySelectorAll('.gm-modal-buttons button')].at(-1);
-      const inside = (n, b) => {
-        const r = n.getBoundingClientRect();
-        return r.top >= b.top - 0.5 && r.bottom <= b.bottom + 0.5 &&
-          r.left >= b.left - 0.5 && r.right <= b.right + 0.5;
-      };
-      const problem = () => {
-        const b = d.getBoundingClientRect();
-        if (b.top < 0 || b.left < 0 || b.bottom > innerHeight || b.right > innerWidth)
-          return 'the book leaves the window';
-        for (const n of [d, ...d.querySelectorAll('.gm-modal-body, .gm-book-detail')])
-          if (n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1)
-            return n.className + ' scrolls: ' + n.scrollWidth + 'x' + n.scrollHeight + ' in ' + n.clientWidth + 'x' + n.clientHeight;
-        for (const n of d.querySelectorAll('.sb-legend, .sb-tabs, .sb-ribbon, .gm-book-detail, .gm-book-status'))
-          if (!inside(n, b)) return n.className + ' leaves the book';
-        if (!inside(close, b)) return 'Close leaves the book';
-        const c = close.getBoundingClientRect();
-        for (const [x, y] of [[c.left + 3, c.top + 3], [c.right - 3, c.bottom - 3]])
-          if (!close.contains(document.elementFromPoint(x, y))) return 'Close is covered';
-        return null;
-      };
-      const bad = [];
-      let shown = 0;
-      let longest = { key: '', page: 0, h: 0 };
-      const next = () => [...d.querySelectorAll('.sb-page-right .sb-turn')].at(-1);
-      const back = () => d.querySelector('.sb-page-left .sb-turn');
-      let page = 0;
-      for (;;) {
-        for (const cell of d.querySelectorAll('.sb-cell')) {
-          cell.focus();
-          shown++;
-          const why = problem();
-          if (why !== null) bad.push(cell.dataset.key + ': ' + why);
-          const h = [...pane.children].reduce((n, c) => n + c.getBoundingClientRect().height, 0);
-          if (h > longest.h) longest = { key: cell.dataset.key, page, h: Math.round(h) };
-        }
-        if (next().hidden || next().disabled) break;
-        next().click();
-        page++;
-      }
-      for (let i = page; i > longest.page; i--) back().click();
-      d.querySelector('.sb-cell[data-key="' + longest.key + '"]').focus();
-      return { bad, shown, pages: page + 1, longest, pane: pane.clientHeight };
+    await stripFits(name, ".gm-book-dialog");
+    const close = await evaluate(`(() => {
+      const b = [...document.querySelectorAll('.gm-book-dialog .gm-modal-buttons button')].at(-1);
+      const c = b.getBoundingClientRect();
+      if (c.top < 0 || c.right > innerWidth) return 'Close leaves the window';
+      const [x, y] = [(c.left + c.right) / 2, (c.top + c.bottom) / 2];
+      return b.contains(document.elementFromPoint(x, y)) ? null : 'Close is covered';
     })()`);
-    for (const why of report.bad.slice(0, 5)) fail(name, why);
-    if (report.bad.length > 5)
-      fail(name, `and ${report.bad.length - 5} more spells`);
-    note(
-      `${label} book: ${report.shown} spells on ${report.pages} spreads; longest ${report.longest.key} (${report.longest.h} of ${report.pane} px)`,
-    );
-    await sleep(300);
+    if (close) fail(name, close);
     await shot(name);
   }
   await escape();
@@ -2018,6 +2065,7 @@ async function magicScreens() {
   if (want("magic-guild")) {
     if (await clickFirst('.gm-town-act[data-action="guild"]')) {
       await sleep(500);
+      await stripFits("magic-guild", ".gm-guild-dialog");
       await shot("magic-guild");
       await escape();
       await sleep(300);
@@ -2165,7 +2213,6 @@ async function battleSpell() {
     `[...document.querySelectorAll(${JSON.stringify(READY_PAGE)})].filter((b) => !b.disabled).length`,
   );
   if (ready === 0) return skip("battle-spell", "no ready page in the book");
-  const points = await hexPoints();
   let first = true;
   let valid = !want("battle-spell-hover") || TOUCH;
   let none = !want("battle-spell-noeffect") || TOUCH;
@@ -2187,7 +2234,8 @@ async function battleSpell() {
       note(`battle spell chosen: ${name}`);
       if (want("battle-spell")) await shot("battle-spell");
     }
-    for (const p of points) {
+    // The field comes near again when the book closes: only now.
+    for (const p of await hexPoints()) {
       if (valid && none) break;
       await mouse(p.x, p.y, 30);
       const h = await castHover();
@@ -2233,6 +2281,16 @@ async function pinBattle() {
   if (menus.open > 0)
     fail("pin-battle", `${menus.open} right-clicks left the browser menu on`);
   await park();
+}
+
+/** With the book open nobody stands under it (bead bzc.322.3). */
+async function armiesInView(name) {
+  const top = await evaluate(
+    "document.querySelector('.bm-book').getBoundingClientRect().top",
+  );
+  const under = (await hexPoints()).filter((p) => p.y > top);
+  if (under.length > 0)
+    fail(name, `${under.length} stacks stand under the open book`);
 }
 
 async function battleScreens() {
@@ -2287,10 +2345,17 @@ async function battleScreens() {
     }[name];
     if (shows && !(await evaluate(`Boolean(${shows})`)))
       fail(name, "the screen does not show it");
+    if (name === "battle-book" && want(name)) {
+      await stripFits(name, ".bm-book");
+      await armiesInView(name);
+    }
     if (want(name)) await shot(name);
     // UI2-05: with a full hero (items=1&magic=1) every action label shows
     // whole and the bar row does not overflow.
     if (name === "battle-book" && want(name)) {
+      // The book lies over the bar: put it away, look, and take it again.
+      await key("b");
+      await sleep(300);
       const cut = await evaluate(`(() => {
         const out = [];
         for (const l of document.querySelectorAll('.bm-act-label'))
@@ -2311,6 +2376,8 @@ async function battleScreens() {
       })()`);
       if (cut.length > 0) fail(name, `action labels cut: ${cut.join(", ")}`);
       else note("action bar: every label whole");
+      await key("b");
+      await sleep(300);
     }
     if (pinBook) await pinBattle();
     if (spell) await battleSpell();

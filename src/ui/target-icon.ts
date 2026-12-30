@@ -102,13 +102,20 @@ export function targetIconSvg(icon: TargetIcon): SVGElement {
   return svg;
 }
 
-/** "⬢ An enemy stack": the target line of a spell entry. */
-export function targetLine(kind: TargetKind, className: string): HTMLElement {
+/**
+ * "⬢ Target: An enemy stack": the target line of a spell entry. `lead`: the
+ * words before the target, none where the line stands under the name.
+ */
+export function targetLine(
+  kind: TargetKind,
+  className: string,
+  lead = "Target: ",
+): HTMLElement {
   const line = document.createElement("div");
   line.className = className;
   line.dataset["target"] = kind.icon;
   const words = document.createElement("span");
-  words.textContent = `Target: ${kind.label}`;
+  words.textContent = lead + kind.label;
   line.append(targetIconSvg(kind.icon), words);
   return line;
 }

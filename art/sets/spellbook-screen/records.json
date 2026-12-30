@@ -1,0 +1,667 @@
+{
+  "book-wide-a": {
+    "id": "book-wide-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-69ef8561-db24-45bd-8b1c-be171e3efd21",
+    "submittedAt": "2026-12-30T21:14:48.462Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One big old open spellbook lying flat, seen straight from above, filling the whole picture edge to edge: two wide blank pages of warm cream parchment, softly shaded towards the deep fold in the middle, many stacked page edges showing at the left and right sides, a purple tooled leather cover showing as a narrow border all around, ornate gold metal corners on the cover. Both pages are completely empty: no writing, no pictures, no lines. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 724,
+        "height": 360
+      },
+      "no_background": false,
+      "seed": 32401,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One big old open spellbook lying flat, seen straight from above, filling the whole picture edge to edge: two wide blank pages of warm cream parchment, softly shaded towards the deep fold in the middle, many stacked page edges showing at the left and right sides, a purple tooled leather cover showing as a narrow border all around, ornate gold metal corners on the cover. Both pages are completely empty: no writing, no pictures, no lines. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:14:48.465Z",
+    "usageUsd": 0.007889547877841525,
+    "candidates": [
+      {
+        "file": "book-wide-a-0.png",
+        "sha256": "e4b850d1f1a2ecb7f87b3d5f30258acdb892a398a99c758b7687399363ab1c00",
+        "width": 724,
+        "height": 360
+      }
+    ]
+  },
+  "book-half-a": {
+    "id": "book-half-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-97a4b431-0daa-4b88-aede-27347a25260e",
+    "submittedAt": "2026-12-30T21:15:20.925Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left half of a huge old open spellbook lying flat, seen straight from above, filling the whole picture: one big blank page of warm cream parchment, softly shaded towards the deep fold at the right edge of the picture, many stacked page edges showing along the left side, a purple tooled leather cover showing as a narrow border at the top, left and bottom, ornate gold metal corners at the top left and bottom left. The page is completely empty: no writing, no pictures, no lines. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 500,
+        "height": 520
+      },
+      "no_background": false,
+      "seed": 32402,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left half of a huge old open spellbook lying flat, seen straight from above, filling the whole picture: one big blank page of warm cream parchment, softly shaded towards the deep fold at the right edge of the picture, many stacked page edges showing along the left side, a purple tooled leather cover showing as a narrow border at the top, left and bottom, ornate gold metal corners at the top left and bottom left. The page is completely empty: no writing, no pictures, no lines. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:15:20.926Z",
+    "usageUsd": 0.008393833875656127,
+    "candidates": [
+      {
+        "file": "book-half-a-0.png",
+        "sha256": "7df25308c1e9c6b17a523c8ae0043fbafdbdd0ec475301f3be82fc15ef204320",
+        "width": 500,
+        "height": 520
+      }
+    ]
+  },
+  "ledge-humans-a": {
+    "id": "ledge-humans-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-849534b7-7a39-4f23-a390-1626cae0adc5",
+    "submittedAt": "2026-12-30T21:15:32.471Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate carved red-brown oak lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a gilded moulding along the top, below it a wide plain flat oak board, carved gilded acanthus scrolls and a small lion's head only at the far left and far right ends, a thin gilded moulding along the bottom. The long middle is plain dark wood, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32411,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate carved red-brown oak lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a gilded moulding along the top, below it a wide plain flat oak board, carved gilded acanthus scrolls and a small lion's head only at the far left and far right ends, a thin gilded moulding along the bottom. The long middle is plain dark wood, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:15:32.472Z",
+    "usageUsd": 0.0061500593821207684,
+    "candidates": [
+      {
+        "file": "ledge-humans-a-0.png",
+        "sha256": "51e93ab495f246bb6228ee8c8e49b9597f0c38b4476d3f5e18643532ce2ba1c1",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "ribbon-a": {
+    "id": "ribbon-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d575a574-529d-4cee-950e-32d2bfe82218",
+    "submittedAt": "2026-12-30T21:15:45.062Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of the end of one wide pale white-grey silk bookmark ribbon lying flat, pointing to the right, swallow-tailed end on the right, soft folds, fine woven edge, on a black background, filling the picture. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": false,
+      "seed": 32421,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of the end of one wide pale white-grey silk bookmark ribbon lying flat, pointing to the right, swallow-tailed end on the right, soft folds, fine woven edge, on a black background, filling the picture. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-30T21:15:45.063Z",
+    "usageUsd": 0.0063099524974823,
+    "candidates": [
+      {
+        "file": "ribbon-a-0.png",
+        "sha256": "7b288bf55462c024e0a018fe22e37068ad0c72b0b8318bbb1174d3d693d00d2e",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "ledge-undead-a": {
+    "id": "ledge-undead-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-168995e8-1e3a-4a70-979c-116eb84ff931",
+    "submittedAt": "2026-12-30T21:17:26.779Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate black ebony gothic crypt lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: an old bronze moulding with tiny pointed arches along the top, below it a wide plain flat board, a pale carved bone skull with folded bat wings and a violet candle glow only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32412,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate black ebony gothic crypt lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: an old bronze moulding with tiny pointed arches along the top, below it a wide plain flat board, a pale carved bone skull with folded bat wings and a violet candle glow only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:17:26.782Z",
+    "usageUsd": 0.006124933004379273,
+    "candidates": [
+      {
+        "file": "ledge-undead-a-0.png",
+        "sha256": "38774cc54da1ae028c257642bb86f282eb63ef003c73d9beb1eef9a4d94af565",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "ledge-goblins-a": {
+    "id": "ledge-goblins-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-00b3d66c-00d2-48c8-8bdd-75b62c8cefe8",
+    "submittedAt": "2026-12-30T21:17:37.714Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate rough goblin timber lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a crooked beam wrapped in rope and bronze nails along the top, below it a wide plain flat board, a painted green hide shield with two tusks tied by leather straps only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32413,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate rough goblin timber lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a crooked beam wrapped in rope and bronze nails along the top, below it a wide plain flat board, a painted green hide shield with two tusks tied by leather straps only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:17:37.719Z",
+    "usageUsd": 0.006004430956310696,
+    "candidates": [
+      {
+        "file": "ledge-goblins-a-0.png",
+        "sha256": "190ba914a737935a9f0d345908556c3bf5802058b970bfdca0f973925ee1b47c",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "ledge-candy-a": {
+    "id": "ledge-candy-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-817bd850-a050-4bfc-bef2-35c3be36f786",
+    "submittedAt": "2026-12-30T21:17:49.633Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate gingerbread and dark chocolate lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a scalloped white sugar icing moulding along the top, below it a wide plain flat board, a pink and white swirl lollipop between two candy canes only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32414,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate gingerbread and dark chocolate lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a scalloped white sugar icing moulding along the top, below it a wide plain flat board, a pink and white swirl lollipop between two candy canes only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:17:49.635Z",
+    "usageUsd": 0.006216412570741441,
+    "candidates": [
+      {
+        "file": "ledge-candy-a-0.png",
+        "sha256": "bc0c57e70b8771ea320c5520a52a779493a6e5dd38b4f2e266e75f5df406849c",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "ledge-dwarves-a": {
+    "id": "ledge-dwarves-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7d0c44fe-f7dc-48e1-8964-9f5ca162221b",
+    "submittedAt": "2026-12-30T21:18:00.937Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate riveted dark iron and walnut dwarven lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a polished brass pipe with rivets along the top, below it a wide plain flat board, a brass cogwheel and a small round pressure gauge only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32415,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate riveted dark iron and walnut dwarven lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a polished brass pipe with rivets along the top, below it a wide plain flat board, a brass cogwheel and a small round pressure gauge only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:18:00.938Z",
+    "usageUsd": 0.00617847916815016,
+    "candidates": [
+      {
+        "file": "ledge-dwarves-a-0.png",
+        "sha256": "c2ea6aa06036de495a7a9325a9a022b829e885cbefe18910d5d188497154b6ae",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "ledge-lost-world-a": {
+    "id": "ledge-lost-world-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-1f3bd1f9-128f-4567-b8a4-8608184cbfab",
+    "submittedAt": "2026-12-30T21:18:14.874Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate dark jungle wood and bamboo lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a thick bamboo pole tied with green vines along the top, below it a wide plain flat board, a carved stone dinosaur head with green fern leaves only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32416,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate dark jungle wood and bamboo lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: a thick bamboo pole tied with green vines along the top, below it a wide plain flat board, a carved stone dinosaur head with green fern leaves only at the far left and far right ends, a thin moulding along the bottom. The long middle is plain and dark, empty. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:18:14.878Z",
+    "usageUsd": 0.006339591026306152,
+    "candidates": [
+      {
+        "file": "ledge-lost-world-a-0.png",
+        "sha256": "65b4f1ec219c2a52c1a9a66e76bd638fc9b9a9c2bffd6ce7eb8b02c33802bd2d",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "slip-a": {
+    "id": "slip-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c20f4969-389b-466a-ad7b-b26f7743af27",
+    "submittedAt": "2026-12-30T21:18:23.124Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One very long narrow strip of pale cream paper lying flat across the whole picture from the left edge to the right edge, seen straight from above, blank, slightly torn and curled short ends at the far left and far right, straight long edges, calm even paper, on a black background. Nothing written on it. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 100
+      },
+      "no_background": false,
+      "seed": 32431,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One very long narrow strip of pale cream paper lying flat across the whole picture from the left edge to the right edge, seen straight from above, blank, slightly torn and curled short ends at the far left and far right, straight long edges, calm even paper, on a black background. Nothing written on it. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:18:23.127Z",
+    "usageUsd": 0.0057370305856068934,
+    "candidates": [
+      {
+        "file": "slip-a-0.png",
+        "sha256": "15a88a671b0b849017258d225a6dbcdafcb397c068d2c41f3846018f74e73de4",
+        "width": 768,
+        "height": 100
+      }
+    ]
+  },
+  "ribbon-b": {
+    "id": "ribbon-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2cf8afd1-8c76-4a30-bac8-0a9f1a2b5e68",
+    "submittedAt": "2026-12-30T21:18:29.005Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One flat pale silver-white silk bookmark ribbon seen straight from above, perfectly horizontal, filling the whole height of the picture, from the left edge to a swallow-tailed notched end at the right, thin darker woven stripe along its two long edges, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 48
+      },
+      "no_background": false,
+      "seed": 32422,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One flat pale silver-white silk bookmark ribbon seen straight from above, perfectly horizontal, filling the whole height of the picture, from the left edge to a swallow-tailed notched end at the right, thin darker woven stripe along its two long edges, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:18:29.008Z",
+    "usageUsd": 0.005572536203596327,
+    "candidates": [
+      {
+        "file": "ribbon-b-0.png",
+        "sha256": "0cec9ee23a669a42bad423b4b860de08eb4fde5b6747675bfe610a83a5bd140d",
+        "width": 72,
+        "height": 48
+      }
+    ]
+  },
+  "ribbon-c": {
+    "id": "ribbon-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-858840cd-081e-49e1-82d7-ad93430d9ca2",
+    "submittedAt": "2026-12-30T21:18:34.744Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A plain flat white cloth pennant, perfectly horizontal and straight, seen straight from the front, filling the whole picture from top to bottom, cut to a V notch at the right end, soft shading, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 48
+      },
+      "no_background": false,
+      "seed": 32423,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A plain flat white cloth pennant, perfectly horizontal and straight, seen straight from the front, filling the whole picture from top to bottom, cut to a V notch at the right end, soft shading, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:18:34.746Z",
+    "usageUsd": 0.005478987667295668,
+    "candidates": [
+      {
+        "file": "ribbon-c-0.png",
+        "sha256": "3a03b26f1eab46c29ca526a45ad780a1d5db4099ae9c6d58d7cb5f3dc20d04dc",
+        "width": 72,
+        "height": 48
+      }
+    ]
+  },
+  "chart-a": {
+    "id": "chart-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2bb06d33-b4e5-42ae-985c-6633cb6cf30e",
+    "submittedAt": "2026-12-30T21:18:48.276Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "An old faded sepia ink drawing on one blank page of warm cream parchment that fills the whole picture edge to edge: a wizard's star chart, a big circle with five small emblems around it, a leaf, a scroll, a clock, a lantern and a lightning bolt, joined by thin lines to a star in the middle. Pale thin brown ink, delicate, much empty parchment around it. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 320,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32441,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "An old faded sepia ink drawing on one blank page of warm cream parchment that fills the whole picture edge to edge: a wizard's star chart, a big circle with five small emblems around it, a leaf, a scroll, a clock, a lantern and a lightning bolt, joined by thin lines to a star in the middle. Pale thin brown ink, delicate, much empty parchment around it. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:18:48.278Z",
+    "usageUsd": 0.0064024871720208066,
+    "candidates": [
+      {
+        "file": "chart-a-0.png",
+        "sha256": "14126977cf023b29e93469c6db8f975dd0462bd1226d2e91a1ead364644d0600",
+        "width": 320,
+        "height": 400
+      }
+    ]
+  },
+  "curl-a": {
+    "id": "curl-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-6a2d7d7b-6cff-4793-9c07-dcc4afcd41b5",
+    "submittedAt": "2026-12-30T21:18:55.840Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of the lower right corner of one cream parchment page curling up towards the viewer, its paler back side showing, a soft shadow under the curl, more cream pages beneath, filling the whole picture, seen straight from above. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": false,
+      "seed": 32451,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of the lower right corner of one cream parchment page curling up towards the viewer, its paler back side showing, a soft shadow under the curl, more cream pages beneath, filling the whole picture, seen straight from above. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:18:55.842Z",
+    "usageUsd": 0.00575573640399509,
+    "candidates": [
+      {
+        "file": "curl-a-0.png",
+        "sha256": "ea2431768094818eb088e704f43ac358d776277b4de703efc75e08e428557dfb",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "ledge-undead-b": {
+    "id": "ledge-undead-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-df12f50c-1373-437f-8d53-073f16a58ea8",
+    "submittedAt": "2026-12-30T21:19:59.723Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate black ebony gothic crypt lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: an old bronze moulding with a row of tiny pointed arches along the top, below it a wide plain flat dark violet-grey board, a whole pale carved bone skull with small folded bat wings set into the board at the far left and another at the far right, both fully inside the picture, a thin bronze moulding along the bottom. The long middle is plain and dark, empty. Cool light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32461,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate black ebony gothic crypt lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: an old bronze moulding with a row of tiny pointed arches along the top, below it a wide plain flat dark violet-grey board, a whole pale carved bone skull with small folded bat wings set into the board at the far left and another at the far right, both fully inside the picture, a thin bronze moulding along the bottom. The long middle is plain and dark, empty. Cool light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:19:59.732Z",
+    "usageUsd": 0.006115688218010796,
+    "candidates": [
+      {
+        "file": "ledge-undead-b-0.png",
+        "sha256": "1d95b4079816cf4394eefcd2d6bde52de15014ef59b1b85266af88d230f3c288",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "ledge-undead-c": {
+    "id": "ledge-undead-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2662bc06-e00d-4b40-bfb2-f55ea0814fe0",
+    "submittedAt": "2026-12-30T21:20:13.882Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The lower ledge of an ornate black ebony gothic crypt lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: an old bronze moulding with a row of tiny pointed arches along the top, below it a wide plain flat dark violet-grey board, a whole pale carved bone skull with small folded bat wings set into the board at the far left and another at the far right, both fully inside the picture, a thin bronze moulding along the bottom. The long middle is plain and dark, empty. Cool light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 144
+      },
+      "no_background": false,
+      "seed": 32462,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The lower ledge of an ornate black ebony gothic crypt lectern, seen straight from the front, very wide and low, filling the whole picture edge to edge: an old bronze moulding with a row of tiny pointed arches along the top, below it a wide plain flat dark violet-grey board, a whole pale carved bone skull with small folded bat wings set into the board at the far left and another at the far right, both fully inside the picture, a thin bronze moulding along the bottom. The long middle is plain and dark, empty. Cool light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:20:13.884Z",
+    "usageUsd": 0.006406383011076186,
+    "candidates": [
+      {
+        "file": "ledge-undead-c-0.png",
+        "sha256": "0273d177785c5868c6fb63a60df2b7458ec570f8bd7a032276d7cc82686069a6",
+        "width": 768,
+        "height": 144
+      }
+    ]
+  },
+  "ribbon-d": {
+    "id": "ribbon-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-cd8283b1-ad62-4c5b-81bf-5ae053e4f35c",
+    "submittedAt": "2026-12-30T21:20:19.419Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wide flat silver-white silk ribbon, perfectly horizontal and straight, seen straight from above, touching the top and bottom edge of the picture, running from the left edge to a swallow-tailed end with a V notch cut into it at the right, fine woven stripe near its two long edges, gentle folds, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 44
+      },
+      "no_background": false,
+      "seed": 32424,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A wide flat silver-white silk ribbon, perfectly horizontal and straight, seen straight from above, touching the top and bottom edge of the picture, running from the left edge to a swallow-tailed end with a V notch cut into it at the right, fine woven stripe near its two long edges, gentle folds, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:20:19.420Z",
+    "usageUsd": 0.005525452004538642,
+    "candidates": [
+      {
+        "file": "ribbon-d-0.png",
+        "sha256": "7895a0d27fc0a7d42edf98d586ac39518062db6723230bd133e91212444711db",
+        "width": 80,
+        "height": 44
+      }
+    ]
+  },
+  "ribbon-e": {
+    "id": "ribbon-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-175b5558-1ce8-4b72-a97c-1aee09992a54",
+    "submittedAt": "2026-12-30T21:20:25.269Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wide flat silver-white silk ribbon, perfectly horizontal and straight, seen straight from above, touching the top and bottom edge of the picture, running from the left edge to a swallow-tailed end with a V notch cut into it at the right, fine woven stripe near its two long edges, gentle folds, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 44
+      },
+      "no_background": false,
+      "seed": 32425,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A wide flat silver-white silk ribbon, perfectly horizontal and straight, seen straight from above, touching the top and bottom edge of the picture, running from the left edge to a swallow-tailed end with a V notch cut into it at the right, fine woven stripe near its two long edges, gentle folds, on a black background. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:20:25.271Z",
+    "usageUsd": 0.005573585112889608,
+    "candidates": [
+      {
+        "file": "ribbon-e-0.png",
+        "sha256": "d8924811920e55960b7adbbd7d655b7ab75e33677065ee845cb73a499035f7f2",
+        "width": 80,
+        "height": 44
+      }
+    ]
+  },
+  "corner-a": {
+    "id": "corner-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8cd39187-28c1-4c1c-8e58-f141075f168d",
+    "submittedAt": "2026-12-30T21:20:31.358Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Close view of the lower right corner of a cream parchment page, dog-eared: the corner is folded over to the upper left as one flat triangle showing its paler back, with a soft brown shadow beside the fold, brown leather beneath the missing corner, seen straight from above, filling the whole picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": false,
+      "seed": 32452,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Close view of the lower right corner of a cream parchment page, dog-eared: the corner is folded over to the upper left as one flat triangle showing its paler back, with a soft brown shadow beside the fold, brown leather beneath the missing corner, seen straight from above, filling the whole picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-30T21:20:31.360Z",
+    "usageUsd": 0.005577159802118937,
+    "candidates": [
+      {
+        "file": "corner-a-0.png",
+        "sha256": "6957e84413dbebbed4238f2f2595a123f9ad6b50c59c3623f35dd375a710c9e9",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  }
+}

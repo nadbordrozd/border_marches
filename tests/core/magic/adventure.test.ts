@@ -162,7 +162,7 @@ describe("casting adventure spells", () => {
     const s1 = learn(s0, ["dowse", "borrowed-day"], { mana: 20 });
     expect(cast(s1, "hero-0", "borrowed-day")).toMatchObject({
       ok: false,
-      message: "needs clock rank for tier 3",
+      message: "needs Horology 2",
     });
     const s2 = ok(cast(s1, "hero-0", "dowse")).state;
     expect(heroMagic(hero(s2)).mana).toBe(13);

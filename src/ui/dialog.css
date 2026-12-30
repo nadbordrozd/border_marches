@@ -333,47 +333,6 @@
   line-height: 1.4;
 }
 
-/* ------------------------------------------------------------ guild */
-
-.gm-modal.gm-guild-dialog {
-  width: min(720px, calc(100vw - 32px));
-}
-
-.gm-guild-levels {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0 0 10px;
-}
-
-.gm-guild-level {
-  padding: 6px 8px 8px;
-  background: rgb(10 8 5 / 45%);
-  box-shadow: var(--gm-inset-shadow);
-}
-
-.gm-guild-level-head {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  margin: 0 0 6px;
-  font-size: 12px;
-  color: var(--gm-gold);
-}
-
-/* MAGIC_V3 (bead bzc.303): up to four spells a level, one row each, the
-   columns in line from level to level. */
-.gm-modal.gm-guild-dialog:has(.gm-guild-levels) {
-  width: min(980px, calc(100vw - 32px));
-  max-width: none;
-}
-
-.gm-guild-levels .gm-guild-list {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px 10px;
-}
-
 /* The faction's own spells wear its name. */
 .gm-guild-owner {
   margin-left: 6px;
@@ -381,11 +340,6 @@
   font-weight: normal;
   color: var(--gm-gold);
   white-space: nowrap;
-}
-
-.gm-guild-howto {
-  display: block;
-  line-height: 1.4;
 }
 
 /* Bead bzc.108: what a result gave is a button that opens its card (hover,

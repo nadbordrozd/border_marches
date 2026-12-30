@@ -4,7 +4,8 @@
 // border_marches-bzc.322.1; docs/art/classes/ui.md). A PixelLab picture is at
 // most 512 x 512 pixels' worth, a screen is larger, and its parts have to sit
 // on exact pixels: a layout, art/ui/<name>.json, cuts pieces out of masters
-// and sets them side by side, 1:1. Nothing is scaled or turned.
+// and sets them side by side, 1:1. Nothing is scaled or turned; a piece may be
+// mirrored (the two halves of a book).
 //
 //   node tools/art/painted-ui.mjs bake [<name>...] [--raw]   writes public/assets/ui/...
 //   node tools/art/painted-ui.mjs validate                   the files are what the layouts give
@@ -14,15 +15,20 @@
 // layout out); such a file does not validate.
 //
 // A layout: { "size": [w, h], "background": "#hex"?, "output": "public/...webp",
-//             "pieces": { name: piece }, "layers": [layer] }
+//             "pieces": { name: piece }, "layers": [layer], "page": [page...]? }
 // A piece:  { "from": "<set>/<id>#<n>", "cols": [span...], "rows": [span...],
-//             "tone": [r, g, b]?, "round": true?, "clear": ["#hex"...]?, "within": [[x, y, w, h]...]? }
+//             "tone": [r, g, b]?, "round": true?, "flip": true?, "clear": ["#hex"...]?, "within": [[x, y, w, h]...]? }
 //   A span is [a, b) of the master, or [a, b, n]: that stretch repeated until
 //   it is n long (forth and back, so a grain or a shine has no jump); the
 //   spans follow one another. No spans: the whole side. "tone" multiplies the
-//   colours, "round" cuts an ellipse out, "clear" makes those colours, and
+//   colours, "round" cuts an ellipse out, "flip" mirrors it left to right, "clear" makes those colours, and
 //   any within 24 of one, transparent where they touch the piece's edge (only
 //   inside the "within" boxes, when there are any).
+// A page:   { "paper": [x, y, w, h], "edge": n, "fold": ["left" | "right", n]? }
+//   Clears a painted sheet for writing. "paper" is a plain box in the middle
+//   of it: the light sheet round the box keeps its darker torn border only
+//   "edge" to "edge" + 4 px wide (and "fold" px towards the spine of a book),
+//   the rest and the inner ends of its tears are filled with the paper.
 // A layer:  { "piece": name, "at": [x, y], "grid": [nx, ny, dx, dy]? }
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -51,6 +57,7 @@ export function spanPixels(spans, side) {
 /** One piece cut out of its master. */
 export function cutPiece(src, piece) {
   const xs = spanPixels(piece.cols, src.width);
+  if (piece.flip) xs.reverse();
   const ys = spanPixels(piece.rows, src.height);
   const out = blank(xs.length, ys.length);
   const [r, g, b] = piece.tone ?? [1, 1, 1];
@@ -87,6 +94,59 @@ function clearEdge(raster, colours, within) {
   }
 }
 
+/** The sheet's own colours: paper, its light rim and the tan border. */
+const sheetLike = (data, i) => data[i + 3] > 0 && data[i] >= 190 && data[i + 1] >= 155 && data[i + 2] >= 110;
+/** How long a tear can be across: narrower gaps in the sheet are closed. */
+const TEAR = 9;
+
+/** Clears a sheet for writing (see "page" above). */
+export function clearPage(raster, { paper: [px, py, pw, ph], edge, fold: [side, foldPx] = ["right", 0] }) {
+  const { width: w, height: h, data } = raster;
+  const sheet = new Uint8Array(w * h);
+  const queue = [(py + (ph >> 1)) * w + px + (pw >> 1)];
+  while (queue.length > 0) {
+    const i = queue.pop();
+    if (sheet[i] === 1 || !sheetLike(data, i * 4)) continue;
+    sheet[i] = 1;
+    const x = i % w;
+    if (x > 0) queue.push(i - 1);
+    if (x < w - 1) queue.push(i + 1);
+    if (i >= w) queue.push(i - w);
+    if (i < w * (h - 1)) queue.push(i + w);
+  }
+  // The tears: thin gaps with the sheet on both sides of them.
+  const whole = sheet.slice();
+  const near = (x, y, dx, dy) => {
+    for (let k = 1; k <= TEAR; k++) {
+      const [nx, ny] = [x + dx * k, y + dy * k];
+      if (nx < 0 || ny < 0 || nx >= w || ny >= h) return false;
+      if (sheet[ny * w + nx] === 1) return true;
+    }
+    return false;
+  };
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      if (sheet[y * w + x] === 0 && ((near(x, y, 0, -1) && near(x, y, 0, 1)) || (near(x, y, -1, 0) && near(x, y, 1, 0)))) whole[y * w + x] = 1;
+  const source = data.slice();
+  const mirror = (k, n) => (k % (2 * n) < n ? k % n : n - 1 - (k % n));
+  // The width of what is left wavers, so that it still looks torn.
+  const waver = (k) => Math.abs((k % 26) - 13) / 13 + (Math.abs((k % 11) - 5) / 5) * 0.6;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (whole[i] === 0) continue;
+      const band = Math.round(edge + 2.5 * waver(x + y));
+      let border = false;
+      for (let k = 1; k <= band && !border; k++)
+        border = [i - k, i + k, i - k * w, i + k * w].some((j) => whole[j] !== 1);
+      const step = side === "right" ? 1 : -1;
+      for (let k = 1; k <= foldPx && !border; k++) border = whole[i + step * k] !== 1;
+      if (border) continue;
+      const s = ((py + mirror(y, ph)) * w + px + mirror(x, pw)) * 4;
+      data.set(source.subarray(s, s + 4), i * 4);
+    }
+}
+
 function master(from, raw) {
   const m = /^([^/]+)\/([^#]+)#(\d+)$/.exec(from);
   if (m === null) throw new Error(`"${from}" is not <set>/<id>#<n>`);
@@ -116,6 +176,7 @@ function paint(layout, raw = false) {
     const [nx, ny, dx, dy] = layer.grid ?? [1, 1, 0, 0];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) composite(out, piece, layer.at[0] + i * dx, layer.at[1] + j * dy);
   }
+  for (const page of layout.page ?? []) clearPage(out, page);
   return out;
 }
 

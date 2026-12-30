@@ -477,20 +477,6 @@ button:disabled .gm-kbd {
   }
 }
 
-/* Spellbooks: the page grid turns in from the spine (bead bzc.63). */
-.bm-book-grid,
-.gm-book-grid {
-  transform-origin: left center;
-  animation: gm-page 300ms steps(5) both;
-}
-
-@keyframes gm-page {
-  from {
-    opacity: 0.25;
-    transform: perspective(700px) rotateY(-85deg);
-  }
-}
-
 html[data-motion="reduced"] *,
 html[data-motion="reduced"] *::before,
 html[data-motion="reduced"] *::after {

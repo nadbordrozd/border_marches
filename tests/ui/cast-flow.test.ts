@@ -21,7 +21,7 @@ import {
 } from "../../src/ui/battle/cast-flow.ts";
 import type { CastContext, CastStep } from "../../src/ui/battle/cast-flow.ts";
 import type { CastChoice } from "../../src/ui/battle/spell-targets.ts";
-import { effectLine } from "../../src/ui/battle/spellbook.ts";
+import { shortForecast } from "../../src/ui/battle/spellbook.ts";
 
 const ctx = (
   steps: readonly CastStep[],
@@ -259,19 +259,23 @@ describe("Echo and Fuel switches", () => {
   });
 });
 
-describe("the book's effect line", () => {
-  it("is the first sentence of the page's text", () => {
-    expect(effectLine("Deal 90 Harm to a stack.")).toBe(
-      "Deal 90 Harm to a stack.",
-    );
+describe("the book's forecast of a spell with no target", () => {
+  it("says who dies and who comes back, not what the sentence says", () => {
     expect(
-      effectLine(
-        "A friendly stack gains Ripening 14 for 3 rounds: its Strikes do +14% damage. It grows each turn.",
-      ),
-    ).toBe(
-      "A friendly stack gains Ripening 14 for 3 rounds: its Strikes do +14% damage.",
+      shortForecast([
+        "Skeletons: −118 HP, 9 killed",
+        "Ghouls: −118 HP, all 2 killed; +Burning",
+        "Late King: −118 HP",
+      ]),
+    ).toBe("Kills: Skeletons 9, Ghouls 2");
+    expect(
+      shortForecast([
+        "Men-at-Arms ×8 come back from the dead",
+        "Squires: +40 HP, 3 back",
+      ]),
+    ).toBe("Back: Squires 3. Men-at-Arms ×8 come back from the dead");
+    expect(shortForecast(["Ghouls: +Terrified", "Vampires: +Terrified"])).toBe(
+      "",
     );
-    // Numbers with a point and a text with no full stop stay whole.
-    expect(effectLine("Heal 2.5 HP per level")).toBe("Heal 2.5 HP per level");
   });
 });

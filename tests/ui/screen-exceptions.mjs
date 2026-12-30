@@ -11,11 +11,6 @@ export const EXCEPTIONS = [
     why: "A seat's badge lies on the foot of its shield (bead bzc.292): the shield changes the faction, the badge takes the seat; tablet-check.mjs presses both.",
   },
   {
-    kind: "cut",
-    selector: ".sb-line",
-    why: "A cell of the spellbook shows the start of its spell in two lines (bead bzc.234); the pane beside the book has every word.",
-  },
-  {
     kind: "scale",
     selector: ".gm-map-poster",
     why: "A map's poster is a diagram, one pixel a cell: large by whole multiples (game.css), smoothed in the list's thumbnails.",

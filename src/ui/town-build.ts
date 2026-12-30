@@ -296,7 +296,7 @@ function detailView(
       guildLevelPane(view, def.guildLevel),
       button(
         "See the whole guild",
-        () => void guildDialog(town.name, view),
+        () => void guildDialog(town, view),
         "gm-build-link gm-build-guild",
       ),
     );
