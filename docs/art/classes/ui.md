@@ -32,7 +32,7 @@ clicked.
 
 | Rule | Detail |
 | --- | --- |
-| One pixel size | One picture pixel is one CSS pixel, everywhere on the stage: cabinet, portrait (160 x 192), icons (64 x 64), creatures. Never put a scaled picture beside an unscaled one. |
+| One pixel size | One picture pixel is one CSS pixel, everywhere on the stage: cabinet, portrait (160 x 192), icons (64 x 64), creatures. Never put an enlarged picture beside one at its own size; where there is no room, a half, a third or a quarter, smoothed ([One pixel size](../ART_DIRECTION.md#one-pixel-size)). `npm run ui:gate` measures each picture against the stage. |
 | The stage | A fixed size, **996 x 744** for a full screen: it fits a 1024 x 768 tablet and a 1280 x 800 window at 1:1. |
 | Larger windows | The whole stage is scaled at once, room and text included, by a whole number of *screen* pixels per picture pixel (`stageScale`): 2x at 2560 x 1600, 1.5x on a 1728 x 1117 Retina window. |
 | Smaller windows | The whole stage shrinks to fit, smoothed (uneven pixels look worse than soft ones). Text shrinks with it. |

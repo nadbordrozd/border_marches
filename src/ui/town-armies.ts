@@ -26,6 +26,7 @@ import type {
 import { buildingDef } from "../data/factions.ts";
 import { getHeroClass } from "../data/hero.ts";
 import { ArmyPick, wireArmyDrag, type ArmyDrag } from "./army.ts";
+import { creatureFigure } from "./creature-backdrop.ts";
 import { button, el, img, toast } from "./dom.ts";
 import { creatureCount } from "./format.ts";
 import { heroFace, heroStory, specialLine } from "./hero-portrait.ts";
@@ -227,6 +228,13 @@ export function townArmyRows(host: TownArmyHost): TownArmyRows {
           host.redraw();
         } else move(held, { army, slot }, e.shiftKey);
       },
+    });
+    // In a large window the whole creature stands there (town.css).
+    slots.forEach((stack, i) => {
+      if (stack !== null)
+        node.children[i]
+          ?.querySelector(".hs-army-portrait")
+          ?.after(creatureFigure(stack.creature));
     });
     wireArmyDrag(node, army, slots, dragging, host.root, move);
     return node;

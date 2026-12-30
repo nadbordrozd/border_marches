@@ -41,9 +41,9 @@ describe("large portrait", () => {
     expect(second.classList.contains("hp-loading")).toBe(false);
   });
 
-  it("shows an unnamed hero's class portrait at three times its size", () => {
+  it("shows an unnamed hero's class portrait at twice its size", () => {
     const image = node(heroPortraitFrame("nobody", "warlord")).one("hp-img");
-    expect([image?.["width"], image?.["height"]]).toEqual([144, 144]);
+    expect([image?.["width"], image?.["height"]]).toEqual([96, 96]);
   });
 });
 

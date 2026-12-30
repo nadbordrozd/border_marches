@@ -36,7 +36,11 @@ own steps, it fails on (`tests/ui/screen-audit.mjs`):
   (the game lists those in `window.__bmMissingArt`, `src/assets/missing-art.ts`);
 - visible text cut off, an ellipsis included, or past the window;
 - a button past the window or cut by its box, and two buttons over one
-  another.
+  another;
+- a picture drawn at no whole multiple of its pixels, over twice its size,
+  blurred or stretched (`tests/ui/screen-pictures.mjs`;
+  [the rule](../art/ART_DIRECTION.md#one-pixel-size)). `--pictures` on any
+  check lists every picture's own and drawn size, per shot.
 
 What is drawn that way on purpose is in `tests/ui/screen-exceptions.mjs`,
 each with its reason. A check that plays days or whole battles is a

@@ -162,8 +162,7 @@
 }
 
 .bm-q.bm-q-now .bm-q-img {
-  width: 26px;
-  height: 26px;
+  margin: 1px;
 }
 
 .bm-q.bm-q-next {
@@ -1187,17 +1186,6 @@
   display: inline-block;
   line-height: 0;
   vertical-align: middle;
-}
-
-.bm-battle .gm-icon > img {
-  image-rendering: pixelated;
-}
-
-/* A 64 px redraw in a 32 px box: see .gm-icon-fine in game.css. */
-@media (max-resolution: 1.99dppx) {
-  .bm-battle .gm-icon > img.gm-icon-fine {
-    image-rendering: auto;
-  }
 }
 
 .bm-battle .gm-icon-framed {

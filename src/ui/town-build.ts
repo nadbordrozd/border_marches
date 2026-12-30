@@ -201,7 +201,7 @@ function costRows(
     const short = lack.find((l) => l.resource === r);
     const row = el(
       "div.gm-build-cost",
-      resourceIcon(r),
+      resourceIcon(r, "gm-cost-icon"),
       el("b", String(def.cost[r] ?? 0)),
       el(
         "span",

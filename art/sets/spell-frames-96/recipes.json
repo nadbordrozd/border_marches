@@ -1,0 +1,405 @@
+{
+  "set": "spell-frames-96",
+  "bead": "border_marches-bzc.322.2",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "The spell frames of set spell-frames redrawn at 96 x 96: the 48 px frames were shown at 2x around 64 px icons at 1x, two pixel sizes in one picture, in the spellbook and on the magic wheel (bead bzc.322.2). Same five materials and corner ornaments. The holes and the gilded variants are computed by art/review/spell-frames.mjs. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "opts": {
+      "outline": "single color black outline",
+      "detail": "medium detail"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [
+      "style-frame",
+      "light-bottom-left",
+      "class-frame-96"
+    ],
+    "noBackground": true,
+    "options": "@opts"
+  },
+  "recipes": [
+    {
+      "id": "bloom-a",
+      "concept": "the bloom school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32200,
+      "covers": [
+        "bloom"
+      ],
+      "subject": "Subject: an empty square picture frame made of twisted dark green vine, with a big bright green #5fd427 leaf at each of the four corners and a few tiny leaves along the vine bars."
+    },
+    {
+      "id": "accord-a",
+      "concept": "the accord school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32210,
+      "covers": [
+        "accord"
+      ],
+      "subject": "Subject: an empty square picture frame of polished light blue #6fb2ea steel plates with darker blue #2f6fc0 edges, with one big round blue steel rivet knob at each of the four corners."
+    },
+    {
+      "id": "clock-a",
+      "concept": "the clock school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32220,
+      "covers": [
+        "clock"
+      ],
+      "subject": "Subject: an empty square picture frame of shiny yellow brass #f2c21a pipes, with one round brass cog wheel at each of the four corners."
+    },
+    {
+      "id": "hush-a",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32230,
+      "covers": [
+        "hush"
+      ],
+      "subject": "Subject: an empty square picture frame of dark plum purple #6a2f6b carved wood, with one silver crescent moon at each of the four corners."
+    },
+    {
+      "id": "storm-a",
+      "concept": "the storm school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32240,
+      "covers": [
+        "storm"
+      ],
+      "subject": "Subject: an empty square picture frame of bright red #e02418 lacquered bars, with one jagged orange #ff8a1e lightning bolt at each of the four corners."
+    },
+    {
+      "id": "accord-b",
+      "concept": "the accord school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32211,
+      "covers": [
+        "accord"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thick polished light blue #6fb2ea steel bars with darker blue #2f6fc0 shadow edges, with one big round shiny blue rivet knob on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "accord-c",
+      "concept": "the accord school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32212,
+      "covers": [
+        "accord"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thick polished light blue #6fb2ea steel bars with darker blue #2f6fc0 shadow edges, with one big round shiny blue rivet knob on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "hush-b",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32231,
+      "covers": [
+        "hush"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thick dark plum purple #7a3a7c lacquered wooden bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "hush-c",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32232,
+      "covers": [
+        "hush"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thick dark plum purple #7a3a7c lacquered wooden bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "storm-b",
+      "concept": "the storm school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32241,
+      "covers": [
+        "storm"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thick bright red #e02418 lacquered metal bars, with one big jagged orange yellow #ffa21e lightning bolt on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "storm-c",
+      "concept": "the storm school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32242,
+      "covers": [
+        "storm"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thick bright red #e02418 lacquered metal bars, with one big jagged orange yellow #ffa21e lightning bolt on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "accord-d",
+      "concept": "the accord school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32213,
+      "covers": [
+        "accord"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin round sky blue #5fa8ee painted bars, with one big round pale blue #bfe0ff button on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "accord-e",
+      "concept": "the accord school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32214,
+      "covers": [
+        "accord"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin flat bright blue #4f97e6 bars, with one big round shiny silver blue rivet on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "accord-f",
+      "concept": "the accord school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32215,
+      "covers": [
+        "accord"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin flat bright blue #4f97e6 bars, with one big round shiny silver blue rivet on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "hush-d",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32233,
+      "covers": [
+        "hush"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin bright plum purple #8a4a90 bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "hush-e",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32234,
+      "covers": [
+        "hush"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin bright plum purple #8a4a90 bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "clock-b",
+      "concept": "the clock school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32221,
+      "covers": [
+        "clock"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin shiny yellow brass #f2c21a bars, with one big round yellow brass cog wheel with square teeth on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border"
+    },
+    {
+      "id": "hush-f",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32235,
+      "covers": [
+        "hush"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin dusky violet #75508f bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border, pink, magenta"
+    },
+    {
+      "id": "hush-g",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32236,
+      "covers": [
+        "hush"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin dusky plum #6f3f7d bars with a lilac #a77fc0 highlight line, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border, pink, magenta"
+    },
+    {
+      "id": "hush-h",
+      "concept": "the hush school's frame",
+      "width": 96,
+      "height": 96,
+      "seed": 32237,
+      "covers": [
+        "hush"
+      ],
+      "fragments": [
+        "light-bottom-left"
+      ],
+      "subject": "Subject: a square border made of four thin dusky plum #6f3f7d bars with a lilac #a77fc0 highlight line, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image.",
+      "negative": "picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border, pink, magenta"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/frames/spell-bloom.png",
+      "from": "bloom-a#0",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-bloom-gilded.png",
+      "from": "bloom-a#0",
+      "steps": [
+        {
+          "op": "gild",
+          "rim": 2
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-accord.png",
+      "from": "accord-a#0",
+      "steps": [
+        {
+          "op": "hollow"
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-accord-gilded.png",
+      "from": "accord-a#0",
+      "steps": [
+        {
+          "op": "hollow"
+        },
+        {
+          "op": "gild",
+          "rim": 2
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-clock.png",
+      "from": "clock-b#0",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-clock-gilded.png",
+      "from": "clock-b#0",
+      "steps": [
+        {
+          "op": "gild",
+          "rim": 2
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-hush.png",
+      "from": "hush-g#0",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-hush-gilded.png",
+      "from": "hush-g#0",
+      "steps": [
+        {
+          "op": "gild",
+          "rim": 2
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-storm.png",
+      "from": "storm-b#0",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/frames/spell-storm-gilded.png",
+      "from": "storm-b#0",
+      "steps": [
+        {
+          "op": "gild",
+          "rim": 2
+        }
+      ],
+      "width": 96,
+      "height": 96
+    }
+  ]
+}

@@ -588,9 +588,15 @@
   min-width: 0;
 }
 
+/* The 96 px frames at half (as .gm-icon-fine, theme.css). */
 .sb-legend-frame {
   flex: none;
-  image-rendering: pixelated;
+}
+
+@media (min-resolution: 2dppx) {
+  .sb-legend-frame {
+    image-rendering: pixelated;
+  }
 }
 
 .sb-tip-frame {

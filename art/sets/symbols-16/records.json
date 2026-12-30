@@ -1,0 +1,425 @@
+{
+  "symbols-a": {
+    "id": "symbols-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "15595a5a-2462-4b0b-83df-6d5d21d5166e",
+    "submittedAt": "2026-12-30T18:48:00.874Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-symbol-16.txt",
+          "text": "Class: one tiny bold symbol sprite for a status marker: a single object with a very big simple silhouette, a thick single-colour black outline, two or three flat saturated colours, no small details; it must read at a glance at 16 pixels. It floats alone, centred, filling the square, on the empty transparent background: nothing is drawn behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image shows exactly one of these 9 things, each thing about equally often: (1) a stack of three thick lemon yellow gold coins; (2) three brown cut logs in a little pyramid with pale cut ends; (3) one chunky lump of dark slate grey ore with a pale silver vein; (4) three upright pointed bright violet crystals; (5) a bright green flower bud with two leaves; (6) a rolled cream scroll tied with a blue ribbon; (7) a round brass pocket watch with a cream face; (8) a plum purple lantern with a small yellow flame; (9) one jagged orange and red lightning bolt."
+        }
+      ],
+      "image_size": {
+        "width": 16,
+        "height": 16
+      },
+      "no_background": true,
+      "seed": 32261,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one tiny bold symbol sprite for a status marker: a single object with a very big simple silhouette, a thick single-colour black outline, two or three flat saturated colours, no small details; it must read at a glance at 16 pixels. It floats alone, centred, filling the square, on the empty transparent background: nothing is drawn behind or under it. Subject: each image shows exactly one of these 9 things, each thing about equally often: (1) a stack of three thick lemon yellow gold coins; (2) three brown cut logs in a little pyramid with pale cut ends; (3) one chunky lump of dark slate grey ore with a pale silver vein; (4) three upright pointed bright violet crystals; (5) a bright green flower bud with two leaves; (6) a rolled cream scroll tied with a blue ribbon; (7) a round brass pocket watch with a cream face; (8) a plum purple lantern with a small yellow flame; (9) one jagged orange and red lightning bolt. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, round badge, medallion, button, circular background, square background, ground, pedestal, shadow on the ground, numbers."
+    },
+    "at": "2026-12-30T18:49:08.311Z",
+    "usageUsd": 0.08031049532360501,
+    "candidates": [
+      {
+        "file": "symbols-a-0.png",
+        "sha256": "9a46aafbad2bda4f7b91236a50674a79fa454f033617215cf1390858be9d7907",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-1.png",
+        "sha256": "d047ffc9190bc31aa5c9f9b75343cb6a6840025fa7afd5daee64cb917f39f602",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-2.png",
+        "sha256": "940342984d26478f95b61a4ae96b11bb83eef51afde83d607974a6d2e63f20fa",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-3.png",
+        "sha256": "35311eb00cf5753659de674edd7075f58c65537be4b02840f53e94fd6934d434",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-4.png",
+        "sha256": "0857831d2359d29a14d4b719b524d91e11d5bebfab7c96153e2a4196d544b014",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-5.png",
+        "sha256": "51c2e63b53cab3e58cb5ccb2a48754aa458839839cc68a0759048efe195f89da",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-6.png",
+        "sha256": "e3a228bcfeff57eb2c9b0601aad27696e8bcb3a3e7ddcc99cb2e09ee29cd9ae2",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-7.png",
+        "sha256": "2a4ea54d1e497279fec8069147466d43fd49c3743c57202a71f84458608d833c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-8.png",
+        "sha256": "129df5ae561ee03628550a8223df89d78952e996990cb92dcfc522b9acef8119",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-9.png",
+        "sha256": "7cf3caa77b073cd40aff02a065368fd5afa7fb013a46c2037fe8bda37ac10151",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-10.png",
+        "sha256": "7e0d37bf9b11ce8e5133819ff29d25afcaba405da26b23e7e4855245c0162e14",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-11.png",
+        "sha256": "74e9ec16a7e93effaa8556c346517979dd7113cc5c4e928cd0eeafac54a53acb",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-12.png",
+        "sha256": "7c2b79ec7f02e31799ec603c28b03bcbdbdc9918d6e16b2dddfc43d1693f1ac3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-13.png",
+        "sha256": "f6663b37aa063176d59d66a8be5b3e8b9932886a6b9667586c55d05d896fee75",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-14.png",
+        "sha256": "fec32fd43e41b53ef8cf8ddd26aca16691d8d954244f54941efce366a25ce718",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-15.png",
+        "sha256": "4389659378a3a4bc10acf36018666b893b5f4405de7d1e3dd548c22967259b4d",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-16.png",
+        "sha256": "96d36147cd7dd17fc675b65f2975629f66d0892ca3143873444abda4fd0ed23e",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-17.png",
+        "sha256": "28a959d0478667018078e72f0764bf88391509bbc6f32af4251362df906e63e2",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-18.png",
+        "sha256": "9681fa473817aaf74edfcc283e9548d7c9a8d2c2d018016205ce3d4e4e32213a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-19.png",
+        "sha256": "1e92a666e0095a2fa0bb69a8826a65c1e0c7e085c9d47cb4eaed95d6075495cb",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-20.png",
+        "sha256": "2c19e0d3ec46f22e83dda532e96f0cb20620b230eb7135be433aece7b5c17481",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-21.png",
+        "sha256": "3c33773bfd07a4ba383de445d64acf645ae7de8080f8cdca457e29b9ca7920f9",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-22.png",
+        "sha256": "2939fb451ea6b729ec2aaf1f1c5bb17b5f7a829133b698f4fbedff4da5f93f33",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-23.png",
+        "sha256": "627a91e63b6f32358e34ed01b3a9e93718d71099476fffd6f7408ef5b73049af",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-24.png",
+        "sha256": "be126272db175215e302963faab74f9978a1b9aacbcae2ed5f281aa9e8a022f6",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-25.png",
+        "sha256": "292953ec5336601707057e951ee47c2a8697dbead8831b894d80782a8c06912b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-26.png",
+        "sha256": "bd8065c22f01d218c9775d6c96a56b7f0bee1fae0dd009b85aff7de016fe6453",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-27.png",
+        "sha256": "ef0f8ca1e8a244fd6e117a39e7b171f4bffde4f7d0ccfe5930d407b1f89ad14c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-28.png",
+        "sha256": "97441bd893c7a03bd052c21594d9213bc36ac7d93629fa0fed429201e0a09412",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-29.png",
+        "sha256": "d40f6b39be789f4decf68d9053207aee5b12ea7d29ab4d7f3564dd798de4abbc",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-30.png",
+        "sha256": "4b5c792387bfd9f7406628b10e17a0979c410c2f7cb6bd3f71cd919b313ce861",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-31.png",
+        "sha256": "b61de60cf577e155e8b21db17e12b9eb2e270e822845b16402bca90415893c39",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-32.png",
+        "sha256": "ee30a2371cb15fb0bf13d6a3e12ccb5247de9af21213fa65e928e0f5f40cfbf0",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-33.png",
+        "sha256": "298df284f09d655216887da78c87074597789fe3a88d4082660aeae6f52158cb",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-34.png",
+        "sha256": "f497739133f0858800f66e57d68f3494643804901bc4d2b9b09e1472d65b5978",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-35.png",
+        "sha256": "646bfcb76964aa00c26c8f69d34da62385628c7c99dbc01346761c1fc106c98f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-36.png",
+        "sha256": "e887453e8cb859dc1fd864f81b3279697de142e9be83799fbf1168c61ad72612",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-37.png",
+        "sha256": "1d227ca0a0c1350b0133bc8ff91098012590ca6a78ffde8782c11e1e2534c485",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-38.png",
+        "sha256": "c54d10ccba75ddaf53309bed068b98a62d2b9b289d4248f332d13de114ce8d81",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-39.png",
+        "sha256": "752823121413ff1bdd9d74881ccf6585c5c57a931cc38663ef6e1db6074d1661",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-40.png",
+        "sha256": "da840c3482eca7b8786ca57438f59cc68817001b049973e948610f6bc5ee8701",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-41.png",
+        "sha256": "f101e748930af26b58628cb6ac662cf005a15b7c952a25d258f795b5a2f2bad5",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-42.png",
+        "sha256": "066b5d6465fa80e2d7119acf131cca27dd30ac917b8bbd0003fb43ba5ebd7d3c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-43.png",
+        "sha256": "22dc708816b5cc6008ae186b7bcb38b5c98c116a77012fde87a1b9a1bbaf4a38",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-44.png",
+        "sha256": "a1c936cc83738650af45e00c291b9527dfda9110645def669a3e7c9a8ccb5a86",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-45.png",
+        "sha256": "f39294c6ca2f4edf829bfbca4a6a73b77f7b5dd83fba44035310fa6e56f5d441",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-46.png",
+        "sha256": "cc9d7c1d19dc935edc837f28b5e3ce8e29ba6743c594e157131bb424b6e3e7e7",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-47.png",
+        "sha256": "1e1e1ee3031c01f433e333205b0f2b4251eb32ab8f40752a462bf22813b4f358",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-48.png",
+        "sha256": "0f3d3f9da43f2a0efb80b6653847d86cbeb7dc1726352f0e1d942330110a4754",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-49.png",
+        "sha256": "ca5b3ed104ca8b92c1710073bb62e9e550c0016030cdfdcbe8092f93ecc6056a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-50.png",
+        "sha256": "83b8aeea5f575eeefa65022a381618e320d9fee3686e97fe25a75bf1ee843986",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-51.png",
+        "sha256": "790aee82d1d0eb061ca3efc911c955becea8a2337e6809d3e7f20e6ba0f1cd4d",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-52.png",
+        "sha256": "a361dc89dbe403935f8519248abec78263aa2fa31b211b0e005fa59856f53716",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-53.png",
+        "sha256": "ad493433f3eed8188478a3dc68ff9fcc98609893d0b92f6531ab40295016e10b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-54.png",
+        "sha256": "0fa48ded09f02fa6fb2f65625dd09d56be8cfaf8251fa9c48caedfb7439bd1f7",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-55.png",
+        "sha256": "87dd4185192d1de3aab5c647ac7fd34320c74c790545b0b7a4c670d562fd1a58",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-56.png",
+        "sha256": "83a5ac9186900c4a3aa6ea158ff594c1fb4cca1562b1e0ee0408e313a3efaf0e",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-57.png",
+        "sha256": "3c0abf4ec872299a5bc101b44e3fdfe6c5de94c815cad7c794797f4b36f87391",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-58.png",
+        "sha256": "c3756ad730ccb1189cd74a96712d4cc72be22112c41596191a66bff3caa02b0d",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-59.png",
+        "sha256": "129b31f9c677cb0295bc0efb7d8204db6aabb3b5b841df6af82bd6e5b27badc3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-60.png",
+        "sha256": "7f0ebf22e32dd7f999d1ea4b8023ea1305cfa83dce0205b4a27f844eb1506134",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-61.png",
+        "sha256": "16ae6b54e589b088c64bf107e17758a11a7fa7e495dbe70292fef57474489a42",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-62.png",
+        "sha256": "c031e3f7f8f8b3bf10e71f707de6b56ea63523ebf5f45b1457cf640485c69c46",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "symbols-a-63.png",
+        "sha256": "fdc153c84a2b0cbf0a1f614fd0b6a1cf86a717034ef925167c478c6728a7659b",
+        "width": 16,
+        "height": 16
+      }
+    ]
+  }
+}

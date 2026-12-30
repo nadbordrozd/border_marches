@@ -49,7 +49,11 @@ export interface WheelContext {
 
 // ------------------------------------------------------------ geometry
 
-/** The stage in design pixels; the dialog zooms it to fit the window. */
+/**
+ * The stage in design pixels. The dialog zooms the drawn wheel and the places
+ * on it to fit the window; the pictures and cards keep their own size, one
+ * art pixel to a CSS pixel (bead bzc.322.2).
+ */
 export const STAGE_W = 800;
 export const STAGE_H = 600;
 const CX = 400;
@@ -376,17 +380,16 @@ function caption(model: MagicWheelModel, ctx: WheelContext): HTMLElement {
 
 /** The school's medallion: parchment, its frame, its icon (as the book). */
 function schoolMedal(school: School, gilded: boolean): HTMLElement {
-  const scale = 2;
-  const size = FRAME_SIZE * scale;
+  const size = FRAME_SIZE;
   const m = el("span.mw-medal");
   m.style.width = `${size}px`;
   m.style.height = `${size}px`;
   const hole = HOLES[school];
   const parch = el("span.mw-parch");
-  parch.style.left = `${hole.x * scale}px`;
-  parch.style.top = `${hole.y * scale}px`;
-  parch.style.width = `${hole.width * scale}px`;
-  parch.style.height = `${hole.height * scale}px`;
+  parch.style.left = `${hole.x}px`;
+  parch.style.top = `${hole.y}px`;
+  parch.style.width = `${hole.width}px`;
+  parch.style.height = `${hole.height}px`;
   const frame = el("img.mw-frame");
   frame.src = imageUrl(frameKey(school, gilded));
   frame.width = size;
@@ -394,7 +397,7 @@ function schoolMedal(school: School, gilded: boolean): HTMLElement {
   frame.alt = "";
   frame.draggable = false;
   const icon = iconElement("school", school, {
-    scale,
+    scale: 2,
     className: "mw-icon",
     framed: false,
   });
@@ -404,8 +407,8 @@ function schoolMedal(school: School, gilded: boolean): HTMLElement {
 }
 
 function place(node: HTMLElement, x: number, y: number): void {
-  node.style.left = `${fmt(x)}px`;
-  node.style.top = `${fmt(y)}px`;
+  node.style.left = `calc(var(--mw-pad) + var(--mw-zoom) * ${fmt(x)}px)`;
+  node.style.top = `calc(var(--mw-top) + var(--mw-zoom) * ${fmt(y)}px)`;
 }
 
 /** The wheel's DOM (unattached): the stage and the caption. */
@@ -415,8 +418,6 @@ export function magicWheelView(
 ): HTMLElement {
   const root = el("div.mw");
   const stage = el("div.mw-stage");
-  stage.style.width = `${STAGE_W}px`;
-  stage.style.height = `${STAGE_H}px`;
 
   // Highlighting: each part carries tags; lighting a set of tags dims the
   // rest of the parts.
@@ -471,8 +472,6 @@ export function magicWheelView(
   const draw = svg("svg", {
     class: "mw-svg",
     viewBox: `0 0 ${STAGE_W} ${STAGE_H}`,
-    width: STAGE_W,
-    height: STAGE_H,
     "aria-hidden": "true",
   });
   const defs = svg("defs", {});
@@ -743,7 +742,7 @@ export function magicWheelView(
     if (f.magical) {
       const grid = el("span.mw-pips");
       for (const sid of f.schools) {
-        const icon = iconElement("school", sid, { framed: false });
+        const icon = iconElement("school", sid, { framed: false, size: 16 });
         icon.removeAttribute("title");
         grid.append(
           el(
@@ -792,8 +791,7 @@ export function magicWheelView(
     factionNode(f, p.x, p.y);
   });
 
-  const frame = el("div.mw-stage-frame", stage);
-  root.append(frame, caption(model, ctx));
+  root.append(stage, caption(model, ctx));
   return root;
 }
 
@@ -804,26 +802,27 @@ const CHROME_H = 160;
 const ASIDE_W = 250;
 const CHROME_W = 80;
 
-/** The stage's zoom for a window: fits it, between 0.5 and 1.5. */
+/**
+ * The stage's zoom for a window: fits it, between 0.8 (the pictures would
+ * crowd) and 1.25 (they would stand lost on the wheel).
+ */
 export function stageZoom(vw: number, vh: number): number {
   const z = Math.min(
     (vw - CHROME_W - ASIDE_W) / STAGE_W,
     (vh - CHROME_H) / STAGE_H,
   );
-  return Math.max(0.5, Math.min(1.5, Math.floor(z * 20) / 20));
+  return Math.max(0.8, Math.min(1.25, Math.floor(z * 20) / 20));
 }
 
 /** Opens the wheel as a dialog; resolves when it closes (Escape, Close). */
 export function openMagicWheel(ctx: WheelContext = {}): Promise<void> {
   const view = magicWheelView(magicWheelModel(), ctx);
-  const frame = view.querySelector<HTMLElement>(".mw-stage-frame");
-  const stage = view.querySelector<HTMLElement>(".mw-stage");
   const fit = (): void => {
-    if (frame === null || stage === null) return;
     const z = stageZoom(window.innerWidth, window.innerHeight);
-    stage.style.transform = `scale(${z})`;
-    frame.style.width = `${Math.round(STAGE_W * z)}px`;
-    frame.style.height = `${Math.round(STAGE_H * z)}px`;
+    view.style.setProperty("--mw-zoom", String(z));
+    // On a small stage the cards at its sides need more than the wheel does.
+    view.style.setProperty("--mw-pad", z < 1 ? "28px" : "0px");
+    view.classList.toggle("mw-small", z < 1);
   };
   fit();
   window.addEventListener("resize", fit);

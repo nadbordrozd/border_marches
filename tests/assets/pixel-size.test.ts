@@ -26,9 +26,11 @@ import { HEAVY_TIMEOUT } from "../timeouts.ts";
 
 const ASSETS = join(import.meta.dirname, "..", "..", "public", "assets");
 
-/** Every folder of sprites the adventure map (or a battle) draws. */
+/** Every folder of sprites the map, a battle or a screen draws 1:1. */
 const SPRITE_DIRS = [
   "battle",
+  "frames",
+  "icons/schools-64",
   "objects",
   "terrain/decorations",
   "terrain/doodads",

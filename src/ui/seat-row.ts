@@ -9,7 +9,7 @@
  *
  * The rules are in seats.ts; this draws them and reports what was clicked.
  */
-import { heroArt, unitArt, unitPortrait } from "../assets/unit-art.ts";
+import { heroArt, unitArt } from "../assets/unit-art.ts";
 import { CREATURES } from "../data/creatures.ts";
 import { findFaction } from "../data/factions.ts";
 import { playerColour } from "../data/players.ts";
@@ -309,7 +309,7 @@ export function createSeatRow(on: SeatRowEvents): SeatRow {
       node.classList.toggle("seat-is-random", faction === "random");
       node.dataset["faction"] = faction;
       if (faction !== "random")
-        head.src = imageUrl(unitPortrait(EMBLEM[faction] ?? faction).key);
+        head.src = imageUrl(unitArt(EMBLEM[faction] ?? faction).key);
       const full = seatFactionName(faction);
       name.textContent = full.replace(/^The /, "");
       crest.setAttribute(

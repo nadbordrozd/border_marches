@@ -81,12 +81,6 @@
   margin-bottom: 2px;
 }
 
-.gm-kw-head img {
-  width: 16px;
-  height: 16px;
-  image-rendering: pixelated;
-}
-
 .gm-kw-term {
   color: #ffd65c;
   font:

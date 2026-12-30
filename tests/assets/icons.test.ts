@@ -32,16 +32,18 @@ const ROOT = join(import.meta.dirname, "..", "..");
 /** Every `outputs[]` path of the icon sets, relative to public/. */
 function iconOutputs(): Map<string, number> {
   const out = new Map<string, number>();
-  // Every icon set: the 32 px families and the 64 px redraws (icons-64*).
-  const sets = readdirSync(join(ROOT, "art/sets")).filter((set) =>
-    set.startsWith("icons-"),
+  // Every icon set: the 32 px families, the 64 px redraws (icons-64*) and
+  // the emblems' other sizes (symbols-16 has the resources too).
+  const sets = readdirSync(join(ROOT, "art/sets")).filter(
+    (set) => set.startsWith("icons-") || /^(emblems-64|symbols-16)$/.test(set),
   );
   for (const set of sets) {
     const doc = JSON.parse(
       readFileSync(join(ROOT, "art/sets", set, "recipes.json"), "utf8"),
     ) as { outputs: { path: string; width: number }[] };
     for (const output of doc.outputs)
-      out.set(output.path.slice("public/".length), output.width);
+      if (output.path.startsWith("public/assets/icons/"))
+        out.set(output.path.slice("public/".length), output.width);
   }
   return out;
 }
@@ -368,10 +370,13 @@ describe("content icons", () => {
     expect(iconFor("skill", "Seafaring").frame).toBe(ICON_FRAMES.skill);
   });
 
-  it("has 16 px overlays for conditions only; other kinds keep their one file", () => {
-    expect(SMALL_ICON_ASSETS).toHaveLength(39);
+  it("has 16 px takes for conditions and schools; other kinds keep their one file", () => {
+    expect(SMALL_ICON_ASSETS).toHaveLength(39 + 5);
     const small = iconFor("condition", "Burning", 16);
     expect([small.asset.w, small.fallback]).toEqual([16, false]);
+    // bead bzc.322.2: a school's emblem has a take of its own per size.
+    for (const size of [16, 32, 64] as const)
+      expect(iconFor("school", "bloom", size).asset.w).toBe(size);
     // bead bzc.241: a skill asked for 16 gets its 64 px redraw.
     expect(iconFor("skill", "banner", 16).asset.w).toBe(64);
     expect(iconFor("ground", "rock", 16).asset.w).toBe(32);

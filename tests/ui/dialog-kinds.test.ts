@@ -130,8 +130,8 @@ describe("site dialog", () => {
     const a = assetByKey(key);
     expect(a.w * p.scale).toBeLessThanOrEqual(DIALOG_PICTURE_BOX.w);
     expect(a.h * p.scale).toBeLessThanOrEqual(DIALOG_PICTURE_BOX.h);
-    // As big as fits: one more step up would overflow (or it is at 3x).
-    if (p.scale < 3 && p.scale >= 1)
+    // As big as fits: one more step up would overflow (or it is at 2x).
+    if (p.scale < 2 && p.scale >= 1)
       expect(
         a.w * (p.scale + 1) > DIALOG_PICTURE_BOX.w ||
           a.h * (p.scale + 1) > DIALOG_PICTURE_BOX.h,

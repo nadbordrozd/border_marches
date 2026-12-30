@@ -13,7 +13,7 @@
 import {
   FOREST_SETS,
   GROUND_TEXTURES,
-  TOWN_ASSETS,
+  TOWN_3X2_ASSETS,
 } from "../assets/manifest.ts";
 import {
   buildingArt,
@@ -189,12 +189,12 @@ function clearing(town: TownState): HTMLElement {
       tree.style.bottom = `${up}%`;
       view.append(tree);
     });
-  const art = TOWN_ASSETS.find(
+  const art = TOWN_3X2_ASSETS.find(
     (t) =>
       t.faction === (townTree(town.faction)?.art ?? FALLBACK_TOWN_FAMILY) &&
-      t.level === 3,
+      t.stage === "fort",
   );
-  view.append(img(art?.key ?? townArt(town.faction, 3).key, "gm-town-city", 3));
+  view.append(img(art?.key ?? townArt(town.faction, 3).key, "gm-town-city", 2));
   return view;
 }
 

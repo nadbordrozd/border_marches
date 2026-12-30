@@ -1,6 +1,7 @@
 // The derivation steps of a recipe output (docs/art/PIPELINE.md): each takes
 // a raster and its step and returns a new raster. Shared by studio-art.mjs
 // (bake, validate) and town-painted.mjs (outputs).
+import { gild, hollow } from "./frames.mjs";
 import { alphaBounds, applyEdits, crop, downscale, flipX, keyColour, pad, plate, scaleNearest, stretchRows } from "./png.mjs";
 import { workEarth } from "./town-earth.mjs";
 import { lampGlow } from "./town-lamps.mjs";
@@ -20,6 +21,8 @@ export const STEPS = {
   skyAbove: (r, s) => skyAbove(r, s),
   thinMist: (r, s) => thinMist(r, s),
   key: (r, s) => keyColour(r, s),
+  hollow: (r, s) => hollow(r, s),
+  gild: (r, s) => gild(r, s),
   trim: (r) => {
     const b = alphaBounds(r);
     if (b === null) throw new Error("trim: nothing opaque is left");

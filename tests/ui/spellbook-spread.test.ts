@@ -266,24 +266,24 @@ describe("the mastery frame", () => {
     );
   });
 
-  it("has a 48 px plain and gilded frame per school, with the parchment hole inside", () => {
-    expect(FRAME_SIZE).toBe(48);
+  it("has a 96 px plain and gilded frame per school, with the parchment hole inside", () => {
+    expect(FRAME_SIZE).toBe(96);
     for (const school of BOOK_SCHOOLS)
       for (const gilded of [false, true]) {
         const a = assetByKey(`frame-spell-${school}${gilded ? "-gilded" : ""}`);
-        expect([a.w, a.h]).toEqual([48, 48]);
+        expect([a.w, a.h]).toEqual([96, 96]);
         const file = join(ROOT, "public", a.path);
         expect(existsSync(file)).toBe(true);
         const head = readFileSync(file).subarray(16, 24);
-        expect([head.readUInt32BE(0), head.readUInt32BE(4)]).toEqual([48, 48]);
+        expect([head.readUInt32BE(0), head.readUInt32BE(4)]).toEqual([96, 96]);
       }
     for (const school of BOOK_SCHOOLS) {
       const h = HOLES[school];
-      // The 32 px icon (centred at 8..40) sits over the hole.
+      // The 64 px icon (centred at 16..80) sits over the hole.
       expect(h.x).toBeGreaterThan(0);
-      expect(h.x + h.width).toBeLessThan(48);
-      expect(h.width).toBeGreaterThanOrEqual(26);
-      expect(h.height).toBeGreaterThanOrEqual(26);
+      expect(h.x + h.width).toBeLessThan(96);
+      expect(h.width).toBeGreaterThanOrEqual(64);
+      expect(h.height).toBeGreaterThanOrEqual(64);
     }
   });
 });

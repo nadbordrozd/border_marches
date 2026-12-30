@@ -21,7 +21,7 @@ import type { GameState, TownState } from "../core/game/index.ts";
 import { getCreature } from "../data/creatures.ts";
 import type { BuildingId, CreatureId } from "../data/types.ts";
 import { bump, countUp } from "./anim.ts";
-import { standInHome } from "./creature-backdrop.ts";
+import { creatureFigure, standInHome } from "./creature-backdrop.ts";
 import { button, costView, el, img, keyButton, modal, toast } from "./dom.ts";
 import { creatureTip } from "./info-tips.ts";
 import { hideTip, setTip, tipCard } from "./tooltip.ts";
@@ -78,10 +78,7 @@ function cardView(
   const reason = full ?? first.reason;
   let n = Math.max(0, Math.min(count ?? max, max));
 
-  const pic = el(
-    "div.gm-recruit-pic",
-    img(`portrait-${c.sprite}`, "gm-recruit-portrait"),
-  );
+  const pic = el("div.gm-recruit-pic", creatureFigure(v.creature));
   standInHome(pic, v.creature);
   setTip(pic, () => creatureTip(v.creature, undefined, player.drills ?? []));
   const waiting = el("b.gm-stock-count", String(v.available));

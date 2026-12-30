@@ -121,8 +121,9 @@ export interface ThumbPlacement {
 
 /**
  * Fits a sprite's opaque box into the picture box: as large as fits with
- * a small margin (never enlarged past 1x: pixel art stays sharp), centred
- * across and standing on the box's foot, as the town stands on its field.
+ * a small margin at its own size or a whole fraction of it (1/2, 1/3 ...:
+ * every shown pixel is the same few art pixels), centred across and
+ * standing on the box's foot, as the town stands on its field.
  */
 export function townThumbPlacement(
   sprite: { w: number; h: number; box: PixelBox },
@@ -130,11 +131,13 @@ export function townThumbPlacement(
   margin = 2,
 ): ThumbPlacement {
   const { box } = sprite;
-  const scale = Math.min(
-    1,
-    (frame.w - 2 * margin) / Math.max(1, box.w),
-    (frame.h - 2 * margin) / Math.max(1, box.h),
-  );
+  const scale =
+    1 /
+    Math.max(
+      1,
+      Math.ceil(box.w / (frame.w - 2 * margin)),
+      Math.ceil(box.h / (frame.h - 2 * margin)),
+    );
   const round = (n: number): number => Math.round(n * 100) / 100;
   return {
     width: round(sprite.w * scale),

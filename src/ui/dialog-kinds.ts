@@ -76,14 +76,14 @@ export interface DialogPicture {
 export const DIALOG_PICTURE_BOX = { w: 224, h: 168 } as const;
 
 /**
- * The largest whole scale (up to 3) at which the asset fits the dialog's
+ * The largest whole scale (up to 2) at which the asset fits the dialog's
  * picture box; a too-big asset is halved (or thirded) instead.
  */
 export function dialogPicture(key: string): DialogPicture {
   const a = assetByKey(key);
   const fits = (s: number): boolean =>
     a.w * s <= DIALOG_PICTURE_BOX.w && a.h * s <= DIALOG_PICTURE_BOX.h;
-  const scale = [3, 2, 1, 1 / 2, 1 / 3].find(fits) ?? 1 / 4;
+  const scale = [2, 1, 1 / 2, 1 / 3].find(fits) ?? 1 / 4;
   return { key, scale };
 }
 

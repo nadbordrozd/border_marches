@@ -10,7 +10,6 @@
 
 .gm-town {
   --gm-town-slot: 74px;
-  --gm-town-portrait: 48px;
   --gm-town-green: #a5e87e;
   --gm-town-amber: #f5b455;
 
@@ -146,7 +145,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background-size: 480px 480px;
+  background-size: 1920px 1920px;
   image-rendering: pixelated;
 }
 
@@ -266,6 +265,10 @@
   object-fit: contain;
 }
 
+.gm-town-act-big .gm-town-act-icon img {
+  image-rendering: pixelated;
+}
+
 .gm-town-act-text {
   flex: 1;
   display: flex;
@@ -301,8 +304,8 @@
 }
 
 .gm-town-act-big .gm-town-act-icon {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
 }
 
 .gm-town-act-big .gm-town-act-label {
@@ -374,25 +377,23 @@
   cursor: default;
 }
 
+/* A 64 px building at half, a 240x184 town at a quarter, both smoothed. */
 .gm-town-army-art {
   flex: none;
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
+  width: 32px;
+  height: 32px;
 }
 
 .gm-town-army-art-town {
   flex: none;
-  width: 58px;
-  height: 48px;
-  object-fit: contain;
+  width: 60px;
+  height: 46px;
 }
 
 .gm-town-army-portrait {
   flex: none;
   width: 48px;
   height: 48px;
-  image-rendering: pixelated;
   box-shadow:
     0 0 0 1px var(--gm-ink),
     0 0 0 2px var(--gm-trim);
@@ -450,7 +451,10 @@
   border-radius: 3px;
 }
 
-/* A stack: its portrait at the foot of its home land. */
+/*
+ * A stack at the foot of its home land: its portrait, or in a large window
+ * the whole creature, each at its own size (bead bzc.322.2).
+ */
 .gm-town-armies .hs-army-slot.gm-home {
   border-color: var(--gm-ink);
   background-position:
@@ -460,12 +464,16 @@
 
 .gm-town-armies .hs-army-portrait {
   position: absolute;
-  left: calc(50% - var(--gm-town-portrait) / 2);
+  left: calc(50% - 24px);
   bottom: 0;
-  width: var(--gm-town-portrait);
-  height: var(--gm-town-portrait);
+  width: 48px;
+  height: 48px;
   image-rendering: pixelated;
   pointer-events: none;
+}
+
+.gm-town-armies .gm-figure {
+  display: none;
 }
 
 .gm-town-armies .hs-army-count {
@@ -791,6 +799,9 @@
   bottom: 0;
   width: 36px;
   height: 36px;
+  /* The middle of the 48 px portrait at its own size. */
+  object-fit: none;
+  image-rendering: pixelated;
   background: #1b150d;
   border-radius: 3px;
   box-shadow:
@@ -1047,8 +1058,9 @@
 }
 
 .gm-build-creature-line img {
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
 }
 
 .gm-build-fact {
@@ -1078,11 +1090,6 @@
   align-items: center;
   gap: 6px;
   line-height: 22px;
-}
-
-.gm-build-cost img {
-  width: 22px;
-  height: 22px;
 }
 
 .gm-build-cost.gm-short {
@@ -1220,13 +1227,10 @@
   image-rendering: pixelated;
 }
 
-.gm-recruit-portrait {
+.gm-figure {
   position: absolute;
-  left: calc(50% - 48px);
-  bottom: 0;
-  width: 96px;
-  height: 96px;
   image-rendering: pixelated;
+  pointer-events: none;
 }
 
 .gm-recruit-facts {
@@ -1578,30 +1582,26 @@
 
 /* ------------------------------------------------------------ larger */
 
-/* Room for the portraits at twice their size. */
-@media (min-width: 1400px) and (min-height: 860px) {
+@media (min-width: 1600px) and (min-height: 1000px) {
+  /* Room for the whole creatures. */
   .gm-town {
-    --gm-town-slot: 88px;
-    --gm-town-portrait: 96px;
+    --gm-town-slot: 104px;
   }
 
-  /* A bust may lose its lowest rows; the picture above gets the height. */
   .gm-town-armies .hs-army-portrait {
-    bottom: -10px;
+    display: none;
+  }
+
+  .gm-town-armies .gm-figure {
+    display: block;
   }
 
   .gm-town-army-art {
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
   }
 
-  .gm-town-army-art-town {
-    width: 62px;
-    height: 60px;
-  }
-}
-
-@media (min-width: 1600px) and (min-height: 1000px) {
   .gm-town-name {
     font-size: 28px;
   }
@@ -1620,11 +1620,6 @@
 
   .gm-town-act-big .gm-town-act-line {
     font-size: 15px;
-  }
-
-  .gm-town-act-big .gm-town-act-icon {
-    width: 64px;
-    height: 64px;
   }
 
   .gm-town-act {

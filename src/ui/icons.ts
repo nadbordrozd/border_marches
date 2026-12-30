@@ -20,7 +20,7 @@ export interface IconOptions {
   readonly scale?: number;
   /** Draw the content's frame (default true; unframed kinds have none). */
   readonly framed?: boolean;
-  /** 16 for the overlay variant where one exists (conditions). */
+  /** 16 for a 16 px box, with the kind's own 16 px take where it has one. */
   readonly size?: 16;
   readonly className?: string;
 }
@@ -34,9 +34,14 @@ export function iconElement(
   idOrName: string,
   options: IconOptions = {},
 ): HTMLElement {
-  const ref = iconFor(kind, idOrName, options.size);
   const scale = Math.max(1, Math.round(options.scale ?? 1));
-  const px = Math.min(ref.asset.w, 32) * scale;
+  const box32 = options.size !== 16;
+  const ref = iconFor(
+    kind,
+    idOrName,
+    options.size ?? (scale > 1 ? 64 : undefined),
+  );
+  const px = (box32 ? 32 : 16) * scale;
   const image = el("img");
   image.src = assetUrl(ref.asset, import.meta.env.BASE_URL);
   image.width = px;

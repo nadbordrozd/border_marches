@@ -1174,6 +1174,22 @@ export const RESOURCE_ITEMS: Readonly<Record<ResourceId, ResourceItemAsset>> =
     ]),
   ) as Record<ResourceId, ResourceItemAsset>;
 
+/** The same at 16 x 16, takes of their own, for prices (bead bzc.322.2). */
+export const RESOURCE_SYMBOLS: Readonly<Record<ResourceId, ResourceItemAsset>> =
+  Object.fromEntries(
+    (["gold", "wood", "ore", "essence"] as const).map((resource) => [
+      resource,
+      {
+        key: `resource-symbol-${resource}`,
+        path: `assets/ui/resources-16/${resource}.png`,
+        w: 16,
+        h: 16,
+        category: "resource-item",
+        resource,
+      },
+    ]),
+  ) as Record<ResourceId, ResourceItemAsset>;
+
 // ------------------------------------------- 3x2 towns (studio, xaj.14)
 
 /**
@@ -1423,17 +1439,17 @@ export function doodadsOf(terrain: GroundTerrain): readonly DoodadAsset[] {
 const FRAME_SCHOOLS = ["bloom", "accord", "clock", "hush", "storm"] as const;
 
 /**
- * The spellbook's ornate school frames (bead bzc.99, set `spell-frames`):
- * 48 x 48 around the 32 x 32 spell icon, a plain and a gilded (mastery)
- * frame per school. Key `frame-spell-<school>[-gilded]`.
+ * The ornate school frames of the spellbook and the magic wheel (beads
+ * bzc.99 and bzc.322.2, set `spell-frames-96`): 96 x 96 around the 64 x 64
+ * icon, a plain and a gilded (mastery) frame per school. Key `frame-spell-<school>[-gilded]`.
  */
 export const SPELL_FRAME_ASSETS: readonly ImageAsset[] = FRAME_SCHOOLS.flatMap(
   (school) =>
     (["", "-gilded"] as const).map((v) => ({
       key: `frame-spell-${school}${v}`,
       path: `assets/frames/spell-${school}${v}.png`,
-      w: 48,
-      h: 48,
+      w: 96,
+      h: 96,
       category: "frame" as const,
     })),
 );
@@ -1475,6 +1491,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ]),
   ...OBJECT_ASSETS,
   ...Object.values(RESOURCE_ITEMS),
+  ...Object.values(RESOURCE_SYMBOLS),
   ...TOWN_3X2_ASSETS,
   ...DOODAD_ASSETS,
   ...SCENERY_ASSETS,

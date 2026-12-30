@@ -186,6 +186,18 @@ export function stageView(boxW: number, boxH: number, dpr = 1): StageView {
   return { zoom, x: snap(x), y };
 }
 
+/**
+ * Canvas pixels per CSS pixel: the screen's own, or at a zoom that is not a
+ * whole number of device pixels the next whole one up, which the browser
+ * then smooths down. Every art pixel is so drawn the same size (bead
+ * bzc.322.2).
+ */
+export function canvasBacking(zoom: number, dpr = 1): number {
+  const k = zoom * dpr;
+  const whole = Math.max(1, Math.ceil(k - 1e-6));
+  return Math.abs(whole - k) < 1e-6 ? dpr : whole / zoom;
+}
+
 /** A view point (CSS pixels in the view box) on the stage. */
 export function viewToStage(p: Point, v: StageView): Point {
   return { x: (p.x - v.x) / v.zoom, y: (p.y - v.y) / v.zoom };

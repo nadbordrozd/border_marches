@@ -133,6 +133,7 @@
   top: 0;
   left: 0;
   display: block;
+  image-rendering: pixelated;
 }
 
 /* The portrait at its own size, a strip of it behind the frame's edge so
@@ -240,6 +241,7 @@
 
 .br-foe-face {
   flex: none;
+  image-rendering: pixelated;
   box-shadow:
     0 0 0 1px var(--gm-ink),
     0 0 0 4px var(--br-owner, var(--gm-trim-dark)),

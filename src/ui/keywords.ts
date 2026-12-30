@@ -118,7 +118,7 @@ export function highlightKeywords(root: Node, hover = false): string[] {
 export function keywordBox(def: KeywordDef, plain?: string): HTMLElement {
   const icon =
     def.icon !== undefined && !iconFor(def.icon.kind, def.icon.id).fallback
-      ? iconElement(def.icon.kind, def.icon.id, { framed: false })
+      ? iconElement(def.icon.kind, def.icon.id, { framed: false, size: 16 })
       : null;
   icon?.removeAttribute("title");
   const term = el("div.gm-kw-term", def.term);

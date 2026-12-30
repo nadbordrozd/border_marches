@@ -1,0 +1,322 @@
+{
+  "symbols-a#0": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:57.744Z"
+  },
+  "symbols-a#1": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:57.898Z"
+  },
+  "symbols-a#2": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:58.070Z"
+  },
+  "symbols-a#3": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:58.495Z"
+  },
+  "symbols-a#4": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:58.690Z"
+  },
+  "symbols-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "accord: scroll and blue ribbon",
+    "at": "2026-12-30T18:52:58.884Z"
+  },
+  "symbols-a#6": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:59.081Z"
+  },
+  "symbols-a#7": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:59.332Z"
+  },
+  "symbols-a#8": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:52:59.466Z"
+  },
+  "symbols-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "wood: three logs, cut ends clear",
+    "at": "2026-12-30T18:52:59.600Z"
+  },
+  "symbols-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "ore: one lump with a vein",
+    "at": "2026-12-30T18:52:59.782Z"
+  },
+  "symbols-a#11": {
+    "verdict": "ACCEPTED",
+    "notes": "essence: three crystals",
+    "at": "2026-12-30T18:52:59.944Z"
+  },
+  "symbols-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "bloom: bud and two leaves",
+    "at": "2026-12-30T18:53:00.126Z"
+  },
+  "symbols-a#13": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:00.309Z"
+  },
+  "symbols-a#14": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:00.480Z"
+  },
+  "symbols-a#15": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:00.635Z"
+  },
+  "symbols-a#16": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:00.755Z"
+  },
+  "symbols-a#17": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:00.879Z"
+  },
+  "symbols-a#18": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:01.025Z"
+  },
+  "symbols-a#19": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:01.183Z"
+  },
+  "symbols-a#20": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:01.320Z"
+  },
+  "symbols-a#21": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:01.542Z"
+  },
+  "symbols-a#22": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:01.675Z"
+  },
+  "symbols-a#23": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:01.860Z"
+  },
+  "symbols-a#24": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.058Z"
+  },
+  "symbols-a#25": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.195Z"
+  },
+  "symbols-a#26": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.319Z"
+  },
+  "symbols-a#27": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.449Z"
+  },
+  "symbols-a#28": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.581Z"
+  },
+  "symbols-a#29": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.742Z"
+  },
+  "symbols-a#30": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.861Z"
+  },
+  "symbols-a#31": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:02.980Z"
+  },
+  "symbols-a#32": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:03.175Z"
+  },
+  "symbols-a#33": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:03.487Z"
+  },
+  "symbols-a#34": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:03.707Z"
+  },
+  "symbols-a#35": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:04.065Z"
+  },
+  "symbols-a#36": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:04.344Z"
+  },
+  "symbols-a#37": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:04.494Z"
+  },
+  "symbols-a#38": {
+    "verdict": "ACCEPTED",
+    "notes": "hush: lantern, flame clear",
+    "at": "2026-12-30T18:53:04.662Z"
+  },
+  "symbols-a#39": {
+    "verdict": "ACCEPTED",
+    "notes": "storm: orange bolt, thick",
+    "at": "2026-12-30T18:53:04.861Z"
+  },
+  "symbols-a#40": {
+    "verdict": "ACCEPTED",
+    "notes": "gold: three coins stacked",
+    "at": "2026-12-30T18:53:05.079Z"
+  },
+  "symbols-a#41": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:05.745Z"
+  },
+  "symbols-a#42": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:05.909Z"
+  },
+  "symbols-a#43": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:06.048Z"
+  },
+  "symbols-a#44": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:06.179Z"
+  },
+  "symbols-a#45": {
+    "verdict": "ACCEPTED",
+    "notes": "clock: round watch, dark hands",
+    "at": "2026-12-30T18:53:06.426Z"
+  },
+  "symbols-a#46": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:06.588Z"
+  },
+  "symbols-a#47": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:06.741Z"
+  },
+  "symbols-a#48": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:06.898Z"
+  },
+  "symbols-a#49": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:07.044Z"
+  },
+  "symbols-a#50": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:07.265Z"
+  },
+  "symbols-a#51": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:07.469Z"
+  },
+  "symbols-a#52": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:07.602Z"
+  },
+  "symbols-a#53": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:07.756Z"
+  },
+  "symbols-a#54": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:07.913Z"
+  },
+  "symbols-a#55": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:08.276Z"
+  },
+  "symbols-a#56": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:08.554Z"
+  },
+  "symbols-a#57": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:08.793Z"
+  },
+  "symbols-a#58": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:08.953Z"
+  },
+  "symbols-a#59": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:09.101Z"
+  },
+  "symbols-a#60": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:09.252Z"
+  },
+  "symbols-a#61": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:09.407Z"
+  },
+  "symbols-a#62": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:09.564Z"
+  },
+  "symbols-a#63": {
+    "verdict": "REJECTED",
+    "notes": "another take of the same thing reads better",
+    "at": "2026-12-30T18:53:09.758Z"
+  }
+}

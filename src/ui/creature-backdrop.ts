@@ -22,9 +22,11 @@ import { creatureHome } from "../assets/creature-homes.ts";
 import type { HomeLand } from "../assets/creature-homes.ts";
 import { GROUND_TEXTURES } from "../assets/manifest.ts";
 import type { ImageAsset } from "../assets/manifest.ts";
+import { unitArt } from "../assets/unit-art.ts";
 import { hashInts } from "../core/rng.ts";
 import { calmed, loadImage } from "../render/battle/assets.ts";
 import { hazed, horizonRow } from "../render/battle/scenery.ts";
+import { img } from "./dom.ts";
 
 /** The painted picture's size: wider than any slot, the hero sheet's height. */
 export const BACKDROP_W = 384;
@@ -339,4 +341,19 @@ export function standInHome(
   box.style.setProperty("--home", `var(--home-${land}, none)`);
   box.style.setProperty("--home-sky", homeSky(land));
   box.style.setProperty("--home-x", `${SHIFT[slot % SHIFT.length] ?? 0}px`);
+}
+
+/** How far above its box's foot a standing creature's feet are. */
+const FIGURE_FOOT = 5;
+
+/**
+ * The creature's map sprite at its own size, standing at the foot of a
+ * picture box (its home land, {@link standInHome}).
+ */
+export function creatureFigure(creature: string): HTMLImageElement {
+  const { key, h, anchor, feet } = unitArt(creature);
+  const figure = img(key, "gm-figure");
+  figure.style.left = `calc(50% - ${anchor.x}px)`;
+  figure.style.bottom = `${FIGURE_FOOT + feet.contactY - h}px`;
+  return figure;
 }

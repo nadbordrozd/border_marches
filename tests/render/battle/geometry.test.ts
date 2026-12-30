@@ -24,6 +24,7 @@ import {
   VIEW_CORE_W,
   VIEW_TOP_MIN,
   feetPoint,
+  canvasBacking,
   fitZoom,
   hexCorners,
   hexToStage,
@@ -233,6 +234,23 @@ describe("fitZoom", () => {
   it("falls back to a fractional fit in a small window", () => {
     expect(fitZoom(VIEW_CORE_W * 0.8, VIEW_CORE_H)).toBeCloseTo(0.8, 6);
     expect(fitZoom(10, 10)).toBe(0.25);
+  });
+});
+
+describe("canvasBacking", () => {
+  it("draws every art pixel as a whole number of canvas pixels (bzc.322.2)", () => {
+    for (const dpr of [1, 1.5, 2])
+      for (const zoom of [0.4, 0.8, 1, 1.25, 4 / 3, 1.5, 1.75, 2]) {
+        const k = zoom * canvasBacking(zoom, dpr);
+        expect(k, `${zoom}@${dpr}`).toBeCloseTo(Math.round(k), 9);
+        // Never fewer pixels than the screen has, but for an art pixel's.
+        expect(k).toBeGreaterThanOrEqual(zoom * dpr - 1e-6);
+        expect(k).toBeLessThan(zoom * dpr + 1);
+      }
+    // At a whole number of device pixels the canvas is the screen's own.
+    expect(canvasBacking(1, 1)).toBe(1);
+    expect(canvasBacking(1.5, 2)).toBe(2);
+    expect(canvasBacking(1.25, 1)).toBe(1.6);
   });
 });
 

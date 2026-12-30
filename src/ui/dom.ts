@@ -3,7 +3,12 @@
  * dialogs (the shell in dialog.ts), toasts and image URLs of manifest
  * assets.
  */
-import { assetByKey, assetUrl, RESOURCE_ITEMS } from "../assets/manifest.ts";
+import {
+  assetByKey,
+  assetUrl,
+  RESOURCE_ITEMS,
+  RESOURCE_SYMBOLS,
+} from "../assets/manifest.ts";
 import type { ResourceId } from "../core/map/types.ts";
 import { RESOURCE_IDS, RESOURCE_NAMES } from "../data/economy.ts";
 import type { ResourceAmounts } from "../data/types.ts";
@@ -93,11 +98,13 @@ export function img(key: string, className = "", scale = 1): HTMLImageElement {
   return image;
 }
 
+/** A resource at 32 px; a price's "gm-cost-icon" is its own 16 px take. */
 export function resourceIcon(
   r: ResourceId,
   className = "gm-res-icon",
 ): HTMLImageElement {
-  const image = img(RESOURCE_ITEMS[r].key, className);
+  const of = className === "gm-cost-icon" ? RESOURCE_SYMBOLS : RESOURCE_ITEMS;
+  const image = img(of[r].key, className);
   image.alt = RESOURCE_NAMES[r];
   image.title = RESOURCE_NAMES[r];
   return image;

@@ -59,6 +59,7 @@ import {
 } from "../../render/battle/assets.ts";
 import type { BattleArt } from "../../render/battle/assets.ts";
 import {
+  canvasBacking,
   hexToStage,
   stageToView,
   stageView,
@@ -544,6 +545,8 @@ class BattleScreen {
   private background: HTMLCanvasElement | null = null;
   /** Where the stage sits on the canvas, which fills the stage wrapper. */
   private view: StageView = { zoom: 1, x: 0, y: 0 };
+  /** Canvas pixels per CSS pixel (canvasBacking). */
+  private backing = 1;
   /** The ground pattern for the canvas beyond the stage. */
   private ground: {
     ctx: CanvasRenderingContext2D;
@@ -752,10 +755,12 @@ class BattleScreen {
     if (w === 0 || h === 0) return;
     const dpr = window.devicePixelRatio || 1;
     this.view = stageView(w, h, dpr);
+    this.backing = canvasBacking(this.view.zoom, dpr);
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
-    this.canvas.width = Math.round(w * dpr);
-    this.canvas.height = Math.round(h * dpr);
+    this.canvas.style.imageRendering = this.backing === dpr ? "" : "auto";
+    this.canvas.width = Math.round(w * this.backing);
+    this.canvas.height = Math.round(h * this.backing);
     // For the debug routes' pointer helper (debug.ts).
     this.canvas.dataset.zoom = String(this.view.zoom);
     this.canvas.dataset.x = String(this.view.x);
@@ -999,13 +1004,19 @@ class BattleScreen {
   private draw(): void {
     const ctx = this.canvas.getContext("2d");
     if (!ctx || !this.art || !this.background) return;
-    const dpr = window.devicePixelRatio || 1;
     const { zoom, x, y } = this.view;
-    const k = zoom * dpr;
+    const k = zoom * this.backing;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.imageSmoothingEnabled = false;
-    ctx.setTransform(k, 0, 0, k, x * dpr, y * dpr);
+    ctx.setTransform(
+      k,
+      0,
+      0,
+      k,
+      Math.round(x * this.backing),
+      Math.round(y * this.backing),
+    );
     // The ground beyond the stage, in step with the stage's own pattern.
     if (this.ground?.ctx !== ctx) {
       const fill = ctx.createPattern(this.art.ground, "repeat");

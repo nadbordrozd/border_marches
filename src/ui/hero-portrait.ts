@@ -47,7 +47,7 @@ export function preloadHeroPortraits(
 /**
  * The large portrait in its frame. The frame is always the size of the
  * painting (160x192 inside), dark until the picture is here; a hero without
- * a painting shows the class portrait at three times its size.
+ * a painting shows the class portrait at twice its size.
  */
 export function heroPortraitFrame(
   heroId: string,
@@ -55,7 +55,7 @@ export function heroPortraitFrame(
   className = "",
 ): HTMLElement {
   const asset = heroPicture(heroId, "large", heroClass);
-  const image = img(asset.key, "hp-img", asset.w === 160 ? 1 : 3);
+  const image = img(asset.key, "hp-img", asset.w === 160 ? 1 : 2);
   image.decoding = "sync";
   const frame = el("div.hp-frame", el("div.hp-paint", image));
   if (className !== "") frame.classList.add(...className.split(" "));

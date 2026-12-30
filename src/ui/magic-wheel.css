@@ -23,27 +23,31 @@
   --mw-ink: #0b0805;
   --mw-parch: #f6e9c6;
   --mw-parch-shade: #dcc28b;
+  --mw-zoom: 1;
+  --mw-pad: 0px;
+  --mw-top: 6px;
   display: flex;
   gap: 18px;
   align-items: flex-start;
 }
 
-.mw-stage-frame {
+/* The drawn wheel and the places on it grow with the window (--mw-zoom,
+   magic-wheel.ts); the pictures and cards keep their size, one art pixel to
+   a CSS pixel (bead bzc.322.2). */
+.mw-stage {
   position: relative;
   flex: none;
   overflow: hidden;
-}
-
-.mw-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: 0 0;
+  width: calc(var(--mw-zoom) * 800px + 2 * var(--mw-pad));
+  height: calc(var(--mw-zoom) * 600px + var(--mw-top) + 6px);
 }
 
 .mw-svg {
   position: absolute;
-  inset: 0;
+  top: var(--mw-top);
+  left: var(--mw-pad);
+  width: calc(var(--mw-zoom) * 800px);
+  height: calc(var(--mw-zoom) * 600px);
   overflow: visible;
 }
 
@@ -298,7 +302,7 @@
 }
 
 .mw-school:hover .mw-medal {
-  transform: scale(1.06);
+  transform: translateY(-2px);
 }
 
 /* ------------------------------------------------------------ factions */
@@ -354,7 +358,7 @@
   flex-direction: column;
   gap: 2px;
   box-sizing: border-box;
-  width: 124px;
+  width: 132px;
   padding: 4px 8px 5px;
   text-align: left;
   background: rgb(11 8 5 / 78%);
@@ -416,9 +420,6 @@
 
 .mw-pip-row .gm-icon img {
   display: block;
-  width: 16px;
-  height: 16px;
-  image-rendering: pixelated;
 }
 
 .mw-pip-dots {
@@ -433,11 +434,16 @@
   color: var(--gm-dim, #a89a80);
 }
 
+/* On a small stage one card is under another: the count stays in the tip. */
+.mw-small .mw-pips + .mw-fnote {
+  display: none;
+}
+
 /* The Lost World: apart, greyed, a dashed ring. */
 .mw-apart {
   position: absolute;
-  top: 520px;
-  left: 548px;
+  top: calc(var(--mw-top) + var(--mw-zoom) * 520px);
+  left: calc(var(--mw-pad) + var(--mw-zoom) * 548px);
   width: 244px;
   height: 78px;
   box-sizing: border-box;
@@ -577,8 +583,6 @@
 }
 
 .mw-tip-portrait {
-  width: 32px;
-  height: 32px;
   image-rendering: pixelated;
 }
 

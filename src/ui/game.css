@@ -313,6 +313,11 @@
   image-rendering: pixelated;
 }
 
+/* The whole map in 40 px: always shrunk, so smoothed. */
+.gm-map-poster.gm-map-thumb {
+  image-rendering: auto;
+}
+
 .gm-map-random {
   display: flex;
   align-items: center;
@@ -383,10 +388,12 @@
 .gm-map-big {
   position: relative;
   align-self: start;
+  --box: 330px;
+  --cell-row: calc(var(--cells, 72) * 1px);
+
   aspect-ratio: 1;
-  height: 100%;
-  max-width: 300px;
-  max-height: 300px;
+  height: round(down, 100%, var(--cell-row));
+  max-height: round(down, var(--box), var(--cell-row));
 }
 
 .gm-map-poster-big {
@@ -406,8 +413,7 @@
 
 .gm-map-demo .gm-map-big {
   justify-self: center;
-  max-width: 440px;
-  max-height: 440px;
+  --box: 440px;
 }
 
 /* A start: a small shield in its player's colour (bead bzc.292). */
@@ -1475,20 +1481,6 @@
   vertical-align: middle;
 }
 
-.gm-icon > img {
-  image-rendering: pixelated;
-}
-
-/* A 64 px redraw in a 32 px box (bead bzc.233) is drawn at exactly half: a
-   2x screen shows one device pixel per art pixel (nearest keeps that crisp
-   off the pixel grid too); a lower-density screen smooths it rather than
-   dropping every other pixel. */
-@media (max-resolution: 1.99dppx) {
-  .gm-icon > img.gm-icon-fine {
-    image-rendering: auto;
-  }
-}
-
 .gm-icon-framed {
   padding: var(--icon-px, 1px);
   border: calc(2 * var(--icon-px, 1px)) solid var(--icon-frame);
@@ -1754,7 +1746,6 @@
   flex: none;
   width: 16px;
   height: 16px;
-  image-rendering: pixelated;
 }
 
 .gm-hint-text {
@@ -2074,9 +2065,9 @@
   height: 54px;
   overflow: hidden;
   background-color: #6f9a46;
-  background-position: center 62%;
-  background-size: cover;
-  image-rendering: pixelated;
+  /* The 256x224 backdrop at half size, smoothed: its horizon on top. */
+  background-position: center 30%;
+  background-size: 128px 112px;
   border: 1px solid var(--gm-trim-dark);
   box-shadow: 0 0 0 1px var(--gm-ink);
 }
@@ -2087,8 +2078,7 @@
 }
 
 .gm-town-list-many .gm-town-pic-art {
-  transform-origin: 50% 0;
-  transform: translateY(-4px) scale(0.75);
+  transform: translateY(-15px);
 }
 
 /* No backdrop (Lost World, neutral towns): sky over a field. */
@@ -2714,13 +2704,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 44px;
+  width: 50px;
   line-height: 1.15;
 }
 
 .gm-card-portrait {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   image-rendering: pixelated;
   background: rgb(10 8 5 / 55%);
   box-shadow: 0 0 0 1px var(--gm-trim-dark);
@@ -2746,12 +2736,6 @@
   font-size: 13px;
 }
 
-.gm-res-icon-24 {
-  width: 24px;
-  height: 24px;
-  image-rendering: pixelated;
-}
-
 .gm-end-stat.gm-wide {
   grid-column: 1 / -1;
 }
@@ -2770,8 +2754,8 @@
 }
 
 .gm-tip-portrait {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   image-rendering: pixelated;
   box-shadow: 0 0 0 1px var(--gm-trim-dark);
 }

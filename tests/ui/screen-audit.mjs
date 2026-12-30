@@ -9,11 +9,14 @@
 //   outside    a button (or a field) past the edge of the window, or cut by
 //              its box
 //   overlap    two buttons over one another, both to be pressed
+//   scale      a picture drawn blurred, stretched, over twice its size or at
+//              no whole multiple of its pixels (screen-pictures.mjs)
 //
 // What lies under a dialog is not looked at, and what can be scrolled into
 // view is neither cut nor outside. tests/ui/audit-check.mjs proves each rule
 // on a page with known faults.
 import { EXCEPTIONS } from "./screen-exceptions.mjs";
+import { lookAtPictures, wrongSize } from "./screen-pictures.mjs";
 
 /**
  * Runs in the page: the faults of the screen as it stands, each
@@ -61,6 +64,9 @@ function lookAtPage(exceptions) {
     return at ?? (dialog === null || dialog.contains(n));
   };
 
+  /** Screen pixels per pixel of `n`'s own: a painted stage is scaled whole. */
+  const grown = (n, r) => (n.offsetWidth > 0 ? r.width / n.offsetWidth : 1);
+
   /**
    * The box that shows `n`: its ancestors' clipping edges and the window's.
    * An axis that some ancestor scrolls ends there: the rest is a scroll
@@ -92,8 +98,9 @@ function lookAtPage(exceptions) {
         continue;
       }
       const r = a.getBoundingClientRect();
-      const left = r.left + a.clientLeft;
-      const top = r.top + a.clientTop;
+      const k = grown(a, r);
+      const left = r.left + a.clientLeft * k;
+      const top = r.top + a.clientTop * k;
       const clip = (axis, flow, lo, hi, start, size, scrolls) => {
         if (free[axis] || flow === "visible") return;
         if (/auto|scroll/.test(flow) && scrolls) {
@@ -109,7 +116,7 @@ function lookAtPage(exceptions) {
         "left",
         "right",
         left,
-        a.clientWidth,
+        a.clientWidth * k,
         a.scrollWidth > a.clientWidth + 1,
       );
       clip(
@@ -118,7 +125,7 @@ function lookAtPage(exceptions) {
         "top",
         "bottom",
         top,
-        a.clientHeight,
+        a.clientHeight * k,
         a.scrollHeight > a.clientHeight + 1,
       );
     }
@@ -182,7 +189,10 @@ function lookAtPage(exceptions) {
       continue;
     }
     // A line's box is higher than its letters: a third of the size is air.
-    const air = parseFloat(getComputedStyle(n).fontSize) * 0.3;
+    const air =
+      parseFloat(getComputedStyle(n).fontSize) *
+      grown(n, n.getBoundingClientRect()) *
+      0.3;
     for (const r of lines) {
       const why = past(r, frame, 1.5, air);
       if (why === null) continue;
@@ -278,10 +288,23 @@ export async function auditScreen(evaluate, sleep, screen) {
     (e) => e.screen === undefined || e.screen.test(screen),
   ).map(({ kind, selector }) => ({ kind, selector }));
   await evaluate(IMAGES_IN);
-  const look = async () =>
-    (await evaluate(`(${lookAtPage})(${JSON.stringify(exceptions)})`)).map(
-      (x) => ({ ...x, id: `${x.kind} ${x.what}` }),
+  const drawnSo = exceptions
+    .filter((e) => e.kind === "scale")
+    .map((e) => e.selector);
+  const sizes = async () => {
+    const all = await evaluate(
+      `(${lookAtPictures})(${JSON.stringify(drawnSo)})`,
     );
+    return all
+      .filter((p) => !p.excused)
+      .map((p) => ({ kind: "scale", what: p.what, where: wrongSize(p) }))
+      .filter((x) => x.where !== null);
+  };
+  const look = async () =>
+    [
+      ...(await evaluate(`(${lookAtPage})(${JSON.stringify(exceptions)})`)),
+      ...(await sizes()),
+    ].map((x) => ({ ...x, id: `${x.kind} ${x.what}` }));
   let found = await look();
   for (let i = 0; i < 2 && found.length > 0; i++) {
     await sleep(500);

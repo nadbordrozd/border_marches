@@ -1,0 +1,822 @@
+{
+  "bloom-a": {
+    "id": "bloom-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-598834fe-65d4-4738-a452-aa7fdec7f8db",
+    "submittedAt": "2026-12-30T18:43:17.190Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style-frame.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-frame-96.txt",
+          "text": "Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: an empty square picture frame made of twisted dark green vine, with a big bright green #5fd427 leaf at each of the four corners and a few tiny leaves along the vine bars."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32200,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background. Subject: an empty square picture frame made of twisted dark green vine, with a big bright green #5fd427 leaf at each of the four corners and a few tiny leaves along the vine bars. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, cropped subject, picture inside the frame, symbol in the middle, filled centre, gem in the middle, numbers, ground, shadow on the ground, cropped frame."
+    },
+    "at": "2026-12-30T18:43:17.195Z",
+    "usageUsd": 0.00568604768647088,
+    "candidates": [
+      {
+        "file": "bloom-a-0.png",
+        "sha256": "da0101cf274217366d2730b6356e04fecefc70b5976ecdb7514e2442f32a292a",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "accord-a": {
+    "id": "accord-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-3d942305-219a-4b64-8a4f-51435e7b56c3",
+    "submittedAt": "2026-12-30T18:43:27.430Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style-frame.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-frame-96.txt",
+          "text": "Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: an empty square picture frame of polished light blue #6fb2ea steel plates with darker blue #2f6fc0 edges, with one big round blue steel rivet knob at each of the four corners."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32210,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background. Subject: an empty square picture frame of polished light blue #6fb2ea steel plates with darker blue #2f6fc0 edges, with one big round blue steel rivet knob at each of the four corners. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, cropped subject, picture inside the frame, symbol in the middle, filled centre, gem in the middle, numbers, ground, shadow on the ground, cropped frame."
+    },
+    "at": "2026-12-30T18:43:27.432Z",
+    "usageUsd": 0.006014293988545736,
+    "candidates": [
+      {
+        "file": "accord-a-0.png",
+        "sha256": "30424155fca1f0b71a7bb37d743f0fdc5240d4b849310436d27e02085877a782",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "clock-a": {
+    "id": "clock-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ee876bc8-ed81-45a9-8fdc-76f602d88c71",
+    "submittedAt": "2026-12-30T18:43:34.088Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style-frame.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-frame-96.txt",
+          "text": "Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: an empty square picture frame of shiny yellow brass #f2c21a pipes, with one round brass cog wheel at each of the four corners."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32220,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background. Subject: an empty square picture frame of shiny yellow brass #f2c21a pipes, with one round brass cog wheel at each of the four corners. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, cropped subject, picture inside the frame, symbol in the middle, filled centre, gem in the middle, numbers, ground, shadow on the ground, cropped frame."
+    },
+    "at": "2026-12-30T18:43:34.091Z",
+    "usageUsd": 0.005624407211939494,
+    "candidates": [
+      {
+        "file": "clock-a-0.png",
+        "sha256": "4d7041697fc0ea38180c01abab28f0e6e5ae082db6d218c702d2b72157e0312d",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-a": {
+    "id": "hush-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-e8fdb0b8-addc-4eb4-af63-505e3566a32e",
+    "submittedAt": "2026-12-30T18:43:41.941Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style-frame.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-frame-96.txt",
+          "text": "Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: an empty square picture frame of dark plum purple #6a2f6b carved wood, with one silver crescent moon at each of the four corners."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32230,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background. Subject: an empty square picture frame of dark plum purple #6a2f6b carved wood, with one silver crescent moon at each of the four corners. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, cropped subject, picture inside the frame, symbol in the middle, filled centre, gem in the middle, numbers, ground, shadow on the ground, cropped frame."
+    },
+    "at": "2026-12-30T18:43:41.943Z",
+    "usageUsd": 0.00579461317592197,
+    "candidates": [
+      {
+        "file": "hush-a-0.png",
+        "sha256": "9cf0954fcfc5c5db81bf290a85ef3869d2e8734c5a927c11158b48fc893a083a",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "storm-a": {
+    "id": "storm-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d5d75e48-e8e7-47e1-b3fa-fa1b814445c8",
+    "submittedAt": "2026-12-30T18:43:48.837Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style-frame.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-frame-96.txt",
+          "text": "Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: an empty square picture frame of bright red #e02418 lacquered bars, with one jagged orange #ff8a1e lightning bolt at each of the four corners."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32240,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one empty ornamental square picture frame for a spell icon in a fantasy game menu, seen straight on, flat like a border: four slim straight bars of the same thickness and one ornament on each corner, a single-colour black outline, saturated colours with one shadow tone and one highlight, crisp small details; the frame fills the whole square image edge to edge and is symmetrical; the middle is one big empty square hole, about two thirds of the image wide, showing only the transparent background. Subject: an empty square picture frame of bright red #e02418 lacquered bars, with one jagged orange #ff8a1e lightning bolt at each of the four corners. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, cropped subject, picture inside the frame, symbol in the middle, filled centre, gem in the middle, numbers, ground, shadow on the ground, cropped frame."
+    },
+    "at": "2026-12-30T18:43:48.839Z",
+    "usageUsd": 0.005694287988874647,
+    "candidates": [
+      {
+        "file": "storm-a-0.png",
+        "sha256": "9d8fef3cc6a4296ff30db7fa17ddae4206e100bda5f37a90d1c06154d4e5f43d",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "accord-b": {
+    "id": "accord-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ef8ac98a-fa39-4ecc-abbd-9e7501ff65d9",
+    "submittedAt": "2026-12-30T18:44:20.276Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thick polished light blue #6fb2ea steel bars with darker blue #2f6fc0 shadow edges, with one big round shiny blue rivet knob on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32211,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thick polished light blue #6fb2ea steel bars with darker blue #2f6fc0 shadow edges, with one big round shiny blue rivet knob on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:44:20.279Z",
+    "usageUsd": 0.005734287765291002,
+    "candidates": [
+      {
+        "file": "accord-b-0.png",
+        "sha256": "87954f378c8aada03b7a6fbfbfaa4ec6072a6d39f8e7621f90921d329c64efb3",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "accord-c": {
+    "id": "accord-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-80a3ed62-5834-41a3-9fbf-6fc89a7e5fc4",
+    "submittedAt": "2026-12-30T18:44:31.262Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thick polished light blue #6fb2ea steel bars with darker blue #2f6fc0 shadow edges, with one big round shiny blue rivet knob on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32212,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thick polished light blue #6fb2ea steel bars with darker blue #2f6fc0 shadow edges, with one big round shiny blue rivet knob on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:44:31.265Z",
+    "usageUsd": 0.006091336833106148,
+    "candidates": [
+      {
+        "file": "accord-c-0.png",
+        "sha256": "d79d361c9d8274b8d69aab73b0a66276c9901de87672a5874e3d88eb90e8a677",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-b": {
+    "id": "hush-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c806cf22-d6ea-4193-8bbc-2a4e3b2c3041",
+    "submittedAt": "2026-12-30T18:44:39.826Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thick dark plum purple #7a3a7c lacquered wooden bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32231,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thick dark plum purple #7a3a7c lacquered wooden bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:44:39.829Z",
+    "usageUsd": 0.005843414333131579,
+    "candidates": [
+      {
+        "file": "hush-b-0.png",
+        "sha256": "684ea955d72133c7b0486228ad0bfaeedfae4ad271adc36cf582061f4514a736",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-c": {
+    "id": "hush-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-3743f34b-a52e-4777-b370-f4fc6a8c531d",
+    "submittedAt": "2026-12-30T18:44:47.396Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thick dark plum purple #7a3a7c lacquered wooden bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32232,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thick dark plum purple #7a3a7c lacquered wooden bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:44:47.399Z",
+    "usageUsd": 0.005693856928083631,
+    "candidates": [
+      {
+        "file": "hush-c-0.png",
+        "sha256": "e1feb702eb822f7a1c04e6cb99f7e0cd91e229296c8bc4dbc409bb4573d23d99",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "storm-b": {
+    "id": "storm-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ba973835-c633-41fa-8ef7-d4ff1a0ddbdb",
+    "submittedAt": "2026-12-30T18:44:53.800Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thick bright red #e02418 lacquered metal bars, with one big jagged orange yellow #ffa21e lightning bolt on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32241,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thick bright red #e02418 lacquered metal bars, with one big jagged orange yellow #ffa21e lightning bolt on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:44:53.802Z",
+    "usageUsd": 0.005573205179638333,
+    "candidates": [
+      {
+        "file": "storm-b-0.png",
+        "sha256": "23810648c39209ee7d708d3ee22ac7e45282227b445c4967524f8ac6228cd052",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "storm-c": {
+    "id": "storm-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7ee97a9e-db42-46ee-a32b-8d80e47389ec",
+    "submittedAt": "2026-12-30T18:45:00.901Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thick bright red #e02418 lacquered metal bars, with one big jagged orange yellow #ffa21e lightning bolt on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32242,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thick bright red #e02418 lacquered metal bars, with one big jagged orange yellow #ffa21e lightning bolt on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:45:00.903Z",
+    "usageUsd": 0.005591800848642985,
+    "candidates": [
+      {
+        "file": "storm-c-0.png",
+        "sha256": "1bea04281f0fd4aaf817249f24d6958fb7b722c651b6cd7715f643c6f15f1753",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "accord-d": {
+    "id": "accord-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8774e88e-14a6-40c7-a0ae-eedc4c3288a0",
+    "submittedAt": "2026-12-30T18:45:32.772Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin round sky blue #5fa8ee painted bars, with one big round pale blue #bfe0ff button on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32213,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin round sky blue #5fa8ee painted bars, with one big round pale blue #bfe0ff button on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:45:32.776Z",
+    "usageUsd": 0.00594178933567471,
+    "candidates": [
+      {
+        "file": "accord-d-0.png",
+        "sha256": "e46565c1627a12000bcb338d01dad1b6f45f4cab8c30d030ba61d7f396e07791",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "accord-e": {
+    "id": "accord-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ea2149e9-c480-4aeb-9a7b-280f2a24752c",
+    "submittedAt": "2026-12-30T18:45:41.665Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin flat bright blue #4f97e6 bars, with one big round shiny silver blue rivet on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32214,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin flat bright blue #4f97e6 bars, with one big round shiny silver blue rivet on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:45:41.682Z",
+    "usageUsd": 0.005890339083141751,
+    "candidates": [
+      {
+        "file": "accord-e-0.png",
+        "sha256": "5679091981226a854e13f71dace8af4b19395949a0c663bbc32b0628ef30fbb4",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "accord-f": {
+    "id": "accord-f",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f1e4f749-9cbe-4586-8999-16568dfb4ec9",
+    "submittedAt": "2026-12-30T18:45:49.185Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin flat bright blue #4f97e6 bars, with one big round shiny silver blue rivet on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32215,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin flat bright blue #4f97e6 bars, with one big round shiny silver blue rivet on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:45:49.187Z",
+    "usageUsd": 0.005746875339084202,
+    "candidates": [
+      {
+        "file": "accord-f-0.png",
+        "sha256": "18e5cff09ee5c5eabae1e442e0e037de0a40e02253833e1d8757a114a7212760",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-d": {
+    "id": "hush-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-e409d522-67ac-4169-8452-c15d8bf314a3",
+    "submittedAt": "2026-12-30T18:45:55.789Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin bright plum purple #8a4a90 bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32233,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin bright plum purple #8a4a90 bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:45:55.792Z",
+    "usageUsd": 0.00567647557788425,
+    "candidates": [
+      {
+        "file": "hush-d-0.png",
+        "sha256": "8c43c18ac6f5981a2a13c265c452dc6d672b6152a32494e223fe0b49d5816fa5",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-e": {
+    "id": "hush-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-58945a34-1d33-469f-a9a3-4201d47d6370",
+    "submittedAt": "2026-12-30T18:46:03.411Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin bright plum purple #8a4a90 bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32234,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin bright plum purple #8a4a90 bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:46:03.414Z",
+    "usageUsd": 0.0057385960155063205,
+    "candidates": [
+      {
+        "file": "hush-e-0.png",
+        "sha256": "43597a8b2c029050f82002e98ef1acae3c09d5de97a2c9c2a4f9b8952c189da1",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "clock-b": {
+    "id": "clock-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d57ec9ed-31e0-4164-a482-50a276b9fc9b",
+    "submittedAt": "2026-12-30T18:46:09.979Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin shiny yellow brass #f2c21a bars, with one big round yellow brass cog wheel with square teeth on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32221,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin shiny yellow brass #f2c21a bars, with one big round yellow brass cog wheel with square teeth on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, bright saturated colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border."
+    },
+    "at": "2026-12-30T18:46:09.982Z",
+    "usageUsd": 0.0056640538374582924,
+    "candidates": [
+      {
+        "file": "clock-b-0.png",
+        "sha256": "dc2c00e79e9d87aaf35d976fa6a1b0a68a5b1fd9dc5d5de5192ea84e267f8a5c",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-f": {
+    "id": "hush-f",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7030a298-016f-4ef5-b15c-7dbd86abb517",
+    "submittedAt": "2026-12-30T18:46:50.150Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin dusky violet #75508f bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32235,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin dusky violet #75508f bars, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border, pink, magenta."
+    },
+    "at": "2026-12-30T18:46:50.157Z",
+    "usageUsd": 0.0057442307472229,
+    "candidates": [
+      {
+        "file": "hush-f-0.png",
+        "sha256": "8e7a7f8b97afe4fd7b1598477f934544be57290e9e92648fa8fb377d422a8d09",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-g": {
+    "id": "hush-g",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-df3f136e-1210-4018-973a-a5e362fd0372",
+    "submittedAt": "2026-12-30T18:46:57.535Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin dusky plum #6f3f7d bars with a lilac #a77fc0 highlight line, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32236,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin dusky plum #6f3f7d bars with a lilac #a77fc0 highlight line, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border, pink, magenta."
+    },
+    "at": "2026-12-30T18:46:57.539Z",
+    "usageUsd": 0.005593254380755954,
+    "candidates": [
+      {
+        "file": "hush-g-0.png",
+        "sha256": "d395b951dd9a1037f6874d8176eb5c7a7f01de9306be58951320c47253f74d1a",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hush-h": {
+    "id": "hush-h",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4d97a865-63ec-43e9-a04a-d5785e8cad31",
+    "submittedAt": "2026-12-30T18:47:04.375Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a square border made of four thin dusky plum #6f3f7d bars with a lilac #a77fc0 highlight line, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image."
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 32237,
+      "outline": "single color black outline",
+      "detail": "medium detail",
+      "description": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Subject: a square border made of four thin dusky plum #6f3f7d bars with a lilac #a77fc0 highlight line, with one big silver white crescent moon on each of the four corners. Only the border is there, like an empty ring: a wide open gap inside it, nothing in the gap. Straight on, symmetrical, a black outline, muted colours with one shadow tone and one highlight, crisp small details, touching all four edges of the image. Must not include: picture, symbol, gem, panel, checkerboard, text, ground, shadow on the ground, cropped border, pink, magenta."
+    },
+    "at": "2026-12-30T18:47:04.377Z",
+    "usageUsd": 0.005680158058802287,
+    "candidates": [
+      {
+        "file": "hush-h-0.png",
+        "sha256": "cd7d27f490df5fc3f24734b25faaabf0abd20ee4e2748b13e979b17cb219fc95",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  }
+}

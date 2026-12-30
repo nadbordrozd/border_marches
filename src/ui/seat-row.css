@@ -66,12 +66,12 @@
   clip-path: path("M5 7Q31 11 56 4Q81 11 107 7V72Q106 104 56 123Q6 104 5 72Z");
 }
 
+/* The creature as it stands on the map, at its own size. */
 .seat-head {
   position: absolute;
-  top: 15px;
-  left: 8px;
-  width: 96px;
-  height: 96px;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
   image-rendering: pixelated;
   filter: drop-shadow(0 2px 0 rgb(0 0 0 / 45%));
 }
@@ -327,8 +327,6 @@
 }
 
 .seat-tip-army img {
-  width: 64px;
-  height: auto;
   image-rendering: pixelated;
 }
 

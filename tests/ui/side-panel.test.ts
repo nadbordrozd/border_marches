@@ -125,7 +125,9 @@ describe("town pictures (bead bzc.94)", () => {
     for (const art of TOWN_3X2_ASSETS) {
       const at = townThumbPlacement(art);
       const scale = at.width / art.w;
-      expect(scale, art.key).toBeLessThanOrEqual(1);
+      // Its own size or a whole fraction of it (bead bzc.322.2).
+      const part = Math.round(1 / scale);
+      expect(1 / scale, art.key).toBeCloseTo(part, 1);
       expect(at.height / art.h).toBeCloseTo(scale, 2);
       // The opaque box, in the picture box's coordinates (centre at w/2).
       const left = TOWN_THUMB.w / 2 + at.fromCentre + art.box.x * scale;
@@ -138,8 +140,13 @@ describe("town pictures (bead bzc.94)", () => {
       expect(foot, art.key).toBeCloseTo(TOWN_THUMB.h - margin, 1);
       // Centred across.
       expect(Math.abs(left - (TOWN_THUMB.w - right))).toBeLessThan(0.1);
-      // As large as fits: one side touches its margin.
-      expect(Math.min(left - margin, top - margin), art.key).toBeLessThan(0.1);
+      // As large as fits: the next larger fraction would not.
+      if (part > 1)
+        expect(
+          art.box.w / (part - 1) > TOWN_THUMB.w - 2 * margin ||
+            art.box.h / (part - 1) > TOWN_THUMB.h - 2 * margin,
+          art.key,
+        ).toBe(true);
     }
   });
 

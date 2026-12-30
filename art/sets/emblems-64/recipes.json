@@ -1,0 +1,89 @@
+{
+  "set": "emblems-64",
+  "bead": "border_marches-bzc.322.2",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "The five school emblems at 64 x 64 with the icons-64 recipe, for the magic wheel (bead bzc.322.2): the 32 px emblems (icons-heroes/emblems-a) stood there at 2x beside pictures at 1x. The same five things: a green bud, a scroll with a blue ribbon, a brass pocket watch, a plum lantern, a red and orange bolt. The 32 px emblems stay for bookmarks and small lists. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "styleChest": {
+      "file": "art/masters/big-pickups/treasures-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-icon-64"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleChest",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "schools-a",
+      "concept": "school:bloom school:accord school:clock",
+      "width": 64,
+      "height": 64,
+      "seed": 32251,
+      "covers": [
+        "bloom",
+        "accord",
+        "clock"
+      ],
+      "subject": "Subject: a symbol of one school of magic, one single big simple object filling the image, each image a different one of these 3 things, each about equally often: (1) a fat bright green #4caf50 flower bud about to open, on a short stem with two big leaves; (2) a rolled cream parchment scroll lying diagonally from the bottom left to the top right, tied with a blue #3f7fd9 ribbon with a bow; (3) a round brass #d4a017 pocket watch with a cream face, two black hands and a winding knob on top."
+    },
+    {
+      "id": "schools-b",
+      "concept": "school:hush school:storm",
+      "width": 64,
+      "height": 64,
+      "seed": 32252,
+      "covers": [
+        "hush",
+        "storm"
+      ],
+      "subject": "Subject: a symbol of one school of magic, one single big simple object filling the image, each image a different one of these 2 things, each about equally often: (1) a plum purple #6a3f8a iron hand lantern with a ring on top and a small calm candle flame glowing behind its glass; (2) one big jagged lightning bolt, orange #ff8a1e with a red #d9472b shadow side and a yellow highlight, pointing down."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/icons/schools-64/bloom.png",
+      "from": "schools-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/schools-64/accord.png",
+      "from": "schools-a#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/schools-64/clock.png",
+      "from": "schools-a#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/schools-64/hush.png",
+      "from": "schools-b#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/schools-64/storm.png",
+      "from": "schools-b#11",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

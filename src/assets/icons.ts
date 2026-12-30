@@ -451,12 +451,25 @@ export const LARGE_ICON_ASSETS: readonly IconAsset[] = ICON_KINDS.flatMap(
     ),
 );
 
-/** 16 px condition and ground icons for stack and hex overlays in battle. */
+/**
+ * 16 px takes: the conditions for stack overlays in battle, the school
+ * emblems for keyword boxes and the magic wheel's cards (bead bzc.322.2).
+ */
 export const SMALL_ICON_ASSETS: readonly IconAsset[] = [
   ...iconIds("condition").map((id) =>
     iconAsset("condition", id, "conditions-16", 16),
   ),
+  ...iconIds("school").map((id) => iconAsset("school", id, "schools-16", 16)),
 ];
+
+/**
+ * The school emblems at 64 px, for places that show them that large (the
+ * magic wheel, a card's head); lists and bookmarks keep the 32 px ones,
+ * which are drawn for that size (bead bzc.322.2).
+ */
+export const EMBLEM_ICON_ASSETS: readonly IconAsset[] = iconIds("school").map(
+  (id) => iconAsset("school", id, "schools-64", 64),
+);
 
 /** A battle marker that is not catalogue content (see {@link MARKER_ICONS}). */
 export type MarkerId = "shell";
@@ -601,6 +614,7 @@ export const ALL_ICON_ASSETS: readonly IconAsset[] = [
   ...ICON_ASSETS,
   ...LARGE_ICON_ASSETS,
   ...SMALL_ICON_ASSETS,
+  ...EMBLEM_ICON_ASSETS,
   ...Object.values(MARKER_ICONS).flatMap((m) => [m[32], m[16]]),
   ...Object.values(CREATURE_PAGE_ICONS).flatMap((page) =>
     page.small === undefined ? [page.asset] : [page.asset, page.small],
@@ -614,6 +628,9 @@ const BY_KIND_ID: ReadonlyMap<string, IconAsset> = new Map(
 );
 const LARGE_BY_ID: ReadonlyMap<string, IconAsset> = new Map(
   LARGE_ICON_ASSETS.map((asset) => [`${asset.kind}:${asset.id}`, asset]),
+);
+const EMBLEM_BY_ID: ReadonlyMap<string, IconAsset> = new Map(
+  EMBLEM_ICON_ASSETS.map((asset) => [`${asset.kind}:${asset.id}`, asset]),
 );
 const SMALL_BY_ID: ReadonlyMap<string, IconAsset> = new Map(
   SMALL_ICON_ASSETS.map((asset) => [`${asset.kind}:${asset.id}`, asset]),
@@ -685,9 +702,9 @@ export type IconSize = 16 | 32 | 64;
  * resolve to the kind's fallback (`fallback: true`); this never throws.
  * Each content id has one icon file: the 64 px redraw for the kinds of
  * {@link ICONS_64}, the 32 px symbol for the others. `size: 16` asks for the
- * 16 px overlay variant where one exists (conditions), `size: 16` or `32`
- * for a creature page's 32 px take where one exists (War Paint); otherwise
- * the size is ignored.
+ * 16 px take where one exists (conditions, schools), `size: 64` for a
+ * school's 64 px emblem, `size: 16` or `32` for a creature page's 32 px take
+ * where one exists (War Paint); otherwise the size is ignored.
  */
 export function iconFor(
   kind: IconKind,
@@ -766,6 +783,7 @@ export function iconFor(
   const key = `${kind}:${id}`;
   const own =
     (size === 16 ? SMALL_BY_ID.get(key) : undefined) ??
+    (size === 64 ? EMBLEM_BY_ID.get(key) : undefined) ??
     LARGE_BY_ID.get(key) ??
     BY_KIND_ID.get(key);
   const frameId = content?.frame ?? null;

@@ -78,8 +78,8 @@ separate negative field). Output steps: `crop {x,y,width,height}`,
 `scale {factor}` (nearest), `downscale {factor}` (pixel-art aware),
 `edits {pixels: [[x,y,"#rrggbb"|"transparent"]]}`, `plate {size,scale,background}`,
 `pad {width,height,anchor}`, `flipX`, `key {colour,cut,spill,speck}` (cuts a sprite out
-of flat magenta, or `colour`: hard alpha, no pink edge, violets kept), `trim` (to the opaque
-box), `stretchRows {from,to,add}` (repeats sky rows), `earth
+of flat magenta, or `colour`: hard alpha, no pink edge, violets kept), `hollow {near}` (opens a frame whose middle came back painted
+over) and `gild {rim}` (its gold rim), `trim` (to the opaque box), `stretchRows {from,to,add}` (repeats sky rows), `earth
 {mean,keep,from,seed}` (grain on a painted land's flat plots), `skyAbove
 {add,moon,row,cloud,seed}` and `thinMist {x,y,width,height,colour,seed}` (night sky
 added over a moon, a mist's hard edge thinned). Only PNG outputs are derived.

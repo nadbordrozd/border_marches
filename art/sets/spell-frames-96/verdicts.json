@@ -1,0 +1,102 @@
+{
+  "bloom-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "twisted vine, one leaf a corner, open middle",
+    "at": "2026-12-30T18:52:47.614Z"
+  },
+  "accord-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "steel bars and rivets; the black panel in the middle is cleared by the hollow step",
+    "at": "2026-12-30T18:52:47.735Z"
+  },
+  "clock-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "real cog wheels at the corners, open middle",
+    "at": "2026-12-30T18:52:47.867Z"
+  },
+  "hush-g#0": {
+    "verdict": "ACCEPTED",
+    "notes": "plum bars with a lilac line, clean silver moons, open middle",
+    "at": "2026-12-30T18:52:48.113Z"
+  },
+  "storm-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "red bars, short clear bolts, open middle",
+    "at": "2026-12-30T18:52:48.284Z"
+  },
+  "clock-a#0": {
+    "verdict": "REJECTED",
+    "notes": "corners read as pipe joints, not cogs",
+    "at": "2026-12-30T18:52:48.429Z"
+  },
+  "hush-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a painted checkerboard, no bars",
+    "at": "2026-12-30T18:52:48.665Z"
+  },
+  "storm-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a painted checkerboard, no bars",
+    "at": "2026-12-30T18:52:48.822Z"
+  },
+  "accord-b#0": {
+    "verdict": "REJECTED",
+    "notes": "bars see-through between two lines, filled middle",
+    "at": "2026-12-30T18:52:48.963Z"
+  },
+  "accord-c#0": {
+    "verdict": "REJECTED",
+    "notes": "bars too thick for a 64 px icon",
+    "at": "2026-12-30T18:52:49.157Z"
+  },
+  "accord-d#0": {
+    "verdict": "REJECTED",
+    "notes": "plain, reads as plastic pipes",
+    "at": "2026-12-30T18:52:49.561Z"
+  },
+  "accord-e#0": {
+    "verdict": "REJECTED",
+    "notes": "patchy bars, filled middle",
+    "at": "2026-12-30T18:52:49.715Z"
+  },
+  "accord-f#0": {
+    "verdict": "REJECTED",
+    "notes": "no bars",
+    "at": "2026-12-30T18:52:49.882Z"
+  },
+  "hush-b#0": {
+    "verdict": "REJECTED",
+    "notes": "holes in the wood grain",
+    "at": "2026-12-30T18:52:50.163Z"
+  },
+  "hush-c#0": {
+    "verdict": "REJECTED",
+    "notes": "holes in the wood grain, filled middle",
+    "at": "2026-12-30T18:52:50.719Z"
+  },
+  "hush-d#0": {
+    "verdict": "REJECTED",
+    "notes": "magenta, louder than the school's plum",
+    "at": "2026-12-30T18:52:51.072Z"
+  },
+  "hush-e#0": {
+    "verdict": "REJECTED",
+    "notes": "no bars",
+    "at": "2026-12-30T18:52:51.293Z"
+  },
+  "hush-f#0": {
+    "verdict": "REJECTED",
+    "notes": "no bars",
+    "at": "2026-12-30T18:52:51.491Z"
+  },
+  "hush-h#0": {
+    "verdict": "REJECTED",
+    "notes": "no bars, one moon broken",
+    "at": "2026-12-30T18:52:51.684Z"
+  },
+  "storm-c#0": {
+    "verdict": "REJECTED",
+    "notes": "bolts reach too far into the picture",
+    "at": "2026-12-30T18:52:51.880Z"
+  }
+}

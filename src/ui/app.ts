@@ -322,10 +322,23 @@ function namedPoster(def: NamedMapDef): MarkedPoster {
  * the one of the seat pointed at.
  */
 function markedPoster(
-  picture: HTMLElement,
+  picture: HTMLImageElement | HTMLCanvasElement,
   starts: PosterStarts,
 ): MarkedPoster {
   const root = el("div.gm-map-big", picture);
+  // A cell is a whole number of pixels (game.css, bead bzc.322.2).
+  const sized = (): void =>
+    root.style.setProperty(
+      "--cells",
+      String(
+        picture instanceof HTMLImageElement
+          ? picture.naturalWidth
+          : picture.width,
+      ),
+    );
+  if (picture instanceof HTMLImageElement && !picture.complete)
+    picture.addEventListener("load", sized, { once: true });
+  else sized();
   const pins = starts.flatMap((towns, seat) =>
     towns.map(([x = 0, y = 0]) => {
       const pin = el("span.gm-start", el("span.gm-start-shield"));

@@ -644,6 +644,11 @@ async function mapDialogs() {
     await sleep(600);
     await noKeys(name);
     if (name === "menu") {
+      // On a busy machine the box is still opening, its buttons a hair small.
+      await waitFor(
+        "document.getAnimations().every((a) => a.playState !== 'running' || !a.effect.target.closest('.gm-backdrop'))",
+        "the menu to stand still",
+      );
       const less = await smallTargets();
       check(less.length === 0, `menu buttons at least 40 px ${less}`);
       await sliders("menu");

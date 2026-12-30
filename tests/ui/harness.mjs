@@ -12,6 +12,10 @@
 //   --size=1280x800,...   window sizes; a "t" after one makes it a touch
 //                         tablet (coarse pointer, no hover)
 //   --timeout=<seconds>   the limit of the whole run
+//   --pictures            also write pictures-<size>.json: per shot, every
+//                         picture with its own size and the size it is drawn
+//                         at (screen-pictures.mjs), and what the canvases
+//                         drew since the shot before
 //
 // Every limit counts only the time the computer is awake (awake-timer.mjs).
 // A check fails, by itself, on: an exception or console.error in the page, a
@@ -33,6 +37,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { awakeTimeout } from "./awake-timer.mjs";
 import { auditScreen } from "./screen-audit.mjs";
+import { lookAtPictures, watchCanvases } from "./screen-pictures.mjs";
 import { startServer } from "./server.mjs";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -65,6 +70,8 @@ export let H = 0;
 export let TOUCH = false;
 /** The window as it stands in file names: 1280x800, 1024x768-touch. */
 export let TAG = "";
+/** Device pixels per CSS pixel. */
+let DPR = 1;
 
 export const shots = [];
 export const failures = [];
@@ -303,6 +310,10 @@ async function attach(target) {
   await send("Runtime.enable");
   await send("Page.enable");
   await send("Network.enable");
+  if (flags.pictures !== undefined)
+    await send("Page.addScriptToEvaluateOnNewDocument", {
+      source: `(${watchCanvases})()`,
+    });
 }
 
 /** What the page tells unasked: its errors and its requests. */
@@ -374,7 +385,7 @@ export const waitMaybe = (expression, timeout) =>
 
 /** The window's size, its input and the page's device pixel ratio. */
 export async function setSize({ w, h, touch = false }, dpr = touch ? 2 : 1) {
-  [W, H, TOUCH] = [w, h, touch];
+  [W, H, TOUCH, DPR] = [w, h, touch, dpr];
   TAG = `${w}x${h}${touch ? "-touch" : ""}`;
   await send("Emulation.setDeviceMetricsOverride", {
     width: w,
@@ -453,7 +464,21 @@ export async function shot(label, { clip, audit = true } = {}) {
         continue;
       fail(`${label} ${TAG}: ${fault}`);
     }
+  if (flags.pictures !== undefined) await listPictures(label);
   await picture(join(OUT, `${label}-${TAG}.png`), clip);
+}
+
+const pictures = {};
+async function listPictures(label) {
+  const here = (pictures[`${TAG}@${DPR}`] ??= {});
+  here[label] = {
+    page: await evaluate(`(${lookAtPictures})([])`),
+    canvas: await evaluate("window.__bmDrawn?.() ?? []"),
+  };
+  writeFileSync(
+    join(OUT, `pictures-${TAG}@${DPR}.json`),
+    `${JSON.stringify(here)}\n`,
+  );
 }
 
 // ---------------------------------------------------------------- game

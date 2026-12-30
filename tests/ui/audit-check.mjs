@@ -21,6 +21,18 @@ const STYLE = `
   .box { width: 120px; height: 24px; overflow: hidden; white-space: nowrap; }
   .gm-backdrop { inset: 0; background: #000c; }`;
 
+/** A picture of 40 x 40 drawn at `w` x `h`, sharp unless `smooth`. */
+const drawn = (w, h = w, smooth = false) =>
+  `<canvas width="40" height="40" style="display:block;width:${w}px;height:${h}px;image-rendering:${smooth ? "auto" : "pixelated"}"></canvas>`;
+/** One pixel, for a picture CSS lays under something. */
+const DOT =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+/** A painted screen's stage drawn at `k`, with `inside` on it. */
+const staged = (k, inside) =>
+  `<div class="ps-backdrop"><div class="ps-stage" style="scale:${k}">${inside}</div></div>`;
+const under = (size) =>
+  `<div style="left:10px;top:10px;width:90px;height:90px;image-rendering:pixelated;background-image:linear-gradient(rgb(0 0 0 / 10%), rgb(0, 0, 0)), url('${DOT}');background-size:50px 50px, ${size}"></div>`;
+
 /** Each: what stands on the page, and the fault it is ("" for none). */
 const CASES = [
   // Faults.
@@ -66,7 +78,57 @@ const CASES = [
     `<div class="gm-backdrop"><div class="box" style="left:10px;top:10px">In a dialog, and far too long</div></div>`,
     "cut: div.box",
   ],
+  [drawn(60), "scale: canvas, canvas (40x40) at 1.5: no whole size"],
+  [drawn(33), "scale: canvas, canvas (40x40) at 0.825: no whole size"],
+  [drawn(20), "scale: canvas, canvas (40x40) at 0.5: pixels dropped"],
+  [drawn(80, 80, true), "scale: canvas, canvas (40x40) at 2: blurred"],
+  [drawn(80, 40), "scale: canvas, canvas (40x40) at 2 x 1: stretched"],
+  [drawn(120), "scale: canvas, canvas (40x40) at 3: too large"],
+  [
+    `<div style="transform:scale(1.5)">${drawn(40)}</div>`,
+    "scale: canvas, canvas (40x40) at 1.5: no whole size",
+  ],
+  [
+    `<div style="zoom:0.7">${drawn(40, 40, true)}</div>`,
+    "scale: canvas, canvas (40x40) at 0.7: no whole size",
+  ],
+  [under("5px 5px"), "scale: div background"],
+  // On a painted screen a picture is measured against its stage.
+  [
+    staged(2, drawn(60)),
+    "scale: .ps-stage > canvas, canvas (40x40) at 1.5 on a stage at 2: larger than its neighbours",
+  ],
+  [
+    staged(1, drawn(80)),
+    "scale: .ps-stage > canvas, canvas (40x40) at 2 on a stage at 1: larger than its neighbours",
+  ],
+  [
+    staged(0.9, drawn(30, 30, true)),
+    "scale: .ps-stage > canvas, canvas (40x40) at 0.75 on a stage at 0.9: no whole size",
+  ],
+  [
+    staged(0.9, drawn(40)),
+    "scale: .ps-stage > canvas, canvas (40x40) at 1 on a stage at 0.9: pixels dropped",
+  ],
+  [
+    staged(1.3, drawn(40)),
+    "scale: .ps-stage > canvas, canvas (40x40) at 1 on a stage at 1.3: the stage has no whole size",
+  ],
   // No faults.
+  [drawn(40), ""],
+  [staged(3, drawn(40)), ""],
+  [staged(0.9, drawn(40, 40, true)), ""],
+  [staged(2, drawn(20, 20, true)), ""],
+  [staged(2, `<div class="box">Fits its box</div>`), ""],
+  [
+    staged(2, `<div class="box">Far too long for its little box</div>`),
+    "cut: div.box",
+  ],
+  [drawn(80), ""],
+  [drawn(20, 20, true), ""],
+  [`<div style="zoom:2">${drawn(40)}</div>`, ""],
+  [under("2px 2px"), ""],
+  [`${drawn(60)}<div class="gm-backdrop"></div>`, ""],
   [`<div class="box" style="left:10px;top:10px">Fits</div>`, ""],
   [
     `<div style="left:0;top:0;width:200px;height:50px;overflow:auto"><button style="top:100px;left:0">A scroll away</button></div>`,

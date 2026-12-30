@@ -1,0 +1,94 @@
+{
+  "set": "symbols-16",
+  "bead": "border_marches-bzc.322.2",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "The four resources and the five school emblems made at 16 x 16 for the places that show them that small: prices, keyword boxes, the magic wheel's cards (bead bzc.322.2). The 32 px files were drawn there at half size, which drops every other pixel. Same recipe as the 16 px condition badges (icons-conditions-books). Never downscaled or mirrored. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {},
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-bottom-left",
+      "class-symbol-16"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "symbols-a",
+      "concept": "resources and schools",
+      "width": 16,
+      "height": 16,
+      "seed": 32261,
+      "covers": [
+        "gold",
+        "wood",
+        "ore",
+        "essence",
+        "bloom",
+        "accord",
+        "clock",
+        "hush",
+        "storm"
+      ],
+      "subject": "Subject: each image shows exactly one of these 9 things, each thing about equally often: (1) a stack of three thick lemon yellow gold coins; (2) three brown cut logs in a little pyramid with pale cut ends; (3) one chunky lump of dark slate grey ore with a pale silver vein; (4) three upright pointed bright violet crystals; (5) a bright green flower bud with two leaves; (6) a rolled cream scroll tied with a blue ribbon; (7) a round brass pocket watch with a cream face; (8) a plum purple lantern with a small yellow flame; (9) one jagged orange and red lightning bolt."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/ui/resources-16/gold.png",
+      "from": "symbols-a#40",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/ui/resources-16/wood.png",
+      "from": "symbols-a#9",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/ui/resources-16/ore.png",
+      "from": "symbols-a#10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/ui/resources-16/essence.png",
+      "from": "symbols-a#11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/icons/schools-16/bloom.png",
+      "from": "symbols-a#12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/icons/schools-16/accord.png",
+      "from": "symbols-a#5",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/icons/schools-16/clock.png",
+      "from": "symbols-a#45",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/icons/schools-16/hush.png",
+      "from": "symbols-a#38",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/icons/schools-16/storm.png",
+      "from": "symbols-a#39",
+      "width": 16,
+      "height": 16
+    }
+  ]
+}

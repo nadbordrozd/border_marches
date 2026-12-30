@@ -153,9 +153,6 @@ export const FRAME_SIZE = frames.size;
 export const HOLES: Readonly<
   Record<School, { x: number; y: number; width: number; height: number }>
 > = frames.holes;
-/** Pixel scale of the medallion (frame and icon) in the book. */
-const SCALE = 2;
-
 // --------------------------------------------------------------- the hook
 
 let schoolsOfMagic: ((ranks: SchoolRanks) => void) | null = null;
@@ -217,17 +214,17 @@ export interface SpreadHandle {
 /** The medallion: parchment, the school's frame, the icon on top. */
 export function medallion(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
   const m = el("span.sb-medal");
-  const size = FRAME_SIZE * SCALE;
+  const size = FRAME_SIZE;
   m.style.width = `${size}px`;
   m.style.height = `${size}px`;
   const school = card.school;
   if (school !== null) {
     const hole = HOLES[school];
     const parch = el("span.sb-parch");
-    parch.style.left = `${hole.x * SCALE}px`;
-    parch.style.top = `${hole.y * SCALE}px`;
-    parch.style.width = `${hole.width * SCALE}px`;
-    parch.style.height = `${hole.height * SCALE}px`;
+    parch.style.left = `${hole.x}px`;
+    parch.style.top = `${hole.y}px`;
+    parch.style.width = `${hole.width}px`;
+    parch.style.height = `${hole.height}px`;
     const frame = el("img.sb-frame");
     frame.src = imageUrl(cardFrame(card, ranks) ?? frameKey(school, false));
     frame.width = size;
@@ -237,7 +234,7 @@ export function medallion(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
     m.append(parch, frame);
   } else m.classList.add("sb-medal-plain");
   const icon = iconElement(card.icon, card.id, {
-    scale: SCALE,
+    scale: 2,
     className: "sb-icon",
     framed: false,
   });
@@ -440,8 +437,8 @@ export function renderSpread(
   const legendFrame = (gilded: boolean): HTMLElement => {
     const i = el("img.sb-legend-frame");
     i.src = imageUrl(frameKey("bloom", gilded));
-    i.width = FRAME_SIZE;
-    i.height = FRAME_SIZE;
+    i.width = FRAME_SIZE / 2;
+    i.height = FRAME_SIZE / 2;
     i.alt = "";
     return i;
   };
