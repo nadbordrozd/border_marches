@@ -1,0 +1,351 @@
+/*
+ * The market stall (src/ui/town-market.ts, docs/art/classes/ui.md):
+ * everything stands on public/assets/ui/market/stall.webp, 996 x 744, at
+ * pixel positions of that picture (art/ui/market.json). The scroll, the
+ * slider and the plaque are the recruiting yard's (muster.css).
+ */
+.gm-market-dialog.ps-stage {
+  --mu-gold: #ffdf8e;
+  --mu-font: Georgia, "Times New Roman", serif;
+  --mu-paper-ink: #2c1a0c;
+}
+
+.gm-market-dialog.ps-stage > .gm-modal-title {
+  position: absolute;
+  z-index: 2;
+  left: 353px;
+  top: 12px;
+  box-sizing: border-box;
+  width: 290px;
+  height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  font: bold 20px/34px var(--mu-font);
+  color: var(--mu-gold);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #000;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 2px #8a6530,
+    0 3px 4px rgb(0 0 0 / 60%);
+}
+
+.gm-market-dialog.ps-stage > .gm-modal-buttons {
+  right: 0;
+  top: 5px;
+}
+
+.mk {
+  position: absolute;
+  inset: 0;
+  color: #f3e6c8;
+}
+
+.mk-stall,
+.mk-awning,
+.mk-shade,
+.mk-glow,
+.mk-scales,
+.mk-pan,
+.mk-pan img,
+.mk-good,
+.mk-heap,
+.mk-plate,
+.mk-sign,
+.mk-deal {
+  position: absolute;
+}
+
+.mk-stall {
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 70%));
+}
+
+.mk-awning {
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* The awning's shadow on the shelves behind it. */
+.mk-shade {
+  left: 0;
+  top: 60px;
+  width: 996px;
+  height: 110px;
+  background: linear-gradient(rgb(8 3 8 / 78%) 40%, transparent);
+  pointer-events: none;
+}
+
+.mk :focus-visible {
+  outline: 2px solid var(--gm-focus);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------- the trader's corner */
+
+.mk-trader {
+  left: 400px;
+  top: 202px;
+  cursor: help;
+}
+
+/* The lantern over her, burning. */
+.mk-glow {
+  left: 398px;
+  top: 78px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(closest-side, rgb(255 190 90 / 34%), transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: mk-lantern 3.4s steps(6) infinite;
+}
+
+@keyframes mk-lantern {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.82;
+  }
+
+  70% {
+    opacity: 0.95;
+  }
+}
+
+.mk-scales {
+  left: 368px;
+  top: 344px;
+  width: 262px;
+  height: 206px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 55%));
+}
+
+.mk-pan {
+  top: 114px;
+  width: 0;
+  height: 0;
+}
+
+.mk-pan-give {
+  left: 50px;
+}
+
+.mk-pan-get {
+  left: 212px;
+}
+
+.mk-pan img {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  image-rendering: pixelated;
+}
+
+/* ------------------------------------------------------- the shelves */
+
+.mk-rack {
+  position: absolute;
+  top: 96px;
+  width: 332px;
+  height: 424px;
+}
+
+.mk-rack[data-side="give"] {
+  left: 0;
+}
+
+.mk-rack[data-side="get"] {
+  left: 664px;
+}
+
+.mk-sign {
+  z-index: 1;
+  left: 96px;
+  top: 14px;
+  box-sizing: border-box;
+  width: 140px;
+  height: 30px;
+  margin: 0;
+  font: bold 17px/28px var(--mu-font);
+  color: var(--mu-gold);
+  text-align: center;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px #8a6530,
+    0 3px 4px rgb(0 0 0 / 55%);
+}
+
+.mk-good {
+  width: 144px;
+  height: 162px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.mk-good[data-resource="gold"],
+.mk-good[data-resource="ore"] {
+  left: 18px;
+}
+
+.mk-good[data-resource="wood"],
+.mk-good[data-resource="essence"] {
+  left: 171px;
+}
+
+.mk-good[data-resource="gold"],
+.mk-good[data-resource="wood"] {
+  top: 50px;
+}
+
+.mk-good[data-resource="ore"],
+.mk-good[data-resource="essence"] {
+  top: 259px;
+}
+
+.mk-heap {
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 0;
+  filter: brightness(0.9);
+}
+
+/* Lamplight behind what is chosen. */
+.mk-good::before {
+  position: absolute;
+  inset: 0 0 24px;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 206 110 / 85%),
+    rgb(214 130 40 / 42%) 55%,
+    transparent
+  );
+  opacity: 0;
+  content: "";
+}
+
+.mk-good:hover::before {
+  opacity: 0.4;
+}
+
+.mk-good.mk-on::before {
+  opacity: 1;
+}
+
+.mk-on .mk-heap {
+  filter: brightness(1.1);
+}
+
+.mk-none:not(.mk-on) .mk-heap {
+  filter: brightness(0.42) saturate(0.6);
+}
+
+.mk-plate {
+  left: 2px;
+  bottom: 0;
+  box-sizing: border-box;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 30px;
+  font: 15px/28px var(--mu-font);
+  color: #f3e6c8;
+  white-space: nowrap;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px #8a6530,
+    0 3px 4px rgb(0 0 0 / 55%);
+}
+
+.mk-plate b {
+  font-size: 17px;
+  color: #fff3cf;
+}
+
+.mk-on .mk-plate {
+  background: #3d1d10;
+  box-shadow:
+    inset 0 0 0 2px #ffd36a,
+    0 3px 4px rgb(0 0 0 / 55%);
+}
+
+/* ------------------------------------------------------- the counter */
+
+.mk .mu-sheet {
+  left: 22px;
+  top: 576px;
+}
+
+.mk .mu-act {
+  left: 696px;
+  top: 604px;
+}
+
+.mk-deal {
+  left: 40px;
+  right: 40px;
+  top: 28px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  font: 18px/38px var(--mu-font);
+  white-space: nowrap;
+}
+
+.mk-part {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.mk-part img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+.mk-part b {
+  font-size: 26px;
+  color: #6d1f10;
+}
+
+.mk-for {
+  font-size: 26px;
+}
+
+.mk-change {
+  font-size: 16px;
+}
+
+.mk .mu-why {
+  text-align: center;
+}
+
+.mk .mu-pick[hidden],
+.mk .mu-why[hidden] {
+  display: none;
+}

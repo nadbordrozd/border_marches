@@ -22,6 +22,8 @@ import {
 } from "../assets/town-art.ts";
 import { artMissing } from "../assets/missing-art.ts";
 import {
+  BUILDER_PICTURES,
+  marketPictures,
   musterPictures,
   sceneRoom,
   TAVERN_PICTURES,
@@ -217,6 +219,8 @@ function fetchRooms(state: GameState, townId: string): void {
     ...Object.values(sceneRoom(town.faction)),
     ...TAVERN_PICTURES,
     ...musterPictures([town.faction]),
+    ...marketPictures([town.faction]),
+    ...BUILDER_PICTURES,
   ]);
   preloadHeroPortraits(tavernOffer(state, town.owner));
 }
@@ -339,7 +343,10 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     };
 
     const visitTavern = (): void => void openTavern(host, townId, render);
-    const visitMarket = (): void => void openMarket(host, render).then(render);
+    const visitMarket = (): void => {
+      const town = host.state().towns[townId];
+      if (town !== undefined) void openMarket(host, town, render).then(render);
+    };
 
     const follow = (choice: BuildChoice): void => {
       switch (choice.kind) {

@@ -326,6 +326,219 @@ const typed = (name) =>
   );
 
 /**
+ * Every building of the plan and each of its levels, chosen in turn: its
+ * words stay on the scroll, its price and the plaque's words in their boxes.
+ */
+async function everyBuilding(name) {
+  const seen = await evaluate(`(() => {
+    const bad = [];
+    let n = 0;
+    const inside = (what, inner, outer) => {
+      const o = outer.getBoundingClientRect();
+      for (const i of inner) {
+        const r = i.getBoundingClientRect();
+        if (r.width > 0 && (r.left < o.left - 1 || r.right > o.right + 1 || r.top < o.top - 1 || r.bottom > o.bottom + 1))
+          bad.push(what + ' "' + i.textContent.trim().slice(0, 40) + '" out by ' + [o.left - r.left, r.right - o.right, o.top - r.top, r.bottom - o.bottom].map(Math.round));
+      }
+    };
+    const look = (id) => {
+      n++;
+      const told = document.querySelector('.tb-told');
+      const head = told.querySelector('.tb-head').getBoundingClientRect();
+      inside(id, told.querySelectorAll('.tb-words > *:not(.tb-links), .tb-links > b, .tb-picture, .tb-head > *:not(.gm-build-levels, .gm-build-guild)'), told);
+      for (const w of told.querySelectorAll('.tb-words > *:not(.tb-links)'))
+        if (w.getBoundingClientRect().top < head.top + 26) bad.push(id + ': over its name');
+      const names = [...told.querySelectorAll('.gm-build-link')].map((l) => l.getBoundingClientRect());
+      names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
+        if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2)
+          bad.push(id + ': two names to press lie over one another');
+      }));
+      inside(id, document.querySelectorAll('.gm-build-act b'), document.querySelector('.gm-build-act'));
+      inside(id, document.querySelectorAll('.gm-build-cost > *'), document.querySelector('.tb-price'));
+    };
+    for (const site of document.querySelectorAll('.gm-build-main')) {
+      site.click();
+      look(site.dataset.building);
+      for (let i = 0; i < document.querySelectorAll('.gm-build-level').length; i++) {
+        document.querySelectorAll('.gm-build-level')[i].click();
+        look(document.querySelector('.tb-told').dataset.building);
+      }
+    }
+    return { n, bad: [...new Set(bad)] };
+  })()`);
+  check(
+    seen.n >= 20 && seen.bad.length === 0,
+    `${name} ${W}x${H}: ${seen.n} buildings, ${seen.bad.slice(0, 8).join("; ")}`,
+  );
+}
+
+/**
+ * The contrast of every word on the open painted screen with what is drawn
+ * under it (WCAG): the last picture or opaque ground before it, averaged.
+ */
+async function legible(name) {
+  const bad = await evaluate(`(() => {
+    const stage = document.querySelector('.ps-stage');
+    const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const rgba = (t) => { const m = t.match(/[\\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1]; };
+    const pictures = [...stage.querySelectorAll('img, canvas')];
+    const pad = document.createElement('canvas');
+    const ctx = pad.getContext('2d', { willReadFrequently: true });
+    const under = (n, r) => {
+      // An opaque colour, or the middle of a gradient's.
+      const fill = (e) => {
+        const css = getComputedStyle(e);
+        const stops = (/gradient/.test(css.backgroundImage) ? css.backgroundImage.match(/rgba?\\([^)]*\\)/g) : [css.backgroundColor]).map(rgba);
+        if (stops.some((c) => c[3] < 0.95)) return null;
+        return [0, 1, 2].map((i) => stops.reduce((sum, c) => sum + c[i], 0) / stops.length);
+      };
+      let ground = n;
+      while (ground !== stage && fill(ground) === null) ground = ground.parentElement;
+      const solid = ground === stage ? null : fill(ground);
+      const title = n.closest('.gm-modal-title') !== null;
+      for (const p of pictures.toReversed()) {
+        // The title is written over the whole scene, though it comes first.
+        if (!title && !(p.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        if (solid !== null && !ground.contains(p)) continue;
+        const b = p.getBoundingClientRect();
+        if (b.width === 0 || r.left < b.left || r.right > b.right || r.top < b.top || r.bottom > b.bottom) continue;
+        const k = (p.naturalWidth || p.width) / b.width;
+        pad.width = Math.ceil(r.width); pad.height = Math.ceil(r.height);
+        ctx.filter = getComputedStyle(p).filter;
+        ctx.drawImage(p, (r.left - b.left) * k, (r.top - b.top) * k, r.width * k, r.height * k, 0, 0, pad.width, pad.height);
+        const d = ctx.getImageData(0, 0, pad.width, pad.height).data;
+        const sum = [0, 0, 0, 0];
+        for (let i = 0; i < d.length; i++) sum[i % 4] += d[i];
+        if (sum[3] / (d.length / 4) < 240) continue;
+        return sum.slice(0, 3).map((v) => v / (d.length / 4));
+      }
+      return solid;
+    };
+    const out = [];
+    const walk = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const n = walk.currentNode.parentElement;
+      if (walk.currentNode.textContent.trim() === '' || !n.checkVisibility({ visibilityProperty: true })) continue;
+      const range = document.createRange(); range.selectNodeContents(walk.currentNode);
+      const r = range.getBoundingClientRect();
+      if (r.width === 0) continue;
+      const ground = under(n, r);
+      const words = walk.currentNode.textContent.trim().slice(0, 30);
+      if (ground === null) { out.push('"' + words + '" on nothing known'); continue; }
+      let see = 1;
+      for (let a = n; a !== stage; a = a.parentElement) see *= Number(getComputedStyle(a).opacity);
+      const ink = rgba(getComputedStyle(n).color).slice(0, 3).map((v, i) => v * see + ground[i] * (1 - see));
+      const [hi, lo] = [lum(ink), lum(ground)].sort((a, b) => b - a);
+      const c = (hi + 0.05) / (lo + 0.05);
+      if (c < 4.5 && n.closest('.tb-unasked, :disabled:not(.mu-act)') === null) out.push('"' + words + '" ' + c.toFixed(2));
+      else if (n.closest('.tb-unasked, :disabled:not(.mu-act)') === null) window.__least = Math.min(window.__least ?? 99, c);
+    }
+    return out;
+  })()`);
+  check(bad.length === 0, `${name} ${W}x${H} contrast: ${bad.join("; ")}`);
+}
+
+/** The builder's table: what stands, what can go up, what is in the way. */
+async function builderTable(f, rich) {
+  await open(f, rich);
+  await key("b");
+  const stands = await evaluate(
+    "document.querySelectorAll('.gm-build-main[data-stands]').length",
+  );
+  const can = await evaluate(
+    "document.querySelectorAll('.gm-build-main[data-tone=\"can\"]').length",
+  );
+  check(stands >= 2 && can >= 3, `${f}: ${stands} stand, ${can} can go up`);
+  check(
+    !(await has('.gm-build-main[data-building="shipyard"]')),
+    `${f}: no harbour on the plan of a dry map`,
+  );
+  const first = await text(".gm-build-title");
+  for (const way of ["ArrowRight", "ArrowLeft"]) await typed(way);
+  check((await has(".gm-build-title")) && first !== null, `${f}: ${first}`);
+  await see(`build-${f}`);
+  await legible(`build-${f}`);
+  await everyBuilding(`build-${f}`);
+  await key("Escape");
+  // Poor, half built: short of this, waiting for that.
+  await open(
+    f,
+    `p.resources = { gold: 1500, wood: 4, ore: 4, essence: 0 }; visit();
+    all(tree.order.filter((b) => !tree.buildings[b].harbour).slice(0, 9));`,
+  );
+  await key("b");
+  const short = await evaluate(
+    "document.querySelectorAll('.gm-build-main[data-tone=\"short\"] .tp-short img').length",
+  );
+  check(short > 0, `${f}: the plan shows what is short`);
+  await evaluate(`(() => {
+    for (const b of document.querySelectorAll('.gm-build-main[data-tone="locked"]')) {
+      b.click();
+      if (document.querySelector('.tp-way') !== null) return;
+    }
+  })()`);
+  check(
+    (await has(".tp-way")) && (await has(".tb-told .gm-build-missing")),
+    `${f}: red pencil leads to what is missing`,
+  );
+  await see(`build-${f}-poor`);
+  await legible(`build-${f}-poor`);
+  await everyBuilding(`build-${f}-poor`);
+  // The guild's page: spells, whose they are, what the hero still needs.
+  await click('.gm-build-main[data-building^="magic-guild"]');
+  await click(".gm-build-level:nth-child(2)");
+  await legible(`build-${f}-guild`);
+  await key("Escape");
+}
+
+/** The market: put down, see what one gets, one press to trade. */
+async function marketStall(f) {
+  const purse = () => evaluate("window.__bmGame.state().players[0].resources");
+  await open(
+    f,
+    "p.resources = { gold: 3000, wood: 25, ore: 9, essence: 0 }; t.buildings.push('marketplace');",
+  );
+  await click('[data-action="market"]');
+  await see(`market-${f}`);
+  await legible(`market-${f}`);
+  await click(".mu-most");
+  const all = await text(".mk-deal");
+  check(/^25 wood → \d+ gold$/.test(all ?? ""), `${f}: all the wood: ${all}`);
+  await typed("ArrowLeft");
+  check(
+    /^24 wood /.test((await text(".mk-deal")) ?? ""),
+    `${f}: the left arrow takes one off: ${await text(".mk-deal")}`,
+  );
+  const gold = Number(/→ (\d+)/.exec(await text(".mk-deal"))?.[1]);
+  await click(".mk-act");
+  const now = await purse();
+  check(
+    now.wood === 1 && now.gold === 3000 + gold && (await has(".gm-market")),
+    `${f}: 24 wood sold for ${gold}: ${JSON.stringify(now)}`,
+  );
+  await sleep(900);
+  // The other way round, then for something there is none of.
+  await click('.mk-good[data-side="give"][data-resource="gold"]');
+  await click('.mk-good[data-side="get"][data-resource="essence"]');
+  await see(`market-${f}-essence`);
+  await legible(`market-${f}-essence`);
+  await click(".mk-act");
+  check((await purse()).essence === 1, `${f}: one essence bought`);
+  await sleep(700);
+  await click('.mk-good[data-side="give"][data-resource="wood"]');
+  await click('.mk-good[data-side="get"][data-resource="essence"]');
+  check(
+    (await evaluate("document.querySelector('.mk-act').disabled")) &&
+      /too little/.test((await text(".mu-why")) ?? ""),
+    `${f}: one wood buys no essence, and the counter says so`,
+  );
+  await see(`market-${f}-none`);
+  await legible(`market-${f}-none`);
+  await key("Escape");
+  check(!(await has(".gm-market-dialog")), `${f}: Escape leaves the market`);
+}
+
+/**
  * The two painted rooms behind a town's buttons and the hire window of a
  * dwelling on the map (bead bzc.322.4), in every faction's colours.
  */
@@ -386,7 +599,21 @@ async function paintedRooms() {
     check(bio > 60, `${f}: the innkeeper tells the hero's life`);
     await see(`tavern-${f}-life`);
     await key("Escape");
+    await builderTable(f, rich);
+    await marketStall(f);
   }
+  console.log(`least contrast ${await evaluate("window.__least")}`);
+  // The plaque builds, and the window closes on the town.
+  await open("humans", rich);
+  await key("b");
+  await click('.gm-build-main[data-building="town-hall"]');
+  await click(".gm-build-act");
+  check(
+    (await evaluate(
+      "window.__bmGame.state().towns.humans.buildings.includes('town-hall')",
+    )) && !(await has(".gm-build-dialog")),
+    "one press builds",
+  );
   // Hiring is one press.
   await open("humans", `${rich} t.buildings.push('tavern');`);
   const heroes = () =>
@@ -405,7 +632,7 @@ async function paintedRooms() {
   await evaluate(
     "import('/src/ui/motion.ts').then((m) => { m.setMotionPref('reduced'); })",
   );
-  await open("humans", `${rich} t.buildings.push('tavern');`);
+  await open("humans", `${rich} t.buildings.push('tavern', 'marketplace');`);
   await click('[data-action="tavern"]');
   const lively = () =>
     evaluate(
@@ -419,6 +646,12 @@ async function paintedRooms() {
   await key("Escape");
   await key("r");
   check((await lively()) === 0, "so is the yard");
+  await key("Escape");
+  await key("b");
+  check((await lively()) === 0, "so is the builder's table");
+  await key("Escape");
+  await click('[data-action="market"]');
+  check((await lively()) === 0, "so is the market");
   await key("Escape");
   await evaluate(
     "import('/src/ui/motion.ts').then((m) => { m.setMotionPref('auto'); })",
@@ -778,9 +1011,25 @@ async function navalTowns() {
   await open("inland");
   check(!(await has('[data-action="ship"]')), "no ship in a landlocked town");
   await key("b");
-  await click('.gm-build-main[data-building="shipyard"]');
+  check(
+    !(await has(
+      '.gm-build-main:is([data-building="shipyard"], [data-building="lighthouse"], [data-building="admiralty"])',
+    )),
+    "no harbour on the plan of a landlocked town",
+  );
   await see("landlocked-build");
   await key("b");
+  // On the coast the harbour stands on every people's plan.
+  for (const f of FACTIONS) {
+    await open(f, "p.resources = { gold: 900, wood: 4, ore: 4, essence: 0 };");
+    await key("b");
+    check(
+      await has('.gm-build-main[data-building="shipyard"]'),
+      `${f}: the shipyard has its place on the coast`,
+    );
+    await everyBuilding(`coast-${f}`);
+    await key("b");
+  }
   await closeTown();
 }
 

@@ -19,8 +19,6 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 export const LOST_WORLD_PANORAMA: PanoramaLayout = {
   faction: "lost-world",
   size: [784, 350],
-  // The lair's plot, the misty jungle and the volcano's slope behind (bzc.273).
-  landCrop: { x: 150, y: 62, w: 150, h: 105 },
   sprites: {
     "log-palisade": [107, 75],
     "boulder-wall": [105, 77],

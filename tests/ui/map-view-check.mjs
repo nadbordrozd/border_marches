@@ -486,10 +486,10 @@ async function main() {
   await waitFor("document.querySelector('.gm-market')", "marketplace");
   // Give wood (the default) for gold: one trade of 5 wood.
   await evaluate(`(() => {
-    const s = document.querySelector('.gm-market input.gm-slider');
+    const s = document.querySelector('.gm-market .mu-slider');
     s.value = '5';
     s.dispatchEvent(new Event('input'));
-    [...document.querySelectorAll('.gm-market button')].find((n) => n.textContent.trim() === 'Trade').click();
+    [...document.querySelectorAll('.gm-market .mk-act')][0].click();
   })()`);
   await sleep(300);
   const wood1 = await headerWood();

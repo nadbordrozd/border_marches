@@ -17,8 +17,6 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 export const REALM_PANORAMA: PanoramaLayout = {
   faction: "humans",
   size: [784, 356],
-  // The hall's own plot, the firs and the evening sky behind (bzc.273).
-  landCrop: { x: 159, y: 53, w: 150, h: 105 },
   sprites: {
     palisade: [93, 59],
     keep: [62, 93],

@@ -32,9 +32,6 @@ import {
 import { castShadows, SHADOW_RGB } from "../assets/panorama-shadow.ts";
 import {
   PLOT_SIGN,
-  buildingSprite,
-  landView,
-  panoramaLayout,
   panoramaScene,
   panoramaSize,
   slotAnchor,
@@ -46,7 +43,7 @@ import {
 } from "../assets/town-panorama.ts";
 import { assetByKey } from "../assets/manifest.ts";
 import { buildingDef } from "../data/factions.ts";
-import { el, img, paintBehind } from "./dom.ts";
+import { el, img } from "./dom.ts";
 import { reducedMotion } from "./motion.ts";
 import { hideTip, moveTip, showTipAt, type TipContent } from "./tooltip.ts";
 import { imagePixels, startTownLife, type LifeCanvas } from "./town-life.ts";
@@ -88,7 +85,7 @@ export interface PanoramaViewOptions {
 }
 
 /** A sprite and where it stands, in panorama pixels. */
-interface Sprite {
+export interface Sprite {
   readonly key: string;
   readonly source: HTMLImageElement;
   readonly left: number;
@@ -121,7 +118,7 @@ interface Target extends Sprite {
 /** How far down a building its pennant is pinned. */
 const BADGE_AT = 0.36;
 /** Room round a sprite's canvas for its outline, panorama pixels. */
-const RIM = 2;
+export const RIM = 2;
 const GOLD = "#ffd96a";
 const GOLD_EDGE = "#6b3d0c";
 /** How long the pointer rests before a card opens, ms. */
@@ -141,7 +138,7 @@ const PLOT_WORDS: Readonly<Record<PlotState, string>> = {
 };
 
 /** Reads an image's alpha into a mask; null where canvas is unavailable. */
-function alphaMask(
+export function alphaMask(
   image: HTMLImageElement,
   w: number,
   h: number,
@@ -162,7 +159,7 @@ function alphaMask(
 }
 
 /** A canvas of a size, or null without canvas support (the unit tests). */
-function sheet(w: number, h: number): HTMLCanvasElement | null {
+export function sheet(w: number, h: number): HTMLCanvasElement | null {
   const canvas = el("canvas");
   if (typeof canvas.getContext !== "function") return null;
   canvas.width = w;
@@ -171,7 +168,7 @@ function sheet(w: number, h: number): HTMLCanvasElement | null {
 }
 
 /** Runs `then` once the image can be drawn. */
-function whenLoaded(image: HTMLImageElement, then: () => void): void {
+export function whenLoaded(image: HTMLImageElement, then: () => void): void {
   if (image.complete && image.naturalWidth > 0) then();
   else image.addEventListener("load", then, { once: true });
 }
@@ -198,7 +195,7 @@ function silhouette(
  * Draws a sprite at `scale` on its rimmed canvas, outlined when hot; `source`
  * is its image, or a frame of it.
  */
-function paintSprite(
+export function paintSprite(
   node: HTMLCanvasElement,
   sprite: Sprite,
   scale: number,
@@ -667,54 +664,4 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     else opts.onPickPlot?.(t.building);
   });
   return view;
-}
-
-/** The detail pane's window before it is measured (1280 x 800 layout). */
-const LAND_BOX = { w: 218, h: 150 } as const;
-
-/**
- * The Build screen's picture of one building (bead bzc.273): its panorama
- * sprite standing on the faction's landscape, at the crop the layout
- * declares (`landCrop`), land and sprite at one scale (`landView`) and
- * re-fitted whenever the window changes size. Null when the faction has
- * no panorama or the building no sprite of its own (the caller shows the
- * 64 px sprite instead).
- */
-export function buildingOnLand(
-  faction: string,
-  building: string,
-): HTMLElement | null {
-  const layout = panoramaLayout(faction);
-  const sprite = buildingSprite(faction, building);
-  if (layout === undefined || sprite === null) return null;
-  const win = el("div.gm-hall-detail-art.gm-hall-land");
-  win.dataset["faction"] = layout.faction;
-  paintBehind(win, `panorama-${layout.faction}-panorama`);
-  const node = img(sprite.key, "gm-hall-land-sprite");
-  win.append(node);
-  const place = (w: number, h: number): void => {
-    if (w <= 0 || h <= 0) return;
-    const v = landView(layout.landCrop, sprite, { w, h }, panoramaSize(layout));
-    win.style.setProperty("--gm-land-size", `${v.landW}px ${v.landH}px`);
-    win.style.setProperty("--gm-land-at", `${v.landX}px ${v.landY}px`);
-    // Below 1x the land and sprite are smoothed, not dropped pixels.
-    win.classList.toggle("gm-hall-land-small", v.scale < 1);
-    win.dataset["scale"] = String(Math.round(v.scale * 100) / 100);
-    node.style.left = `${v.spriteX}px`;
-    node.style.top = `${v.spriteY}px`;
-    node.style.width = `${v.spriteW}px`;
-    node.style.height = `${v.spriteH}px`;
-  };
-  place(LAND_BOX.w, LAND_BOX.h);
-  if (typeof ResizeObserver !== "undefined") {
-    const watch = new ResizeObserver(() => {
-      if (!win.isConnected) {
-        watch.disconnect();
-        return;
-      }
-      place(win.clientWidth, win.clientHeight);
-    });
-    watch.observe(win);
-  }
-  return win;
 }

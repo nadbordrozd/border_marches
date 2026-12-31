@@ -1,0 +1,615 @@
+/*
+ * The builder's table (src/ui/town-build.ts, town-plan.ts,
+ * docs/art/classes/ui.md): everything stands on
+ * public/assets/ui/builder/desk.webp, 996 x 744, at pixel positions of that
+ * picture (art/ui/builder-table.json). The red plaque is the recruiting
+ * yard's (muster.css).
+ */
+.gm-build-dialog.ps-stage {
+  --mu-gold: #ffdf8e;
+  --mu-font: Georgia, "Times New Roman", serif;
+  --mu-paper-ink: #2c1a0c;
+}
+
+.gm-build-dialog.ps-stage > .gm-modal-title {
+  position: absolute;
+  z-index: 2;
+  left: 232px;
+  top: 24px;
+  width: 496px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  font: bold 21px/28px var(--mu-font);
+  color: var(--mu-gold);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 #000,
+    0 0 6px rgb(0 0 0 / 80%);
+  border: 0;
+}
+
+.gm-build-dialog.ps-stage > .gm-modal-buttons {
+  right: 0;
+  top: 5px;
+}
+
+.tb {
+  position: absolute;
+  inset: 0;
+  color: #f3e6c8;
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 70%));
+}
+
+.tb-table,
+.tb-desk,
+.tb-flame,
+.tb-candle,
+.tb-sheet,
+.tb-sheet > .ps-img,
+.tb-till,
+.tb-act,
+.tb-rule,
+.tp,
+.tp > *,
+.tp-drawing,
+.tp-foot {
+  position: absolute;
+}
+
+.tb-table {
+  left: 14px;
+  top: 76px;
+}
+
+.tb-desk {
+  inset: 0;
+  pointer-events: none;
+}
+
+.tb-flame {
+  left: 44px;
+  top: 76px;
+}
+
+/* The candle's light on the plan. */
+.tb-candle {
+  left: -4px;
+  top: 76px;
+  width: 210px;
+  height: 160px;
+  background: radial-gradient(
+    ellipse at 60px 10px,
+    rgb(255 196 96 / 38%),
+    transparent 68%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: tb-candle 2.9s steps(5) infinite;
+}
+
+@keyframes tb-candle {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 0.8;
+  }
+}
+
+/* ------------------------------------------------------------ the plan */
+
+.tp {
+  left: 50%;
+  top: 272px;
+  margin-left: -11px;
+  translate: -50% -50%;
+}
+
+.tp-land {
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+}
+
+.tp .gm-build-main {
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+/* Under the pointer: its click, its card. */
+.tp .gm-build-main.tp-hot {
+  pointer-events: auto;
+}
+
+.tp .gm-build-main:focus-visible {
+  outline: 0;
+}
+
+.tp-drawing {
+  left: -2px;
+  top: -2px;
+  image-rendering: pixelated;
+}
+
+/* What can go up today glows. */
+.gm-build-main[data-tone="can"] .tp-drawing {
+  filter: drop-shadow(0 0 3px #ffb52e) drop-shadow(0 0 5px #ffd36a);
+  animation: tp-glow 2.4s ease-in-out infinite;
+}
+
+.gm-build-main[data-tone="can"][data-stands] .tp-drawing {
+  filter: none;
+  animation: none;
+}
+
+@keyframes tp-glow {
+  50% {
+    filter: drop-shadow(0 0 1px #ffb52e) drop-shadow(0 0 2px #ffd36a);
+  }
+}
+
+/* What a place says at its foot. */
+.tp-foot {
+  z-index: 1;
+  left: 50%;
+  top: calc(100% - 11px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  translate: -50% 0;
+}
+
+.tp-sign,
+.tp-lock,
+.tp-short img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+[data-tone="wait"] .tp-sign {
+  filter: grayscale(0.8) brightness(0.75);
+}
+
+.tp-short {
+  display: flex;
+  gap: 1px;
+  padding: 1px 3px;
+  background: #f3e6c0;
+  border: 1px solid #a01c10;
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgb(40 20 8 / 60%);
+}
+
+.tp-short img {
+  width: 16px;
+  height: 16px;
+}
+
+.tp-pips {
+  display: flex;
+  gap: 2px;
+}
+
+.tp-pips i {
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  background: #cbb283;
+  border: 1px solid #3a2212;
+  rotate: 45deg;
+}
+
+.tp-pips .tp-pip-on {
+  background: #ffc93c;
+}
+
+.tp-pencil {
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tp-pencil > * {
+  fill: none;
+  stroke: #b3200f;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.tp-pencil .tp-way {
+  stroke-dasharray: 9 7;
+}
+
+.tp-pencil .tp-way-edge,
+.tp-pencil .tp-ring-edge {
+  stroke: rgb(246 232 196 / 75%);
+  stroke-width: 7;
+}
+
+.tp-plate {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 12px 4px;
+  font: 14px/18px var(--mu-font);
+  color: #f3e6c8;
+  white-space: nowrap;
+  pointer-events: none;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px #8a6530,
+    0 3px 4px rgb(0 0 0 / 55%);
+  translate: -50% -100%;
+}
+
+.tp-plate[hidden] {
+  display: none;
+}
+
+/* The card says the name too. */
+body:has(.gm-tip-on) .tp-plate {
+  visibility: hidden;
+}
+
+.tp-plate b {
+  font-size: 15px;
+  color: var(--mu-gold);
+}
+
+.tp-plate[data-tone="can"] span {
+  color: #a8e07a;
+}
+
+.tp-plate[data-tone="short"] span {
+  color: #ff9d86;
+}
+
+/* ------------------------------------------------------------ the scroll */
+
+.tb-sheet {
+  left: 20px;
+  top: 490px;
+  width: 656px;
+  height: 236px;
+  color: var(--mu-paper-ink);
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 60%));
+}
+
+.tb-told {
+  position: absolute;
+  inset: 38px 28px 30px;
+  display: grid;
+  grid-template:
+    "head head" 30px
+    "art words" 1fr / 148px 1fr;
+  gap: 2px 16px;
+  font: 17px/22px var(--mu-font);
+}
+
+.tb-told p {
+  margin: 0;
+}
+
+.tb-told.tb-wide {
+  grid-template-columns: 0 1fr;
+  gap: 2px 0;
+}
+
+.tb-head {
+  grid-area: head;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tb .gm-build-title {
+  margin: 0;
+  font: bold 21px/26px var(--mu-font);
+  color: #6d1f10;
+  white-space: nowrap;
+}
+
+.tb-art {
+  grid-area: art;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.tb-picture {
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px rgb(60 34 18 / 45%));
+}
+
+.tb-words {
+  grid-area: words;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  min-height: 0;
+}
+
+.tb .gm-build-note {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.tb .gm-build-creature-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+  line-height: 21px;
+  cursor: help;
+}
+
+.tb .gm-build-creature-line img {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}
+
+.tb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  align-items: baseline;
+}
+
+.tb .gm-build-link {
+  padding: 0;
+  font: inherit;
+  color: #6b2c0c;
+  text-align: left;
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.tb .gm-build-link:hover {
+  color: #a01c10;
+}
+
+.tb .gm-build-met {
+  color: #2f5a1a;
+}
+
+.tb .gm-build-met::before {
+  content: "✓ ";
+}
+
+.tb .gm-build-missing,
+.tb-key {
+  font-weight: bold;
+  color: #a01c10;
+}
+
+.tb .gm-build-guild {
+  margin-left: auto;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.gm-build-levels {
+  display: flex;
+  gap: 6px;
+}
+
+.gm-build-level {
+  height: 26px;
+  min-width: 28px;
+  padding: 0 10px;
+  font: 14px/24px var(--mu-font);
+  white-space: nowrap;
+  color: #4a2a14;
+  background: #d8c694;
+  border: 1px solid #7a5420;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.gm-build-level:hover {
+  background-color: #ecdcae;
+}
+
+.gm-build-level-built::before {
+  content: "✓ ";
+}
+
+.gm-build-level.gm-selected {
+  color: #fff3cf;
+  background-color: #6d1f10;
+}
+
+/* ------------------------------------------------- the price, the plaque */
+
+.tb-till {
+  left: 692px;
+  top: 492px;
+}
+
+.tb-price {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 80px repeat(3, 1fr);
+  width: 276px;
+  height: 84px;
+  padding: 6px 4px 4px;
+  font-family: var(--mu-font);
+  text-align: center;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1px #8a6530,
+    0 3px 4px rgb(0 0 0 / 55%);
+}
+
+.tb .gm-build-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tb .gm-build-cost b {
+  font-size: 18px;
+  line-height: 20px;
+  color: #fff3cf;
+}
+
+.tb .gm-build-cost small {
+  font-size: 13px;
+  line-height: 17px;
+  color: #dccca4;
+}
+
+.tb .gm-build-cost img {
+  width: 32px;
+  height: 32px;
+}
+
+.tb .gm-build-cost.gm-short :is(b, small) {
+  color: #ff9d86;
+}
+
+.tb-unasked img,
+.tb-unasked b {
+  opacity: 0.45;
+}
+
+.tb-act {
+  left: 694px;
+  top: 584px;
+  width: 272px;
+  height: 88px;
+}
+
+.tb-act > .mu-act {
+  left: 0;
+  top: 0;
+}
+
+.tb-act .mu-act-word > b {
+  max-width: 232px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tb-act .mu-act-word > .tb-long {
+  font-size: 17px;
+  line-height: 21px;
+}
+
+.tb-rule {
+  left: 692px;
+  top: 680px;
+  box-sizing: border-box;
+  width: 276px;
+  margin: 0;
+  padding: 4px 10px;
+  font: 14px/18px var(--mu-font);
+  color: #f3e6c8;
+  text-align: center;
+  text-wrap: balance;
+  background: #24140c;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------- on parchment, in ink */
+
+.tb-sheet {
+  --gm-gold-dim: #6b3f0a;
+  --gm-dim: #5f4a2b;
+  --gm-text: #2e1d0b;
+  --gm-good: #2c6a15;
+  --gm-bad: #9b2415;
+  --gm-red: #9b2415;
+}
+
+/* The words' bright colours are made for dark wood. */
+.tb-sheet .gm-kw,
+.tb-sheet [class*="gm-kw"] {
+  /* A school's own colour is set on the word itself. */
+  color: #5a2d06 !important;
+}
+
+.tb-sheet .gm-guild-owner {
+  display: block;
+  margin: 0;
+  font: 13px/15px var(--mu-font);
+  color: var(--gm-gold-dim);
+}
+
+.tb-sheet .gm-guild-spell {
+  align-items: flex-start;
+}
+
+.tb-sheet .gm-guild-spell-name {
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.tb-sheet .gm-guild-state {
+  line-height: 15px;
+}
+
+.tb-sheet .gm-guild-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px 12px;
+}
+
+/* A finger's targets are 40 px high; the scroll keeps its lines. */
+@media (pointer: coarse) {
+  .tb .gm-build-link {
+    min-height: 40px;
+    margin-block: -1px;
+    padding: 0 4px;
+  }
+
+  .tb-words {
+    gap: 0;
+  }
+
+  .tb-links {
+    column-gap: 4px;
+    font-size: 15px;
+  }
+
+  /* Under a walled town's long note. */
+  .tb .gm-build-note:not(.gm-build-creature-line) ~ .tb-links .gm-build-link {
+    margin-block: -7px;
+  }
+
+  .gm-build-level {
+    min-width: 40px;
+    height: 40px;
+    margin-block: -7px;
+    line-height: 26px;
+    background-clip: padding-box;
+    border: solid transparent;
+    border-width: 7px 0;
+    border-radius: 13px / 20px;
+    box-shadow: inset 0 0 0 1px #7a5420;
+  }
+}

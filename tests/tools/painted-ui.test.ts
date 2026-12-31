@@ -30,6 +30,15 @@ describe("painted-ui spans", () => {
     ).toEqual([0, 1, 2, 3, 3, 2, 1, 1]);
     expect(() => spanPixels([[2, 6]], 5)).toThrow("outside");
   });
+
+  it("make a stretch longer in place, evenly, with nothing mirrored", () => {
+    expect(spanPixels([[1, 5, 8, "evenly"]], 6)).toEqual([
+      1, 1, 2, 2, 3, 3, 4, 4,
+    ]);
+    const long = spanPixels([[0, 4, 6, "evenly"]], 4);
+    expect(long).toHaveLength(6);
+    expect(long).toEqual([...long].sort((a: number, b: number) => a - b));
+  });
 });
 
 describe("painted-ui pieces", () => {

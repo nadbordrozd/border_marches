@@ -1399,7 +1399,7 @@ async function townScreens() {
       await park();
       const openBuild = async () => {
         await key("b");
-        await waitFor("document.querySelector('.gm-build-card')", "Build");
+        await waitFor("document.querySelector('.gm-build-main')", "Build");
         await sleep(400);
       };
       await openBuild();
@@ -1407,8 +1407,8 @@ async function townScreens() {
       await hoverShot(
         "town-build-hover",
         '.gm-build-main[aria-pressed="false"]',
-        30,
-        20,
+        99,
+        99,
       );
       await park();
       if (want("town-build-chosen")) {
@@ -1979,8 +1979,8 @@ async function pinScreens() {
     if (
       want("pin-town") &&
       (await clickFirst('.gm-town-act[data-action="build"]')) &&
-      (await waitMaybe("document.querySelector('.gm-build-card')", 3000)) &&
-      (await pinShot("pin-town", ".gm-build-main", 30, 20))
+      (await waitMaybe("document.querySelector('.gm-build-main')", 3000)) &&
+      (await pinShot("pin-town", ".gm-build-main", 99, 99))
     ) {
       // A left click on another card closes it and selects nothing.
       const other = await evaluate(`(() => {
@@ -2134,7 +2134,7 @@ async function magicScreens() {
     await key("b");
     await sleep(400);
     await clickFirst('.gm-build-main[data-building="magic-guild-3"]');
-    await clickText(".gm-build-level", "Level 2");
+    await clickText(".gm-build-level", "2");
     await park();
     await sleep(400);
     await shot("magic-guild-pane");

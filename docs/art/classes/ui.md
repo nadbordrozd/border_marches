@@ -154,6 +154,9 @@ What worked:
   its own large things (curtain and halberd, candles and angel).
 - Repeating a short stretch forth and back (`[a, b, n]`) to make a wall, a
   rail or a floor longer. Keep stretches free of a single large feature.
+- Boards, a floor or a whole landscape longer without a mirror:
+  `[a, b, n, "evenly"]` doubles every so many lines in place. Up to about a
+  quarter longer nobody sees it; a tree beside its own mirror everybody does.
 - `tone` to pull parts made by different takes to one wood.
 
 What did not:
@@ -330,3 +333,62 @@ booth being the left one flipped.
   (`fetchRooms` in `src/ui/town.ts`), none with the first download.
 - `node tests/ui/town-check.mjs --part=rooms` looks at all of this in every
   faction's colours; it is part of `npm run ui:gate`.
+
+## The market
+
+`src/ui/town-market.ts`, set `art/sets/market-screen`, layout
+`art/ui/market.json` (bead `border_marches-bzc.322.12`). A stage of 996 x 744:
+a stall under the awning of the town's people, one take of a compartment
+repeated for the eight shelves.
+
+| Thing | Means |
+| --- | --- |
+| The left shelves, "You give" | what the player has, with the number on the plate; a press puts it on the scales |
+| The right shelves, "You get" | what the trader has; the plate is the rate in the thing being given ("1 for 10" and its icon) |
+| A lit shelf | what is on the scales; choosing on one side what lies on the other swaps the two |
+| The scales | the piles grow with the amount; they hang uneven while the player has too little |
+| The scroll | the bargain in one line, the slider, less, more, All; or what is missing |
+| The red plaque | Trade (Enter); the window stays open, left and right change the amount |
+
+- The slider counts **whole bargains**, not pieces given: no position of it
+  wastes anything (`bargain`, `mostBargains`), and gold that is left over
+  comes back and is said.
+- The scales are the painted ones: a canvas moves their columns by whole
+  pixels on a spring (`scales`). The trader breathes, the lantern glows, a
+  trade flies to its shelf and the number there counts. All of it rests with
+  the Motion setting off.
+
+## The builder's table
+
+`src/ui/town-build.ts` (the window) and `src/ui/town-plan.ts` (the plan), set
+`art/sets/builder-table`, layout `art/ui/builder-table.json`. A sheet of
+parchment between candle and mallet; what is drawn on it is **no new
+picture**: the town's own panorama and its buildings, at one picture pixel to
+a screen pixel and at the places they have in the town, turned into ink by
+`src/ui/ink-map.ts`. A new faction or building needs nothing here.
+
+| Thing | Means |
+| --- | --- |
+| In full colour, with its shadow | stands |
+| Half coloured, glowing, a hammer sign | can go up today; the sign is grey once the town has built |
+| A pen drawing with small icons on a slip | short of these |
+| A faint drawing with a padlock | needs another building (or the Keystone) |
+| Small lozenges | the levels of one place: full ones stand |
+| Red pencil | from the chosen building to each one it waits for |
+| The scroll | the chosen one: its levels, what it does, needs (met or missing, a press goes there), opens; a dwelling says how many come with it, a guild level its spells |
+| The four resources | the price, under it the treasury, or in red what is short |
+| The red plaque | Build, or why not, or what a finished building is for |
+
+- The pointer goes by drawn pixels, as in the town; beside a drawing the
+  nearest foot counts, further away for a finger. Each place is a button for
+  the keys and for readers.
+- A mark at a foot that another building covers goes up its own drawing until
+  it is clear (`clearMarks`): it must never seem to be the neighbour's.
+- The harbour has places on the plan only in a town with a dock.
+- The candle burns on a canvas (`flicker` in `painted-scene.ts`, which the
+  tavern's hearth uses too).
+
+`node tests/ui/town-check.mjs --part=rooms` opens both in every faction's
+colours, chooses every building at every level (no word may leave the
+scroll, the plaque or the price) and measures the contrast of every word with
+the picture under it (at least 4.5).

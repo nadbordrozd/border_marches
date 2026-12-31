@@ -301,6 +301,72 @@ export function musterPictures(factions: Iterable<string>): PaintedPicture[] {
   ];
 }
 
+// ------------------------------------------------------------ the market
+
+function market(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/market/${name}.webp`, w, h };
+}
+
+/** The market stall: its shelves and counter, the trader, the scales. */
+export const MARKET = {
+  stall: market("stall", 996, 744),
+  trader: market("trader", 200, 248),
+  scales: market("scales", 262, 206),
+} as const;
+
+/** The goods on the stall's shelves. */
+export const MARKET_GOODS = {
+  gold: market("heap-gold", 128, 104),
+  wood: market("heap-wood", 120, 100),
+  ore: market("heap-ore", 120, 100),
+  essence: market("heap-essence", 120, 100),
+} as const;
+
+const AWNING_H: Readonly<Record<TownArtFaction, number>> = {
+  humans: 92,
+  undead: 110,
+  goblins: 110,
+  candy: 94,
+  dwarves: 98,
+  "lost-world": 97,
+};
+
+/** The cloth over the stall, in the faction's own colours. */
+export function marketAwning(faction: string): PaintedPicture {
+  const f = sceneFaction(faction);
+  return market(`awning-${f}`, 996, AWNING_H[f]);
+}
+
+/** The pictures of the market stalls of these factions' towns. */
+export function marketPictures(factions: Iterable<string>): PaintedPicture[] {
+  return [
+    ...Object.values(MARKET),
+    ...Object.values(MARKET_GOODS),
+    ...[...factions].map(marketAwning),
+    MUSTER.sheet,
+    WAR_TABLE.start,
+  ];
+}
+
+// -------------------------------------------------- the builder's table
+
+function builder(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/builder/${name}.webp`, w, h };
+}
+
+/** Where a town plans its buildings: the plan, the desk under it, a scroll. */
+export const BUILDER = {
+  desk: builder("desk", 996, 744),
+  /** The table top with the blank plan, a candle and the builder's tools. */
+  plan: builder("plan", 968, 392),
+  sheet: builder("sheet", 656, 236),
+} as const;
+
+export const BUILDER_PICTURES: readonly PaintedPicture[] = [
+  ...Object.values(BUILDER),
+  WAR_TABLE.start,
+];
+
 /** The treasure map of the obelisks (src/ui/treasure-map.ts). */
 export const TREASURE_MAP = {
   sheet: { path: "assets/ui/treasure-map/sheet.webp", w: 960, h: 645 },
@@ -321,6 +387,10 @@ export const PAINTED_PICTURES: readonly PaintedPicture[] = [
   ...TAVERN_PICTURES,
   ...Object.values(MUSTER),
   ...TOWN_ART_FACTIONS.map(musterYard),
+  ...Object.values(MARKET),
+  ...Object.values(MARKET_GOODS),
+  ...TOWN_ART_FACTIONS.map(marketAwning),
+  ...Object.values(BUILDER),
 ];
 
 export function paintedUrl(picture: PaintedPicture, base: string): string {

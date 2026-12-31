@@ -21,8 +21,6 @@ export const DEEPFORGE_PANORAMA: PanoramaLayout = {
   size: [784, 354],
   // Snow at dusk: deep blue.
   shadow: [22, 36, 92],
-  // The hall's own plot, the pines and the evening glow behind (bzc.273).
-  landCrop: { x: 146, y: 83, w: 150, h: 105 },
   sprites: {
     "riveted-palisade": [118, 52],
     "ironbound-wall": [119, 68],

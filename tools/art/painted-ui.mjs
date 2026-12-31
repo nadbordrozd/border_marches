@@ -25,7 +25,9 @@
 //             "key": { "colour", "cut", ... }?, "fade": [left, top, right, bottom]?, "flip": true?,
 //             "erase": [[x, y, w, h]...]? }
 //   A span is [a, b) of the master, or [a, b, n]: that stretch repeated until
-//   it is n long (forth and back, so a grain or a shine has no jump); the
+//   it is n long (forth and back, so a grain or a shine has no jump), or
+//   [a, b, n, "evenly"]: every so many lines doubled in place, for boards that
+//   run on and would show a mirror; the
 //   spans follow one another. No spans: the whole side. "tone" multiplies the
 //   colours, "round" cuts an ellipse out, "flip" mirrors it left to right (before all
 //   that follows), "clear" makes those colours, and
@@ -57,9 +59,10 @@ const LAYOUTS = path.join(cfg.dataDir, "ui");
 /** The source columns (or rows) of a list of spans, one per output pixel. */
 export function spanPixels(spans, side) {
   if (spans === undefined) return Array.from({ length: side }, (_, i) => i);
-  return spans.flatMap(([a, b, n = b - a]) => {
+  return spans.flatMap(([a, b, n = b - a, how]) => {
     const w = b - a;
     if (w < 1 || a < 0 || b > side) throw new Error(`span [${a}, ${b}] is outside 0..${side}`);
+    if (how === "evenly") return Array.from({ length: n }, (_, i) => a + Math.floor((i * w) / n));
     return Array.from({ length: n }, (_, i) => {
       const k = Math.floor(i / w);
       return k % 2 === 0 ? a + (i % w) : b - 1 - (i % w);

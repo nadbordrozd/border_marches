@@ -15,7 +15,9 @@ import {
   SCENE_CLOSE,
   type PaintedPicture,
 } from "../assets/painted-ui.ts";
+import { frameLoop } from "../render/frames.ts";
 import { el } from "./dom.ts";
+import { onMotionChange, reducedMotion } from "./motion.ts";
 import "./painted-scene.css";
 
 export interface StageSize {
@@ -78,6 +80,65 @@ export function breathing(
   const alive = el("span.ps-alive", make(), make());
   if (className !== "") alive.classList.add(className);
   return alive;
+}
+
+/**
+ * A flame painted in a picture, alive while motion is on: the rows of `box`
+ * waver, the tips furthest, the lowest `still` rows not at all. Stands over
+ * the picture, at the same place of it.
+ */
+export function flicker(
+  picture: PaintedPicture,
+  box: {
+    readonly x: number;
+    readonly y: number;
+    readonly w: number;
+    readonly h: number;
+  },
+  { still, reach }: { readonly still: number; readonly reach: number },
+): { readonly root: HTMLElement; close(): void } {
+  const canvas = el("canvas.ps-img");
+  canvas.width = box.w;
+  canvas.height = box.h;
+  const image = new Image();
+  const draw = (time: number): void => {
+    const ctx = canvas.getContext("2d");
+    if (ctx === null) return;
+    ctx.clearRect(0, 0, box.w, box.h);
+    for (let y = 0; y < box.h; y++) {
+      const loose = Math.max(0, 1 - y / (box.h - still));
+      const shift = Math.round(
+        (Math.sin(time / 170 + y / 9) + Math.sin(time / 97 + y / 5) * 0.6) *
+          reach *
+          loose,
+      );
+      ctx.drawImage(image, box.x, box.y + y, box.w, 1, shift, y, box.w, 1);
+    }
+  };
+  let stop: (() => void) | null = null;
+  let last = 0;
+  const run = (): void => {
+    stop?.();
+    stop = null;
+    canvas.hidden = reducedMotion();
+    if (canvas.hidden) return;
+    stop = frameLoop("a painted flame", (now) => {
+      if (now - last < 80 || canvas.offsetParent === null) return;
+      last = now;
+      draw(now);
+    });
+  };
+  image.addEventListener("load", run, { once: true });
+  image.src = paintedUrl(picture, import.meta.env.BASE_URL);
+  const unwatch = onMotionChange(run);
+  return {
+    root: canvas,
+    close: () => {
+      unwatch();
+      stop?.();
+      stop = null;
+    },
+  };
 }
 
 /** The faction's room, as wide as the window. */

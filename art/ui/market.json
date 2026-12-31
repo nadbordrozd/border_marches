@@ -1,0 +1,349 @@
+[
+ {
+  "size": [996, 744],
+  "shades": 4,
+  "output": "public/assets/ui/market/stall.webp",
+  "pieces": {
+   "bay": {
+    "from": "market-screen/bay-a#0"
+   },
+   "back": {
+    "from": "market-screen/back-a#0"
+   },
+   "counterL": {
+    "from": "market-screen/counter-a#0",
+    "cols": [[0, 520]],
+    "rows": [[0, 60], [72, 236]]
+   },
+   "counterR": {
+    "from": "market-screen/counter-a#0",
+    "cols": [[248, 768]],
+    "rows": [[0, 60], [72, 236]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "bay",
+    "at": [0, 96]
+   },
+   {
+    "piece": "back",
+    "at": [332, 96]
+   },
+   {
+    "piece": "bay",
+    "at": [664, 96]
+   },
+   {
+    "piece": "counterL",
+    "at": [0, 520]
+   },
+   {
+    "piece": "counterR",
+    "at": [476, 520],
+    "seam": [44, 0, 0, 0]
+   }
+  ],
+  "background": "#120a0e"
+ },
+ {
+  "size": [996, 92],
+  "shades": 4,
+  "output": "public/assets/ui/market/awning-humans.webp",
+  "pieces": {
+   "a": {
+    "from": "market-screen/awning-humans-a#0",
+    "clear": [
+     "#1a0b1b"
+    ],
+    "rows": [[0, 92]],
+    "cols": [[78, 583]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "a",
+    "at": [0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [445, 0],
+    "seam": [60, 0, 0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [890, 0],
+    "seam": [60, 0, 0, 0]
+   }
+  ]
+ },
+ {
+  "size": [996, 110],
+  "shades": 4,
+  "output": "public/assets/ui/market/awning-undead.webp",
+  "pieces": {
+   "a": {
+    "from": "market-screen/awning-undead-a#0",
+    "clear": [
+     "#230d36",
+     "#260f3a"
+    ],
+    "rows": [[0, 110]],
+    "cols": [[40, 444]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "a",
+    "at": [0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [344, 0],
+    "seam": [60, 0, 0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [688, 0],
+    "seam": [60, 0, 0, 0]
+   }
+  ]
+ },
+ {
+  "size": [996, 110],
+  "shades": 4,
+  "output": "public/assets/ui/market/awning-goblins.webp",
+  "pieces": {
+   "a": {
+    "from": "market-screen/awning-goblins-a#0",
+    "clear": [
+     "#1d071b"
+    ],
+    "rows": [[0, 110]],
+    "cols": [[18, 452]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "a",
+    "at": [0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [374, 0],
+    "seam": [60, 0, 0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [748, 0],
+    "seam": [60, 0, 0, 0]
+   }
+  ]
+ },
+ {
+  "size": [996, 94],
+  "shades": 4,
+  "output": "public/assets/ui/market/awning-candy.webp",
+  "pieces": {
+   "a": {
+    "from": "market-screen/awning-candy-a#0",
+    "clear": [
+     "#361b31"
+    ],
+    "rows": [[0, 94]],
+    "cols": [[327, 754]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "a",
+    "at": [0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [367, 0],
+    "seam": [60, 0, 0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [734, 0],
+    "seam": [60, 0, 0, 0]
+   }
+  ]
+ },
+ {
+  "size": [996, 98],
+  "shades": 4,
+  "output": "public/assets/ui/market/awning-dwarves.webp",
+  "pieces": {
+   "a": {
+    "from": "market-screen/awning-dwarves-a#0",
+    "clear": [
+     "#070512",
+     "#b5227c",
+     "#5d124c"
+    ],
+    "rows": [[0, 98]],
+    "cols": [[100, 486]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "a",
+    "at": [0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [326, 0],
+    "seam": [17, 0, 0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [652, 0],
+    "seam": [17, 0, 0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [978, 0],
+    "seam": [17, 0, 0, 0]
+   }
+  ]
+ },
+ {
+  "size": [996, 97],
+  "shades": 4,
+  "output": "public/assets/ui/market/awning-lost-world.webp",
+  "pieces": {
+   "a": {
+    "from": "market-screen/awning-lost-world-a#0",
+    "clear": [
+     "#180524",
+     "#dd0ea5"
+    ],
+    "rows": [[0, 97]],
+    "cols": [[330, 768]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "a",
+    "at": [0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [425, 0],
+    "seam": [13, 0, 0, 0]
+   },
+   {
+    "piece": "a",
+    "at": [850, 0],
+    "seam": [13, 0, 0, 0]
+   }
+  ]
+ },
+ {
+  "size": [200, 248],
+  "output": "public/assets/ui/market/trader.webp",
+  "pieces": {
+   "p": {
+    "from": "market-screen/trader-a#0",
+    "key": {
+     "colour": "#ff00ff",
+     "cut": 80
+    },
+    "erase": [[0, 0, 62, 52], [0, 0, 200, 14]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [0, 0]
+   }
+  ]
+ },
+ {
+  "size": [262, 206],
+  "output": "public/assets/ui/market/scales.webp",
+  "pieces": {
+   "p": {
+    "from": "market-screen/scales-a#0",
+    "cols": [[29, 291]],
+    "rows": [[8, 214]],
+    "key": {
+     "colour": "#ff00ff",
+     "cut": 70
+    }
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [0, 0]
+   }
+  ]
+ },
+ {
+  "size": [128, 104],
+  "output": "public/assets/ui/market/heap-gold.webp",
+  "pieces": {
+   "p": {
+    "from": "market-screen/heap-gold-a#0",
+    "key": {
+     "colour": "#ff00ff",
+     "cut": 90
+    }
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [0, 0]
+   }
+  ]
+ },
+ {
+  "size": [120, 100],
+  "output": "public/assets/ui/market/heap-wood.webp",
+  "pieces": {
+   "p": {
+    "from": "market-screen/heap-wood-b#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [0, 0]
+   }
+  ]
+ },
+ {
+  "size": [120, 100],
+  "output": "public/assets/ui/market/heap-ore.webp",
+  "pieces": {
+   "p": {
+    "from": "market-screen/heap-ore-b#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [0, 0]
+   }
+  ]
+ },
+ {
+  "size": [120, 100],
+  "output": "public/assets/ui/market/heap-essence.webp",
+  "pieces": {
+   "p": {
+    "from": "market-screen/heap-essence-b#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [0, 0]
+   }
+  ]
+ }
+]

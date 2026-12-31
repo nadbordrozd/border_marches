@@ -600,10 +600,9 @@ faction's first sprites:
   dock (`townDock`).
 - **Colour**: a style image's roofs win over the hex in the prompt; take one
   without the colour you do not want.
-- **Build dialog**: its cards and detail show the same sprites
-  (`buildingSprite(faction, building)`), never enlarged, on the layout's
-  `landCrop` (x, y, w, h in panorama pixels; the foot at the bottom centre, on
-  open ground), land and sprite at one scale (`landView`).
+- **Build window**: its plan is this panorama in ink, with the same sprites at
+  the same places (`src/ui/town-plan.ts`, [ui.md](ui.md#the-builders-table));
+  nothing is painted for it.
 
 ### Adding a faction's panorama (data only)
 
@@ -627,9 +626,7 @@ For a new faction's first sprites; then repaint them (above).
    and x, y offsets from it, a harbour building `coastal: true`. x is the
    sprite's centre and y its bottom row, in panorama pixels: the fort on
    the hill (about y 150), the harbour on the stream, an add-on within
-   110 px of its dwelling. `landCrop` is the Build screen's window on the
-   landscape: about 150 x 105 with its bottom centre on open lawn, the
-   hills behind.
+   110 px of its dwelling.
 4. **Register** it in `PANORAMA_LAYOUTS` in `src/assets/town-panorama.ts`
    (one import, one entry). The town screen and the asset manifest pick it
    up, and `tests/assets/town-panorama.test.ts` checks every layout: each

@@ -19,7 +19,6 @@ import {
   buildLine,
   buildPlots,
   buildSummary,
-  cardEffect,
   cardOf,
   cardStage,
   firstChoice,
@@ -142,26 +141,6 @@ describe("buildLine", () => {
       ),
     ).toEqual(["Needs the Keystone", "locked"]);
   });
-});
-
-describe("cardEffect", () => {
-  it.each(WITH_TOWNS.map((f) => [f.id]))(
-    "fits every %s special on its card, whole",
-    (faction) => {
-      const tree = townTree(faction)!;
-      const specials = buildGroups(tree).find((g) => g.id === "specials")!;
-      for (const id of specials.cards.flatMap((c) => c.stages)) {
-        const def = tree.buildings[id]!;
-        const text = cardEffect(def);
-        expect(text.length, `${id}: ${text}`).toBeLessThanOrEqual(58);
-        expect(text).not.toBe("");
-        if (def.needsKeystone === true) {
-          expect(text).toContain(String(def.income?.gold));
-          expect(def.effect).toContain("+50% creature growth");
-        }
-      }
-    },
-  );
 });
 
 describe("buildSummary", () => {

@@ -1,0 +1,32 @@
+{
+  "left-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "candle and tied roll on dark boards, an even sheet to draw on: the table's left half",
+    "at": "2026-12-31T15:59:56.184Z"
+  },
+  "right-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "mallet and compasses upright beside the sheet, the same boards: the right half",
+    "at": "2026-12-31T15:59:56.353Z"
+  },
+  "table-a#0": {
+    "verdict": "REJECTED",
+    "notes": "handsome, but the sheet is only 500 x 246: too small for a town at its own size",
+    "at": "2026-12-31T15:59:56.497Z"
+  },
+  "table-b#0": {
+    "verdict": "REJECTED",
+    "notes": "strong rings of light on the sheet would show through the plan",
+    "at": "2026-12-31T15:59:56.626Z"
+  },
+  "left-b#0": {
+    "verdict": "REJECTED",
+    "notes": "rings of light on the sheet",
+    "at": "2026-12-31T15:59:56.804Z"
+  },
+  "right-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a stone hammer, less a builder's than right-a's mallet",
+    "at": "2026-12-31T15:59:57.022Z"
+  }
+}

@@ -19,8 +19,6 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 export const HORDE_PANORAMA: PanoramaLayout = {
   faction: "goblins",
   size: [770, 340],
-  // The hall's own plot, the setting sun behind it (bzc.273).
-  landCrop: { x: 15, y: 62, w: 150, h: 105 },
   sprites: {
     stakes: [84, 44],
     "scrap-wall": [100, 56],

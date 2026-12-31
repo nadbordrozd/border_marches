@@ -19,8 +19,8 @@
  * below; adding a faction is data alone (docs/art/classes/towns.md, "Painted
  * panoramas"). The town screen and the mock-up script
  * (`tools/art/town-panorama-mockup.mjs`) compose the same scene. The Build
- * screen (bzc.273) shows the same sprites: `buildingSprite` finds a
- * building's, `landView` stands it on the layout's `landCrop`.
+ * window (bzc.322.12) lays the same places out on the builder's plan
+ * (src/ui/town-plan.ts); `buildingSprite` finds a building's picture.
  */
 import type { ImageAsset } from "./manifest";
 import type { TownLife } from "./panorama-life.ts";
@@ -87,28 +87,12 @@ export interface PanoramaSlot {
   readonly badge?: readonly [dx: number, up: number];
 }
 
-/**
- * A window on a faction's empty landscape, in panorama pixels (bead
- * bzc.273): the Build screen's detail pane shows the chosen building
- * standing on this patch of ground. The building's foot is at the bottom
- * centre (x + w / 2, y + h), on open ground; w x h is the view the pane
- * would like to show (a smaller crop zooms in further).
- */
-export interface LandCrop {
-  readonly x: number;
-  readonly y: number;
-  readonly w: number;
-  readonly h: number;
-}
-
 export interface PanoramaLayout {
   readonly faction: TownArtFaction;
   /** The landscape's native size. */
   readonly size: readonly [number, number];
   /** The colour of the cast shadows; SHADOW_RGB when left out. */
   readonly shadow?: ShadowColour;
-  /** The Build screen detail pane's window on the landscape. */
-  readonly landCrop: LandCrop;
   /** Panorama sprites and their sizes (the derived files). */
   readonly sprites: Readonly<Record<string, readonly [number, number]>>;
   readonly slots: readonly PanoramaSlot[];
@@ -286,84 +270,4 @@ export function buildingSprite(
   return guild !== null && Number(guild[1]) > 1
     ? buildingSprite(faction, `magic-guild-${Number(guild[1]) - 1}`, layout)
     : null;
-}
-
-/** How a building and its patch of land fill a window, in CSS pixels. */
-export interface LandView {
-  /** CSS pixels per panorama pixel, for the land and the sprite alike. */
-  readonly scale: number;
-  /** The whole landscape's size and offset (background size, position). */
-  readonly landW: number;
-  readonly landH: number;
-  readonly landX: number;
-  readonly landY: number;
-  /** The sprite's box. */
-  readonly spriteX: number;
-  readonly spriteY: number;
-  readonly spriteW: number;
-  readonly spriteH: number;
-}
-
-/** Room kept round the sprite in the window, CSS pixels. */
-const VIEW_SIDE = 4;
-const VIEW_TOP = 6;
-const VIEW_FOOT = 6;
-
-/**
- * Fits a building sprite (`sprite`, panorama pixels) and its land
- * (`crop`) into a `box` of CSS pixels (bead bzc.273). The land and the
- * sprite share one scale, so the building stands on its own landscape at
- * the size it has in the panorama: the scale that fills the window with
- * the crop and still fits the whole sprite, rounded down to a whole
- * number when it is 1 or more (crisp pixels), else the fraction that
- * fits. The sprite's foot stands `VIEW_FOOT` px above the window's
- * bottom, on the crop's bottom centre; the view keeps inside the
- * landscape (`land`, its native size) where it can.
- */
-export function landView(
-  crop: LandCrop,
-  sprite: { readonly w: number; readonly h: number },
-  box: { readonly w: number; readonly h: number },
-  land: { readonly w: number; readonly h: number },
-): LandView {
-  const fit = Math.min(
-    (box.w - 2 * VIEW_SIDE) / sprite.w,
-    (box.h - VIEW_TOP - VIEW_FOOT) / sprite.h,
-  );
-  const cover = Math.max(box.w / crop.w, box.h / crop.h);
-  const raw = Math.max(0.05, Math.min(fit, cover));
-  const scale = raw >= 1 ? Math.floor(raw) : raw;
-  const viewW = box.w / scale;
-  const viewH = box.h / scale;
-  const footX = crop.x + crop.w / 2;
-  const footY = crop.y + crop.h;
-  /**
-   * The view's first column or row: `want`, kept inside the landscape
-   * (`size` of it, `view` shown), in whole panorama pixels at a whole
-   * scale so land and sprite line up.
-   */
-  const place = (want: number, view: number, size: number): number => {
-    if (view >= size) return size - view;
-    const whole = scale >= 1;
-    const max = whole ? Math.floor(size - view) : size - view;
-    return Math.min(Math.max(whole ? Math.round(want) : want, 0), max);
-  };
-  const left =
-    viewW >= land.w
-      ? (land.w - viewW) / 2
-      : place(footX - viewW / 2, viewW, land.w);
-  const top = place(footY + VIEW_FOOT / scale - viewH, viewH, land.h);
-  const spriteW = sprite.w * scale;
-  const spriteH = sprite.h * scale;
-  return {
-    scale,
-    landW: land.w * scale,
-    landH: land.h * scale,
-    landX: Math.round(-left * scale),
-    landY: Math.round(-top * scale),
-    spriteW,
-    spriteH,
-    spriteX: Math.round((footX - left) * scale - spriteW / 2),
-    spriteY: Math.round((footY - top) * scale - spriteH),
-  };
 }

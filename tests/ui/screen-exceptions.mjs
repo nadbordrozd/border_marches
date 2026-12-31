@@ -22,11 +22,6 @@ export const EXCEPTIONS = [
   },
   {
     kind: "scale",
-    selector: ".gm-build-img",
-    why: "A painted building is shrunk to its Build card, smoothed, as the panorama it stands in is to the window; the pane beside it has it at a whole size.",
-  },
-  {
-    kind: "scale",
     selector: ".gx-pics",
     why: "The gallery's magnifier: each picture at its own size, and enlarged up to four times beside it.",
   },

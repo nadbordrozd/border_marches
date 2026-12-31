@@ -1,0 +1,212 @@
+{
+  "table-a": {
+    "id": "table-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-edb7d6fe-631c-4d7c-94cb-d925f86255db",
+    "submittedAt": "2026-12-31T13:53:00.944Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The top of a master builder's old oak table, very wide, seen from straight above, filling the whole picture edge to edge. One very large blank sheet of old cream parchment lies spread over almost the whole table, its middle completely empty, plain and even. It is held down at its left edge by a lit brass candle lantern and a short stack of rolled up plans and at its right edge by a big wooden mallet, a pair of brass compasses and a folded wooden ruler. Around the sheet a narrow strip of dark red-brown oak boards. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 340
+      },
+      "no_background": false,
+      "seed": 32701,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The top of a master builder's old oak table, very wide, seen from straight above, filling the whole picture edge to edge. One very large blank sheet of old cream parchment lies spread over almost the whole table, its middle completely empty, plain and even. It is held down at its left edge by a lit brass candle lantern and a short stack of rolled up plans and at its right edge by a big wooden mallet, a pair of brass compasses and a folded wooden ruler. Around the sheet a narrow strip of dark red-brown oak boards. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T13:53:00.950Z",
+    "usageUsd": 0.008599594778484768,
+    "candidates": [
+      {
+        "file": "table-a-0.png",
+        "sha256": "42dd67308026bccbb116774d0a0cd04138c90fa788bc0bafa598edb1a86373b3",
+        "width": 768,
+        "height": 340
+      }
+    ]
+  },
+  "table-b": {
+    "id": "table-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-481217de-eb4c-480f-9338-618586ca4d96",
+    "submittedAt": "2026-12-31T13:53:32.775Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The top of a master builder's old oak table, very wide, seen from straight above, filling the whole picture edge to edge. One very large blank sheet of old cream parchment lies spread over almost the whole table, its middle completely empty, plain and even. It is held down at its left edge by a lit candle in a brass holder and an inkwell with a feather quill and at its right edge by a stonemason's hammer, a pair of brass compasses and a wooden set square. Around the sheet a narrow strip of dark red-brown oak boards. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 340
+      },
+      "no_background": false,
+      "seed": 32702,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The top of a master builder's old oak table, very wide, seen from straight above, filling the whole picture edge to edge. One very large blank sheet of old cream parchment lies spread over almost the whole table, its middle completely empty, plain and even. It is held down at its left edge by a lit candle in a brass holder and an inkwell with a feather quill and at its right edge by a stonemason's hammer, a pair of brass compasses and a wooden set square. Around the sheet a narrow strip of dark red-brown oak boards. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T13:53:32.778Z",
+    "usageUsd": 0.00833212595515781,
+    "candidates": [
+      {
+        "file": "table-b-0.png",
+        "sha256": "174922e35d0bec175b1f1aa63977efd83ebdcd0758449ea3d9efab1c1bc5d194",
+        "width": 768,
+        "height": 340
+      }
+    ]
+  },
+  "left-a": {
+    "id": "left-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b7fdd5a8-df97-4ce1-924a-b90ebc797eae",
+    "submittedAt": "2026-12-31T13:57:58.220Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the left edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip stand a lit candle in a brass holder near the top and a small bundle of rolled up plans tied with cord near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn left edge; the sheet runs out of the picture at the top, at the right and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 484,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32703,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the left edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip stand a lit candle in a brass holder near the top and a small bundle of rolled up plans tied with cord near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn left edge; the sheet runs out of the picture at the top, at the right and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T13:57:58.224Z",
+    "usageUsd": 0.00713306827015347,
+    "candidates": [
+      {
+        "file": "left-a-0.png",
+        "sha256": "de0d15c274d48020e241ed69f3e131bf192cb381dc106e2fb315a434eba27a39",
+        "width": 484,
+        "height": 400
+      }
+    ]
+  },
+  "right-a": {
+    "id": "right-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-54bf934c-f5d1-41c4-8ec1-172e287b74f8",
+    "submittedAt": "2026-12-31T13:58:19.317Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the right edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip lie a wooden mallet near the top, upright, and a pair of brass compasses near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn right edge; the sheet runs out of the picture at the top, at the left and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 484,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32705,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the right edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip lie a wooden mallet near the top, upright, and a pair of brass compasses near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn right edge; the sheet runs out of the picture at the top, at the left and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T13:58:19.320Z",
+    "usageUsd": 0.00716143528620402,
+    "candidates": [
+      {
+        "file": "right-a-0.png",
+        "sha256": "ac055e8b98b3df7bcda48d6cf8c46f3aea1e48058576d6390299f58495cc5ce6",
+        "width": 484,
+        "height": 400
+      }
+    ]
+  },
+  "left-b": {
+    "id": "left-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7c1602f3-22a7-4d84-b4df-f274bf1bc8a1",
+    "submittedAt": "2026-12-31T13:58:41.794Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The left part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the left edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip stand a lit candle in a brass holder near the top and a blue inkwell with a feather quill near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn left edge; the sheet runs out of the picture at the top, at the right and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 484,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32704,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The left part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the left edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip stand a lit candle in a brass holder near the top and a blue inkwell with a feather quill near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn left edge; the sheet runs out of the picture at the top, at the right and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T13:58:41.796Z",
+    "usageUsd": 0.007344045956929525,
+    "candidates": [
+      {
+        "file": "left-b-0.png",
+        "sha256": "fb9110c77ebdd9a838803293ee13b7088e683c78132d9da5a3cb66d534251d8e",
+        "width": 484,
+        "height": 400
+      }
+    ]
+  },
+  "right-b": {
+    "id": "right-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f6c0b367-7b89-4c41-8381-ef720c8dcb19",
+    "submittedAt": "2026-12-31T13:59:03.695Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The right part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the right edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip lie an upright stonemason's hammer near the top and a pair of brass compasses near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn right edge; the sheet runs out of the picture at the top, at the left and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 484,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 32706,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The right part of the top of a master builder's old table, seen from straight above, filling the whole picture edge to edge. Along the right edge runs a narrow strip of dark red-brown oak boards, about one sixth of the picture wide; on this strip lie an upright stonemason's hammer near the top and a pair of brass compasses near the bottom. All the rest of the picture is one huge blank sheet of old cream parchment, completely empty, plain and even, with a ragged torn right edge; the sheet runs out of the picture at the top, at the left and at the bottom. Even soft warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T13:59:03.698Z",
+    "usageUsd": 0.007242035574383206,
+    "candidates": [
+      {
+        "file": "right-b-0.png",
+        "sha256": "6757f41e6084162716fa73401c4a6937cb3c1d8d85e25ecaf51691ddfccf79a4",
+        "width": 484,
+        "height": 400
+      }
+    ]
+  }
+}

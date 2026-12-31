@@ -9,11 +9,7 @@
  * on the rug as faces; a click seats one.
  */
 import { playSound } from "../audio/sound.ts";
-import {
-  paintedUrl,
-  TAVERN,
-  type PaintedPicture,
-} from "../assets/painted-ui.ts";
+import { TAVERN } from "../assets/painted-ui.ts";
 import { unitPortrait } from "../assets/unit-art.ts";
 import {
   hireHero,
@@ -30,7 +26,6 @@ import {
   MAX_HEROES,
   type HeroDef,
 } from "../data/players.ts";
-import { frameLoop } from "../render/frames.ts";
 import { button, el, img, modal, resourceIcon } from "./dom.ts";
 import {
   bioText,
@@ -40,8 +35,7 @@ import {
   specialBlock,
 } from "./hero-portrait.ts";
 import { creatureTip } from "./info-tips.ts";
-import { onMotionChange, reducedMotion } from "./motion.ts";
-import { breathing, enterScene, painted } from "./painted-scene.ts";
+import { breathing, enterScene, flicker, painted } from "./painted-scene.ts";
 import { fitTitle } from "./painted-book.ts";
 import { setTip, tipCard } from "./tooltip.ts";
 import { daysToGrowth } from "./town-dwellings.ts";
@@ -210,56 +204,6 @@ export function tavernBooth(
 /** The fire in the painted hearth, in stage pixels. */
 const FIRE = { x: 430, y: 430, w: 140, h: 146 } as const;
 
-/** The painted fire, alive while motion is on: its rows waver. */
-function hearthFire(room: PaintedPicture): {
-  root: HTMLElement;
-  close: () => void;
-} {
-  const canvas = el("canvas.tv-fire.ps-img");
-  canvas.width = FIRE.w;
-  canvas.height = FIRE.h;
-  const image = new Image();
-  const draw = (time: number): void => {
-    const ctx = canvas.getContext("2d");
-    if (ctx === null) return;
-    ctx.clearRect(0, 0, FIRE.w, FIRE.h);
-    for (let y = 0; y < FIRE.h; y++) {
-      // The logs lie still; the tips of the flames go furthest.
-      const loose = Math.max(0, 1 - y / (FIRE.h - 38));
-      const shift = Math.round(
-        (Math.sin(time / 170 + y / 9) + Math.sin(time / 97 + y / 5) * 0.6) *
-          2.6 *
-          loose,
-      );
-      ctx.drawImage(image, FIRE.x, FIRE.y + y, FIRE.w, 1, shift, y, FIRE.w, 1);
-    }
-  };
-  let stop: (() => void) | null = null;
-  let last = 0;
-  const run = (): void => {
-    stop?.();
-    stop = null;
-    canvas.hidden = reducedMotion();
-    if (canvas.hidden) return;
-    stop = frameLoop("the tavern's fire", (now) => {
-      if (now - last < 80 || canvas.offsetParent === null) return;
-      last = now;
-      draw(now);
-    });
-  };
-  image.addEventListener("load", run, { once: true });
-  image.src = paintedUrl(room, import.meta.env.BASE_URL);
-  const unwatch = onMotionChange(run);
-  return {
-    root: canvas,
-    close: () => {
-      unwatch();
-      stop?.();
-      stop = null;
-    },
-  };
-}
-
 /**
  * Opens the tavern of a town. Hiring closes it; `changed` re-renders the
  * town behind it.
@@ -281,7 +225,8 @@ export async function openTavern(
   speech.setAttribute("role", "status");
   const purse = el("div.tv-purse");
   const seats = el("div.tv-seats");
-  const fire = hearthFire(TAVERN.room);
+  const fire = flicker(TAVERN.room, FIRE, { still: 38, reach: 2.6 });
+  fire.root.classList.add("tv-fire");
   const body = el(
     "div.tv",
     painted(TAVERN.room, "tv-room"),

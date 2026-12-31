@@ -1,0 +1,97 @@
+{
+  "bay-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "four plain compartments in the counter's wood: a shelf for each resource",
+    "at": "2026-12-31T15:59:57.178Z"
+  },
+  "back-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "lantern, jars and a ledge with room for the trader",
+    "at": "2026-12-31T15:59:57.423Z"
+  },
+  "counter-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a long counter whose front takes the scroll and the plaque",
+    "at": "2026-12-31T15:59:57.564Z"
+  },
+  "trader-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a shrewd old merchant with character, front view, cuts out cleanly",
+    "at": "2026-12-31T15:59:57.693Z"
+  },
+  "scales-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "level brass scales with empty pans, beam and pans apart enough to move",
+    "at": "2026-12-31T15:59:57.834Z"
+  },
+  "heap-gold-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "an open chest of coins, reads as gold at a glance",
+    "at": "2026-12-31T15:59:57.985Z"
+  },
+  "heap-wood-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a clean stack of logs like the 32 px icon",
+    "at": "2026-12-31T15:59:58.186Z"
+  },
+  "heap-ore-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a pile of dark ore like the 32 px icon",
+    "at": "2026-12-31T15:59:58.384Z"
+  },
+  "heap-essence-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a violet crystal cluster like the 32 px icon",
+    "at": "2026-12-31T15:59:58.543Z"
+  },
+  "stall-wide-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the concept for the whole: goods and counter painted in, nothing to choose",
+    "at": "2026-12-31T15:59:58.685Z"
+  },
+  "heap-wood-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a painted box round the logs",
+    "at": "2026-12-31T15:59:58.878Z"
+  },
+  "heap-ore-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a painted box round the ore",
+    "at": "2026-12-31T15:59:59.042Z"
+  },
+  "heap-essence-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a painted box round the crystals",
+    "at": "2026-12-31T15:59:59.277Z"
+  },
+  "awning-humans-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "royal blue and cream cloth with rosettes, an even edge that repeats",
+    "at": "2026-12-31T15:59:59.446Z"
+  },
+  "awning-undead-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "mourning violet and bone cloth with cobwebs, an even edge that repeats",
+    "at": "2026-12-31T15:59:59.692Z"
+  },
+  "awning-goblins-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "patched and stitched red and yellow hides, an even edge that repeats",
+    "at": "2026-12-31T15:59:59.900Z"
+  },
+  "awning-candy-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "raspberry and cream like sugar icing, an even edge that repeats",
+    "at": "2026-12-31T16:00:00.055Z"
+  },
+  "awning-dwarves-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "riveted copper and steel plates, an even edge that repeats",
+    "at": "2026-12-31T16:00:00.257Z"
+  },
+  "awning-lost-world-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "woven mats, big leaves and vines, an even edge that repeats",
+    "at": "2026-12-31T16:00:00.457Z"
+  }
+}

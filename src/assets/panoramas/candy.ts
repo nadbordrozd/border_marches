@@ -21,8 +21,6 @@ export const CANDY_PANORAMA: PanoramaLayout = {
   size: [784, 358],
   // Pastel: lilac.
   shadow: [118, 74, 150],
-  // The hall's own plot, candyfloss trees and the cream mountains behind (bzc.273).
-  landCrop: { x: 208, y: 75, w: 150, h: 105 },
   sprites: {
     "candy-cane-fence": [102, 80],
     "gingerbread-wall": [102, 94],

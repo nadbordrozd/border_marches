@@ -580,67 +580,6 @@
   accent-color: #c79a45;
 }
 
-.gm-market-cols {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 10px;
-}
-
-.gm-market-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.gm-market-col h3 {
-  margin: 0;
-  font:
-    bold 14px Georgia,
-    serif;
-  color: var(--gm-gold-dim);
-}
-
-.gm-market-res {
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 8px;
-  align-items: center;
-  text-align: left;
-  font: inherit;
-  color: var(--gm-text);
-  background: var(--gm-wood-dark);
-  border: 1px solid var(--gm-edge);
-  padding: 2px 6px;
-  cursor: pointer;
-}
-
-.gm-market-res img {
-  grid-row: span 2;
-}
-
-.gm-market-res small {
-  color: var(--gm-dim);
-}
-
-.gm-market-res.gm-selected {
-  border-color: var(--gm-gold);
-  background: #2e2416;
-}
-
-.gm-market-amount {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.gm-market-quote {
-  font-weight: bold;
-  color: var(--gm-gold-dim);
-}
-
 /* ------------------------------------------------------------ end screens */
 
 .gm-end {

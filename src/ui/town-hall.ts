@@ -376,34 +376,6 @@ export function firstChoice(
 
 // ------------------------------------------------------- plain words
 
-/** What each Keystone building gives beside its gold and growth, in short. */
-const KEYSTONE_GIFT: Readonly<Record<string, string>> = {
-  // A no-break space: the number stays with its word.
-  "round-table": "+2\u00a0Morale",
-  "hall-of-ancestors": "troops rise twice",
-  "great-flinger": "Cannonball for all",
-  "the-four-oclock": "a Hastened start",
-  "the-great-boiler": "a start with Steam",
-  "the-hot-springs": "a Mending start",
-};
-
-/** The special buildings whose effect is too long for a card, in short. */
-const CARD_EFFECT: Readonly<Record<string, string>> = {
-  "family-crypt": "Fallen natives get up with half their health, not a third",
-  "loot-pile": "Each battle won pays gold equal to its experience",
-  "launch-ramp": "Your own blasts throw natives clear, unhurt and Lucky",
-  larder: "Natives who eat sweets in battle are Hastened and healed",
-  "repair-yard": "After a win, a third of the machines lost come back",
-};
-
-/** A building's effect on its card, whole: the detail has the full rule. */
-export function cardEffect(def: BuildingDef): string {
-  const gift = KEYSTONE_GIFT[def.id];
-  if (def.needsKeystone === true && gift !== undefined)
-    return `+${def.income?.gold ?? 0} gold a day, +50% growth, ${gift}`;
-  return CARD_EFFECT[def.id] ?? def.effect;
-}
-
 /** What a cost lacks of each resource, in display order. */
 export function shortfall(
   cost: ResourceAmounts,

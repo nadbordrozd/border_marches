@@ -1,0 +1,177 @@
+{
+ "set": "market-screen",
+ "bead": "border_marches-bzc.322.12",
+ "class": "ui",
+ "exploration": false,
+ "_doc": "The market stall: the trader, the scales and the goods (src/ui/town-market.ts). Class contract: docs/art/classes/ui.md. Drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+ "shared": {
+  "painted": {
+   "outline": "lineless",
+   "detail": "highly detailed"
+  }
+ },
+ "defaults": {
+  "endpoint": "create-image-pixen",
+  "fragments": [],
+  "noBackground": false,
+  "options": "@painted"
+ },
+ "recipes": [
+  {
+   "id": "stall-wide-a",
+   "concept": "CONCEPT: the whole stall, for mood",
+   "width": 768,
+   "height": 340,
+   "seed": 32711,
+   "subject": "A rich old fantasy market stall, very wide, seen straight from the front: a striped awning with a scalloped edge along the top, in the middle a big pair of brass balance scales on a heavy oak counter, at the left and right two bays of deep oak shelves with a chest of gold coins, stacked logs, a heap of dark iron ore and violet crystals, small hanging lanterns. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "bay-a",
+   "concept": "A BAY of the stall: four places for goods",
+   "width": 332,
+   "height": 424,
+   "seed": 32712,
+   "subject": "One bay of an old oak market stall, seen straight from the front, filling the whole picture edge to edge: two deep empty shelves one above the other, each divided by a post in its middle, so there are four equal empty compartments, thick red-brown oak boards, dark plain wood panels behind, softly lit from the upper left. The shelves are completely empty. Thick oak posts at the left and right edges. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "back-a",
+   "concept": "THE BACK of the stall behind the trader",
+   "width": 332,
+   "height": 424,
+   "seed": 32713,
+   "subject": "The dark inside of an old oak market stall, seen straight from the front, filling the whole picture edge to edge: a back wall of dark plum brown boards, at the top a small lit brass lantern hanging in the middle, along both sides narrow shelves with a few jars, bottles, rope and small sacks, the middle plain and empty. Thick oak posts at the left and right edges. Warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "counter-a",
+   "concept": "THE COUNTER",
+   "width": 768,
+   "height": 236,
+   "seed": 32714,
+   "subject": "The front of a heavy old market stall counter of red-brown carved oak, very wide, seen straight from the front, filling the whole picture edge to edge: a thick worn bright plank as its top edge along the top of the picture, below it a plain even front of wide horizontal dark oak boards, a carved oak base board along the bottom. Nothing lies on it. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "trader-a",
+   "concept": "THE TRADER",
+   "width": 200,
+   "height": 248,
+   "seed": 32715,
+   "subject": "One plump cheerful old merchant woman with round spectacles, rosy cheeks, silver hair under a big plum velvet hat with a gold feather, a mustard yellow coat with a fur collar and many little pouches, smiling slyly, both hands resting in front of her, seen from the front from the head to the hips. She is a cut-out figure: around her there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no room, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+  },
+  {
+   "id": "scales-a",
+   "concept": "THE SCALES, level and empty",
+   "width": 320,
+   "height": 224,
+   "seed": 32716,
+   "subject": "One big antique brass balance scale seen exactly straight from the front, perfectly symmetrical: a round turned brass base and a slim upright post in the middle, a long level horizontal beam across the top, from each end of the beam three thin chains hang down to a wide shallow empty brass pan. Both pans hang at the same height. It is a cut-out: around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "heap-gold-a",
+   "concept": "THE GOODS: gold",
+   "width": 128,
+   "height": 104,
+   "seed": 32720,
+   "subject": "A small open oak chest heaped full with shining gold coins, coins spilling out in front, seen from the front and slightly above, filling the picture. It is a cut-out: around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, thin dark outline, no people, no text"
+  },
+  {
+   "id": "heap-wood-a",
+   "concept": "THE GOODS: wood",
+   "width": 128,
+   "height": 104,
+   "seed": 32721,
+   "subject": "A neat stack of thick cut brown logs with pale round ends, seen from the front and slightly above, filling the picture. It is a cut-out: around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, thin dark outline, no people, no text"
+  },
+  {
+   "id": "heap-ore-a",
+   "concept": "THE GOODS: ore",
+   "width": 128,
+   "height": 104,
+   "seed": 32722,
+   "subject": "A heap of rough dark charcoal iron ore lumps with silver veins, seen from the front and slightly above, filling the picture. It is a cut-out: around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, thin dark outline, no people, no text"
+  },
+  {
+   "id": "heap-essence-a",
+   "concept": "THE GOODS: essence",
+   "width": 128,
+   "height": 104,
+   "seed": 32723,
+   "subject": "A cluster of glowing violet crystals growing from a small dark rock, seen from the front and slightly above, filling the picture. It is a cut-out: around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, thin dark outline, no people, no text"
+  },
+  {
+   "id": "heap-wood-b",
+   "concept": "THE GOODS: wood, on nothing",
+   "width": 120,
+   "height": 100,
+   "seed": 32730,
+   "noBackground": true,
+   "subject": "A neat stack of thick cut brown logs with pale round ends, one single object seen from the front and slightly above, standing alone. Classic 1990s fantasy strategy game item, richly detailed painterly pixel art, many tones, thin dark outline, no ground, no light rays, no people, no text"
+  },
+  {
+   "id": "heap-ore-b",
+   "concept": "THE GOODS: ore, on nothing",
+   "width": 120,
+   "height": 100,
+   "seed": 32731,
+   "noBackground": true,
+   "subject": "A heap of rough dark charcoal iron ore lumps with silver veins, one single object seen from the front and slightly above, standing alone. Classic 1990s fantasy strategy game item, richly detailed painterly pixel art, many tones, thin dark outline, no ground, no light rays, no people, no text"
+  },
+  {
+   "id": "heap-essence-b",
+   "concept": "THE GOODS: essence, on nothing",
+   "width": 120,
+   "height": 100,
+   "seed": 32732,
+   "noBackground": true,
+   "subject": "A cluster of glowing violet crystals growing from a small dark rock, one single object seen from the front and slightly above, standing alone. Classic 1990s fantasy strategy game item, richly detailed painterly pixel art, many tones, thin dark outline, no ground, no light rays, no people, no text"
+  },
+  {
+   "id": "awning-humans-a",
+   "concept": "THE AWNING, humans",
+   "width": 768,
+   "height": 112,
+   "seed": 32740,
+   "subject": "The cloth awning over the front of a market stall, very wide, seen straight from the front, filling the whole width of the picture from the left edge to the right edge: broad stripes of royal blue and cream canvas, its lower edge a row of big round scallops of equal size. Below the scallops there is nothing at all but one flat plain colour, bright magenta #ff00ff. Even warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "awning-undead-a",
+   "concept": "THE AWNING, undead",
+   "width": 768,
+   "height": 112,
+   "seed": 32741,
+   "subject": "The cloth awning over the front of a market stall, very wide, seen straight from the front, filling the whole width of the picture from the left edge to the right edge: broad stripes of faded violet and bone white cloth with a few neat patches and a little cobweb, its lower edge a row of big round scallops of equal size. Below the scallops there is nothing at all but one flat plain colour, bright magenta #ff00ff. Even warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "awning-goblins-a",
+   "concept": "THE AWNING, goblins",
+   "width": 768,
+   "height": 112,
+   "seed": 32742,
+   "subject": "The cloth awning over the front of a market stall, very wide, seen straight from the front, filling the whole width of the picture from the left edge to the right edge: broad stripes of rust red and mustard yellow hides sewn together with coarse stitches and patches, its lower edge a row of big round scallops of equal size. Below the scallops there is nothing at all but one flat plain colour, bright magenta #ff00ff. Even warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "awning-candy-a",
+   "concept": "THE AWNING, candy",
+   "width": 768,
+   "height": 112,
+   "seed": 32743,
+   "subject": "The cloth awning over the front of a market stall, very wide, seen straight from the front, filling the whole width of the picture from the left edge to the right edge: broad stripes of strawberry pink and white icing, shiny like peppermint, its lower edge a row of big round scallops of equal size. Below the scallops there is nothing at all but one flat plain colour, bright magenta #ff00ff. Even warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "awning-dwarves-a",
+   "concept": "THE AWNING, dwarves",
+   "width": 768,
+   "height": 112,
+   "seed": 32744,
+   "subject": "The cloth awning over the front of a market stall, very wide, seen straight from the front, filling the whole width of the picture from the left edge to the right edge: broad plates of hammered copper and dark steel alternating like stripes, with rows of brass rivets, its lower edge a row of big round scallops of equal size. Below the scallops there is nothing at all but one flat plain colour, bright magenta #ff00ff. Even warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  },
+  {
+   "id": "awning-lost-world-a",
+   "concept": "THE AWNING, lost-world",
+   "width": 768,
+   "height": 112,
+   "seed": 32745,
+   "subject": "The cloth awning over the front of a market stall, very wide, seen straight from the front, filling the whole width of the picture from the left edge to the right edge: broad overlapping giant green jungle leaves and woven straw mats alternating like stripes, tied with vines, its lower edge a row of big round scallops of equal size. Below the scallops there is nothing at all but one flat plain colour, bright magenta #ff00ff. Even warm light. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+  }
+ ],
+ "outputs": []
+}

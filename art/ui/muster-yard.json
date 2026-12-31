@@ -193,22 +193,23 @@
   "shades": 4,
   "pieces": {
    "p": {
-    "from": "muster-yard/yard-lost-world-a#0",
     "cols": [
      [
       0,
-      130
+      60
      ],
      [
-      130,
-      230,
-      300
+      60,
+      690,
+      830,
+      "evenly"
      ],
      [
-      230,
+      690,
       768
      ]
-    ]
+    ],
+    "from": "muster-yard/yard-lost-world-a#0"
    }
   },
   "layers": [

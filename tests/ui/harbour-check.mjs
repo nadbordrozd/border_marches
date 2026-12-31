@@ -94,13 +94,13 @@ async function main() {
   await pressContinue();
   await idle();
 
-  // The coastal town: the Harbour cards and the Shipyard's detail.
+  // The coastal town: the harbour on the plan and the Shipyard's scroll.
   await evaluate("window.__bmGame.openTown('town-0')");
   await waitFor("document.querySelector('.gm-town')", "town screen");
   await shot("coastal-top");
   await press("b");
   const row = await evaluate(
-    `[...document.querySelectorAll('[data-group="harbour"] .gm-build-main')].map((n) => n.dataset.building + ':' + n.dataset.tone)`,
+    `['shipyard', 'lighthouse', 'admiralty'].map((id) => id + ':' + document.querySelector('.gm-build-main[data-building="' + id + '"]')?.dataset.tone)`,
   );
   check(
     JSON.stringify(row) ===
@@ -109,11 +109,11 @@ async function main() {
         "lighthouse:built",
         "admiralty:locked",
       ]),
-    `harbour cards ${JSON.stringify(row)}`,
+    `harbour places ${JSON.stringify(row)}`,
   );
   check(
     await clickSel('.gm-build-main[data-building="shipyard"]'),
-    "the Royal Docks card",
+    "the Royal Docks on the plan",
   );
   const act = await evaluate(
     "(() => { const b = document.querySelector('.gm-build-act'); return b.textContent + (b.disabled ? ' (off)' : ''); })()",
@@ -148,7 +148,7 @@ async function main() {
   await press("Escape");
   await waitFor("!document.querySelector('.gm-town')", "town closed");
 
-  // The landlocked town: the harbour shown greyed, no ship to buy.
+  // The landlocked town: no harbour on the plan, no ship to buy.
   await evaluate("window.__bmGame.openTown('town-1')");
   await waitFor("document.querySelector('.gm-town')", "landlocked town");
   check(
@@ -157,20 +157,10 @@ async function main() {
     "no ship button inland",
   );
   await press("b");
-  check(
-    await clickSel('.gm-build-main[data-building="shipyard"]'),
-    "the landlocked Royal Docks card",
+  const inland = await evaluate(
+    `['shipyard', 'lighthouse', 'admiralty'].filter((id) => document.querySelector('.gm-build-main[data-building="' + id + '"]'))`,
   );
-  const land = await evaluate(`(() => {
-    const cards = [...document.querySelectorAll('[data-group="harbour"] .gm-build-main')].map((n) => n.dataset.tone);
-    const b = document.querySelector('.gm-build-act');
-    return { cards, why: b.disabled ? b.textContent : null };
-  })()`);
-  check(
-    land.cards.every((t) => t === "locked") && land.cards.length === 3,
-    `landlocked cards ${JSON.stringify(land.cards)}`,
-  );
-  check(/No sea here/.test(land.why ?? ""), `detail: ${land.why}`);
+  check(inland.length === 0, `landlocked places ${JSON.stringify(inland)}`);
   await shot("landlocked");
   await press("Escape");
   await press("Escape");

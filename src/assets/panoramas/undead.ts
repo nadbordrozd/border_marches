@@ -22,8 +22,6 @@ export const RESTLESS_PANORAMA: PanoramaLayout = {
   size: [784, 358],
   // Night: deep violet.
   shadow: [14, 10, 42],
-  // The cathedral's plot, the firs and the night sky behind (bzc.273).
-  landCrop: { x: 213, y: 71, w: 150, h: 105 },
   sprites: {
     "iron-railings": [96, 67],
     "lych-wall": [101, 71],
