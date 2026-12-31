@@ -36,6 +36,7 @@ import type {
   GameState,
   HeroState,
   Path,
+  PendingBattle,
   ShipState,
 } from "../core/game/index.ts";
 import { inSight } from "../core/game/state.ts";
@@ -77,13 +78,18 @@ import {
   objectAt,
 } from "./format.ts";
 import { guildCardLine, siteLearningLine } from "./guild-learning.ts";
-import { ODDS_TEXT, battleOdds, buildableTowns } from "./hints.ts";
+import { buildableTowns } from "./hints.ts";
 import type { ArmyLike, Odds } from "./hints.ts";
+import { oddsWord, ratedByValue } from "./fight-odds.ts";
+import type { FightOdds, FightReader } from "./fight-odds.ts";
+import { fightView } from "./fight-view.ts";
 import {
   PLAN_OPTIONS,
   ownHeroClick,
   blockedWords,
   clickTarget,
+  garrisonBattles,
+  monsterBattles,
   stopsWords,
   whenWords,
 } from "./map-clicks.ts";
@@ -91,6 +97,12 @@ import { heroStory } from "./hero-portrait.ts";
 import { displayObjects } from "./objects.ts";
 import { readyToHire } from "./side-panel.ts";
 import { tipCard } from "./tooltip.ts";
+
+/**
+ * What a card needs to rate a fight: the reader, and the foes as the rules
+ * fight them (null for a rival's).
+ */
+type Battles = readonly PendingBattle[] | null;
 
 /** No card has more lines than this under its picture and title. */
 export const MAX_CARD_LINES = 6;
@@ -161,14 +173,20 @@ export type CardLine =
       readonly label: string;
       readonly stacks: readonly CardStack[];
     }
-  /** The threat word against the selected hero's army. */
+  /** The threat word against the selected hero's army, and the price. */
   | {
       readonly kind: "threat";
-      readonly odds: Odds;
+      /** Null (and the word "") while the price is being worked out. */
+      readonly odds: Odds | null;
       readonly word: string;
       readonly hero: string;
+      /** The hero's army, which pays. */
+      readonly army: ReadonlyArray<ArmyLike | null>;
       /** All it counts: guards, garrison, keepers inside. */
       readonly foes: readonly ArmyLike[];
+      /** The same foes as the rules fight them; null with a rival's. */
+      readonly battles: Battles;
+      readonly fight: FightOdds;
     }
   /** Whether the hero (or player) already used it. */
   | { readonly kind: "visited"; readonly done: boolean; readonly text: string }
@@ -230,17 +248,22 @@ function stacksLine(
 function threatLine(
   hero: HeroState | undefined,
   enemy: ReadonlyArray<ArmyLike | null>,
+  battles: Battles,
+  read: FightReader,
 ): CardLine | null {
   if (hero === undefined) return null;
   const foes = enemy.filter((s): s is ArmyLike => s !== null);
   if (foes.length === 0) return null;
-  const { odds } = battleOdds(hero, foes);
+  const fight = read(hero, foes, battles);
   return {
     kind: "threat",
-    odds,
-    word: ODDS_TEXT[odds],
+    odds: fight.odds,
+    word: oddsWord(fight.odds),
     hero: hero.name,
+    army: hero.army,
     foes,
+    battles,
+    fight,
   };
 }
 
@@ -272,10 +295,11 @@ function pathLine(
   state: GameState,
   hero: HeroState,
   path: Path | null,
+  read: FightReader,
 ): CardLine {
   if (path === null || path.steps.length === 0)
     return { kind: "path", text: "Can't reach from here" };
-  const blocked = blockedWords(state, hero, path);
+  const blocked = blockedWords(state, hero, path, read);
   if (blocked !== null) return { kind: "path", text: blocked, blocked: true };
   // Past a visit or a pickup in the way, the walk ends there (bead bzc.79).
   const stops = stopsWords(state, path);
@@ -294,6 +318,7 @@ export function meetLineTo(
   state: GameState,
   me: HeroState | undefined,
   other: HeroState,
+  read: FightReader = ratedByValue,
 ): CardLine | null {
   if (me === undefined || me.id === other.id) return null;
   const click = ownHeroClick(state, me, other, null);
@@ -304,7 +329,7 @@ export function meetLineTo(
     return { kind: "path", text: "Can't reach from here: a click selects" };
   if (click.action === "select")
     return { kind: "path", text: "No moves left today: a click selects" };
-  const blocked = blockedWords(state, me, path);
+  const blocked = blockedWords(state, me, path, read);
   if (blocked !== null) return { kind: "path", text: blocked, blocked: true };
   const stops = stopsWords(state, path);
   if (stops !== null) return { kind: "path", text: stops };
@@ -343,6 +368,7 @@ function withWay(
   card: MapCard,
   hero: HeroState | undefined,
   goal: Goal,
+  read: FightReader,
 ): MapCard {
   const { x, y, thing } = goal;
   if (hero !== undefined && hero.x === x && hero.y === y) return card;
@@ -362,13 +388,24 @@ function withWay(
     attackers,
   );
   const known = card.lines.find((l) => l.kind === "threat");
+  // The stack the hero goes for fights first, then those that watch the
+  // cell; anything else there waits until its watchers are beaten.
+  const watchers = hero === undefined ? [] : monsterBattles(hero, [...ids]);
+  const battles =
+    known === undefined
+      ? watchers
+      : known.battles === null
+        ? null
+        : goal.entered
+          ? [...watchers, ...known.battles]
+          : [...known.battles, ...watchers];
   const lines: Array<CardLine | null> = [
     ...card.lines.filter((l) => l !== known),
     guards,
     guards === null
       ? (known ?? null)
-      : threatLine(hero, [...(known?.foes ?? []), ...attackers]),
-    thing && hero !== undefined ? pathLine(state, hero, path) : null,
+      : threatLine(hero, [...(known?.foes ?? []), ...attackers], battles, read),
+    thing && hero !== undefined ? pathLine(state, hero, path, read) : null,
   ];
   return {
     ...card,
@@ -440,6 +477,7 @@ export function heroCard(
   hero: HeroState,
   player: number,
   selectedId?: string,
+  read: FightReader = ratedByValue,
 ): MapCard {
   const cls = getHeroClass(hero.heroClass).name;
   const own = hero.owner === player;
@@ -478,14 +516,17 @@ export function heroCard(
         text: "A level-up is waiting: open the hero (I).",
         tone: "good",
       });
-    lines.push(meetLineTo(state, selected(state, player, selectedId), hero));
+    lines.push(
+      meetLineTo(state, selected(state, player, selectedId), hero, read),
+    );
   } else {
     const me = selected(state, player, selectedId);
     lines.push(
       ...(readByGlasses(state, hero, player) ? enemySheet(hero) : []),
       special,
       stacksLine("Army", army),
-      threatLine(me, army),
+      // A rival: rated by fight value, its spells are not ours to know.
+      threatLine(me, army, null, read),
     );
   }
   return {
@@ -552,6 +593,7 @@ export interface TownCardOptions {
   /** On the map: an own town says how to open it, and the path line. */
   readonly onMap?: boolean;
   readonly heroId?: string | undefined;
+  readonly read?: FightReader;
 }
 
 /** A town's card: its picture, owner, income, garrison and today's work. */
@@ -581,7 +623,15 @@ export function townCard(
       tone: "dim",
     },
   ];
-  if (!mine) lines.push(threatLine(hero, garrison));
+  if (!mine && hero !== undefined)
+    lines.push(
+      threatLine(
+        hero,
+        garrison,
+        garrisonBattles(state, hero, id),
+        options.read ?? ratedByValue,
+      ),
+    );
   if (mine) {
     const ready = readyToHire(town);
     if (ready > 0)
@@ -642,10 +692,18 @@ function monsterCard(
   player: number,
   monster: GameState["monsters"][string],
   hero: HeroState | undefined,
+  read: FightReader,
 ): MapCard {
   const def = getCreature(monster.creature);
   const stack = [{ creature: monster.creature, count: monster.count }];
-  const lines: Array<CardLine | null> = [threatLine(hero, stack)];
+  const lines: Array<CardLine | null> = [
+    threatLine(
+      hero,
+      stack,
+      hero === undefined ? null : monsterBattles(hero, [monster.id]),
+      read,
+    ),
+  ];
   const mobj = state.map.objects.find((o) => o.id === monster.id);
   const guards = mobj?.data["guards"];
   if (Array.isArray(guards) && guards.length > 0) {
@@ -770,11 +828,12 @@ function artifactCard(
   player: number,
   obj: MapObject,
   hero: HeroState | undefined,
+  read: FightReader,
 ): MapCard | null {
   const id = shownArtifact(obj);
   const def = id === null ? undefined : findArtifact(id);
   if (id === null || def === undefined)
-    return siteCard(state, player, obj, hero);
+    return siteCard(state, player, obj, hero, read);
   const slot =
     def.kind === "worn" && def.slot !== "pocket"
       ? ` · ${SLOT_NAMES[def.slot]}`
@@ -803,6 +862,7 @@ function siteCard(
   player: number,
   obj: MapObject,
   hero: HeroState | undefined,
+  read: FightReader,
 ): MapCard | null {
   const site = describeSite(state, player, obj, hero?.id);
   if (site === null) return null;
@@ -816,7 +876,14 @@ function siteCard(
       ? { kind: "text", text: site.reset, tone: "dim" }
       : { kind: "visited", ...site.visited },
     stacksLine("Inside", inside),
-    threatLine(hero, inside),
+    threatLine(
+      hero,
+      inside,
+      hero === undefined
+        ? null
+        : [{ kind: "site", objectId: obj.id, heroId: hero.id }],
+      read,
+    ),
   ];
   return {
     title: site.name,
@@ -860,8 +927,9 @@ export function mapCard(
   x: number,
   y: number,
   heroId?: string,
+  read: FightReader = ratedByValue,
 ): MapCard | null {
-  const card = cellCard(state, player, x, y, heroId);
+  const card = cellCard(state, player, x, y, heroId, read);
   const text = buriedWords(state, player, x, y);
   if (card === null || text === null) return card;
   return {
@@ -895,7 +963,8 @@ function cellCard(
   player: number,
   x: number,
   y: number,
-  heroId?: string,
+  heroId: string | undefined,
+  read: FightReader,
 ): MapCard | null {
   const { map } = state;
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return null;
@@ -911,16 +980,22 @@ function cellCard(
   const hero = selected(state, player, heroId);
   const onCell = state.heroes.find((h) => h.alive && h.x === x && h.y === y);
   const way = (c: MapCard, goal: Partial<Goal> = {}): MapCard =>
-    withWay(state, c, hero, { x, y, entered: true, thing: true, ...goal });
+    withWay(
+      state,
+      c,
+      hero,
+      { x, y, entered: true, thing: true, ...goal },
+      read,
+    );
   if (onCell !== undefined) {
-    const c = heroCard(state, onCell, player, heroId);
+    const c = heroCard(state, onCell, player, heroId, read);
     return onCell.owner === player ? c : way(c, { entered: false });
   }
   const monster = Object.values(state.monsters).find(
     (m) => m.x === x && m.y === y,
   );
   if (monster !== undefined)
-    return way(monsterCard(state, player, monster, hero), {
+    return way(monsterCard(state, player, monster, hero, read), {
       entered: false,
       monster: monster.id,
     });
@@ -940,12 +1015,12 @@ function cellCard(
   );
   let card: MapCard | null = null;
   if (obj?.kind === "town")
-    card = townCard(state, player, obj.id, { onMap: true, heroId });
+    card = townCard(state, player, obj.id, { onMap: true, heroId, read });
   else if (obj?.kind === "mine") card = mineCard(state, player, obj, hero);
   else if (obj?.kind === "pickup") card = pickupCard(obj);
   else if (obj?.kind === "artifact")
-    card = artifactCard(state, player, obj, hero);
-  else if (obj !== undefined) card = siteCard(state, player, obj, hero);
+    card = artifactCard(state, player, obj, hero, read);
+  else if (obj !== undefined) card = siteCard(state, player, obj, hero, read);
   if (card !== null) return way(card, clickTarget(obj, x, y));
   // A passable decoration (bead bzc.78): one line, its name only.
   const small = (map.decorations ?? []).find(
@@ -1059,11 +1134,7 @@ function lineView(line: CardLine): HTMLElement {
         el("div.gm-card-row", ...line.stacks.map(stackView)),
       );
     case "threat":
-      return el(
-        "div.gm-tip-line.gm-card-threat",
-        el(`b.gm-odds-${line.odds}`, line.word),
-        el("span.gm-tip-dim", ` for ${line.hero}`),
-      );
+      return fightView(line.fight, line.army, line.hero);
     case "visited":
       return el(
         `div.gm-tip-line.gm-card-visited${line.done ? ".gm-tip-dim" : ".gm-tip-good"}`,

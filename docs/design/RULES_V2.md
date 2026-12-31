@@ -567,7 +567,9 @@ are recomputed after every step.
 - **Quick battle** runs the stack AI for both sides and shows the exact
   result before the player accepts it or fights by hand. Replaying a
   hand-made opening in quick battle (concept section 10, decision 3) is
-  deferred; it needs no rule change.
+  deferred; it needs no rule change. Against neutrals the map's cards and the
+  window before battle foretell that result in round numbers (bead
+  bzc.321.28, UI_V2.md): with the same army and hero it is the same battle.
 
 ## 2. Magic
 

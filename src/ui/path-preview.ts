@@ -6,6 +6,7 @@ import { isLilyStep } from "../core/game/index.ts";
 import type { GameState, HeroState, Path } from "../core/game/index.ts";
 import type { GameMap } from "../core/map/types.ts";
 import type { PathMarkerStep } from "../render/map/path-markers.ts";
+import type { FightReader } from "./fight-odds.ts";
 import { fightLabel, walkFight } from "./map-clicks.ts";
 
 /**
@@ -41,6 +42,7 @@ export function previewSteps(
   state: GameState,
   hero: HeroState,
   path: Path,
+  read?: FightReader,
 ): PathMarkerStep[] {
   const fight = walkFight(state, hero, path);
   const { steps } = path;
@@ -54,9 +56,10 @@ export function previewSteps(
     if (fight === null) return previewStep(state.map, s, {});
     const danger = i >= fight.step;
     if (i !== swords) return previewStep(state.map, s, { danger });
-    const { text, odds } = fightLabel(hero, fight);
+    const { text, odds } = fightLabel(hero, fight, read);
     const tone =
-      odds === "even"
+      // Not known yet: neither good nor bad.
+      odds === "even" || odds === null
         ? "even"
         : odds === "easy" || odds === "likely"
           ? "good"

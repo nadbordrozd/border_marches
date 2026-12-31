@@ -52,7 +52,10 @@ import { costView, el, img } from "./dom.ts";
 import { creatureCount, listWords } from "./format.ts";
 import { portraitImg } from "./hero-portrait.ts";
 import { armyBand } from "./hero-screen.ts";
-import { ODDS_TEXT, battleOdds } from "./hints.ts";
+import { battleOdds } from "./hints.ts";
+import { oddsWord, ratedByValue } from "./fight-odds.ts";
+import type { FightOdds, FightReader } from "./fight-odds.ts";
+import { fightView } from "./fight-view.ts";
 import type { Odds, TurnWarning } from "./hints.ts";
 import { objectPictureKey, textWithIcons } from "./map-card.ts";
 import { inspectCard, inspectIcon, inspectTiles } from "./inspect.ts";
@@ -119,10 +122,17 @@ export interface PreBattleModel {
   readonly enemy: PreBattleArmy;
   /** "The 10 Bog Leeches fight as 5 stacks: 2, 2, 2, 2 and 2." or null. */
   readonly split: string | null;
-  /** The estimate; null without a hero of the player's in the fight. */
+  /**
+   * The estimate: against neutrals the price of Quick combat, against a
+   * rival the rating by fight value; null without a hero of the player's.
+   */
+  readonly fight: FightOdds | null;
   readonly odds: Odds | null;
   readonly oddsWord: string | null;
-  /** The player's share of the two armies' strength, 0..100. */
+  /**
+   * The player's share of the two armies' strength, 0..100; null where the
+   * price says it better.
+   */
   readonly share: number | null;
   readonly canRetreat: boolean;
   /**
@@ -149,13 +159,15 @@ function sideArmy(side: BattleSide, fallback: string): PreBattleArmy {
 /**
  * The pre-battle dialog's model for `player` (the attacker unless only
  * the defender is theirs). `cameFor`: the neutral stack the hero walked up
- * to; any other one attacks first.
+ * to; any other one attacks first. `read`: rates the fight
+ * (fight-prices.ts); by fight value when absent.
  */
 export function preBattleModel(
   state: GameState,
   setup: BattleSetup,
   player: number,
   cameFor: string | null = null,
+  read: FightReader = ratedByValue,
 ): PreBattleModel {
   const pending = setup.battle;
   const sides = battlePlayers(state, pending);
@@ -213,16 +225,18 @@ export function preBattleModel(
   const own = sideArmy(ownSide, "Your garrison");
   const enemy = sideArmy(enemySide, enemyLabel);
   const ownHero = state.heroes.find((h) => h.id === ownSide.hero?.id);
-  let odds: Odds | null = null;
+  let fight: FightOdds | null = null;
   let share: number | null = null;
   if (ownHero !== undefined) {
-    const est = battleOdds(
-      { ...ownHero, army: own.stacks.map((s) => ({ ...s })) },
-      enemy.stacks,
-    );
-    odds = est.odds;
-    share = Math.round((est.ratio / (1 + est.ratio)) * 100);
+    const me = { ...ownHero, army: own.stacks.map((s) => ({ ...s })) };
+    const known = side === "attacker" && enemySide.owner === null;
+    fight = read(me, enemy.stacks, known ? [pending] : null);
+    if (fight.id === null) {
+      const { ratio } = battleOdds(me, enemy.stacks);
+      share = Math.round((ratio / (1 + ratio)) * 100);
+    }
   }
+  const odds = fight?.odds ?? null;
   const canStepBack = side === "attacker" && pending.back !== undefined;
   const canRetreat =
     !canStepBack && ownSide.canRetreat === true && ownSide.hero !== null;
@@ -232,8 +246,9 @@ export function preBattleModel(
     own,
     enemy,
     split,
+    fight,
     odds,
-    oddsWord: odds === null ? null : ODDS_TEXT[odds],
+    oddsWord: odds === null ? null : oddsWord(odds),
     share,
     canRetreat,
     canStepBack,
@@ -266,7 +281,9 @@ function bandView(army: PreBattleArmy, kind: "own" | "enemy"): HTMLElement {
 }
 
 function estimateView(model: PreBattleModel): HTMLElement | null {
-  if (model.odds === null || model.share === null) return null;
+  if (model.fight === null) return null;
+  if (model.odds === null || model.share === null)
+    return fightView(model.fight, model.own.stacks);
   const fill = el(`span.gm-battle-estimate-fill.gm-odds-bg-${model.odds}`);
   fill.style.width = `${model.share}%`;
   const bar = el("span.gm-battle-estimate-bar", fill);

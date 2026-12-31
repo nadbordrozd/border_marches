@@ -157,6 +157,7 @@ import {
   siteDialog,
   siteDialogModel,
 } from "./dialog-kinds.ts";
+import type { PreBattleModel } from "./dialog-kinds.ts";
 import { learnsNothingForNoSchool, noSchoolModel } from "./guild-learning.ts";
 import { showSealReadings } from "./seal-reading.ts";
 import { showLearnt } from "./town-guild.ts";
@@ -196,6 +197,7 @@ import { browserStorage, deleteSave, readSave, saveGame } from "./save.ts";
 import { findModel, findsOf, freeSlot, withoutFinds } from "./find.ts";
 import type { Find } from "./find.ts";
 import { showFind } from "./find-window.ts";
+import { FightPrices } from "./fight-prices.ts";
 import { previewSteps } from "./path-preview.ts";
 import { displayObjects, objectsSignature } from "./objects.ts";
 import { openTownScreen } from "./town.ts";
@@ -406,6 +408,11 @@ class GameScreen {
   private readonly minimap: Minimap;
   private readonly resolver = createBattleResolver();
   private readonly ai = new AdventureAi();
+  /** What the fights the player looks at will cost (bead bzc.321.28). */
+  private readonly prices = new FightPrices(() => {
+    // The cards are filled in; the status line and the path say it too.
+    if (!this.finished && !this.busy) this.showPlan();
+  });
   private objectsSig = "";
   private readonly treasureButton = keyButton(
     "",
@@ -1406,6 +1413,7 @@ class GameScreen {
             y: cell.y,
             planned: this.plan,
             aiming: this.aiming,
+            read: this.prices.reader(this.state),
           });
     this.canvas.style.cursor = cursorStyle(this.hoverAction?.cursor ?? "none");
   }
@@ -1440,6 +1448,7 @@ class GameScreen {
       cell.x,
       cell.y,
       this.hero()?.id,
+      this.prices.reader(this.state),
     );
     return card === null ? null : mapCardView(card);
   }
@@ -1601,7 +1610,14 @@ class GameScreen {
     }
     const hero = this.hero();
     this.view.setPathPreview(
-      hero === undefined ? [] : previewSteps(this.state, hero, this.plan.path),
+      hero === undefined
+        ? []
+        : previewSteps(
+            this.state,
+            hero,
+            this.plan.path,
+            this.prices.reader(this.state),
+          ),
       hero === undefined ? undefined : { x: hero.x, y: hero.y },
     );
   }
@@ -1846,7 +1862,14 @@ class GameScreen {
     const { map } = this.state;
     const explored = [...(this.player()?.explored ?? [])];
     const remaining =
-      this.plan === null ? [] : previewSteps(this.state, hero, this.plan.path);
+      this.plan === null
+        ? []
+        : previewSteps(
+            this.state,
+            hero,
+            this.plan.path,
+            this.prices.reader(this.state),
+          );
     const sight = sightRadius(hero);
     let prev = { x: hero.x, y: hero.y };
     let carried = carriedAtStart(this.state, hero);
@@ -2507,16 +2530,24 @@ class GameScreen {
         this.voidBattle("no-battle", "the pending battle has no setup");
         continue;
       }
-      const model = preBattleModel(this.state, setup, this.human, this.cameFor);
-      const humanSide = model.side;
-      let choice = await preBattleDialog(model);
+      // Asked again for a second showing: the price may have come in.
+      const model = (): PreBattleModel =>
+        preBattleModel(
+          this.state,
+          setup,
+          this.human,
+          this.cameFor,
+          this.prices.reader(this.state),
+        );
+      const humanSide = model().side;
+      let choice = await preBattleDialog(model());
       // A retreat is confirmed first, with what it costs (bead bzc.92);
       // Cancel goes back to the pre-battle dialog.
       while (
         choice === "retreat" &&
         !(await retreatDialog(retreatModel(this.state, setup, humanSide)))
       )
-        choice = await preBattleDialog(model);
+        choice = await preBattleDialog(model());
       if (choice === "back") {
         await this.stepBack();
         return;
@@ -3224,6 +3255,7 @@ class GameScreen {
     window.removeEventListener("resize", this.onResize);
     window.clearInterval(this.viewportTimer);
     this.cancelPendingWalk();
+    this.prices.close();
     this.view.destroy();
     this.root.remove();
   }

@@ -102,7 +102,7 @@ export const WEEK7_BUDGET = 67_500;
 export const WEEK7_LEVEL = 16;
 
 type WeekKind = "week1" | "week2" | "week3" | "week4" | "week5";
-type ArmyKind = "start" | "bought" | WeekKind | "week6" | "week7";
+export type ArmyKind = "start" | "bought" | WeekKind | "week6" | "week7";
 
 /**
  * A week N army's hero level (bead bzc.250): the middle of the week on
@@ -120,7 +120,7 @@ export const WEEK_LEVEL: Readonly<Record<WeekKind, number>> = {
 const weekOf = (kind: ArmyKind): number | undefined =>
   kind in WEEK_LEVEL ? Number(kind.slice(4)) : undefined;
 
-interface Side {
+export interface Side {
   faction: Faction;
   label: string;
   hero: ReturnType<typeof newHeroState>;
@@ -128,7 +128,7 @@ interface Side {
 }
 
 /** Every hero class: two per faction (might and magic). */
-const CLASSES = Object.values(HERO_CLASSES).filter((c) =>
+export const CLASSES = Object.values(HERO_CLASSES).filter((c) =>
   (FACTIONS as readonly string[]).includes(c.faction),
 );
 
@@ -142,7 +142,8 @@ function addStack(
   else stacks.push({ creature, count });
 }
 
-function armyOf(kind: ArmyKind, classId: string, seed: number): Side {
+/** The army of `kind` for a hero class (see the file comment). */
+export function armyOf(kind: ArmyKind, classId: string, seed: number): Side {
   const cls = getHeroClass(classId);
   const faction = cls.faction as Faction;
   if (kind === "week6" || kind === "week7") {

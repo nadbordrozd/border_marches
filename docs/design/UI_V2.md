@@ -270,6 +270,36 @@ Changes:
    gesture as the battle's info panel; left-click keeps planning paths.
    (UI2-18)
 
+Since bead bzc.321.28 a guard's threat word comes with **what the fight will
+cost**, as small creature pictures with numbers: "An even fight · Costs about
+20 Squires, 3 Longbowmen", "No losses." or "Your whole army would fall." It
+stands on every card that counts a fight (the guard's own, a guarded thing's,
+a bank's, a neutral town's) and in the window before battle, drawn by one
+module (`src/ui/fight-view.ts`).
+
+- It is what Quick combat would bring with the army and hero as they are now;
+  a player who plays well does better. Numbers above 12 are rounded, because
+  they say "about".
+- The word follows from the price, as a share of the army's fight value:
+
+  | Word           | Costs               |
+  | -------------- | ------------------- |
+  | Easy victory   | up to 3%            |
+  | Likely victory | up to 15%           |
+  | An even fight  | up to 40%           |
+  | Risky          | more, but it is won |
+  | Deadly         | the fight is lost   |
+
+- Several guards that attack in turn are priced together, the losses, mana
+  and scrolls of one fight carried into the next.
+- A rival's hero, or a town a rival owns, has no price: its spells, skills
+  and specials are not the player's to know. There the word is rated by fight
+  value as before (`battleOdds`), with the bar in the window before battle.
+- The price is worked out in a worker and kept until an army, the hero or the
+  field changes. Until it is there the card says "Weighing the fight…" and
+  keeps the place free, and the status line and the path name the foe without
+  a word.
+
 ### End-turn warning
 
 Heroes: "One or more heroes may still move, are you sure you want to end
@@ -640,7 +670,8 @@ level-up draft is already Heroes-like and clear.
 Changes:
 
 1. P2 Pre-battle (UI2-15, after bzc.45): both armies as the army band (full
-   sprites with counts), the estimate as a coloured word with a bar, one
+   sprites with counts), the estimate as a coloured word with a bar (since
+   bead bzc.321.28 with the price in creatures instead of the bar), one
    title ("10 Bog Leeches attack!") and a note when the enemy splits into
    several stacks.
 2. P3 Site dialogs (UI2-15): the site's map sprite enlarged at the top, one

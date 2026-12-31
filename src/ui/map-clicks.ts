@@ -26,7 +26,12 @@
  */
 import { findPath, pathFight } from "../core/game/index.ts";
 import { adjacent } from "../core/game/index.ts";
-import type { GameState, HeroState, Path } from "../core/game/index.ts";
+import type {
+  GameState,
+  HeroState,
+  Path,
+  PendingBattle,
+} from "../core/game/index.ts";
 import type { PathOptions } from "../core/game/pathfinding.ts";
 import { pickupInfo } from "../core/game/newGame.ts";
 import { objectName } from "../core/game/sites.ts";
@@ -39,8 +44,9 @@ import { CHEST, RESOURCE_NAMES } from "../data/economy.ts";
 import { aimHint } from "./adventure-targets.ts";
 import type { AdventureAim } from "./adventure-targets.ts";
 import type { CursorKind } from "./cursors.ts";
+import { oddsWord, ratedByValue } from "./fight-odds.ts";
+import type { FightReader } from "./fight-odds.ts";
 import { creatureCount, listWords, objectAt } from "./format.ts";
-import { ODDS_TEXT, battleOdds } from "./hints.ts";
 import type { ArmyLike, Odds } from "./hints.ts";
 import { displayObjects } from "./objects.ts";
 
@@ -174,6 +180,8 @@ export interface MapActionInput {
     readonly spell: string;
     readonly aims: readonly AdventureAim[];
   } | null;
+  /** Rates the fights (fight-prices.ts); by fight value when absent. */
+  readonly read?: FightReader;
 }
 
 export interface MapAction {
@@ -225,9 +233,28 @@ function sentence(action: string, ...parts: string[]): string {
   return rest.length === 0 ? action : `${action}: ${rest.join(", ")}`;
 }
 
-/** The odds as words inside a sentence ("likely victory", "risky"). */
-function oddsWords(hero: HeroState, enemy: readonly ArmyLike[]): string {
-  return ODDS_TEXT[battleOdds(hero, enemy).odds].toLowerCase();
+/**
+ * The odds as words inside a sentence ("likely victory", "risky"), or ""
+ * while the fight's price is being worked out.
+ */
+function oddsWords(
+  read: FightReader,
+  hero: HeroState,
+  fight: Pick<WalkFight, "foes" | "battles">,
+): string {
+  return oddsWord(read(hero, fight.foes, fight.battles).odds).toLowerCase();
+}
+
+/** The fights with these stacks, as the rules start them. */
+export function monsterBattles(
+  hero: HeroState,
+  ids: readonly string[],
+): PendingBattle[] {
+  return ids.map((objectId) => ({
+    kind: "monster",
+    objectId,
+    heroId: hero.id,
+  }));
 }
 
 /** An artifact named in the object's data, if any. */
@@ -258,6 +285,20 @@ export function targetName(state: GameState, obj: MapObject): string {
   }
 }
 
+/**
+ * The fight with a town's garrison: null (rated by fight value) in a
+ * rival's town, whose Drills and specials the player does not know.
+ */
+export function garrisonBattles(
+  state: GameState,
+  hero: HeroState,
+  townId: string,
+): PendingBattle[] | null {
+  return state.towns[townId]?.owner === null
+    ? [{ kind: "town", objectId: townId, heroId: hero.id }]
+    : null;
+}
+
 /** What fights the hero on a planned walk, as the interface says it. */
 export interface WalkFight {
   /** The step of the path on which it breaks out. */
@@ -266,6 +307,8 @@ export interface WalkFight {
   readonly hero: HeroState | null;
   /** Everything to beat: that hero's army, or the stacks, first one first. */
   readonly foes: readonly ArmyLike[];
+  /** The same as the rules fight them; null for a rival hero. */
+  readonly battles: readonly PendingBattle[] | null;
   /** The first foe is what the walk goes to, not a guard on the way. */
   readonly target: boolean;
 }
@@ -288,6 +331,7 @@ export function walkFight(
       step: fight.step,
       hero: foe,
       foes: foe.army.filter((s) => s !== null),
+      battles: null,
       target: true,
     };
   const stacks = fight.monsters.flatMap((id) => state.monsters[id] ?? []);
@@ -298,6 +342,10 @@ export function walkFight(
     step: fight.step,
     hero: null,
     foes: stacks,
+    battles: monsterBattles(
+      hero,
+      stacks.map((m) => m.id),
+    ),
     target:
       last?.attack === true && last.x === first.x && last.y === first.y
         ? path.blockedBy === undefined
@@ -310,16 +358,18 @@ export function foesWords(foes: readonly ArmyLike[]): string {
   return listWords(foes.map((f) => creatureCount(f.creature, f.count)));
 }
 
-/** The words at the fight's place on the map: "Deadly: 49 Winders". */
+/**
+ * The words at the fight's place on the map: "Deadly: 49 Winders"; only the
+ * name while the price is being worked out.
+ */
 export function fightLabel(
   hero: HeroState,
   fight: WalkFight,
-): { readonly text: string; readonly odds: Odds } {
-  const { odds } = battleOdds(hero, fight.foes);
-  return {
-    odds,
-    text: `${ODDS_TEXT[odds]}: ${fight.hero?.name ?? foesWords(fight.foes)}`,
-  };
+  read: FightReader = ratedByValue,
+): { readonly text: string; readonly odds: Odds | null } {
+  const { odds } = read(hero, fight.foes, fight.battles);
+  const who = fight.hero?.name ?? foesWords(fight.foes);
+  return { odds, text: odds === null ? who : `${oddsWord(odds)}: ${who}` };
 }
 
 /**
@@ -331,15 +381,18 @@ export function blockedWords(
   state: GameState,
   hero: HeroState,
   path: Path,
+  read: FightReader = ratedByValue,
 ): string | null {
   if (path.blockedBy === undefined) return null;
-  const foes = walkFight(state, hero, path)?.foes ?? [];
+  const fight = walkFight(state, hero, path);
+  const foes = fight?.foes ?? [];
   const first = foes[0];
-  if (first === undefined) return null;
+  if (fight === null || first === undefined) return null;
   const when = whenWords(path.steps[path.steps.length - 1]?.day ?? 0);
-  const odds = [oddsWords(hero, foes), when].filter((p) => p !== "");
+  const odds = [oddsWords(read, hero, fight), when].filter((p) => p !== "");
   const them = foes.length === 1 && first.count === 1 ? "it" : "them";
-  return `Blocked by ${foesWords(foes)}: defeat ${them} first (${odds.join(", ")})`;
+  const words = `Blocked by ${foesWords(foes)}: defeat ${them} first`;
+  return odds.length === 0 ? words : `${words} (${odds.join(", ")})`;
 }
 
 /**
@@ -388,6 +441,7 @@ function aimAction(
 /** The cursor and status line for a click on (x, y). Pure. */
 export function mapAction(input: MapActionInput): MapAction {
   const { state, player, x, y } = input;
+  const read = input.read ?? ratedByValue;
   const { map } = state;
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return NONE;
   if (input.aiming !== null) return aimAction(state, input.aiming, x, y);
@@ -456,7 +510,7 @@ export function mapAction(input: MapActionInput): MapAction {
     cursor,
     text: planned ? `${text}. ${clickAgain(cursor === "attack")}` : text,
   });
-  const blocked = blockedWords(state, hero, path);
+  const blocked = blockedWords(state, hero, path, read);
   if (blocked !== null) return done("attack", blocked);
   // Past a visit or a pickup in the way, the walk ends there (bzc.79).
   const stops = stopsWords(state, path);
@@ -467,7 +521,7 @@ export function mapAction(input: MapActionInput): MapAction {
     const foe = obj?.kind === "town" && name !== null ? name : guard.hero.name;
     return done(
       "attack",
-      sentence(`Attack ${foe}`, oddsWords(hero, guard.foes), when),
+      sentence(`Attack ${foe}`, oddsWords(read, hero, guard), when),
     );
   }
   if (guard?.target === true)
@@ -475,15 +529,16 @@ export function mapAction(input: MapActionInput): MapAction {
       "attack",
       sentence(
         `Attack ${foesWords(guard.foes)}`,
-        oddsWords(hero, guard.foes),
+        oddsWords(read, hero, guard),
         when,
       ),
     );
   // A stack whose zone the hero stops in fights first.
+  const word = guard === null ? "" : oddsWords(read, hero, guard);
   const fight =
     guard === null
       ? ""
-      : `fight ${foesWords(guard.foes)} first (${oddsWords(hero, guard.foes)})`;
+      : `fight ${foesWords(guard.foes)} first${word === "" ? "" : ` (${word})`}`;
   // Once planned, the path shows where to: only the fight and the click.
   if (planned && fight !== "")
     return done("attack", sentence(`F${fight.slice(1)}`, when));
@@ -503,7 +558,15 @@ export function mapAction(input: MapActionInput): MapAction {
     return garrison.length > 0
       ? done(
           "attack",
-          sentence(`Attack ${name}`, oddsWords(hero, garrison), fight, when),
+          sentence(
+            `Attack ${name}`,
+            oddsWords(read, hero, {
+              foes: garrison,
+              battles: garrisonBattles(state, hero, obj.id),
+            }),
+            fight,
+            when,
+          ),
         )
       : done(or("town"), sentence(`Capture ${name}`, fight, when));
   }

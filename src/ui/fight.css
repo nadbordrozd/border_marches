@@ -1,0 +1,66 @@
+/* A fight's threat word and its price (bead bzc.321.28, fight-view.ts). */
+.gm-fight {
+  margin: 4px 0 2px;
+}
+
+/* The place of the pictures is kept while the price is worked out, so an
+   open card does not grow over what it points at. */
+.gm-fight-waiting {
+  min-height: 100px;
+}
+
+.gm-fight-word b {
+  font-size: 13px;
+}
+
+.gm-fight-cost {
+  margin-top: 4px;
+}
+
+.gm-fight-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.gm-fight-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50px;
+}
+
+.gm-fight-count {
+  margin-top: 1px;
+  color: #fff4d0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-fight-line {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.gm-fight-lost {
+  color: var(--gm-bad);
+}
+
+.gm-fight-free {
+  color: var(--gm-good);
+}
+
+/* In the window before battle: centred under the two armies. */
+.gm-battle-armies .gm-fight {
+  margin: 8px 0 4px;
+  text-align: center;
+}
+
+.gm-battle-armies .gm-fight-word b {
+  font-size: 16px;
+}
+
+.gm-battle-armies .gm-fight-row {
+  justify-content: center;
+}

@@ -1915,10 +1915,6 @@
   color: var(--gm-bad);
 }
 
-.gm-card-threat b {
-  font-size: 13px;
-}
-
 .gm-end-stat.gm-wide {
   grid-column: 1 / -1;
 }

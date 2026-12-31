@@ -307,6 +307,12 @@ export {
   townSiege,
 } from "./battle.ts";
 export {
+  battlesAhead,
+  fightPrice,
+  priceKey,
+  type FightPrice,
+} from "./fight-price.ts";
+export {
   calendar,
   isGrowthDay,
   xpForLevel,

@@ -164,12 +164,20 @@ await run("discovery-check", async (sizes) => {
     if (!TOUCH) {
       await cell(at.scroll, false);
       await waitFor(has(".gm-map-card, .gm-tip"), "the scroll's card");
+      // The word follows the fight's price, worked out off the page.
+      await waitFor(
+        `${has(".gm-map-card .gm-fight")} && !${has(".gm-fight-waiting")}`,
+        "the fight's price",
+      );
       const card = await words(".gm-map-card, .gm-tip");
       check(/guarded by.*49.*deadly/i.test(card), `danger: the card: ${card}`);
       await shot("danger-card");
     }
     await cell(at.scroll);
-    await waitFor(has(".gm-hint-attack"), "the attack in the status line");
+    await waitFor(
+      `/deadly/i.test(${has(".gm-hint-attack")}?.textContent)`,
+      "the attack and its word in the status line",
+    );
     const line = await words(".gm-hint-line");
     check(
       /fight 49 Winders first \(deadly\).*again/i.test(line),

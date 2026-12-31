@@ -2134,3 +2134,67 @@ XL game was 1,440 to 1,855 ms over four runs.
    guards of an ore mine until the new week's troops are in.
 3. Saving 10,000 to 25,000 gold for the dearest dwelling while thousands of
    recruits wait and the main hero stays away from home (M 22, days 36-48).
+
+## What a fight will cost (bead bzc.321.28)
+
+Player review 3 found "an even fight" that cost anything from nobody to the
+whole army. The word came from fight values and the hero's Attack and Defense
+alone. Now one estimator in the core answers for everybody:
+`src/core/game/fight-price.ts`.
+
+```ts
+const ahead = battlesAhead(state, [{ kind: "monster", objectId, heroId }]);
+const price = ahead === null ? null : fightPrice(ahead, resolver);
+// { win, lost: [{ creature, count }], lossFv, lossShare, rounds }
+```
+
+- It fights the battle the hero would start now, on a copy, with whatever
+  resolver it is given. Pure and deterministic; `priceKey(ahead)` is the
+  cache key (armies, hero, walls, layout, field seed).
+- Several battles are fought in turn, with the losses, mana and scrolls of
+  one carried into the next. Creatures that a surgeon or a Repair Yard brings
+  back are not counted as lost; Skeletons raised are not counted as gained.
+- **The interface** asks with the battle AI's full mode and the battle's own
+  seed, so its price is what Quick combat brings (checked once in the browser:
+  45, 20 and 20 against 34 Riggers lost 17, 5 and 10 both ways). It runs in a
+  worker (`src/ui/fight-prices.ts`), is kept until something changes, and what
+  the player looks at now goes first. UI_V2.md has the words and their limits.
+- **The computer player** is unchanged by this bead; bead bzc.324.3 wires it
+  in. It should ask with `createBattleResolver()` (fast mode) and, as in
+  `FightOracle.simulate`, a derived seed, so that it does not foresee the
+  field.
+
+Measured with `node tests/sim/run.mjs ./tests/sim/fight-price.ts` on single
+battles: every hero class, armies from the start to week 6, random map guards
+at 0.4 to 1.2 of the army's fight value. No set was used for tuning. Points
+are per cent of the army's fight value, away from the real quick battle.
+
+| Way of guessing                                   | 72 fights | 60 fights | 38 examples | Wrong winner | CPU a call: median / 95% / most |
+| ------------------------------------------------- | --------- | --------- | ----------- | ------------ | ------------------------------- |
+| fight values (`FightOracle` without a simulation) | 22.7      | 35.1      | 26.7        | 44 of 170    | 0                               |
+| full mode, the battle's seed                      | 0         | 0         | 0           | 0            | 274-388 / 751-1006 / 1609 ms    |
+| full mode, another field                          | 1.6       | 2.4       | 1.7         | 1            | the same                        |
+| fast mode, the battle's seed                      | 3.0       | 3.6       | 5.5         | 0            | 71-108 / 204-449 / 957 ms       |
+
+The first row counts a fight below a ratio of 1.2 as lost, as the oracle does
+when it has no simulation. The examples are the review's guards and bead
+bzc.324.3's (41 Groundskeepers, 70 Wolf Riders, 34 Riggers).
+
+| The word       | By fight value, cost | By price, cost |
+| -------------- | -------------------- | -------------- |
+| Easy victory   | 0-7%                 | 0-3%           |
+| Likely victory | 0-25%                | 3-15%          |
+| An even fight  | 0-58%                | 15-35%         |
+| Risky          | 73-80%               | 44-80%         |
+
+For bead bzc.324.3:
+
+- A simulated fast battle is not what misleads the computer: 12 of 170 were
+  more than 15 points off, and none had the wrong winner. Look at what it
+  does without one: the guess from fight values, and the prediction from a
+  family's earlier fight.
+- Close to defeat the price is steep. The same army against 27 Gumshoes lost
+  about half under a level 1 Knight-Errant and over 80% under an Enchanter,
+  and fast mode lost some of those fights that full mode won.
+- CPU times come from a busy machine at low priority; use them as ratios.
+  Fast mode costs about a quarter to a third of full mode.
