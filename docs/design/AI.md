@@ -1623,9 +1623,10 @@ it and seeing its tests fail. No simulation was run; the balance bead
 
 - **Tame.** Turned is worth little on a stack whose turn this round is
   over (a tenth of a round), twice as much on a shooter or a caster. So
-  Tame goes on the strongest enemy stack within the gate that has not
-  acted, a shooter or caster first. Sign Here and Change of Heart read the
-  same worth.
+  Tame, which holds such a stack over its next turn too (bead bzc.321.27),
+  goes on the strongest enemy stack within the gate, acted or not, a
+  shooter or caster first. Sign Here and Change of Heart read the same
+  worth, and so look for one that has not acted.
 - **Fuel and Echo** need no rule of their own: the Bolas' Slowed is worth
   less than the Spitters' Jinxed while charges are to come, so a Bloom
   page burns Slowed first; Echo adds a round to Jinxed's and Ripening's

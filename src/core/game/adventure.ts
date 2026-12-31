@@ -5,7 +5,7 @@ import { CHEST } from "../../data/economy.ts";
 import { TOWN_SIGHT } from "../../data/hero.ts";
 import { SEA_CHEST } from "../../data/sea-objects.ts";
 import { gainXp } from "./hero.ts";
-import { learnInTown, noteHeroPath } from "../magic/adventure.ts";
+import { isForest, learnInTown, noteHeroPath } from "../magic/adventure.ts";
 import { pickupInfo } from "./newGame.ts";
 import {
   heroSight,
@@ -329,7 +329,12 @@ export function moveHeroAlong(
       if (i !== steps.length - 1 || cutsCorner(ctx, hero.x, hero.y, x, y)) {
         return fail("bad-path", `step ${i} runs into a neutral stack`);
       }
-      battle = { kind: "monster", objectId: monsterId, heroId };
+      battle = {
+        kind: "monster",
+        objectId: monsterId,
+        heroId,
+        back: { x: hero.x, y: hero.y },
+      };
       stop = "attack";
       break;
     }
@@ -369,6 +374,11 @@ export function moveHeroAlong(
       stop = "attack";
       break;
     }
+    /** Where this step can be taken back to (PendingBattle.back). */
+    let back: { x: number; y: number } | null = { x: hero.x, y: hero.y };
+    // Never onto lily pads, nor into the wood of a Green Road, which the
+    // hero leaves by itself at night: past the guard it would be.
+    if (padsNow || isForest(next, hero.x, hero.y)) back = null;
     const nav = ctx.naval;
     if (nav !== undefined && nav !== null) {
       // Naval maps (bead bzc.149): walk, sail, board, land or lily pads.
@@ -376,6 +386,7 @@ export function moveHeroAlong(
       if (kind === null) {
         return fail("bad-path", `step ${i} to (${x},${y}) is blocked`);
       }
+      if (kind === "board" || kind === "land") back = null;
       const cost = navalStepCost(ctx, kind, hero.x, hero.y, x, y);
       const paid = navalStep(next, hero, kind, cost, x, y, nav, navalEvents);
       if (paid === null) {
@@ -418,7 +429,13 @@ export function moveHeroAlong(
     if (!onPads()) ashore = { x, y, mp: hero.mp, cells: cells.length, spent };
     const attacker = firstAttacker(ctx, idx, targetMonster);
     if (attacker !== undefined) {
-      battle = { kind: "monster", objectId: attacker, heroId };
+      battle = {
+        kind: "monster",
+        objectId: attacker,
+        heroId,
+        // Come for this very stack: the hero may still step back.
+        ...(attacker === targetMonster && back !== null ? { back } : {}),
+      };
       stop = "guarded";
       break;
     }
@@ -453,6 +470,54 @@ export function moveHeroAlong(
     events.push({ type: "battle", battle });
   }
   return success(next, events);
+}
+
+/** The state with the hero's planned walk (HeroState.goal) set or dropped. */
+export function setHeroGoal(
+  state: GameState,
+  heroId: string,
+  goal: { x: number; y: number } | null,
+): GameState {
+  return {
+    ...state,
+    heroes: state.heroes.map((h) => {
+      if (h.id !== heroId) return h;
+      const next = { ...h };
+      if (goal === null) delete next.goal;
+      else next.goal = { x: goal.x, y: goal.y };
+      return next;
+    }),
+  };
+}
+
+/**
+ * The hero thinks better of the fight it walked up to (bead bzc.321.27):
+ * back to the cell before (PendingBattle.back), its ship with it, both
+ * armies untouched. The movement stays spent and the battle's seed is not
+ * used up, so coming again finds the same field.
+ */
+export function stepBack(state: GameState): CommandResult {
+  const to = state.pendingBattle?.back;
+  if (state.pendingBattle === null || to === undefined)
+    return fail("no-battle", "there is no way back from this fight");
+  const next = cloneState(state);
+  const hero = must(findHero(next, state.pendingBattle.heroId), "hero");
+  next.pendingBattle = null;
+  const walks = hero.x !== to.x || hero.y !== to.y;
+  if (walks) {
+    const ship = shipAt(next, hero.x, hero.y);
+    if (ship !== undefined) Object.assign(ship, to);
+    Object.assign(hero, to);
+  }
+  return success(next, [
+    {
+      type: "moved",
+      heroId: hero.id,
+      cells: walks ? [[to.x, to.y]] : [],
+      mpSpent: 0,
+      stop: "back",
+    },
+  ]);
 }
 
 /**

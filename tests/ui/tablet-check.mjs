@@ -1416,7 +1416,7 @@ const sideTaps = (id) =>
     for (let dy = -60; dy <= 30; dy += 6)
       for (let dx = -30; dx <= 30; dx += 6) {
         const p = { x: ctr.x + dx, y: ctr.y + dy };
-        const at = it.pointAtField(s, p);
+        const at = window.__bmBattle.pointAt(p);
         const h = it.hoverIntent(s, legal, at.hex, at.pointer, true);
         if (h.kind !== 'attack' || h.action.type !== 'attack' || h.action.targetId !== t.id) continue;
         const key = JSON.stringify(h.action.from);

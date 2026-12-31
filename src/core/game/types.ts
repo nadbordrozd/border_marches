@@ -133,6 +133,11 @@ export interface HeroState {
   levelUpStep: "skill" | "feat";
   /** The day it last rang the Town Bell (town-bell.ts); absent: never. */
   bellDay?: number;
+  /**
+   * Where the player planned to walk (bead bzc.321.27): the map draws the
+   * way there each day until the hero arrives. No rule reads it.
+   */
+  goal?: { x: number; y: number };
   /** The next offer or draft is redrawn once (Elixir of Hindsight). */
   redraw: boolean;
   /**
@@ -306,6 +311,14 @@ export interface PendingBattle {
    * in the stack's zone of control, so its guards attack first.
    */
   pickupId?: string;
+  /**
+   * The hero came for this neutral stack and may still think better of it
+   * (stepBack, bead bzc.321.27): the cell it goes back to, its own when it
+   * walked no step. Absent when there is no way back: a rival, a town or a
+   * bank, a guard that caught the hero on its way or comes after a fight, a
+   * last step on or off a ship.
+   */
+  back?: { x: number; y: number };
 }
 
 /** The human's view of the game: it ends when the human wins or is out. */
@@ -373,7 +386,15 @@ export interface GameState {
 }
 
 export type MoveStopReason =
-  "arrived" | "no-mp" | "guarded" | "object" | "attack" | "pickup" | "meet";
+  | "arrived"
+  | "no-mp"
+  | "guarded"
+  | "object"
+  | "attack"
+  | "pickup"
+  | "meet"
+  /** Back from a fight the hero did not take (stepBack). */
+  | "back";
 
 export type GameEvent =
   | {

@@ -39,6 +39,7 @@ import type {
   BattleStack,
   BattleState,
 } from "../../core/battle/index.ts";
+import { hasRule } from "../../core/battle/rules.ts";
 import type { IconKind } from "../../assets/icons.ts";
 import { isBattleSpell, spellDef } from "../../core/magic/index.ts";
 import { COMMANDS } from "../../data/classes.ts";
@@ -373,8 +374,10 @@ function heroActions(
       commandBonus(state, side),
     );
     const err = heroActError(state, side, def.id);
-    // And Again! has given the first use back.
-    const twice = sideState.rulesUsed?.includes("and-again") === true;
+    // And Again! gives the first use back.
+    const again = sideState.rulesUsed?.includes("and-again") === true;
+    const twice = !again && hasRule(state, side, "and-again");
+    const uses = again ? "Once more this" : twice ? "Twice per" : "Once per";
     let reason: string | null = null;
     let st: ActionState = "ready";
     if (sideState.commandUsed) {
@@ -397,10 +400,16 @@ function heroActions(
       hotkey: "C",
       icon: { icon: "skill", id: "banner" },
       rule: rule ?? def.text,
-      usage: `${twice ? "Once more this" : "Once per"} battle, ${heroName}'s Command. Use it before this stack acts.`,
+      usage: `${uses} battle, ${heroName}'s Command. Use it before this stack acts.`,
       state: st,
       reason,
-      badge: sideState.commandUsed ? "used" : "once",
+      badge: sideState.commandUsed
+        ? "used"
+        : again
+          ? "1 left"
+          : twice
+            ? "twice"
+            : "once",
       mode: { kind: "command", id: def.id },
     });
   }

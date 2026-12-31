@@ -672,6 +672,33 @@ describe("Tame (FACTION_LOST_WORLD 7)", () => {
     expect(getStack(state, "d0").side).toBe("attacker");
   });
 
+  it("holds a stack that has already acted to the end of its next turn", () => {
+    const s = tame(4);
+    const { state } = play(
+      { ...s, queue: s.queue.filter((id) => id !== "d0") },
+      {
+        type: "heroAct",
+        stackId: "a0",
+        act: "tame",
+        targets: [{ stack: "d0" }],
+      },
+    );
+    expect(conditionsOf(state, "d0")).toEqual([
+      { kind: "turned", clock: 2, size: 0 },
+    ]);
+    // Round 2: its turn is the player's; round 3 has it back.
+    const mine = until(state, "d0");
+    expect(mine.round).toBe(2);
+    expect(getStack(mine, "d0").side).toBe("attacker");
+    let later = mine;
+    while (later.round < 3)
+      later = play(later, {
+        type: "defend",
+        stackId: later.activeStackId as string,
+      }).state;
+    expect(getStack(later, "d0").side).toBe("defender");
+  });
+
   it("refuses a stack above the gate; a higher C opens it", () => {
     const act = {
       type: "heroAct" as const,

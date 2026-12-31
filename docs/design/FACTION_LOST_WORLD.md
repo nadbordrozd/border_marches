@@ -463,11 +463,14 @@ charges began. The Nutcracker's Crack! is the same Command opened only by
 Stuck.)
 
 **Tame** (Beastcaller). Pick an enemy stack whose hit points left are at
-most 60 + 60 x C. It becomes **Turned**, clock 1: until the end of the
-round it fights for your side (a Hold, gated by those hit points; when it
-ends the stack is Wary). (Sign Here's condition from a Command: 120 HP at C
-= 1, 240 at C = 3, enough for two Knights. Tame a stack that has not acted
-yet this round, and it spends its turn for you.)
+most 60 + 60 x C. It becomes **Turned** and takes its next turn for
+your side: clock 1 when that turn is still to come this round, clock 2 when
+it has acted already (bead bzc.321.27; a Command used up for no turn at all
+felt like a fault). It goes back at the end of that round (a Hold, gated by
+those hit points; when it ends the stack is Wary). (Sign Here's condition
+from a Command: 120 HP at C = 1, 240 at C = 3, enough for two Knights.)
+The boons Drill Sergeant gives a Command's targets do not go to it: it goes
+back to the enemy with whatever it was given.
 
 The Chieftain's second skill was Pathfinding 1 (the MVP's); balance
 round 6 ([BALANCE.md](BALANCE.md) section 12) made it Leadership 1
@@ -854,8 +857,8 @@ start on it.
     a T-Rex by 0.75, so enemies stop parking next to it.
   - **Spear Toss and the Hot Springs** are automatic: nothing to decide.
 - **Hero AI.** Stampede as today (two or more friendly stacks beside an
-  enemy); Tame on the strongest enemy stack within the gate that has not
-  acted this round, a shooter or caster first; Nettle and Bloom pages as
+  enemy); Tame on the strongest enemy stack within the gate, a shooter or
+  caster first; Nettle and Bloom pages as
   ordinary pages; Fuel Bloom pages with enemy Clock and Hush conditions
   (the Bolas' Slowed first; the Spitters' Jinxed only once the friendly
   charges of the round have struck); Echo the Spitters' Jinxed with Storm

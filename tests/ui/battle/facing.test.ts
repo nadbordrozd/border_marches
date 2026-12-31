@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { applyAction, legalActions } from "../../../src/core/battle/index.ts";
+import type { BattleState } from "../../../src/core/battle/index.ts";
 import {
   createScene,
   faceToward,
@@ -13,6 +14,36 @@ import {
 import type { Facing } from "../../../src/render/battle/scene.ts";
 import { Animator } from "../../../src/ui/battle/animate.ts";
 import { at, battle, unit } from "./helpers.ts";
+
+describe("the field when the battle is over", () => {
+  const over = (summoned: boolean): BattleState => {
+    const s = battle(
+      [unit("raptor", 7, at(2, 5))],
+      [unit("squire", 3, at(8, 5)), unit("goblin", 9, at(9, 7))],
+    );
+    return {
+      ...s,
+      winner: "attacker",
+      endReason: "eliminated",
+      stacks: s.stacks.map((x) =>
+        x.id === "d0" ? { ...x, count: 0 } : { ...x, summoned },
+      ),
+    };
+  };
+
+  it("a called stack goes with the army it was called for", () => {
+    const seen = (s: BattleState) =>
+      [...createScene(s).units.values()]
+        .filter((u) => u.visible)
+        .map((u) => u.id);
+    expect(seen(over(true))).toEqual(["a0"]);
+    // The winner's own stay, and so does everything while they fight.
+    expect(seen({ ...over(true), winner: null, endReason: null })).toEqual([
+      "a0",
+      "d1",
+    ]);
+  });
+});
 
 describe("battle facing", () => {
   it("attackers look right and defenders left at rest", () => {

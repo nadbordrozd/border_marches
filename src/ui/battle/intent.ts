@@ -21,8 +21,10 @@ import type {
   BattleState,
   Hex,
 } from "../../core/battle/index.ts";
+import type { Figure } from "../../render/battle/figure.ts";
 import {
   HEX_SIZE,
+  HEX_W,
   feetPoint,
   hexToStage,
   stageToHex,
@@ -114,39 +116,57 @@ export function indexLegalActions(
 export const BODY_HALF_W = 18;
 export const BODY_H = 56;
 
+/** The drawn figure of a stack the pointer may mean, or null (its body box). */
+export type Figures = (stack: BattleStack) => Figure | null;
+
+const NO_FIGURES: Figures = () => null;
+
 /**
- * What the pointer is on: a unit's body (its sprite stands up into the row
- * behind, so pointing at the body means the unit), else the hex under it.
- * For a body hit, `pointer` is mapped into the unit's hex so the side the
- * pointer is on still picks the attack direction.
+ * What the pointer is on: a unit (its sprite stands up into the row behind,
+ * so pointing at the body means the unit), else the hex under it. A stack
+ * `figures` knows, one that can be chosen now, is its drawn figure: all of
+ * it, to the top of a crown, and no pixel more, so the hex behind is there
+ * wherever the figure does not cover it (bead bzc.321.27). Any other stack
+ * is a small box over its feet. For a hit, `pointer` is mapped into the
+ * unit's hex so the side the pointer is on still picks the attack direction.
  */
 export function pointAtField(
   state: BattleState,
   pointer: Point,
+  figures: Figures = NO_FIGURES,
 ): { hex: Hex | null; pointer: Point } {
+  const under = stageToHex(pointer);
+  const inHex = (s: BattleStack): number =>
+    under !== null && sameHex(s.hex, under) ? 1 : 0;
+  // The front row first; side by side, the one whose hex it is.
   const bodies = state.stacks
     .filter(isAlive)
     .map((s) => ({ s, f: feetPoint(s.hex) }))
-    .sort((a, b) => b.f.y - a.f.y);
+    .sort((a, b) => b.f.y - a.f.y || inHex(b.s) - inHex(a.s));
   for (const { s, f } of bodies) {
-    const top = f.y - BODY_H;
-    if (
-      Math.abs(pointer.x - f.x) <= BODY_HALF_W &&
-      pointer.y >= top &&
-      pointer.y <= f.y + 4
-    ) {
-      const c = hexToStage(s.hex);
-      const k = HEX_SIZE / (BODY_H / 2);
-      return {
-        hex: s.hex,
-        pointer: {
-          x: c.x + (pointer.x - f.x) * k,
-          y: c.y + (pointer.y - (top + BODY_H / 2)) * k,
-        },
-      };
-    }
+    const figure = figures(s);
+    const box = figure?.box ?? {
+      x: f.x - BODY_HALF_W,
+      y: f.y - BODY_H,
+      w: 2 * BODY_HALF_W,
+      h: BODY_H,
+    };
+    const hit =
+      figure !== null
+        ? figure.covers(pointer)
+        : Math.abs(pointer.x - f.x) <= BODY_HALF_W &&
+          pointer.y >= box.y &&
+          pointer.y <= f.y + 4;
+    if (!hit) continue;
+    const c = hexToStage(s.hex);
+    const across = (pointer.x - box.x) / box.w - 0.5;
+    const down = (pointer.y - box.y) / box.h - 0.5;
+    return {
+      hex: s.hex,
+      pointer: { x: c.x + across * HEX_W, y: c.y + down * 2 * HEX_SIZE },
+    };
   }
-  return { hex: stageToHex(pointer), pointer };
+  return { hex: under, pointer };
 }
 
 function stackAt(state: BattleState, h: Hex): BattleStack | null {
@@ -154,15 +174,37 @@ function stackAt(state: BattleState, h: Hex): BattleStack | null {
 }
 
 /**
+ * This near the middle of an enemy (stage px) the pointer names no side: a
+ * stack already next to it strikes from where it stands.
+ */
+export const MIDDLE = HEX_SIZE * 0.55;
+
+/**
  * The melee attack whose attack hex is nearest the pointer. Candidates are
  * the attack hexes around the target; the pointer is inside the target's
  * hex, so the nearest neighbouring centre is the side it points at. Ties go
  * to the earlier candidate (engine order), keeping the choice deterministic.
+ * `middle` is the target's centre and `standing` the attacker's own hex.
  */
 export function pickAttackFrom(
   candidates: readonly AttackAction[],
   pointer: Point,
+  middle: Point | null = null,
+  standing: Hex | null = null,
 ): AttackAction | null {
+  if (
+    middle !== null &&
+    standing !== null &&
+    Math.hypot(pointer.x - middle.x, pointer.y - middle.y) < MIDDLE
+  ) {
+    const stay = candidates.find(
+      (a) =>
+        a.type === "attack" &&
+        a.swapWith === undefined &&
+        sameHex(a.from, standing),
+    );
+    if (stay !== undefined) return stay;
+  }
   let best: AttackAction | null = null;
   let bestD = Infinity;
   for (const a of candidates) {
@@ -216,7 +258,12 @@ export function hoverIntent(
       path: [],
     };
   }
-  const melee = pickAttackFrom(legal.attacks.get(occupant.id) ?? [], pointer);
+  const melee = pickAttackFrom(
+    legal.attacks.get(occupant.id) ?? [],
+    pointer,
+    hexToStage(occupant.hex),
+    active.hex,
+  );
   if (melee === null || melee.type !== "attack") {
     return { kind: "out-of-reach", stack: occupant };
   }

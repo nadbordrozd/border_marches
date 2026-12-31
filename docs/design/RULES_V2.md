@@ -1191,6 +1191,16 @@ Adventure-map actions are legal only for the player whose turn it is.
 - The mover is the **attacker** (left); the other is the **defender**
   (right) and the battle uses the defender's cell (1.12).
 - Against neutral stacks the hero is always the attacker, as in the MVP.
+- **Step back** (bead bzc.321.27). A hero that walked up to a neutral stack
+  to fight it may still think better of it in the window before the battle:
+  it stands on the cell it came from (a hero that was already beside the
+  stack stays where it is), the movement stays spent, and nothing else is
+  lost. Coming again finds the same battlefield. There is no way back when
+  it would be a way past a guard or out of someone else's attack: from a
+  rival hero, a town or a bank; from a stack that caught the hero on its way
+  elsewhere or guards the thing it reached for; from the next stack after a
+  fight; after boarding or landing, on lily pads, or out of a wood walked on
+  a Green Road. There Retreat (1.12) stays the way out.
 - If the human is involved, the human plays their side (or takes quick
   battle). A battle between two AI players, or an AI and neutrals, is
   resolved by the engine with the stack AI and hero AI on both sides.

@@ -118,7 +118,7 @@ export const COMMANDS: Readonly<Record<string, CommandDef>> = {
     id: "tame",
     name: "Tame",
     rule: (c) =>
-      `Pick an enemy stack with at most ${60 + 60 * c} HP left. It becomes Turned for 1 round: until the end of the round it fights for you.`,
+      `Pick an enemy stack with at most ${60 + 60 * c} HP left. It becomes Turned: it takes its next turn for you and goes back at the end of that round.`,
     grows: "60 more HP every 5 hero levels.",
     tile: (c) => `${60 + 60 * c} HP`,
   }),

@@ -23,6 +23,7 @@ import {
   shipAt,
   shipOfHero,
   shipsOf,
+  stepBack,
   toSeaPoints,
   townDock,
   type GameState,
@@ -316,6 +317,49 @@ describe("attacks across the shore (NAVAL 2.6)", () => {
       }),
     );
     expect(isAfloat(won.state, hero(won.state))).toBe(true);
+  });
+
+  it("a hero afloat steps back with its ship, but never over the rail", () => {
+    // Bead bzc.321.27: a sea stack ahead of the ship.
+    const near = (x: number, y: number): GameState => {
+      const s = navalGame(STRAIT, [], [boat("boat-1", 5, 5)]);
+      const jelly = {
+        id: "jelly",
+        creature: "goblin" as const,
+        count: 3,
+        x,
+        y,
+      };
+      return withPoints(
+        {
+          ...s,
+          monsters: { jelly },
+          map: {
+            ...s.map,
+            objects: [...s.map.objects, monster("jelly", x, y)],
+          },
+        },
+        1500,
+      );
+    };
+    const meet = (s: GameState, x: number, y: number): GameState => {
+      const path = findPath(s, "hero-0", x, y, { ignoreFog: true })!;
+      return ok(moveHeroAlong(s, "hero-0", path.steps)).state;
+    };
+    const aboard = ok(
+      moveHeroAlong(near(11, 5), "hero-0", [{ x: 5, y: 5 }]),
+    ).state;
+    const met = meet(withPoints(aboard, 1500), 11, 5);
+    expect(hero(met)).toMatchObject({ x: 10, y: 5 });
+    const gone = ok(stepBack(met)).state;
+    expect(hero(gone)).toMatchObject({ x: 9, y: 5 });
+    expect(shipAt(gone, 9, 5)?.id).toBe("ship-1");
+    expect(shipAt(gone, 10, 5)).toBeUndefined();
+    // Boarding was the last step: the hero stays and fights.
+    const boarded = meet(near(6, 5), 6, 5);
+    expect(boarded.pendingBattle?.objectId).toBe("jelly");
+    expect(isAfloat(boarded, hero(boarded))).toBe(true);
+    expect(boarded.pendingBattle?.back).toBeUndefined();
   });
 
   it("a hero ashore attacks a sea stack beside the shore", () => {

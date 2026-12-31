@@ -101,7 +101,13 @@ describe("mutual wipe: hero against neutrals", () => {
     expect(state.monsters["m"]!.count).toBe(1);
     expect(events).toContainEqual({
       type: "last-stand",
-      battle: { kind: "monster", objectId: "m", heroId: "hero-0" },
+      // With the way back it had (bead bzc.321.27).
+      battle: {
+        kind: "monster",
+        objectId: "m",
+        heroId: "hero-0",
+        back: { x: 1, y: 1 },
+      },
       side: "defender",
       creature: "goblin",
     });

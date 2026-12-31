@@ -557,13 +557,13 @@ describe("Tame (the Beastcaller's Command)", () => {
     return t !== undefined && "stack" in t ? t.stack : "";
   };
 
-  it("on the strongest enemy stack within the gate that has not acted", () => {
+  it("on the strongest enemy stack within the gate ", () => {
     // 4 Orc Brutes (112 HP) are worth more than 10 Goblins (80 HP).
     const s = field(lw("goblin", 10, at(14, 2), guest));
     for (const mode of MODES) {
       expect(tamed(chooseAiAction(s, { mode }))).toBe("d0");
-      // Once the Brutes have acted, the Goblins.
-      expect(tamed(chooseAiAction(acted(s, "d0"), { mode }))).toBe("d1");
+      // Acted or not: Tame lasts to the end of its next turn (bzc.321.27).
+      expect(tamed(chooseAiAction(acted(s, "d0"), { mode }))).toBe("d0");
     }
   });
 

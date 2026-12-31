@@ -89,10 +89,16 @@ import type {
   TargetFocus,
 } from "../../render/battle/scene.ts";
 import { Animator, nextSpeed, speedLabel } from "./animate.ts";
-import { onMotionChange, reducedMotion } from "../motion.ts";
+import {
+  battleSpeedPref,
+  onMotionChange,
+  reducedMotion,
+  setBattleSpeedPref,
+} from "../motion.ts";
 import { flipChildren } from "../anim.ts";
 import type { Speed } from "./animate.ts";
 import { badgeAt, intentMarkers, sizedName } from "./grammar.ts";
+import { figureOf } from "../../render/battle/figure.ts";
 import { headBox, sceneTags } from "../../render/battle/tags.ts";
 import { tipSpot } from "./tip-place.ts";
 import type { TagBox } from "../../render/battle/tags.ts";
@@ -223,7 +229,6 @@ import {
   choicesAt,
   isComplete,
   isFull,
-  modeAct,
   modeAction,
   modeName,
   modePrompt,
@@ -327,7 +332,7 @@ export interface BattleScreenOptions {
     result: GameBattleResult,
     time: TimeUp | null,
   ) => Promise<void>;
-  /** Initial animation speed (default 1). */
+  /** Initial animation speed (default: the player's last choice). */
   readonly speed?: Speed;
   /**
    * A harness: stop after this many rounds with no winner (default
@@ -435,6 +440,8 @@ export interface BattleHook {
   armed(): string | null;
   /** What the pointer or the last tap means on the field. */
   intent(): HoverIntent["kind"];
+  /** The hex a stage point stands for, by the figures as drawn. */
+  pointAt(p: Point): { hex: Hex | null; pointer: Point };
   /** Whether an animation plays. */
   animating(): boolean;
   /** The cast being aimed: its page, chosen targets and next step. */
@@ -634,7 +641,9 @@ class BattleScreen {
         }
       },
     });
-    this.animator.speed = options.autoResolve ? Infinity : (options.speed ?? 1);
+    this.animator.speed = options.autoResolve
+      ? Infinity
+      : (options.speed ?? battleSpeedPref());
     this.animator.reduced = reducedMotion();
     this.scene.reduced = this.animator.reduced;
     this.cleanup.push(
@@ -718,6 +727,7 @@ class BattleScreen {
       state: () => this.state,
       armed: () => this.tapConfirm.current(),
       intent: () => this.intent.kind,
+      pointAt: (p) => this.pointAt(p),
       animating: () => this.animating,
       cast: () => {
         const c = this.casting;
@@ -816,6 +826,26 @@ class BattleScreen {
     const wrap = this.stageWrap.getBoundingClientRect();
     const v = stageToView(p, this.view);
     return { x: rect.left - wrap.left + v.x, y: rect.top - wrap.top + v.y };
+  }
+
+  /** What a stage point is on: a stack to choose by its drawn figure. */
+  private pointAt(p: Point): { hex: Hex | null; pointer: Point } {
+    return pointAtField(this.state, p, (s) => {
+      const u = this.scene.units.get(s.id);
+      return this.art === null || u === undefined || !this.choosable(s)
+        ? null
+        : figureOf(this.art.units, u);
+    });
+  }
+
+  /** Whether a click on the stack does something now. */
+  private choosable(s: BattleStack): boolean {
+    if (this.deploying !== null || this.afterStep || this.catapultAim)
+      return false;
+    if (this.casting) return this.castValidAt(s.hex);
+    if (this.aiming) return choicesAt(this.aiming.choices, s.hex).length > 0;
+    const { attacks, shots, swapShots } = this.legal;
+    return [attacks, shots, swapShots].some((of) => of.has(s.id));
   }
 
   private toStage(e: MouseEvent): Point {
@@ -1116,7 +1146,7 @@ class BattleScreen {
 
   /** The hex under a pointer event (deployment's drag and click). */
   private hexOf(e: MouseEvent): Hex | null {
-    return pointAtField(this.state, this.toStage(e)).hex;
+    return this.pointAt(this.toStage(e)).hex;
   }
 
   private onPointerDown(e: PointerEvent): void {
@@ -1261,7 +1291,7 @@ class BattleScreen {
       this.cancelCatapult();
       return;
     }
-    const h = pointAtField(this.state, this.toStage(e)).hex;
+    const h = this.pointAt(this.toStage(e)).hex;
     const stack =
       h === null
         ? undefined
@@ -1351,6 +1381,7 @@ class BattleScreen {
 
   private cycleSpeed(): void {
     this.animator.speed = nextSpeed(this.animator.speed);
+    setBattleSpeedPref(this.animator.speed);
     if (this.animator.speed === Infinity) this.animator.skip();
     this.refreshButtons();
   }
@@ -1358,7 +1389,7 @@ class BattleScreen {
   // --------------------------------------------------------------- hover
 
   private updateHover(): void {
-    const at = this.pointer ? pointAtField(this.state, this.pointer) : null;
+    const at = this.pointer ? this.pointAt(this.pointer) : null;
     if (this.deploying !== null) {
       this.deploying.point(at?.hex ?? null);
       this.intent = { kind: "none" };
@@ -1738,7 +1769,7 @@ class BattleScreen {
   private castTip(): { hex: Hex; lines: HTMLElement[] } | null {
     const c = this.casting;
     if (!c) return null;
-    const at = this.pointer ? pointAtField(this.state, this.pointer).hex : null;
+    const at = this.pointer ? this.pointAt(this.pointer).hex : null;
     const none = this.noEffectAt(at);
     if (at !== null && none !== null)
       return {
@@ -1894,7 +1925,7 @@ class BattleScreen {
     if (this.pointer === null) return null;
     const badge = this.badgeUnder(this.pointer);
     if (badge !== null) return badge;
-    const h = pointAtField(this.state, this.pointer).hex;
+    const h = this.pointAt(this.pointer).hex;
     if (h === null) return null;
     return (
       this.state.stacks.find((s) => isAlive(s) && sameHex(s.hex, h))?.id ?? null
@@ -1917,7 +1948,7 @@ class BattleScreen {
     const h =
       badge !== null
         ? getStack(this.state, badge).hex
-        : pointAtField(this.state, this.pointer).hex;
+        : this.pointAt(this.pointer).hex;
     if (h === null) return;
     const stack =
       this.state.stacks.find((s) => isAlive(s) && sameHex(s.hex, h)) ?? null;
@@ -2157,7 +2188,7 @@ class BattleScreen {
   private pointedPiece(): SiegePieceId | null {
     const s = this.state.siege;
     if (s === undefined || this.pointer === null) return null;
-    const h = pointAtField(this.state, this.pointer).hex;
+    const h = this.pointAt(this.pointer).hex;
     const p = h === null ? null : pieceAt(s, h);
     return p !== null && isStanding(p) ? p.id : null;
   }
@@ -2514,7 +2545,6 @@ class BattleScreen {
           };
         });
     }
-    const def = modeAct(mode);
     const preview = complete
       ? castPreview(s, modeAction(s, mode, mode.targets, a.from))
       : null;
@@ -2547,7 +2577,7 @@ class BattleScreen {
         icon: a.bar.icon,
         name: modeName(mode),
         kind: kindLine,
-        rule: def?.text ?? a.bar.rule,
+        rule: a.bar.rule,
         prompt: modePrompt(s, mode),
         conditions,
         preview: usePreview,
@@ -3067,7 +3097,7 @@ class BattleScreen {
   private castStatus(): ActStatus {
     const c = this.casting as Casting;
     const step = nextStep(c.entry.id, c.targets);
-    const at = this.pointer ? pointAtField(this.state, this.pointer).hex : null;
+    const at = this.pointer ? this.pointAt(this.pointer).hex : null;
     const stackOn = (h: Hex): BattleStack | undefined =>
       this.state.stacks.find((s) => isAlive(s) && sameHex(s.hex, h));
     const what = (h: Hex): string => {
@@ -3123,7 +3153,7 @@ class BattleScreen {
     const s = this.state;
     const kind = stepKind(mode, mode.targets.length);
     const full = isFull(s, mode);
-    const at = this.pointer ? pointAtField(s, this.pointer).hex : null;
+    const at = this.pointer ? this.pointAt(this.pointer).hex : null;
     let hover: ActHover = { kind: "none" };
     const hv = a.hover;
     if (hv) {
@@ -3627,7 +3657,7 @@ class BattleScreen {
     const c = this.casting;
     if (!c) return;
     this.syncCastChoices(c);
-    const at = this.pointer ? pointAtField(this.state, this.pointer).hex : null;
+    const at = this.pointer ? this.pointAt(this.pointer).hex : null;
     const here = at === null ? [] : castChoicesAt(c.choices, at);
     this.applyCastInput(c, fieldInput(this.castContext(c, touch), here), null);
   }
@@ -3790,7 +3820,7 @@ class BattleScreen {
       stacks.add(c.pickFor);
     }
     let area: Hex[] = [];
-    const at = this.pointer ? pointAtField(s, this.pointer).hex : null;
+    const at = this.pointer ? this.pointAt(this.pointer).hex : null;
     if (at !== null && step !== null && this.castValidAt(at))
       marks.set(hexIndex(at), "act-hover");
     if (at !== null && step === "hex" && this.choiceAt(at) !== null)

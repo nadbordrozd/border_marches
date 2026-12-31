@@ -120,6 +120,11 @@ export interface PreBattleModel {
   /** The player's share of the two armies' strength, 0..100. */
   readonly share: number | null;
   readonly canRetreat: boolean;
+  /**
+   * The hero came for this guard and may still go back a step
+   * (PendingBattle.back): takes Retreat's place, which would cost the army.
+   */
+  readonly canStepBack: boolean;
   /** What losing (or retreating) costs. */
   readonly consequence: string;
 }
@@ -168,7 +173,8 @@ export function preBattleModel(
     title =
       creature === undefined
         ? "Monsters attack!"
-        : pending.objectId === cameFor && attacker !== undefined
+        : attacker !== undefined &&
+            (pending.back !== undefined || pending.objectId === cameFor)
           ? `${attacker.name} attacks ${creatureCount(creature, count)}!`
           : `${creatureCount(creature, count)} ${count === 1 ? "attacks" : "attack"}!`;
     enemyLabel = "Neutral";
@@ -212,7 +218,9 @@ export function preBattleModel(
     odds = est.odds;
     share = Math.round((est.ratio / (1 + est.ratio)) * 100);
   }
-  const canRetreat = ownSide.canRetreat === true && ownSide.hero !== null;
+  const canStepBack = side === "attacker" && pending.back !== undefined;
+  const canRetreat =
+    !canStepBack && ownSide.canRetreat === true && ownSide.hero !== null;
   return {
     title,
     side,
@@ -223,16 +231,19 @@ export function preBattleModel(
     oddsWord: odds === null ? null : ODDS_TEXT[odds],
     share,
     canRetreat,
+    canStepBack,
     consequence:
       ownSide.hero === null
         ? "If the garrison falls, the town is lost."
-        : canRetreat
-          ? "A retreating hero loses its army and waits in your tavern."
-          : "If your army falls, the hero leaves the map.",
+        : canStepBack
+          ? "If your army falls, the hero leaves the map. Stepping back costs only the walk."
+          : canRetreat
+            ? "A retreating hero loses its army and waits in your tavern."
+            : "If your army falls, the hero leaves the map.",
   };
 }
 
-export type PreBattleChoice = "fight" | "auto" | "retreat";
+export type PreBattleChoice = "fight" | "auto" | "retreat" | "back";
 
 function bandView(army: PreBattleArmy, kind: "own" | "enemy"): HTMLElement {
   const slots: ArmySlots = army.stacks.map((s) => ({ ...s }));
@@ -263,17 +274,21 @@ function estimateView(model: PreBattleModel): HTMLElement | null {
   );
 }
 
-/** Shows the pre-battle dialog; resolves with Fight, Quick combat or Retreat. */
-export function preBattleDialog(
+/**
+ * The pre-battle dialog: Fight, Quick combat and, where there is one, a way
+ * out: Step back (Escape too), else Retreat, which no stray Escape picks.
+ */
+export function preBattleOptions(
   model: PreBattleModel,
-): Promise<PreBattleChoice> {
+): DialogOptions<PreBattleChoice> {
   const buttons: Array<DialogButton<PreBattleChoice>> = [
     { label: "Fight", value: "fight", primary: true },
     { label: "Quick combat", value: "auto", key: "Q" },
   ];
   if (model.canRetreat)
     buttons.push({ label: "Retreat", value: "retreat", key: "R" });
-  return dialog<PreBattleChoice>({
+  if (model.canStepBack) buttons.push({ label: "Step back", value: "back" });
+  return {
     title: model.title,
     className: "gm-battle-confirm",
     body: el(
@@ -286,7 +301,15 @@ export function preBattleDialog(
     ),
     consequence: model.consequence,
     buttons,
-  });
+    ...(model.canStepBack ? { cancel: "back" } : {}),
+  };
+}
+
+/** Shows the pre-battle dialog; resolves with the player's choice. */
+export function preBattleDialog(
+  model: PreBattleModel,
+): Promise<PreBattleChoice> {
+  return dialog<PreBattleChoice>(preBattleOptions(model));
 }
 
 // ------------------------------------------------------------ retreat

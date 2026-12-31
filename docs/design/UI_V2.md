@@ -519,6 +519,21 @@ on hover (on touch: with the first tap, before anything is done).
 `node tests/ui/crowded-battle-check.mjs` asserts all of this on a hand-built
 battle.
 
+What a click means (bead bzc.321.27, `src/ui/battle/intent.ts`):
+
+- **A figure is its picture.** On a stack that can be attacked, or be the
+  target of the spell, ability or Command being aimed, every painted pixel
+  means that stack, up to the tip of a crown; beside the figure the hex
+  behind can be clicked wherever it shows. Any other stack is only a small
+  box over its feet, so it is not in the way of a move.
+- **The side it is hit on** picks the hex to strike from. On the middle of
+  the figure a stack already beside it strikes from where it stands.
+- **The battle speed** the player chose is kept for the next battle and the
+  next visit (`src/ui/motion.ts`).
+
+`node tests/ui/click-means-check.mjs` checks it with the mouse and by touch,
+on a tall and on a small creature.
+
 ### Casting
 
 Bead bzc.234. The user (round 17): "the spell casting UI is too

@@ -289,9 +289,15 @@ export function registerLostWorld(): void {
     resolve(fx, actorId, t) {
       const target = targetStack(t[0]) as StackId;
       if (!fx.isAlive(target)) return;
+      // One turn for you, always: a stack that has had its turn this round
+      // stays until the end of the next.
+      const { queue, waiting, extraTurns } = fx.state;
+      const toAct = [queue, waiting, extraTurns].some((l) =>
+        l.includes(target),
+      );
       fx.addCondition(target, {
         kind: "turned",
-        clock: 1,
+        clock: toAct ? 1 : 2,
         gate: { measure: "hp", max: tameGate(fx.state, fx.sideOf(actorId)) },
         source: "tame",
       });

@@ -194,7 +194,11 @@ const CASES = [
   {
     name: "retreat",
     edit: `h.army = army(['squire', 18], ['longbowman', 6]);
-      s.players[0].resources.gold = 6000; return guard('goblin', 80);`,
+      s.players[0].resources.gold = 6000;
+      // Caught on its way: a guard it came for offers Step back instead.
+      const at = guard('goblin', 80);
+      s.pendingBattle = { kind: 'monster', objectId: Object.keys(s.monsters)[0], heroId: h.id };
+      return at;`,
   },
 ];
 
@@ -211,12 +215,14 @@ async function play(scene) {
   if (set === null) throw new Error("the save was not written");
   await openMenu();
   await pressContinue();
-  await idle();
-  const { x, y } = set.at;
-  // The first click plans and speaks, the second attacks.
-  await game(`click(${x}, ${y})`);
-  await sleep(150);
-  if (!(await seen(".gm-battle-confirm"))) await game(`click(${x}, ${y})`);
+  if (scene.name !== "retreat") {
+    await idle();
+    const { x, y } = set.at;
+    // The first click plans and speaks, the second attacks.
+    await game(`click(${x}, ${y})`);
+    await sleep(150);
+    if (!(await seen(".gm-battle-confirm"))) await game(`click(${x}, ${y})`);
+  }
   await waitFor(has(".gm-battle-confirm"), "the dialog before the battle");
   await noMapMessage(scene.name, "the dialog before the battle");
   if (scene.name === "retreat") {

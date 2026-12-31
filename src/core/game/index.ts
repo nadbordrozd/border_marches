@@ -85,6 +85,8 @@ export {
 } from "./site-state.ts";
 export {
   moveHeroAlong,
+  setHeroGoal,
+  stepBack,
   visitObject,
   takeChest,
   chestTerms,

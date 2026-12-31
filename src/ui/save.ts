@@ -18,6 +18,8 @@
  * The naval layer (bead bzc.149) adds only optional fields inside v4
  * (`map.naval`, `ships`, `shipsMade`, a hero's `seaMaxMp`): a v4 save
  * without them is a dry game and loads unchanged, so the version stays 4.
+ * So are a hero's planned walk (`goal`) and the way back from a guard it
+ * came for (`pendingBattle.back`), both of bead bzc.321.27.
  */
 import {
   migrateLostWorld,

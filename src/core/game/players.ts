@@ -302,6 +302,7 @@ export function sendToPool(state: GameState, hero: HeroState): void {
   hero.alive = false;
   hero.army = emptyArmy();
   hero.mp = 0;
+  delete hero.goal;
   hero.pendingLevelUps = 0;
   hero.levelUpStep = "skill";
   hero.nextBattle = [];
@@ -329,6 +330,7 @@ export function sendToTavern(state: GameState, hero: HeroState): void {
   hero.alive = false;
   hero.army = emptyArmy();
   hero.mp = 0;
+  delete hero.goal;
   const player = findPlayer(state, hero.owner);
   if (player === undefined || player.eliminated) {
     returnToPool(state, hero.defId);

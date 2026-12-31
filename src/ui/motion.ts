@@ -9,6 +9,8 @@
  * Every storage access is wrapped: a private window just means "auto".
  */
 
+import type { Speed } from "./battle/animate.ts";
+
 export type MotionPref = "auto" | "reduced" | "full";
 
 export const MOTION_KEY = "border-marches.motion";
@@ -158,6 +160,50 @@ export function setTerrainMotionPref(on: boolean): void {
 /** Whether the map's terrain animates now: the setting, unless reduced. */
 export function terrainAnimated(): boolean {
   return terrainMotionPref() && !reducedMotion();
+}
+
+// ----------------------------------------------------------- battle speed
+
+/**
+ * How fast battles play (the Speed button, S): kept for the next battle and
+ * the next visit (bead bzc.321.27).
+ */
+export const BATTLE_SPEED_KEY = "border-marches.battle-speed";
+
+let battleSpeed: Speed | null = null;
+
+export function parseBattleSpeed(raw: string | null): Speed {
+  return raw === "instant"
+    ? Infinity
+    : raw === "2" || raw === "4"
+      ? (Number(raw) as Speed)
+      : 1;
+}
+
+/** The speed the player chose last (default 1). */
+export function battleSpeedPref(): Speed {
+  if (battleSpeed === null) {
+    try {
+      battleSpeed = parseBattleSpeed(
+        storage()?.getItem(BATTLE_SPEED_KEY) ?? null,
+      );
+    } catch {
+      battleSpeed = 1;
+    }
+  }
+  return battleSpeed;
+}
+
+export function setBattleSpeedPref(speed: Speed): void {
+  battleSpeed = speed;
+  try {
+    storage()?.setItem(
+      BATTLE_SPEED_KEY,
+      speed === Infinity ? "instant" : String(speed),
+    );
+  } catch {
+    // Unavailable storage: the choice lasts for this page.
+  }
 }
 
 export const MOTION_LABELS: Readonly<Record<MotionPref, string>> = {

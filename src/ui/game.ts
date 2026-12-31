@@ -40,6 +40,8 @@ import {
   treasureSpot,
   maxMana,
   moveHeroAlong,
+  setHeroGoal,
+  stepBack,
   sightRadius,
   takeChest,
   chestTerms,
@@ -539,6 +541,7 @@ class GameScreen {
     const hero = this.hero();
     if (hero !== undefined) this.view.centerOn(hero.x, hero.y);
     else this.centreOnTown();
+    this.resumePlan();
     this.viewportTimer = window.setInterval(() => {
       this.updateViewport();
       this.syncInput();
@@ -1531,12 +1534,11 @@ class GameScreen {
   private selectHero(heroId: string): void {
     const hero = heroesOf(this.state, this.human).find((h) => h.id === heroId);
     if (hero === undefined) return;
-    if (this.selectedId !== heroId) {
-      this.clearPlan();
-      // The aim belonged to the other hero.
-      if (this.aiming !== null) this.stopAiming();
-    }
+    const other = this.selectedId !== heroId;
+    // The aim belonged to the other hero.
+    if (other && this.aiming !== null) this.stopAiming();
     this.selectedId = heroId;
+    if (other) this.resumePlan();
     void this.view.glideTo(hero.x, hero.y, reducedMotion());
     this.renderHeroList();
     this.renderHeroPanel();
@@ -1570,10 +1572,25 @@ class GameScreen {
     this.renderHint();
   }
 
+  /** The selected hero walks nowhere, tomorrow either. */
   private clearPlan(): void {
+    this.setPlan(null);
+    this.showPlan();
+  }
+
+  /** The selected hero's plan, kept with the hero (HeroState.goal). */
+  private setPlan(plan: { x: number; y: number; path: Path } | null): void {
+    this.plan = plan;
+    const hero = this.hero();
+    if (hero !== undefined) this.state = setHeroGoal(this.state, hero.id, plan);
+  }
+
+  /** The way there as of today, for the hero now selected. */
+  private resumePlan(): void {
+    const goal = this.hero()?.goal;
     this.plan = null;
-    this.view.setPathPreview(null);
-    this.renderHint();
+    if (goal === undefined) this.showPlan();
+    else this.planTo(goal.x, goal.y);
   }
 
   private showPlan(): void {
@@ -1598,7 +1615,7 @@ class GameScreen {
       this.clearPlan();
       return false;
     }
-    this.plan = { x, y, path };
+    this.setPlan({ x, y, path });
     this.showPlan();
     return true;
   }
@@ -1735,7 +1752,7 @@ class GameScreen {
     switch (action) {
       case "open":
         if (double && last !== null) {
-          this.plan = last.plan;
+          this.setPlan(last.plan);
           this.showPlan();
         }
         void this.openTown(obj.id);
@@ -2500,6 +2517,10 @@ class GameScreen {
         !(await retreatDialog(retreatModel(this.state, setup, humanSide)))
       )
         choice = await preBattleDialog(model);
+      if (choice === "back") {
+        await this.stepBack();
+        return;
+      }
       // Again: a battle before this one may have left its own.
       clearMapMessages();
       let result: BattleResult;
@@ -2555,6 +2576,21 @@ class GameScreen {
       if (this.state.currentPlayer !== this.human) return;
     }
     if (after.step !== null) await this.followUp(after.step);
+  }
+
+  /** The hero walks back from a guard it came for (bead bzc.321.27). */
+  private async stepBack(): Promise<void> {
+    const result = stepBack(this.state);
+    if (!result.ok) return this.voidBattle(result.error, result.message);
+    const moved = result.events.find((e) => e.type === "moved");
+    const hero = this.state.heroes.find((h) => h.id === moved?.heroId);
+    if (moved !== undefined && hero !== undefined) {
+      await this.animateWalk(hero, moved.cells);
+      this.facings.moved(this.state, moved, result.events, []);
+    }
+    this.state = result.state;
+    this.refresh();
+    this.note(`${hero?.name ?? "The hero"} steps back.`, "quiet");
   }
 
   /**
@@ -2633,7 +2669,9 @@ class GameScreen {
     }
     const events = this.run(endTurn(this.state));
     if (events === null) return;
-    this.clearPlan();
+    // Out of sight while the others move; runAiTurns brings it back.
+    this.plan = null;
+    this.showPlan();
     await this.afterTurnEvents(events);
     await this.runAiTurns();
     // No AI to wait for (or it already ended): the queue shows now.
@@ -2721,6 +2759,7 @@ class GameScreen {
     }
     if (this.finished || this.state.status !== "playing") return;
     this.refresh();
+    this.resumePlan();
     saveGame(browserStorage(), this.state);
     this.note(`${dateLabel(this.state.day)}: your turn`);
     this.centreOnTurnStart();
@@ -3074,7 +3113,7 @@ class GameScreen {
       if (!sure) return;
       this.state = again.state;
       this.selectedId = heroesOf(this.state, this.human)[0]?.id ?? null;
-      this.clearPlan();
+      this.resumePlan();
       this.objectsSig = "";
       this.refresh();
       const hero = this.hero();

@@ -278,6 +278,8 @@ describe("moveHeroAlong", () => {
       kind: "monster",
       objectId: "m",
       heroId: "hero-0",
+      // The way back from a guard the hero came for (bead bzc.321.27).
+      back: { x: 1, y: 1 },
     });
     // Nothing else happens until the battle is resolved.
     expect(errorOf(endDay(state))).toBe("battle-pending");

@@ -1809,6 +1809,9 @@ function afterHeroAct(
     d.within(idx, "drill-sergeant", () => {
       for (const sid of touched) {
         if (!fx.isAlive(sid) || d.get(sid).side !== side) continue;
+        // A stack the Command turned (Tame) is the enemy's own: it would
+        // take the gifts home.
+        if (d.get(sid).owner !== side) continue;
         fx.addCondition(sid, { kind: "fired-up", size: 2, clock: 2 });
         if (hasRule(d, side, "drill-sergeant-3"))
           fx.addCondition(sid, {

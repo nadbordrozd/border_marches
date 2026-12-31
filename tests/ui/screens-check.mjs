@@ -1750,6 +1750,13 @@ async function meetingsAndTowns() {
       if (want("prebattle")) await shot("prebattle");
       // The retreat warning (bead bzc.92): Cancel (Escape) goes back.
       if (want("prebattle-retreat")) {
+        // Retreat is the way out of a fight the hero did not choose: the
+        // same guard, having caught it on its way (bead bzc.321.27).
+        await editSave(`
+          const h = s.heroes.find((x) => x.owner === 0 && x.alive);
+          s.pendingBattle = { kind: 'monster', objectId: ${JSON.stringify(monster.id)}, heroId: h.id };`);
+        await continueSaved();
+        await waitMaybe("document.querySelector('.gm-battle-confirm')", 8000);
         if (await clickText(".gm-battle-confirm button", "Retreat")) {
           await waitMaybe("document.querySelector('.gm-retreat-dialog')", 4000);
           await sleep(400);

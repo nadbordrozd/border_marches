@@ -102,6 +102,34 @@ describe("the action bar", () => {
     expect(actionForKey(bar, "9")).toBeNull();
   });
 
+  it("counts the Command's uses with And Again!", () => {
+    const s = ogres();
+    const command = (p: Partial<BattleState["sides"]["attacker"]>) =>
+      byKey(
+        actionBar(
+          {
+            ...s,
+            sides: { ...s.sides, attacker: { ...s.sides.attacker, ...p } },
+          },
+          MY_TURN,
+        ),
+        "command:heave-ho",
+      );
+    const rules = ["and-again"];
+    const fresh = command({ rules });
+    expect(fresh.badge).toBe("twice");
+    expect(fresh.usage).toMatch(/^Twice per battle/);
+    const again = command({ rules, rulesUsed: ["and-again"] });
+    expect(again.badge).toBe("1 left");
+    expect(again.usage).toMatch(/^Once more this battle/);
+    const done = command({
+      rules,
+      rulesUsed: ["and-again"],
+      commandUsed: true,
+    });
+    expect(done.badge).toBe("used");
+  });
+
   it("explains every disabled action", () => {
     let s = ogres();
     s = patch(s, "a0", { waitedThisRound: true });

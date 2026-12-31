@@ -44,6 +44,7 @@ import {
   hexToStage,
   stageToHex,
 } from "./geometry.ts";
+import { spriteCorner } from "./figure.ts";
 import type {
   Badge,
   Banner,
@@ -551,13 +552,7 @@ function unitSprite(
   if (entry === null) return null;
   const flip = u.facing === "left";
   const img: Sprite = flip ? mirrored(entry.img) : entry.img;
-  const f = entry.asset.feet;
-  const footMid = (f.footLeft + f.footRight) / 2;
-  return {
-    img,
-    left: Math.round(u.x - (flip ? img.width - footMid : footMid)),
-    top: Math.round(u.y - f.contactY - u.lift),
-  };
+  return { img, ...spriteCorner(entry, u) };
 }
 
 /**
@@ -667,9 +662,7 @@ function drawUnit(
     ctx.rect(0, 0, STAGE_W, waterline);
     ctx.clip();
   }
-  const footMid = (f.footLeft + f.footRight) / 2;
-  const left = Math.round(u.x - (flip ? img.width - footMid : footMid));
-  const top = Math.round(u.y - f.contactY - u.lift);
+  const { left, top } = spriteCorner(entry, u);
   if (struck) {
     // Its hex is hidden under it in a crowd: the sprite says it itself.
     const edge = silhouette(img, "#ff4b33");

@@ -18,6 +18,7 @@ import {
   endTurnChoice,
   endTurnRows,
   preBattleModel,
+  preBattleOptions,
   siteDialogModel,
 } from "../../src/ui/dialog-kinds.ts";
 import { listWords } from "../../src/ui/format.ts";
@@ -30,6 +31,7 @@ import {
   monster,
   town,
 } from "../core/game/helpers.ts";
+import { useFakeDocument } from "./fake-dom.ts";
 
 function site(
   id: string,
@@ -56,6 +58,8 @@ function fighting(s: GameState, objectId: string): GameState {
     pendingBattle: { kind: "monster", objectId, heroId: hero.id },
   };
 }
+
+useFakeDocument();
 
 describe("pre-battle dialog", () => {
   it("titles a neutral fight with the count and explains the split", () => {
@@ -126,6 +130,35 @@ describe("pre-battle dialog", () => {
     const none = preBattleModel(bare, battleSetup(bare)!, 0);
     expect(none.canRetreat).toBe(false);
     expect(none.consequence).toMatch(/leaves the map/);
+  });
+
+  it("offers Step back, on Esc, in Retreat's place when there is a way back", () => {
+    const s = fighting(
+      gameOn(
+        field(8, 3),
+        [monster("m", 3, 1, "goblin", 10), town("t", 6, 1, 0)],
+        1,
+        1,
+      ),
+      "m",
+    );
+    const values = (state: GameState) => {
+      const m = preBattleModel(state, battleSetup(state)!, 0);
+      const { buttons, cancel } = preBattleOptions(m);
+      return { m, values: buttons.map((b) => b.value), cancel };
+    };
+    const caught = values(s);
+    expect(caught.values).toEqual(["fight", "auto", "retreat"]);
+    // No stray Escape gives the army up.
+    expect(caught.cancel).toBeUndefined();
+    const came = values({
+      ...s,
+      pendingBattle: { ...s.pendingBattle!, back: { x: 1, y: 1 } },
+    });
+    expect(came.values).toEqual(["fight", "auto", "back"]);
+    expect(came.cancel).toBe("back");
+    expect(came.m.title).toMatch(/ attacks 10 Goblins!$/);
+    expect(came.m.consequence).toMatch(/Stepping back costs only the walk/);
   });
 
   it("joins a list the plain way", () => {

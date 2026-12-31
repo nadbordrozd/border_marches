@@ -8,6 +8,7 @@
 import { isAlive } from "../../core/battle/index.ts";
 import type {
   BattleSide,
+  BattleStack,
   BattleState,
   Hex,
   StackId,
@@ -272,6 +273,19 @@ export function createScene(state: BattleState): Scene {
   return scene;
 }
 
+/**
+ * Whether a called or raised stack stands on after its army has fallen: the
+ * battle is over without it, and it goes with the last of them (bead
+ * bzc.321.27).
+ */
+function leftBehind(state: BattleState, s: BattleStack): boolean {
+  return (
+    state.endReason === "eliminated" &&
+    s.summoned === true &&
+    s.owner !== state.winner
+  );
+}
+
 /** Puts every unit exactly where the engine state has it. */
 export function syncScene(scene: Scene, state: BattleState): void {
   for (const s of state.stacks) {
@@ -303,7 +317,7 @@ export function syncScene(scene: Scene, state: BattleState): void {
     view.squash = 1;
     view.lift = 0;
     view.glowK = 0;
-    view.visible = isAlive(s);
+    view.visible = isAlive(s) && !leftBehind(state, s);
     view.pips = conditionPips(state, s.id);
     view.side = s.side;
     view.facing = homeFacing(s.side);

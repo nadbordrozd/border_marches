@@ -691,6 +691,29 @@ describe("Drill Sergeant and the stacks a Command makes Strike", () => {
     expect(kinds(s, "a0")).not.toContain("fired-up");
     expect(kinds(s, "d0")).not.toContain("fired-up");
   });
+
+  it("an enemy stack that Tame turns gains nothing by it", () => {
+    const s0 = withRules(board(), "attacker", [
+      "drill-sergeant-1",
+      "drill-sergeant-3",
+    ]);
+    const side = s0.sides.attacker;
+    const s = applyAction(
+      {
+        ...s0,
+        sides: {
+          ...s0.sides,
+          attacker: {
+            ...side,
+            hero: { ...side.hero!, command: "tame", commandC: 40 },
+          },
+        },
+      },
+      { type: "heroAct", stackId: "a0", act: "tame", targets: [S("d0")] },
+    ).state;
+    expect(stack(s, "d0").side).toBe("attacker");
+    expect(kinds(s, "d0")).toEqual(["turned"]);
+  });
 });
 
 describe("ability reach (Long Shadow)", () => {

@@ -62,6 +62,8 @@ const GATE = [
   ...TOUR,
   // Twelve stacks that all touch: marks, turn order, forecast, extra turn.
   ["crowded-battle", "crowded-battle-check", "--size=1280x800,1024x768t"],
+  // A click on a figure means it, beside its head the hex behind; Step back.
+  ["click-means", "click-means-check", "--size=1280x800,1024x768t"],
   // A guarded thing says so, and a find is shown, worn, swapped or kept.
   ["discovery", "discovery-check", "--size=1280x800,1024x768t"],
   // The torn map with one, half and all its pieces, and a rumour's ring.
@@ -90,6 +92,7 @@ const ALL = [
   ["tablet-hero", "tablet-check", "--only=hero"],
   ["casting", "casting-check"],
   ["crowded-battle", "crowded-battle-check"],
+  ["click-means", "click-means-check"],
   ["battle-result", "battle-result-check"],
   ["discovery", "discovery-check"],
   ["treasure", "treasure-check"],
