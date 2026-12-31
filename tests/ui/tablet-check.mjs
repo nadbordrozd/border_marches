@@ -46,7 +46,7 @@
 // outlives the animation. With a keyboard the battle help still fits.
 //
 // Bead bzc.297, by touch and by mouse, on the Grand Tour: the hero sheet, the
-// tavern (one to three heroes abreast, and more behind their faces), the
+// tavern (one and two heroes in the booths, more as faces on the rug), the
 // meeting and the level-up window with the heroes of the longest life story,
 // special, rule and name: every text whole, no part over another, nothing
 // scrolls, the large portrait at 160x192.
@@ -1244,21 +1244,28 @@ async function storyScreens() {
       const box = document.querySelector('.gm-tavern-dialog');
       if (!box) return ['no tavern'];
       const look = () => {
-        for (const why of whole(box, '.hp-special, .hp-bio, .gm-tavern-head, .gm-tavern-hero, .gm-btn',
-          '.hp-frame, .gm-tavern-name, .gm-tavern-rank, .hp-special, .hp-bio, .gm-tavern-army, .gm-btn, .gm-tavern-face')) out.add(why);
-        const text = box.textContent;
-        const shown = [...box.querySelectorAll('.gm-tavern-hero')].map((c) => heroes.find((d) => d.id === c.dataset.hero));
-        for (const d of shown) if (!text.includes(d.bio) || !text.includes(d.special)) out.add(d.id + ': no story');
-        return shown.length;
+        for (const why of whole(box, '.tv-speech, .tv-contract, .tv-name, .tv-hire, .tv-purse, .gm-modal-title',
+          '.tv-portrait, .tv-name, .hp-special, .tv-army, .tv-hire, .tv-face, .tv-speech, .tv-purse')) out.add(why);
+        const booths = [...box.querySelectorAll('.tv-booth')];
+        for (const b of booths) {
+          const d = heroes.find((x) => x.id === b.dataset.hero);
+          b.querySelector('.tv-portrait').click();
+          if (!b.textContent.includes(d.special)) out.add(d.id + ': no special');
+          if (!box.querySelector('.tv-speech').textContent.includes(d.bio)) out.add(d.id + ': no story');
+          for (const why of whole(box, '.tv-speech', '.tv-speech')) out.add(d.id + ' ' + why);
+        }
+        return booths.length;
       };
-      const faces = box.querySelectorAll('.gm-tavern-face').length;
-      if (faces !== (${n} > 3 ? ${n} : 0)) out.add(faces + ' faces');
-      if (look() !== (${n} > 3 ? 1 : ${n})) out.add('wrong number of cards');
-      for (let i = 1; i < faces; i++) {
-        box.querySelectorAll('.gm-tavern-face')[i].click();
+      const waiting = () => box.querySelectorAll('.tv-face').length;
+      if (waiting() !== Math.max(0, ${n} - 2)) out.add(waiting() + ' faces');
+      if (look() !== Math.min(2, ${n})) out.add('wrong number of booths');
+      for (let i = 0; i < waiting(); i++) {
+        const face = box.querySelectorAll('.tv-face')[i];
+        const name = face.getAttribute('aria-label').split(',')[0];
+        face.click();
         await wait(200);
         look();
-        if (box.querySelector('.gm-tavern-hero').dataset.hero !== heroes[i].id) out.add('face ' + i + ' shows another');
+        if (!box.querySelector('.tv-seats').textContent.includes(name)) out.add(name + ' got no seat');
       }
       return [...out];
     })()`);

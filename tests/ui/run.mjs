@@ -60,6 +60,13 @@ const GATE = [
   ["tablet-battle", "tablet-check", "--only=battle", SMALL],
   ["tablet-hero", "tablet-check", "--only=hero", SMALL],
   ...TOUR,
+  // The tavern, the recruiting yard and a dwelling's window, every faction.
+  [
+    "town-rooms",
+    "town-check",
+    "--part=rooms",
+    "--size=1440x900,1280x800,1024x768t",
+  ],
   // Twelve stacks that all touch: marks, turn order, forecast, extra turn.
   ["crowded-battle", "crowded-battle-check", "--size=1280x800,1024x768t"],
   // A click on a figure means it, beside its head the hex behind; Step back.
@@ -87,6 +94,7 @@ const GATE = [
 /** Every check in full: more sizes, every flow, every painted town. */
 const ALL = [
   ["town", "town-check"],
+  ["town-rooms", "town-check", "--part=rooms"],
   ["tablet-setup-map-town", "tablet-check", "--only=setup,map,town"],
   ["tablet-battle", "tablet-check", "--only=battle"],
   ["tablet-hero", "tablet-check", "--only=hero"],

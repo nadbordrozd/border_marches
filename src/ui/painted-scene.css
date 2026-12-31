@@ -8,6 +8,11 @@
   background: #08050a;
 }
 
+/* A small painted thing: the map stays in sight round it. */
+.gm-backdrop.ps-backdrop.ps-over {
+  background: rgb(8 5 10 / 62%);
+}
+
 .ps-img {
   display: block;
   image-rendering: pixelated;
@@ -157,4 +162,38 @@
 
 .ps-word {
   display: none;
+}
+
+/* Something alive: its upper part sinks by one pixel and comes back. */
+.ps-alive {
+  position: absolute;
+  display: block;
+}
+
+.ps-alive > * {
+  display: block;
+}
+
+.ps-alive > :first-child {
+  clip-path: inset(58% 0 0);
+}
+
+.ps-alive > :last-child {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 42%);
+  animation: ps-breath 2.6s steps(1) infinite;
+}
+
+@keyframes ps-breath {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+
+  60%,
+  95% {
+    transform: translateY(1px);
+  }
 }

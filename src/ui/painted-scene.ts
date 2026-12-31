@@ -23,6 +23,9 @@ export interface StageSize {
   readonly h: number;
 }
 
+/** The size most painted screens have. */
+const FULL_STAGE: StageSize = { w: 996, h: 744 };
+
 /**
  * How large a stage is drawn in a window whose CSS pixel is `dpr` screen
  * pixels wide: the largest scale that fits and gives every picture pixel a
@@ -65,23 +68,20 @@ export function painted(picture: PaintedPicture, className = ""): HTMLElement {
 }
 
 /**
- * Turns an open dialog into a painted scene: its room behind it, its scale,
- * and its way out as the round red button. Returns what to call when the
- * dialog is gone.
+ * A picture of something alive: while motion is on, its upper part sinks a
+ * pixel and comes back, as a chest does. `make` gives the picture anew.
  */
-export function enterScene(
-  body: HTMLElement,
-  close: HTMLButtonElement | undefined,
-  stage: StageSize,
-  faction: string,
-): () => void {
-  const box = body.closest<HTMLElement>(".gm-dialog");
-  const backdrop = body.closest<HTMLElement>(".gm-backdrop");
-  if (box === null || backdrop === null) return () => undefined;
-  box.classList.add("ps-stage");
-  box.style.setProperty("--ps-w", `${stage.w}px`);
-  box.style.setProperty("--ps-h", `${stage.h}px`);
-  backdrop.classList.add("ps-backdrop");
+export function breathing(
+  make: () => HTMLElement,
+  className = "",
+): HTMLElement {
+  const alive = el("span.ps-alive", make(), make());
+  if (className !== "") alive.classList.add(className);
+  return alive;
+}
+
+/** The faction's room, as wide as the window. */
+function roomOf(faction: string): HTMLElement {
   const { wall, left, right } = sceneRoom(faction);
   const back = el("div.ps-wall");
   // Inline: a stylesheet's url() is relative to the stylesheet (dom.ts).
@@ -93,7 +93,30 @@ export function enterScene(
     painted(right, "ps-side ps-right"),
   );
   room.dataset["faction"] = faction;
-  backdrop.prepend(room);
+  return room;
+}
+
+/**
+ * Turns an open dialog into a painted scene: its room behind it, its scale,
+ * and its way out as the round red button. Without a faction it has no room:
+ * a smaller painted thing over the dimmed map. Returns what to call when the
+ * dialog is gone.
+ */
+export function enterScene(
+  body: HTMLElement,
+  close: HTMLButtonElement | undefined,
+  stage: StageSize,
+  faction: string | null,
+): () => void {
+  const box = body.closest<HTMLElement>(".gm-dialog");
+  const backdrop = body.closest<HTMLElement>(".gm-backdrop");
+  if (box === null || backdrop === null) return () => undefined;
+  box.classList.add("ps-stage");
+  box.style.setProperty("--ps-w", `${stage.w}px`);
+  box.style.setProperty("--ps-h", `${stage.h}px`);
+  backdrop.classList.add("ps-backdrop");
+  if (faction === null) backdrop.classList.add("ps-over");
+  else backdrop.prepend(roomOf(faction));
   if (close !== undefined) {
     // The picture says it; the word is its label.
     const word = el("span.ps-word", close.textContent ?? "Close");
@@ -104,7 +127,8 @@ export function enterScene(
   const fit = (): void => {
     const scale = stageScale(
       { w: innerWidth, h: innerHeight },
-      stage,
+      // The small thing keeps the pixels of the large ones.
+      faction === null ? FULL_STAGE : stage,
       devicePixelRatio,
     );
     backdrop.style.setProperty("--ps-scale", String(scale));

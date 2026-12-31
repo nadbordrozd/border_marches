@@ -1,0 +1,396 @@
+/*
+ * The tavern (src/ui/town-tavern.ts, docs/art/classes/ui.md): everything
+ * stands on public/assets/ui/tavern/room.webp, 996 x 744, at pixel positions
+ * of that picture (art/ui/tavern.json).
+ */
+.gm-tavern-dialog.ps-stage {
+  --tv-ink: #1a0d08;
+  --tv-gold: #ffdf8e;
+  --tv-font: Georgia, "Times New Roman", serif;
+}
+
+.gm-tavern-dialog.ps-stage > .gm-modal-title {
+  position: absolute;
+  z-index: 2;
+  left: 353px;
+  top: 10px;
+  width: 290px;
+  height: 36px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 12px;
+  font: bold 20px/34px var(--tv-font);
+  color: var(--tv-gold);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #000;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 2px #8a6530,
+    0 3px 4px rgb(0 0 0 / 60%);
+}
+
+.gm-tavern-dialog.ps-stage > .gm-modal-buttons {
+  right: 0;
+  top: 5px;
+}
+
+.tv {
+  position: absolute;
+  inset: 0;
+  color: #f3e6c8;
+}
+
+.tv-room {
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 70%));
+}
+
+.tv-room,
+.tv-fire,
+.tv-glow,
+.tv-sheet,
+.tv-speech,
+.tv-purse,
+.tv-booth,
+.tv-booth > *,
+.tv-paper {
+  position: absolute;
+}
+
+.tv :focus-visible {
+  outline: 2px solid var(--gm-focus);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+/* ------------------------------------------------------------ the hearth */
+
+.tv-fire {
+  left: 430px;
+  top: 430px;
+}
+
+.tv-glow {
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tv-glow i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(closest-side, var(--light), transparent);
+  animation: tv-flicker var(--time) steps(6) infinite alternate;
+}
+
+.tv-glow-fire {
+  --light: rgb(255 130 40 / 42%);
+  --time: 0.9s;
+
+  left: 340px;
+  top: 400px;
+  width: 320px;
+  height: 330px;
+}
+
+.tv-glow-left,
+.tv-glow-right {
+  --light: rgb(255 190 90 / 34%);
+  --time: 2.7s;
+
+  left: 66px;
+  top: 14px;
+  width: 200px;
+  height: 200px;
+}
+
+.tv-glow-right {
+  --time: 3.3s;
+
+  left: 730px;
+}
+
+@keyframes tv-flicker {
+  from {
+    opacity: 0.5;
+  }
+}
+
+.tv-host {
+  left: 520px;
+  top: 470px;
+  filter: drop-shadow(0 4px 2px rgb(0 0 0 / 55%));
+}
+
+.tv-sheet {
+  left: 348px;
+  top: 74px;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 55%));
+}
+
+.tv-speech {
+  left: 371px;
+  top: 98px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  width: 256px;
+  height: 220px;
+  font: 16px/21px var(--tv-font);
+  color: #2c1a0c;
+}
+
+.tv-speech p {
+  margin: 0;
+}
+
+.tv-speech h4 {
+  margin: 0 0 -6px;
+  font: bold 16px/20px var(--tv-font);
+  color: #6d1f10;
+}
+
+.tv-speech .hp-bio {
+  font: 14px/17px var(--tv-font);
+  color: #2c1a0c;
+}
+
+.tv-speech.tv-no > :first-child {
+  font-weight: bold;
+  color: #8a1d10;
+}
+
+.tv-purse {
+  left: 498px;
+  top: 360px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 14px 0 10px;
+  font: bold 17px/28px var(--tv-font);
+  color: #fff3cf;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px #8a6530;
+  translate: -50% 0;
+}
+
+/* ------------------------------------------------------------ the booths */
+
+.tv-booth {
+  left: 0;
+  top: 0;
+  width: 332px;
+  height: 744px;
+}
+
+.tv-booth[data-seat="1"] {
+  left: 664px;
+}
+
+.tv-frame {
+  left: 54px;
+  top: 178px;
+  filter: drop-shadow(0 6px 4px rgb(0 0 0 / 60%));
+}
+
+.tv-booth .tv-portrait {
+  left: 86px;
+  top: 210px;
+  padding: 1px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  cursor: help;
+}
+
+.tv-booth .tv-portrait::before,
+.tv-booth .tv-portrait::after {
+  display: none;
+}
+
+.tv-name {
+  left: 22px;
+  top: 430px;
+  box-sizing: border-box;
+  width: 288px;
+  height: 50px;
+  padding-top: 4px;
+  text-align: center;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 2px #8a6530,
+    0 3px 4px rgb(0 0 0 / 60%);
+}
+
+.tv-name h3 {
+  margin: 0;
+  font: bold 18px/22px var(--tv-font);
+  color: var(--tv-gold);
+  white-space: nowrap;
+}
+
+.tv-rank {
+  font: 14px/18px var(--tv-font);
+  color: #dccca4;
+}
+
+.tv-back {
+  left: 98px;
+  top: 194px;
+  width: 136px;
+  font: bold 13px/20px var(--tv-font);
+  color: #fff3cf;
+  text-align: center;
+  background: #6d1f10;
+  border: 1px solid #0d0603;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #c9823a;
+  cursor: help;
+}
+
+.tv-contract {
+  left: 10px;
+  top: 484px;
+  width: 312px;
+  height: 190px;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 55%));
+}
+
+.tv-contract .hp-special {
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  width: 268px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.tv-contract .hp-special-name {
+  font: bold 15px/18px var(--tv-font);
+  color: #6d1f10;
+  text-shadow: none;
+}
+
+.tv-contract .hp-special-rule {
+  font: 13px/16px var(--tv-font);
+  color: #2c1a0c;
+}
+
+.tv-army {
+  position: absolute;
+  left: 22px;
+  top: 116px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  width: 268px;
+}
+
+.tv-soldiers {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  cursor: help;
+}
+
+.tv-soldiers img {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.tv-soldiers b {
+  position: absolute;
+  right: -8px;
+  bottom: -2px;
+  min-width: 18px;
+  padding: 0 4px;
+  font: bold 14px/18px var(--tv-font);
+  color: #fff3cf;
+  text-align: center;
+  background: #24140c;
+  border-radius: 9px;
+}
+
+.tv-booth .tv-hire {
+  left: 40px;
+  top: 676px;
+  width: 252px;
+  height: 64px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 60%));
+}
+
+.tv-hire-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font: bold 21px/1 var(--tv-font);
+  color: #fff3cf;
+  text-shadow:
+    0 1px 0 #3a0503,
+    0 0 4px #3a0503;
+}
+
+.tv-hire:hover:not(:disabled) {
+  filter: brightness(1.2) drop-shadow(0 4px 3px rgb(0 0 0 / 60%));
+}
+
+.tv-hire:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.tv-hire:disabled {
+  cursor: default;
+}
+
+.tv-hire:disabled .ps-img {
+  filter: saturate(0.15) brightness(0.62);
+}
+
+.tv-hire:disabled .tv-hire-word {
+  color: #dccca4;
+}
+
+/* ------------------------------------------------------------ the rug */
+
+.tv-rug {
+  position: absolute;
+  left: 336px;
+  bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 324px;
+}
+
+.tv-face {
+  width: 50px;
+  height: 50px;
+  padding: 1px;
+  background: #1a0d08;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #c99a3c;
+  cursor: pointer;
+}
+
+.tv-face:hover {
+  box-shadow: 0 0 0 2px #ffe28c;
+}

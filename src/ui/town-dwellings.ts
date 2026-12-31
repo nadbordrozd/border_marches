@@ -186,8 +186,8 @@ export function recruitQuote(
   available: number,
   have: Resources,
   count?: number,
+  each: ResourceAmounts = getCreature(creature).cost,
 ): RecruitQuote {
-  const each = getCreature(creature).cost;
   const max = Math.max(0, Math.min(available, maxAffordable(have, each)));
   const n = Math.max(0, Math.min(count ?? max, max));
   const short = shortOf(each, have);

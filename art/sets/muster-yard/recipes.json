@@ -1,0 +1,78 @@
+{
+  "set": "muster-yard",
+  "bead": "border_marches-bzc.322.4",
+  "class": "ui",
+  "exploration": false,
+  "_doc": "The yard where a town's creatures wait: one land per faction, under the dwellings of its panorama. Class contract: docs/art/classes/ui.md. Drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted"
+  },
+  "outputs": [],
+  "recipes": [
+    {
+      "id": "yard-humans-a",
+      "concept": "THE MUSTERING YARD, humans",
+      "width": 768,
+      "height": 340,
+      "seed": 32521,
+      "subject": "The big empty yard of the Realm, a knights' village, very wide, seen from slightly above: the top quarter of the picture is a golden late afternoon sky, far blue hills and a line of dark firs; all the rest is one large open empty ground: soft green and golden meadow grass with a broad patch of trampled bare earth, a few tiny flowers. The ground is calm, plain and even, nothing stands on it. Evenly lit, warm low light from the left. Classic 1990s fantasy strategy game town screen, richly detailed painterly pixel art, many tones, no buildings, no people, no animals, no text"
+    },
+    {
+      "id": "yard-undead-a",
+      "concept": "THE MUSTERING YARD, undead",
+      "width": 768,
+      "height": 340,
+      "seed": 32522,
+      "subject": "The big empty yard of the Restless, a cosy graveyard town at night, very wide, seen from slightly above: the top quarter of the picture is a deep violet night sky with a big pale full moon, far purple hills, a low iron fence; all the rest is one large open empty ground: dark blue-green moor grass with a broad patch of trampled violet-grey earth, a few pebbles. The ground is calm, plain and even, nothing stands on it. Evenly lit, warm low light from the left. Classic 1990s fantasy strategy game town screen, richly detailed painterly pixel art, many tones, no buildings, no people, no animals, no text"
+    },
+    {
+      "id": "yard-goblins-a",
+      "concept": "THE MUSTERING YARD, goblins",
+      "width": 768,
+      "height": 340,
+      "seed": 32523,
+      "subject": "The big empty yard of the Goblin Horde, a desert camp, very wide, seen from slightly above: the top quarter of the picture is a burning red and orange sunset sky, far red mesas; all the rest is one large open empty ground: red-orange cracked desert ground with a broad patch of trampled yellow sand, a few pebbles. The ground is calm, plain and even, nothing stands on it. Evenly lit, warm low light from the left. Classic 1990s fantasy strategy game town screen, richly detailed painterly pixel art, many tones, no buildings, no people, no animals, no text"
+    },
+    {
+      "id": "yard-candy-a",
+      "concept": "THE MUSTERING YARD, candy",
+      "width": 768,
+      "height": 340,
+      "seed": 32524,
+      "subject": "The big empty yard of the Candy Kingdom, very wide, seen from slightly above: the top quarter of the picture is a pale blue sky with pink candyfloss clouds, far pink sugar mountains and round mint trees; all the rest is one large open empty ground: mint-green sugar grass with a broad patch of biscuit-coloured crumbs, a few coloured sprinkles. The ground is calm, plain and even, nothing stands on it. Evenly lit, warm low light from the left. Classic 1990s fantasy strategy game town screen, richly detailed painterly pixel art, many tones, no buildings, no people, no animals, no text"
+    },
+    {
+      "id": "yard-dwarves-a",
+      "concept": "THE MUSTERING YARD, dwarves",
+      "width": 768,
+      "height": 340,
+      "seed": 32525,
+      "subject": "The big empty yard of the Deepforge, a dwarven mountain town in winter, very wide, seen from slightly above: the top quarter of the picture is a slate blue evening sky with rosy clouds, far snowy peaks and dark firs; all the rest is one large open empty ground: trodden pale blue snow with a broad patch of dark frozen earth, a few stones. The ground is calm, plain and even, nothing stands on it. Evenly lit, warm low light from the left. Classic 1990s fantasy strategy game town screen, richly detailed painterly pixel art, many tones, no buildings, no people, no animals, no text"
+    },
+    {
+      "id": "yard-lost-world-a",
+      "concept": "THE MUSTERING YARD, lost-world",
+      "width": 768,
+      "height": 340,
+      "seed": 32526,
+      "subject": "The big empty yard of the Lost World, a jungle village, very wide, seen from slightly above: the top quarter of the picture is a turquoise morning sky, a far smoking volcano, misty jungle; all the rest is one large open empty ground: lush green jungle grass with a broad patch of trampled red-brown earth, a few small ferns. The ground is calm, plain and even, nothing stands on it. Evenly lit, warm low light from the left. Classic 1990s fantasy strategy game town screen, richly detailed painterly pixel art, many tones, no buildings, no people, no animals, no text"
+    },
+    {
+      "id": "drum-a",
+      "concept": "RECRUIT ALL: the muster drum in its bay of the cabinet",
+      "width": 116,
+      "height": 132,
+      "seed": 32531,
+      "subject": "A big round military drum with a red body, brass rims, white zigzag cords and two crossed wooden drumsticks on top, standing on an oak shelf in front of dark plum velvet, seen straight from the front, filling the whole picture. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    }
+  ]
+}

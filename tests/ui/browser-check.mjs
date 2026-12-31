@@ -108,9 +108,9 @@ async function main() {
   ) {
     throw new Error("no recruit button");
   }
-  await waitFor("document.querySelector('.gm-recruit-card')", "recruit dialog");
+  await waitFor("document.querySelector('.mu-lot')", "recruit dialog");
   await evaluate(
-    "(() => { const s = document.querySelector('.gm-modal .gm-slider'); s.value = String(Math.min(5, Number(s.max))); s.dispatchEvent(new Event('input')); })()",
+    "(() => { const s = document.querySelector('.gm-modal .mu-slider'); s.value = String(Math.min(5, Number(s.max))); s.dispatchEvent(new Event('input')); })()",
   );
   await clickText(".gm-recruit-act", "Recruit");
   const s3 = await game("state()");

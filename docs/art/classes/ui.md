@@ -280,3 +280,53 @@ What later screens can take from it:
 - **Ink stands on clear paper only.** `"page"` in a layout cuts the torn
   border of a sheet down to a few pixels and fills its tears; `stripFits`
   measures in the picture itself that no word or button leaves the paper.
+
+## The tavern
+
+`src/ui/town-tavern.ts`, set `art/sets/tavern-screen`, layout
+`art/ui/tavern.json` (bead `border_marches-bzc.322.4`). A stage of 996 x 744
+in the room of the town's faction: a hearth between two booths, the right
+booth being the left one flipped.
+
+| Thing | Means |
+| --- | --- |
+| A booth | a hero for hire: the large portrait in the gilded frame, name, class and level on a dark plaque; an empty bench is nobody |
+| The contract under it | the special with its rule, and the army that comes along as pictures with numbers |
+| The red plaque | Hire and the price, the one act of the room; grey when nobody can be hired |
+| The sheet on the chimney | what the innkeeper says: why nobody can be hired (red, first), a rumour the player was told on the map with its places named, when new faces come; the life of the hero whose portrait is pointed at, focused or tapped |
+| Faces on the rug | more heroes than booths; a press seats one |
+| The plaque on the mantel | the player's gold |
+
+- The innkeeper repeats only what `openLeads` holds: the room gives no
+  rumour away that the Roadside Inn sells.
+- The fire is the painted one: a canvas shifts its rows by up to 4 px, more
+  towards the tips; its light and the lanterns' flicker with it, and the
+  innkeeper breathes (`breathing` in `painted-scene.ts`: the upper part of a
+  picture sinks one pixel).
+
+## The recruiting yard
+
+`src/ui/town-recruit.ts`, shared parts `src/ui/muster.ts`, set
+`art/sets/muster-yard`, layout `art/ui/muster-yard.json`. A stage of 996 x
+744 of the cabinet's own oak, open over the yard and over the army.
+
+| Thing | Means |
+| --- | --- |
+| Six lots on the town's own ground | the panorama's dwelling, and before it the creatures that wait: one figure, two from 4, three from 10; the red seal is their number, the plate the name and the price of one |
+| A dark shape | nobody waits; the scroll says when more come |
+| A pale ghost of a house with a sign | not built; a press leads to the Build window |
+| Light on the ground | the chosen lot, the only one that breathes; left and right go on |
+| The scroll and the large plaque | how many (all of them at first), what they cost, Recruit: taking all is one press |
+| A green ribbon by the name | a Drill they have learnt |
+| Portrait or crest, and the army | who takes them, with a ring round the slot; it changes to the garrison when the hero has no room |
+| The drum and its plaque | Recruit all (R) with the whole price |
+
+- Yards are 968 x 340, one take of 768 px per faction made longer in its
+  middle; dwellings and creatures stand on them at their own size.
+- **A dwelling on the map** (`src/ui/site-hire.ts`) is one lot of the same
+  yard, 748 x 500 over the dimmed map (`enterScene` with no faction): the
+  map's own picture of it, on the ground it stands on (`groundYard`).
+- The pictures of both rooms are fetched when a town is opened
+  (`fetchRooms` in `src/ui/town.ts`), none with the first download.
+- `node tests/ui/town-check.mjs --part=rooms` looks at all of this in every
+  faction's colours; it is part of `npm run ui:gate`.

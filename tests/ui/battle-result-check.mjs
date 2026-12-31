@@ -415,13 +415,14 @@ async function scene(c) {
     );
   await shot(`${c.name}-next`);
   if (c.name === "defeat" || c.name === "retreat") {
-    const hire = `[...document.querySelectorAll('.gm-tavern-dialog .gm-tavern-row button.gm-primary')].filter((b) => !b.disabled)`;
+    const hire = `[...document.querySelectorAll('.gm-tavern-dialog .tv-hire')].filter((b) => !b.disabled)`;
     check(
       (await seen(".gm-tavern-dialog")) &&
         (await evaluate(`${hire}.length`)) > 0,
       `${label}: "${next.text}" opens the tavern with a hero to hire`,
     );
-    await evaluate(`${hire}.at(-1).click()`);
+    // The hero who came back from the battle sits in the first booth.
+    await evaluate(`${hire}[0].click()`);
     await waitFor(`!${has(TAVERN)}`, "the tavern to close");
     await idle();
     const led = await state(

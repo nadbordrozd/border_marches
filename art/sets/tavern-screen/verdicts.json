@@ -1,0 +1,52 @@
+{
+  "hearth-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Bare chimney breast for the innkeeper's words, a mantel, a fire that lights the room; beams meet the booth's",
+    "at": "2026-12-31T01:34:02.942Z"
+  },
+  "booth-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Lantern, bare panels and a table: a place for a portrait and a contract, posts at both sides",
+    "at": "2026-12-31T01:34:03.094Z"
+  },
+  "host-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Warm face, clean flat ground that keys out, no shadow, as tall as the fireplace",
+    "at": "2026-12-31T01:34:03.237Z"
+  },
+  "host-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Twice as tall as the fireplace he stands before",
+    "at": "2026-12-31T01:34:03.375Z"
+  },
+  "host-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Brought a hearth and a floor of its own behind him",
+    "at": "2026-12-31T01:34:03.511Z"
+  },
+  "host-d#0": {
+    "verdict": "REJECTED",
+    "notes": "Stooped, with a shadow on the ground colour",
+    "at": "2026-12-31T01:34:03.652Z"
+  },
+  "tavern-wide-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Concept only: right mood, no place for the heroes' words",
+    "at": "2026-12-31T01:34:03.813Z"
+  },
+  "flame-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Logs came along; the hearth's own painted fire is moved by code instead",
+    "at": "2026-12-31T01:34:03.975Z"
+  },
+  "flame-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Logs came along; the hearth's own painted fire is moved by code instead",
+    "at": "2026-12-31T01:34:04.160Z"
+  },
+  "flame-c#0": {
+    "verdict": "REJECTED",
+    "notes": "Logs came along; the hearth's own painted fire is moved by code instead",
+    "at": "2026-12-31T01:34:04.359Z"
+  }
+}

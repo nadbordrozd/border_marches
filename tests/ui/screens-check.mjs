@@ -1450,9 +1450,7 @@ async function townScreens() {
       }
       if (want("recruit")) {
         await key("r");
-        if (
-          await waitMaybe("document.querySelector('.gm-recruit-card')", 3000)
-        ) {
+        if (await waitMaybe("document.querySelector('.mu-lot')", 3000)) {
           await sleep(400);
           await shot("recruit");
           await escape();
@@ -2008,7 +2006,7 @@ async function pinScreens() {
     if (want("pin-dwelling")) {
       await clickFirst('.gm-town-act[data-action="recruit"]');
       await sleep(400);
-      await pinShot("pin-dwelling", ".gm-recruit-pic", 20, 20);
+      await pinShot("pin-dwelling", ".mu-lot.mu-chosen", 80, 200);
       await escape();
       await sleep(200);
       await escape(); // the Recruit dialog

@@ -1,0 +1,353 @@
+[
+ {
+  "size": [
+   996,
+   744
+  ],
+  "shades": 4,
+  "output": "public/assets/ui/tavern/room.webp",
+  "pieces": {
+   "hearth": {
+    "from": "tavern-screen/hearth-a#0",
+    "rows": [
+     [
+      30,
+      722
+     ],
+     [
+      722,
+      744,
+      52
+     ]
+    ]
+   },
+   "booth": {
+    "from": "tavern-screen/booth-a#0",
+    "rows": [
+     [
+      0,
+      56
+     ],
+     [
+      80,
+      722
+     ],
+     [
+      722,
+      744,
+      46
+     ]
+    ]
+   },
+   "boothR": {
+    "from": "tavern-screen/booth-a#0",
+    "rows": [
+     [
+      0,
+      56
+     ],
+     [
+      80,
+      722
+     ],
+     [
+      722,
+      744,
+      46
+     ]
+    ],
+    "flip": true
+   }
+  },
+  "layers": [
+   {
+    "piece": "booth",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "hearth",
+    "at": [
+     332,
+     0
+    ]
+   },
+   {
+    "piece": "boothR",
+    "at": [
+     664,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   225,
+   258
+  ],
+  "shades": 4,
+  "output": "public/assets/ui/tavern/frame.webp",
+  "pieces": {
+   "f": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      14,
+      76
+     ],
+     [
+      76,
+      85,
+      27
+     ],
+     [
+      85,
+      130
+     ],
+     [
+      130,
+      139,
+      27
+     ],
+     [
+      139,
+      203
+     ]
+    ],
+    "rows": [
+     [
+      16,
+      90
+     ],
+     [
+      90,
+      95,
+      15
+     ],
+     [
+      95,
+      170
+     ],
+     [
+      170,
+      176,
+      18
+     ],
+     [
+      176,
+      252
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "f",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   312,
+   190
+  ],
+  "output": "public/assets/ui/tavern/contract.webp",
+  "pieces": {
+   "p": {
+    "from": "hero-screen/parchment-a#0",
+    "cols": [
+     [
+      60,
+      130
+     ],
+     [
+      90,
+      130,
+      190
+     ],
+     [
+      170,
+      222
+     ]
+    ],
+    "rows": [
+     [
+      16,
+      70
+     ],
+     [
+      70,
+      98,
+      38
+     ],
+     [
+      120,
+      218
+     ]
+    ],
+    "clear": [
+     "#020202"
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ],
+  "page": [
+   {
+    "paper": [
+     60,
+     50,
+     190,
+     90
+    ],
+    "edge": 3
+   }
+  ]
+ },
+ {
+  "size": [
+   300,
+   268
+  ],
+  "output": "public/assets/ui/tavern/speech.webp",
+  "pieces": {
+   "p": {
+    "from": "hero-screen/parchment-a#0",
+    "cols": [
+     [
+      60,
+      130
+     ],
+     [
+      90,
+      130,
+      178
+     ],
+     [
+      170,
+      222
+     ]
+    ],
+    "rows": [
+     [
+      16,
+      120
+     ],
+     [
+      100,
+      120,
+      66
+     ],
+     [
+      120,
+      218
+     ]
+    ],
+    "clear": [
+     "#020202"
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ],
+  "page": [
+   {
+    "paper": [
+     60,
+     60,
+     180,
+     150
+    ],
+    "edge": 3
+   }
+  ]
+ },
+ {
+  "size": [
+   152,
+   232
+  ],
+  "output": "public/assets/ui/tavern/host.webp",
+  "pieces": {
+   "h": {
+    "from": "tavern-screen/host-c#0",
+    "key": {
+     "colour": "#ff00ff",
+     "cut": 70
+    }
+   }
+  },
+  "layers": [
+   {
+    "piece": "h",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   252,
+   64
+  ],
+  "shades": 8,
+  "output": "public/assets/ui/tavern/hire.webp",
+  "pieces": {
+   "p": {
+    "from": "war-table/start-a#0",
+    "cols": [
+     [
+      0,
+      120
+     ],
+     [
+      140,
+      272
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      34
+     ],
+     [
+      58,
+      88
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+]

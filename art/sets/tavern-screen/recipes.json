@@ -1,0 +1,102 @@
+{
+  "set": "tavern-screen",
+  "bead": "border_marches-bzc.322.4",
+  "class": "ui",
+  "exploration": false,
+  "_doc": "The painted tavern: a hearth with the innkeeper between two booths. Class contract: docs/art/classes/ui.md. Drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted"
+  },
+  "outputs": [],
+  "recipes": [
+    {
+      "id": "hearth-a",
+      "concept": "THE HEARTH BAY: the middle of the tavern, the innkeeper stands before it",
+      "width": 332,
+      "height": 744,
+      "seed": 32501,
+      "subject": "The middle of a cosy old tavern room, tall narrow picture, seen straight from the front, filling the whole picture edge to edge: a thick dark oak ceiling beam along the top, below it a tall plain chimney breast of warm cream plaster and big rounded stones, completely bare; in the lower half a wide stone fireplace with an oak mantel shelf and a big roaring log fire casting warm orange light; at the very bottom a plank floor with a small worn red rug. Dark oak posts at the left and right edges. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "booth-a",
+      "concept": "A BOOTH: where a hero for hire sits",
+      "width": 332,
+      "height": 744,
+      "seed": 32502,
+      "subject": "One booth of a cosy old tavern, tall narrow picture, seen straight from the front, filling the whole picture edge to edge: a thick dark oak ceiling beam along the top with a small lit brass lantern hanging from it, a tall plain wall of warm red-brown oak panels, completely bare, softly lit by firelight, a high-backed bench along the wall, in the lower third a heavy oak table front with a bare table top, a plank floor along the bottom. Thick dark oak posts at the left and right edges. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "tavern-wide-a",
+      "concept": "CONCEPT: the whole room, for mood",
+      "width": 768,
+      "height": 340,
+      "seed": 32503,
+      "subject": "A cosy old fantasy tavern room, very wide, seen straight from the front: in the middle a big stone fireplace with a roaring log fire, at its left and right two oak-panelled booths with tables and candles, thick dark oak beams and posts, small hanging lanterns, plank floor. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "host-a",
+      "concept": "THE INNKEEPER",
+      "width": 220,
+      "height": 300,
+      "seed": 32504,
+      "subject": "A stout jolly old innkeeper with a big grey moustache, rosy cheeks, rolled up sleeves and a white apron, holding a foaming wooden mug, smiling warmly at the viewer, seen from the front from head to knees, standing alone on a completely flat plain bright green #00ff00 background, no shadow. Warm firelight from the left. Classic 1990s fantasy strategy game character portrait, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    },
+    {
+      "id": "host-b",
+      "concept": "THE INNKEEPER, smaller: as tall as his mantel",
+      "width": 152,
+      "height": 232,
+      "seed": 32505,
+      "subject": "A stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front, standing alone on a completely flat plain bright green #00ff00 background, no shadow. Warm firelight from the left. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    },
+    {
+      "id": "flame-a",
+      "concept": "THE FIRE, first shape",
+      "width": 96,
+      "height": 112,
+      "seed": 32506,
+      "subject": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "flame-b",
+      "concept": "THE FIRE, second shape",
+      "width": 96,
+      "height": 112,
+      "seed": 32507,
+      "subject": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "flame-c",
+      "concept": "THE FIRE, third shape",
+      "width": 96,
+      "height": 112,
+      "seed": 32508,
+      "subject": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    {
+      "id": "host-c",
+      "concept": "THE INNKEEPER, cut out",
+      "width": 152,
+      "height": 232,
+      "seed": 32509,
+      "subject": "One stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front. He is a cut-out figure: around him there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no room, no shadow. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    },
+    {
+      "id": "host-d",
+      "concept": "THE INNKEEPER, cut out",
+      "width": 152,
+      "height": 232,
+      "seed": 32510,
+      "subject": "One stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front. He is a cut-out figure: around him there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no room, no shadow. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    }
+  ]
+}

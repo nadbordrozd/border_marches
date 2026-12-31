@@ -377,7 +377,7 @@ async function dayOne(touch) {
   await shot("town");
   // What is bought joins the hero; the militia follows at one press.
   await press('[data-action="recruit"]', touch);
-  await press(".gm-recruit-all", touch);
+  await press(".mu-all-word", touch);
   await key("Escape");
   const bought = await town("");
   check(

@@ -15,7 +15,7 @@ import {
   specialBlock,
 } from "../../src/ui/hero-portrait.ts";
 import { heroCard, mapCardView } from "../../src/ui/map-card.ts";
-import { tavernCard } from "../../src/ui/town-shops.ts";
+import { tavernBooth } from "../../src/ui/town-tavern.ts";
 import { field, gameOn } from "../core/game/helpers.ts";
 import { useFakeDocument, type FakeElement } from "./fake-dom.ts";
 
@@ -85,16 +85,16 @@ describe("special and story", () => {
     expect(heroStoryCard("nobody", "Level 1 Warlord")).toBe("Level 1 Warlord");
   });
 
-  it("puts the whole person on a tavern card", () => {
+  it("puts name, rank, special and army in a tavern booth", () => {
     const def = findHeroDef("skarn");
     if (def === undefined) throw new Error("no Skarn");
     const text = node(
-      tavernCard(
+      tavernBooth(
         { def, rank: "Warlord, level 1", retreated: false },
         document.createElement("button"),
       ),
     ).textContent;
-    for (const part of [def.name, def.special, def.bio, "Warlord, level 1"])
+    for (const part of [def.name, def.special, "Warlord, level 1", "19"])
       expect(text).toContain(part);
   });
 

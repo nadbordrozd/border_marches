@@ -1,0 +1,352 @@
+{
+  "hearth-a": {
+    "id": "hearth-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8ef989e6-c6b7-44c9-9947-9ed00c857e44",
+    "submittedAt": "2026-12-31T01:26:02.907Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "The middle of a cosy old tavern room, tall narrow picture, seen straight from the front, filling the whole picture edge to edge: a thick dark oak ceiling beam along the top, below it a tall plain chimney breast of warm cream plaster and big rounded stones, completely bare; in the lower half a wide stone fireplace with an oak mantel shelf and a big roaring log fire casting warm orange light; at the very bottom a plank floor with a small worn red rug. Dark oak posts at the left and right edges. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 332,
+        "height": 744
+      },
+      "no_background": false,
+      "seed": 32501,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "The middle of a cosy old tavern room, tall narrow picture, seen straight from the front, filling the whole picture edge to edge: a thick dark oak ceiling beam along the top, below it a tall plain chimney breast of warm cream plaster and big rounded stones, completely bare; in the lower half a wide stone fireplace with an oak mantel shelf and a big roaring log fire casting warm orange light; at the very bottom a plank floor with a small worn red rug. Dark oak posts at the left and right edges. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T01:26:02.911Z",
+    "usageUsd": 0.00806504029697842,
+    "candidates": [
+      {
+        "file": "hearth-a-0.png",
+        "sha256": "9bbf0f4ae2d27ae2085bb51eda2992f6973571f4b9a77c69f4b465a5660648dc",
+        "width": 332,
+        "height": 744
+      }
+    ]
+  },
+  "booth-a": {
+    "id": "booth-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-e0ffb3b6-009d-4156-910c-de15f65dd16b",
+    "submittedAt": "2026-12-31T01:26:30.254Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One booth of a cosy old tavern, tall narrow picture, seen straight from the front, filling the whole picture edge to edge: a thick dark oak ceiling beam along the top with a small lit brass lantern hanging from it, a tall plain wall of warm red-brown oak panels, completely bare, softly lit by firelight, a high-backed bench along the wall, in the lower third a heavy oak table front with a bare table top, a plank floor along the bottom. Thick dark oak posts at the left and right edges. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 332,
+        "height": 744
+      },
+      "no_background": false,
+      "seed": 32502,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One booth of a cosy old tavern, tall narrow picture, seen straight from the front, filling the whole picture edge to edge: a thick dark oak ceiling beam along the top with a small lit brass lantern hanging from it, a tall plain wall of warm red-brown oak panels, completely bare, softly lit by firelight, a high-backed bench along the wall, in the lower third a heavy oak table front with a bare table top, a plank floor along the bottom. Thick dark oak posts at the left and right edges. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T01:26:30.256Z",
+    "usageUsd": 0.007873157898585002,
+    "candidates": [
+      {
+        "file": "booth-a-0.png",
+        "sha256": "57d2a86708726053170e398d25c6acb2e056136569b41e42f6b1cf257ddec89e",
+        "width": 332,
+        "height": 744
+      }
+    ]
+  },
+  "tavern-wide-a": {
+    "id": "tavern-wide-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-17790a8c-4de9-40d9-bfd6-211315b76686",
+    "submittedAt": "2026-12-31T01:27:00.874Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A cosy old fantasy tavern room, very wide, seen straight from the front: in the middle a big stone fireplace with a roaring log fire, at its left and right two oak-panelled booths with tables and candles, thick dark oak beams and posts, small hanging lanterns, plank floor. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 768,
+        "height": 340
+      },
+      "no_background": false,
+      "seed": 32503,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A cosy old fantasy tavern room, very wide, seen straight from the front: in the middle a big stone fireplace with a roaring log fire, at its left and right two oak-panelled booths with tables and candles, thick dark oak beams and posts, small hanging lanterns, plank floor. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T01:27:00.877Z",
+    "usageUsd": 0.00826137465900845,
+    "candidates": [
+      {
+        "file": "tavern-wide-a-0.png",
+        "sha256": "f2bcf06d6bc4568b6299347d2ea650d2f8a506d1cee63910f1f6844eff6caa1b",
+        "width": 768,
+        "height": 340
+      }
+    ]
+  },
+  "host-a": {
+    "id": "host-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-411d53f8-a0e7-413a-941f-365ec25c1a34",
+    "submittedAt": "2026-12-31T01:27:11.464Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A stout jolly old innkeeper with a big grey moustache, rosy cheeks, rolled up sleeves and a white apron, holding a foaming wooden mug, smiling warmly at the viewer, seen from the front from head to knees, standing alone on a completely flat plain bright green #00ff00 background, no shadow. Warm firelight from the left. Classic 1990s fantasy strategy game character portrait, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+        }
+      ],
+      "image_size": {
+        "width": 220,
+        "height": 300
+      },
+      "no_background": false,
+      "seed": 32504,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A stout jolly old innkeeper with a big grey moustache, rosy cheeks, rolled up sleeves and a white apron, holding a foaming wooden mug, smiling warmly at the viewer, seen from the front from head to knees, standing alone on a completely flat plain bright green #00ff00 background, no shadow. Warm firelight from the left. Classic 1990s fantasy strategy game character portrait, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    },
+    "at": "2026-12-31T01:27:11.466Z",
+    "usageUsd": 0.005844469600253635,
+    "candidates": [
+      {
+        "file": "host-a-0.png",
+        "sha256": "c7d0bcea14ce6ea8dfb972111465fe8c9084c58283cb956eaa2d82d56db4802f",
+        "width": 220,
+        "height": 300
+      }
+    ]
+  },
+  "host-b": {
+    "id": "host-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-80ec8181-a961-48aa-8f9d-9ec3b3e9ab86",
+    "submittedAt": "2026-12-31T01:28:57.456Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front, standing alone on a completely flat plain bright green #00ff00 background, no shadow. Warm firelight from the left. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+        }
+      ],
+      "image_size": {
+        "width": 152,
+        "height": 232
+      },
+      "no_background": false,
+      "seed": 32505,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "A stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front, standing alone on a completely flat plain bright green #00ff00 background, no shadow. Warm firelight from the left. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    },
+    "at": "2026-12-31T01:28:57.461Z",
+    "usageUsd": 0.0064196893374125165,
+    "candidates": [
+      {
+        "file": "host-b-0.png",
+        "sha256": "657a59a99c899c11277bc54b934006b90a7bc73d1a56ff4026db01c3408712ff",
+        "width": 152,
+        "height": 232
+      }
+    ]
+  },
+  "flame-a": {
+    "id": "flame-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4d093ad5-33dd-45c9-9664-6fe8f2feb19a",
+    "submittedAt": "2026-12-31T01:29:03.947Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32506,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-31T01:29:03.950Z",
+    "usageUsd": 0.005542657030953302,
+    "candidates": [
+      {
+        "file": "flame-a-0.png",
+        "sha256": "d6baf674b0abf9c3ba86ee6c89507d34edf2fd1b70804220a7b4afaf33362ddb",
+        "width": 96,
+        "height": 112
+      }
+    ]
+  },
+  "flame-b": {
+    "id": "flame-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2d9087e2-7a42-4f34-9646-eb964b6b46f7",
+    "submittedAt": "2026-12-31T01:29:10.603Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32507,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-31T01:29:10.605Z",
+    "usageUsd": 0.005503611538145278,
+    "candidates": [
+      {
+        "file": "flame-b-0.png",
+        "sha256": "2d6bd53d30e779f5c94d2a469a3da782648318ffa97b880b65bb1fcce10b08a1",
+        "width": 96,
+        "height": 112
+      }
+    ]
+  },
+  "flame-c": {
+    "id": "flame-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f62fe592-b02b-4fb5-bf94-3b60fd9b5e2d",
+    "submittedAt": "2026-12-31T01:29:16.079Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+        }
+      ],
+      "image_size": {
+        "width": 96,
+        "height": 112
+      },
+      "no_background": false,
+      "seed": 32508,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "Only the flames of a log fire, tall licking yellow and orange tongues of flame rising from one point at the bottom, no logs, no fireplace, on a completely flat plain bright green #00ff00 background, no smoke. Seen straight from the front, filling the height of the picture. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no text"
+    },
+    "at": "2026-12-31T01:29:16.081Z",
+    "usageUsd": 0.005497158686319987,
+    "candidates": [
+      {
+        "file": "flame-c-0.png",
+        "sha256": "1d9edb7906ae1008e2f20af95ff1ca1428bd782d704301d3ff0a82dc153fe18c",
+        "width": 96,
+        "height": 112
+      }
+    ]
+  },
+  "host-c": {
+    "id": "host-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7926c4a7-3266-4cde-a8ce-3fbb39c2bcb8",
+    "submittedAt": "2026-12-31T01:31:07.152Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front. He is a cut-out figure: around him there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no room, no shadow. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+        }
+      ],
+      "image_size": {
+        "width": 152,
+        "height": 232
+      },
+      "no_background": false,
+      "seed": 32509,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front. He is a cut-out figure: around him there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no room, no shadow. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    },
+    "at": "2026-12-31T01:31:07.157Z",
+    "usageUsd": 0.006524363862143622,
+    "candidates": [
+      {
+        "file": "host-c-0.png",
+        "sha256": "74af7c7066b0a6d23256b47e6d18c7c9f712ce4a5c347be4f0fc439e8430e220",
+        "width": 152,
+        "height": 232
+      }
+    ]
+  },
+  "host-d": {
+    "id": "host-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-9842c0db-d42f-4ec6-a231-387204aa6dc0",
+    "submittedAt": "2026-12-31T01:31:23.971Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front. He is a cut-out figure: around him there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no room, no shadow. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+        }
+      ],
+      "image_size": {
+        "width": 152,
+        "height": 232
+      },
+      "no_background": false,
+      "seed": 32510,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One stout jolly old innkeeper with a big grey moustache, bald head, rosy cheeks, rolled up sleeves and a long white apron, polishing a wooden mug with a cloth, smiling warmly, whole figure from head to feet, seen from the front. He is a cut-out figure: around him there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no floor, no room, no shadow. Classic 1990s fantasy strategy game character, richly detailed painterly pixel art, many tones, thin dark outline, no text"
+    },
+    "at": "2026-12-31T01:31:23.974Z",
+    "usageUsd": 0.006531461238861084,
+    "candidates": [
+      {
+        "file": "host-d-0.png",
+        "sha256": "268ada497edee5e4b513b1a7bf780402949ab91c5dda7351de81293f248a8bc9",
+        "width": 152,
+        "height": 232
+      }
+    ]
+  }
+}

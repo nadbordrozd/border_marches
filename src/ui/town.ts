@@ -21,6 +21,11 @@ import {
   townArt,
 } from "../assets/town-art.ts";
 import { artMissing } from "../assets/missing-art.ts";
+import {
+  musterPictures,
+  sceneRoom,
+  TAVERN_PICTURES,
+} from "../assets/painted-ui.ts";
 import { panoramaLayout } from "../assets/town-panorama.ts";
 import {
   build,
@@ -34,6 +39,7 @@ import {
   shipBuyReason,
   shipBuyStatus,
   shipPrice,
+  tavernOffer,
   townDock,
   townIncome,
 } from "../core/game/index.ts";
@@ -63,8 +69,10 @@ import {
   toast,
 } from "./dom.ts";
 import { guildLevels, guildView } from "./guild-learning.ts";
+import { preloadHeroPortraits } from "./hero-portrait.ts";
 import { openHeroScreen } from "./hero-screen.ts";
 import type { HeroScreenHost } from "./hero-screen.ts";
+import { preloadPainted } from "./painted-scene.ts";
 import { hideTip, setTip, tipCard } from "./tooltip.ts";
 import type { TipContent } from "./tooltip.ts";
 import { townArmyRows } from "./town-armies.ts";
@@ -198,6 +206,21 @@ function clearing(town: TownState): HTMLElement {
   return view;
 }
 
+/**
+ * Fetches the painted rooms behind this town's buttons (the tavern with its
+ * heroes, the recruiting yard) while the player looks at the town.
+ */
+function fetchRooms(state: GameState, townId: string): void {
+  const town = state.towns[townId];
+  if (town === undefined || town.owner === null) return;
+  preloadPainted([
+    ...Object.values(sceneRoom(town.faction)),
+    ...TAVERN_PICTURES,
+    ...musterPictures([town.faction]),
+  ]);
+  preloadHeroPortraits(tavernOffer(state, town.owner));
+}
+
 export function openTownScreen(host: TownHost, townId: string): Promise<void> {
   return new Promise((resolve) => {
     const root = el("div.gm-town");
@@ -208,6 +231,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     let recruiting: RecruitControls | null = null;
     /** The building being raised, while the town is drawn with it. */
     let raised: BuildingId | null = null;
+    fetchRooms(host.state(), townId);
     // A one-shot of the faction's town life as the screen opens.
     const ambience = townCue(host.state().towns[townId]?.faction);
     if (ambience !== null) playSound(ambience);

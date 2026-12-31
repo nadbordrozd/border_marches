@@ -2,7 +2,6 @@
    (src/ui/hero-screen.ts; the hero screen itself: hero-cabinet.css). */
 
 /* In the title's band, clear of its line and of what is under it. */
-.gm-tavern-dialog > .gm-modal-buttons,
 .hs-meet-dialog > .gm-modal-buttons {
   position: absolute;
   top: 7px;
@@ -11,7 +10,6 @@
   border: 0;
 }
 
-.gm-tavern-dialog > .gm-modal-title,
 .hs-meet-dialog > .gm-modal-title {
   min-height: 33px;
   margin-bottom: 7px;
@@ -20,15 +18,10 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .gm-tavern-dialog > .gm-modal-title,
   .hs-meet-dialog > .gm-modal-title {
     min-height: 41px;
     padding-top: 4px;
   }
-}
-
-.gm-tavern-dialog > .gm-modal-body {
-  margin-bottom: 0;
 }
 
 .gm-modal.hs-draft-dialog {

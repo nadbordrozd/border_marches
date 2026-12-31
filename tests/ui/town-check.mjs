@@ -7,6 +7,7 @@
 //                                [--only=start,build]   (shots by prefix)
 //                                [--part=life]   (the moving parts alone)
 //                                [--part=towns]  (the painted towns alone)
+//                                [--part=rooms]  (tavern, yard, dwellings)
 //
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own Vite,
 // profile and DevTools port. At every size, of every state: nothing
@@ -195,7 +196,7 @@ async function fits(name) {
     const label = (n) => (n.className || n.tagName).toString().split(' ').slice(0, 2).join('.') + ' "' + n.textContent.trim().slice(0, 24) + '"';
     const inPicture = (n) => n.closest('.gm-town-scene') !== null;
     for (const n of root.querySelectorAll('*')) {
-      if (inPicture(n) || n.closest('.gm-toasts')) continue;
+      if (inPicture(n) || n.closest('.gm-toasts, .ps-room, .mu-ground')) continue;
       const r = n.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       const css = getComputedStyle(n);
@@ -222,7 +223,8 @@ async function fits(name) {
 async function staged(name) {
   const stage = await evaluate(`(() => {
     const view = document.querySelector('.gm-pano');
-    if (!view) return null;
+    // A painted room hides the town.
+    if (!view || document.querySelector('.ps-stage')) return null;
     const box = view.getBoundingClientRect();
     const rim = (2 * view.querySelector('.gm-pano-world').getBoundingClientRect().height) / 336;
     const cut = [...view.querySelectorAll('.gm-pano-piece, .gm-pano-sign, .gm-pano-badge')].filter((n) => {
@@ -309,12 +311,173 @@ async function panoramaClicks() {
   await key("Escape");
   await press(await middle('.gm-pano-piece[data-building="squires-hall"]'));
   check(
-    (await text(".gm-recruit-focus .gm-recruit-name")) === "Squires",
+    (await text(".gm-recruit-focus .mu-plate b")) === "Squires",
     "the Squires' Hall opens Recruit at the Squires",
   );
   await key("Escape");
   await mouse("mouseMoved", { x: 5, y: 5 });
   await sleep(200);
+}
+
+/** A keystroke where the focus is. */
+const typed = (name) =>
+  evaluate(
+    `document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: '${name}', bubbles: true, cancelable: true }))`,
+  );
+
+/**
+ * The two painted rooms behind a town's buttons and the hire window of a
+ * dwelling on the map (bead bzc.322.4), in every faction's colours.
+ */
+async function paintedRooms() {
+  // A page nobody looks at gets no focus events.
+  await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+  const rich = "p.resources = { gold: 21000, wood: 40, ore: 40, essence: 12 };";
+  for (const f of FACTIONS) {
+    // Four dwellings, a hero in the gate, a rumour the player has heard.
+    await open(
+      f,
+      `${rich} visit(); all(['tavern', ...tree.order.filter((b) => tree.buildings[b].dwelling).slice(0, 4)]);
+      for (const [c, n] of Object.entries(t.dwellings)) n.available = { 0: 14, 1: 9, 2: 4 }[Object.keys(t.dwellings).indexOf(c)] ?? 3;`,
+    );
+    await key("r");
+    const first = await text(".gm-recruit-name");
+    await typed("ArrowRight");
+    const second = await text(".gm-recruit-name");
+    await typed("ArrowLeft");
+    check(
+      first !== second && (await text(".gm-recruit-name")) === first,
+      `${f}: the arrows go from ${first} to ${second} and back`,
+    );
+    check(
+      await evaluate(
+        "document.activeElement.classList.contains('gm-recruit-act')",
+      ),
+      `${f}: Enter recruits`,
+    );
+    check(
+      (await evaluate("document.querySelectorAll('.mu-unbuilt').length")) === 2,
+      `${f}: two dwellings are ghosts`,
+    );
+    await see(`yard-${f}`);
+    // The minus, then the plaque: all but one of them.
+    const count = `(() => { const s = window.__bmGame.state(); return s.towns['${f}'].dwellings[document.querySelector('.mu-chosen').dataset.creature].available; })()`;
+    await click(".mu-step");
+    await click(".gm-recruit-act");
+    check((await evaluate(count)) === 1, `${f}: one is left waiting`);
+    await typed("r");
+    await sleep(900);
+    check(
+      (await evaluate(
+        `Object.values(window.__bmGame.state().towns['${f}'].dwellings).every((d) => d.available === 0)`,
+      )) && (await has(".gm-recruit-dialog")),
+      `${f}: R calls all of them, the yard stays open`,
+    );
+    await sleep(2300);
+    await see(`yard-${f}-empty`);
+    await key("Escape");
+    await open(f, `${rich} t.buildings.push('tavern');`);
+    await click('[data-action="tavern"]');
+    await see(`tavern-${f}`);
+    const bio = await evaluate(`(() => {
+      const face = document.querySelector('.tv-portrait'); face.focus();
+      return document.querySelector('.tv-speech .hp-bio')?.textContent.length ?? 0;
+    })()`);
+    check(bio > 60, `${f}: the innkeeper tells the hero's life`);
+    await see(`tavern-${f}-life`);
+    await key("Escape");
+  }
+  // Hiring is one press.
+  await open("humans", `${rich} t.buildings.push('tavern');`);
+  const heroes = () =>
+    evaluate(
+      "window.__bmGame.state().heroes.filter((h) => h.alive && h.owner === 0).length",
+    );
+  const before = await heroes();
+  await click('[data-action="tavern"]');
+  await click(".tv-hire");
+  await sleep(400);
+  check(
+    (await heroes()) === before + 1 && !(await has(".gm-tavern-dialog")),
+    "one press hires, the tavern closes",
+  );
+  // Still with the Motion setting off.
+  await evaluate(
+    "import('/src/ui/motion.ts').then((m) => { m.setMotionPref('reduced'); })",
+  );
+  await open("humans", `${rich} t.buildings.push('tavern');`);
+  await click('[data-action="tavern"]');
+  const lively = () =>
+    evaluate(
+      "document.querySelector('.ps-stage').getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length",
+    );
+  check(
+    (await lively()) === 0 &&
+      (await evaluate("document.querySelector('.tv-fire').hidden")),
+    `the tavern is still without motion: ${await lively()} move`,
+  );
+  await key("Escape");
+  await key("r");
+  check((await lively()) === 0, "so is the yard");
+  await key("Escape");
+  await evaluate(
+    "import('/src/ui/motion.ts').then((m) => { m.setMotionPref('auto'); })",
+  );
+  await closeTown();
+  await dwellings();
+}
+
+/** A dwelling on the map: its creatures, some of them, or none to be had. */
+async function dwellings() {
+  for (const [name, data, terrain, patch, answer] of [
+    ["outpost", "type: 'faction-outpost', creature: 'raptor'", "jungle", "", 6],
+    [
+      "cheap",
+      "type: 'faction-outpost', creature: 'peppermint-archer'",
+      "frosting",
+      "h.skills = [{ id: 'silver-tongue', rank: 2 }];",
+      8,
+    ],
+    [
+      "broke",
+      "type: 'pirate-cove'",
+      "sand",
+      "s.players[0].resources.gold = 5;",
+      null,
+    ],
+  ]) {
+    await evaluate(`(async () => {
+      const s = structuredClone(window.__bmGame.state());
+      const h = s.heroes.find((x) => x.owner === 0);
+      s.players[0].resources = { gold: 21000, wood: 40, ore: 40, essence: 12 };
+      const o = { id: 'dw', kind: 'site', x: 12, y: 9, footprint: { w: 1, h: 1 }, blocked: [], data: { ${data} } };
+      s.map.objects.push(o);
+      s.map.cells[9 * s.map.width + 12].terrain = '${terrain}';
+      s.sites = { ...s.sites, dw: { owner: 0 } };
+      ${patch}
+      const d = await import('/src/ui/dialog-kinds.ts');
+      window.__hired = undefined;
+      void d.siteDialog(d.siteDialogModel(s, h, o, '', true)).then((v) => { window.__hired = v; });
+    })()`);
+    await sleep(300);
+    await see(`hire-${name}`);
+    if (answer !== null) {
+      await click(".mu-step");
+      await click(".gm-recruit-act");
+    } else {
+      check(
+        /Not enough gold/.test(await text(".mu-why")),
+        "the window says that the gold is short",
+      );
+      await key("Escape");
+    }
+    await sleep(300);
+    const said = await evaluate("window.__hired");
+    check(
+      said === (answer === null ? "" : `hire:${answer}`),
+      `${name}: the window answers ${said}`,
+    );
+  }
 }
 
 /** Where each town moves, in land pixels: the strip's crop. */
@@ -469,7 +632,7 @@ async function dryTowns() {
   check(await has(".gm-recruit-dialog"), "R opens Recruit");
   await see("start-recruit");
   // A dwelling not built leads to its card in Build.
-  await click(".gm-recruit-missing button:last-child");
+  await click(".mu-unbuilt:last-child");
   check(
     (await text(".gm-build-title")) === "Slayers' Lodge",
     `the line led to ${await text(".gm-build-title")}`,
@@ -507,6 +670,7 @@ async function dryTowns() {
   await see("today-build");
   await key("b");
   await key("r");
+  await click('.mu-lot[data-creature="squire"]');
   await click(".gm-recruit-act");
   check(
     await evaluate(
@@ -518,8 +682,12 @@ async function dryTowns() {
   await see("today-recruited");
   await key("Escape");
   await see("today-done");
-  // The Tavern says once why nobody can be hired: the gate is taken.
+  // The innkeeper says why nobody can be hired: the gate is taken.
   await click('[data-action="tavern"]');
+  check(
+    /stands in the town gate/.test(await text(".tv-speech.tv-no")),
+    "the innkeeper says that the gate is taken",
+  );
   await see("tavern");
   await key("Escape");
 
@@ -629,9 +797,14 @@ async function main(sizes) {
   await load(false);
   for (const size of sizes) {
     await setSize(size);
+    if (flags.part === "rooms") {
+      await paintedRooms();
+      continue;
+    }
     if (flags.part !== "towns") await dryTowns();
     await paintedTowns(false);
   }
+  if (flags.part === "rooms") return;
   const made = await load(true);
   check(
     FACTIONS.every((f) => made.docks.includes(f)) &&

@@ -11,6 +11,7 @@
  *   estimate as a coloured word over a strength bar.
  * - Retreat (bead bzc.92): Retreat asks first, listing what is lost and
  *   what is kept (tests/ui/retreat-dialog.test.ts); Cancel is the default.
+ * - A dwelling on the map: its creatures in a yard (site-hire.ts).
  * - Site: the site's map picture enlarged, one sentence, the options as
  *   rows with resource icons (costs and rewards) and number keys, Leave on
  *   Escape.
@@ -22,6 +23,8 @@ import { heroPicture } from "../assets/unit-art.ts";
 import {
   battlePlayers,
   describeSite,
+  dwellingStock,
+  growthText,
   hireOffer,
   objectName,
   siteOptions,
@@ -54,7 +57,9 @@ import type { Odds, TurnWarning } from "./hints.ts";
 import { objectPictureKey, textWithIcons } from "./map-card.ts";
 import { inspectCard, inspectIcon, inspectTiles } from "./inspect.ts";
 import { rulesText } from "./keywords.ts";
+import { hireDialog, type SiteHire } from "./site-hire.ts";
 import { setTip } from "./tooltip.ts";
+import { daysToGrowth, recruitQuote } from "./town-dwellings.ts";
 import type { LearntModel, NoSchoolModel } from "./guild-learning.ts";
 import {
   optionItem,
@@ -467,6 +472,55 @@ export interface SiteDialogModel {
    * just taken), as inspectable cards above the next question.
    */
   readonly gained: readonly VisitIcon[];
+  /** A dwelling's creatures: they have a window of their own (site-hire.ts). */
+  readonly hire: SiteHire | null;
+}
+
+/** What the dwelling `obj` offers `hero`, who may take `max` of them. */
+function siteHire(
+  state: GameState,
+  hero: HeroState,
+  obj: MapObject,
+  offer: NonNullable<ReturnType<typeof hireOffer>>,
+  choice: SiteChoiceModel,
+): SiteHire | null {
+  const player = state.players.find((p) => p.id === hero.owner);
+  if (player === undefined) return null;
+  const { creature, cost } = offer;
+  const waiting = dwellingStock(state, obj);
+  const quote = recruitQuote(
+    creature,
+    waiting,
+    player.resources,
+    undefined,
+    cost,
+  );
+  const full = !hero.army.some((s) => s === null || s.creature === creature);
+  const max = choice.disabled ? 0 : Number(choice.value.slice("hire:".length));
+  const days = daysToGrowth(state.day);
+  return {
+    creature,
+    waiting,
+    note: `${growthText(offer.weekly)}, next ${days === 1 ? "tomorrow" : `in ${days} days`}`,
+    each: cost,
+    discount: choice.reason,
+    have: player.resources,
+    max,
+    reason:
+      max > 0
+        ? null
+        : (quote.reason ??
+          (full
+            ? `No free slot in ${hero.name}'s army.`
+            : sentenceOf(choice.why))),
+    terrain:
+      state.map.cells[obj.y * state.map.width + obj.x]?.terrain ?? "grass",
+  };
+}
+
+/** "none affordable" as a sentence; null stays null. */
+function sentenceOf(why: string | null): string | null {
+  return why === null ? null : `${capital(why)}.`;
 }
 
 /**
@@ -516,6 +570,11 @@ export function siteDialogModel(
       item: optionItem(state, hero, obj, o.id),
     };
   });
+  const only = choices[0];
+  const hire =
+    offer !== null && choices.length === 1 && only?.value.startsWith("hire:")
+      ? siteHire(state, hero, obj, offer, only)
+      : null;
   const site = describeSite(state, hero.owner, obj, hero.id);
   const consequence =
     site === null
@@ -533,6 +592,7 @@ export function siteDialogModel(
     choices,
     consequence,
     gained: first || last === null ? [] : textIcons(last),
+    hire,
   };
 }
 
@@ -552,6 +612,11 @@ function choicePicture(c: SiteChoiceModel): HTMLElement | null {
 
 /** Shows a site's choice; resolves with the option id, or "" to leave. */
 export function siteDialog(model: SiteDialogModel): Promise<string> {
+  if (model.hire !== null) {
+    // The map's own picture, at the size it has there.
+    const house = model.picture === null ? null : img(model.picture.key);
+    return hireDialog(model.title, house, model.hire);
+  }
   const enabled = model.choices.filter((c) => !c.disabled);
   const choices: Array<DialogChoice<string>> = model.choices.map((c) => ({
     value: c.value,

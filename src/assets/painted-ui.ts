@@ -233,6 +233,74 @@ export function bookPictures(factions: Iterable<string>): PaintedPicture[] {
   ];
 }
 
+// ------------------------------------------------------------ the tavern
+
+function tavern(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/tavern/${name}.webp`, w, h };
+}
+
+/** The tavern: a hearth between two booths, and what stands in them. */
+export const TAVERN = {
+  room: tavern("room", 996, 744),
+  /** The gilded frame of a hero for hire, 162 x 194 inside at (32, 32). */
+  frame: tavern("frame", 225, 258),
+  contract: tavern("contract", 312, 190),
+  /** What the innkeeper says, on the chimney breast. */
+  speech: tavern("speech", 300, 268),
+  host: tavern("host", 152, 232),
+  hire: tavern("hire", 252, 64),
+} as const;
+
+export const TAVERN_PICTURES: readonly PaintedPicture[] = Object.values(TAVERN);
+
+// ------------------------------------------------------------ the yard
+
+function muster(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/muster/${name}.webp`, w, h };
+}
+
+/** Where creatures are recruited: a town's yard, and a dwelling's outside. */
+export const MUSTER = {
+  /** The town's: open over the yard and over the army that receives them. */
+  stage: muster("stage", 996, 744),
+  /** The map dwelling's: one lot of the yard. */
+  hire: muster("hire", 748, 500),
+  sheet: muster("sheet", 640, 148),
+  sheetSmall: muster("sheet-small", 444, 148),
+} as const;
+
+/** The yard of a faction's town, under its dwellings and their creatures. */
+export function musterYard(faction: string): PaintedPicture {
+  return muster(`yard-${sceneFaction(faction)}`, 968, 340);
+}
+
+/** Whose yard looks like this ground: a map dwelling stands there. */
+const YARD_OF_GROUND: Readonly<Record<string, string>> = {
+  jungle: "lost-world",
+  swamp: "lost-world",
+  badlands: "goblins",
+  sand: "goblins",
+  volcanic: "goblins",
+  wasteland: "undead",
+  snow: "dwarves",
+  frosting: "candy",
+};
+
+/** The yard for a dwelling on `terrain`; meadows and shores are green. */
+export function groundYard(terrain: string): PaintedPicture {
+  return musterYard(YARD_OF_GROUND[terrain] ?? "humans");
+}
+
+/** The pictures of the recruiting yards of these factions' towns. */
+export function musterPictures(factions: Iterable<string>): PaintedPicture[] {
+  return [
+    MUSTER.stage,
+    MUSTER.sheet,
+    WAR_TABLE.start,
+    ...[...factions].flatMap((f) => [musterYard(f), armyLand(f)]),
+  ];
+}
+
 /** The treasure map of the obelisks (src/ui/treasure-map.ts). */
 export const TREASURE_MAP = {
   sheet: { path: "assets/ui/treasure-map/sheet.webp", w: 960, h: 645 },
@@ -250,6 +318,9 @@ export const PAINTED_PICTURES: readonly PaintedPicture[] = [
   ...WAR_TABLE_PICTURES,
   ...bookPictures(TOWN_ART_FACTIONS),
   ...Object.values(TREASURE_MAP),
+  ...TAVERN_PICTURES,
+  ...Object.values(MUSTER),
+  ...TOWN_ART_FACTIONS.map(musterYard),
 ];
 
 export function paintedUrl(picture: PaintedPicture, base: string): string {
