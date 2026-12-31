@@ -35,8 +35,8 @@ registerSpells();
 
 const at = (col: number, row: number): Hex => ({ col, row });
 const MODES = ["full", "fast"] as const;
-/** The AI as it was before bead bzc.321.4. */
-const BEFORE: Partial<AiWeights> = { guardsStrike: 0 };
+/** The AI as it was before beads bzc.321.4 and 321.7 (closing in). */
+const BEFORE: Partial<AiWeights> = { guardsStrike: 0, closeRound: 0 };
 /** Attacks of any kind. */
 const STRIKES: readonly BattleAction["type"][] = [
   "attack",
@@ -107,7 +107,10 @@ function watch(
     if (guard) {
       if (legalActions(s).some((a) => STRIKES.includes(a.type)))
         inReach.add(s.round);
-      if (STRIKES.includes(act.type)) struck.add(s.round);
+      // A shooter stepping up out of long range (half damage) uses its turn.
+      const stepsUp =
+        act.type === "move" && getStack(s, act.stackId).shotsLeft > 0;
+      if (STRIKES.includes(act.type) || stepsUp) struck.add(s.round);
     }
     s = applyAction(s, act).state;
   }
@@ -149,8 +152,11 @@ const BATTLES: readonly (readonly [string, () => BattleState])[] = [
     () =>
       guardBattle(
         [
-          unit("squire", 40, { hex: at(3, 3) }),
-          unit("squire", 30, { hex: at(3, 7) }),
+          // Fewer than the 40 and 30 of bead bzc.321.4: a first round of long
+          // shots (half damage) and a round of stepping up cost the guard two
+          // rounds of the fifteen.
+          unit("squire", 34, { hex: at(3, 3) }),
+          unit("squire", 26, { hex: at(3, 7) }),
         ],
         splitNeutralStack(30).map((n) => unit("bomb-chucker", n)),
       ),
@@ -276,7 +282,7 @@ describe("the reasons to hold", () => {
       );
   });
 
-  it("an army is no guard: a hero's side and native troops choose as before", () => {
+  it("an army is no guard: in round 1 a hero's side and native troops choose as before", () => {
     const s = beside();
     const army = patchStack(s, "d0", { native: true });
     const led: BattleState = {

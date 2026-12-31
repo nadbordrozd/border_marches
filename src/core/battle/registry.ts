@@ -722,6 +722,11 @@ export interface ActDef {
   /** Casts: the spell marks a size, so Fuel can double it (2.4). */
   readonly sized?: boolean;
   /**
+   * Casts: the damage it does to one stack at this Power (0: none), for the
+   * battle AI's judgement of who gains by waiting (ai.ts `standingGain`).
+   */
+  readonly aiHarm?: (power: number) => number;
+  /**
    * Casts: the stacks the spell touches (chosen and caught in its area),
    * for Echo and Fuel (2.4). Default: the stacks named by the targets.
    */

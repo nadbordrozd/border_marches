@@ -313,5 +313,12 @@ export {
   towerTarget,
   towerStanding,
 } from "./siege.ts";
+export {
+  LONG_SHOT,
+  LONG_SHOT_HEXES,
+  LONG_SHOT_PERCENT,
+  hasRule,
+  isLongShot,
+} from "./rules.ts";
 export { SIEGE_CATAPULT_RULE, SIEGE_TOWER_RULE } from "./siege-round.ts";
 export { ARTIFACT_RULE } from "./engine.ts";

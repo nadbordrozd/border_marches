@@ -44,8 +44,12 @@ registerSpells();
 
 const at = (col: number, row: number): Hex => ({ col, row });
 const MODES = ["full", "fast"] as const;
-/** The AI as it was before bead bzc.222. */
-const BEFORE: Partial<AiWeights> = { underFire: 0, outshotGuardsAdvance: 0 };
+/** The AI as it was before bead bzc.222 (and without closing in, 321.7). */
+const BEFORE: Partial<AiWeights> = {
+  underFire: 0,
+  outshotGuardsAdvance: 0,
+  closeRound: 0,
+};
 
 function unit(
   id: CreatureId,
@@ -125,9 +129,10 @@ interface Watch {
   /** The round of each guard stack's first attack. */
   readonly firstAttack: Map<string, number>;
   /**
-   * Guard stack turns, while a player shooter can shoot, that Defend, Wait
-   * or walk no nearer to the player: all of them, and the longest run of
-   * one stack's.
+   * Guard stack turns, while a player shooter can shoot, that Defend or
+   * walk no nearer to the player: all of them, and the longest run of one
+   * stack's. A Wait counts by what the stack does later in the round: a
+   * line that Waits and then comes together closes in (bead bzc.321.7).
    */
   readonly passive: number;
   readonly passiveRun: number;
@@ -162,9 +167,8 @@ function watch(
     const after =
       getStack(s, a.id).count > 0 ? nearestEnemy(s, a.id) : -Infinity;
     const idle =
-      act.type === "defend" ||
-      act.type === "wait" ||
-      (act.type === "move" && after >= before);
+      act.type === "defend" || (act.type === "move" && after >= before);
+    if (act.type === "wait") continue;
     if (idle && underFire) {
       passive++;
       const r = (run.get(a.id) ?? 0) + 1;
@@ -213,12 +217,13 @@ describe("guards under fire close in (bead bzc.222)", () => {
 
   it("before the fix the same stacks waited under fire", () => {
     // The board above shows the defect: with the old weights the faster
-    // stacks stood off at the edge of the Men-at-Arms' reach and Defended.
+    // stacks stood off at the edge of the Men-at-Arms' reach and Defended
+    // (once in four rounds, not twice, since long shots do half damage).
     for (const native of [false, true]) {
       const waited = GUARDS.filter(
         (id) =>
           watch(guardBattle(id, native), 4, { mode: "fast", weights: BEFORE })
-            .passive >= 2,
+            .passive >= 1,
       );
       expect(waited.length).toBeGreaterThanOrEqual(4);
     }
@@ -299,16 +304,18 @@ describe("the shots to come (underFire)", () => {
 describe("an out-shot guard fears no reach (outshotGuardsAdvance)", () => {
   it("it walks into the Men-at-Arms' reach toward the Longbowmen", () => {
     // Round 2, Goblins 9 hexes off: before the fix they stopped outside
-    // the Men-at-Arms' reach, 7 hexes off (and Defended there next turn).
+    // the Men-at-Arms' reach, 7 hexes off or more, or Defended where they
+    // stood (long shots, half damage, made that cheap; bead bzc.321.7).
     const s = until(guardBattle("goblin"), "d1", 2, BEFORE);
     const off = (a: BattleAction): number =>
       a.type === "move"
         ? nearestEnemy(patchStack(s, "d1", { hex: a.to }), "d1")
-        : -1;
+        : nearestEnemy(s, "d1");
+    // Without closing in (bead bzc.321.7), which would Wait for the line
+    // first: this rule alone.
     for (const mode of MODES) {
-      const now = chooseAiAction(s, { mode });
+      const now = chooseAiAction(s, { mode, weights: { closeRound: 0 } });
       const old = chooseAiAction(s, { mode, weights: BEFORE });
-      expect(old.type).toBe("move");
       expect(off(old)).toBeGreaterThanOrEqual(7);
       expect(now.type).toBe("move");
       expect(off(now)).toBeLessThan(off(old));

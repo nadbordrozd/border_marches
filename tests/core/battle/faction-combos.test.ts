@@ -100,21 +100,22 @@ describe("The Realm, 6.2: lance and longbow (the three Drills)", () => {
             native: true,
             extra: ["follow-through"],
           }), // a0
-          unit("longbowman", 27, at(0, 2), {
+          // Within 8 hexes of the pushed Brutes: no long shot (bzc.321.7).
+          unit("longbowman", 27, at(3, 2), {
             native: true,
             extra: ["double-shot"],
           }), // a1
-          unit("man-at-arms", 10, at(1, 2), {
+          unit("man-at-arms", 10, at(4, 2), {
             native: true,
             extra: ["bodyguard"],
           }), // a2
-          unit("squire", 30, at(0, 3), { native: true }), // a3
+          unit("squire", 30, at(3, 3), { native: true }), // a3
         ],
       },
       {
         stacks: [
           unit("orc-brute", 20, at(8, 5)), // d0
-          unit("orc-brute", 10, at(4, 3)), // d1
+          unit("orc-brute", 10, at(7, 3)), // d1
         ],
       },
     );
@@ -144,7 +145,7 @@ describe("The Realm, 6.2: lance and longbow (the three Drills)", () => {
       type: "attack",
       stackId: "d1",
       targetId: "a3",
-      from: at(1, 3),
+      from: at(4, 3),
     });
     expect(strikes(raid.events)).toEqual([
       ["d1", "a3", "melee", 42, 4],
@@ -205,7 +206,7 @@ describe("The Restless, 6.1: the wake", () => {
         stacks: [
           unit("skeleton", 12, at(6, 5), { native: true }), // a0
           unit("ghoul", 12, at(3, 4), { native: true }), // a1
-          unit("banshee", 10, at(0, 10), { native: true }), // a2
+          unit("banshee", 10, at(3, 10), { native: true }), // a2
         ],
       },
       {
@@ -414,7 +415,8 @@ describe("The Horde, 6.2: into the crowd", () => {
         hero: WARLORD,
         birthright: "gang-up",
         stacks: [
-          unit("bomb-chucker", 15, at(1, 1), {
+          // Within 8 hexes of all three: no long shot (bead bzc.321.7).
+          unit("bomb-chucker", 15, at(2, 1), {
             native: true,
             extra: ["fire-pots"],
           }), // a0

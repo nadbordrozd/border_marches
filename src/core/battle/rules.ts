@@ -158,6 +158,33 @@ export function heroShootsTwice(
   return strongestOf(shooters, s.side)[0]?.id === s.id;
 }
 
+/**
+ * Long shots (RULES_V2 1.8): from farther than this many hexes a shooter's
+ * shot does half damage.
+ */
+export const LONG_SHOT_HEXES = 8;
+export const LONG_SHOT_PERCENT = 50;
+/** The multiplier source of a long shot (the forecast's broken arrow). */
+export const LONG_SHOT = "long-shot";
+
+/**
+ * Whether a shot by `s` standing on `from` at a stack on `to` is a long one:
+ * a shooter's only (thrown spears are no arrows), and never with
+ * Marksmanship 3 ("sure-shot").
+ */
+export function isLongShot(
+  state: Sides,
+  s: BattleStack,
+  from: Hex,
+  to: Hex,
+): boolean {
+  return (
+    (s.creature.shots ?? 0) > 0 &&
+    hexDistance(from, to) > LONG_SHOT_HEXES &&
+    !hasRule(state, s.side, "sure-shot")
+  );
+}
+
 /** Ids of stacks, for messages. */
 export function ids(stacks: readonly BattleStack[]): StackId[] {
   return stacks.map((s) => s.id);

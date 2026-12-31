@@ -220,6 +220,8 @@ import type { ActHover, ActStatus, StatusLine, StatusMode } from "./status.ts";
 import { noTargetReason as spellNoTarget } from "./spell-targets.ts";
 import { iconElement } from "../icons.ts";
 import { rulesText } from "../keywords.ts";
+import { cursorStyle } from "../cursors.ts";
+import { longShot, longShotLine } from "./long-shot.ts";
 import {
   addTarget,
   afterChoices,
@@ -1417,7 +1419,11 @@ class BattleScreen {
     const it = this.intent;
     this.canvas.style.cursor =
       it.kind === "attack"
-        ? "crosshair"
+        ? it.action.type === "shoot"
+          ? cursorStyle(
+              longShot(it.preview.strike?.breakdown) ? "shoot-far" : "shoot",
+            )
+          : "crosshair"
         : it.kind === "move"
           ? "pointer"
           : it.kind === "out-of-reach"
@@ -1655,6 +1661,7 @@ class BattleScreen {
     // A shot from outside the walls at a stack inside (SIEGE.md 7).
     if (overTheWalls(it.preview.strike?.breakdown))
       this.tip.append(el("div", "bm-tip-walls", "Over the walls: half damage"));
+    if (longShot(it.preview.strike?.breakdown)) this.tip.append(longShotLine());
     // Splash, breath and the like: what else the blow hits.
     for (const line of s.others)
       this.tip.append(el("div", "bm-tip-other", line));

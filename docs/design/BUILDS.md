@@ -38,6 +38,13 @@ is level 6, the usual one level 9.
 | Incoming!                | Drill Sergeant 2, Vanguard 1 (Horde)   | Goblins strike what they are thrown at, harder the farther they flew |
 | One Thing Led to Another | Stormcalling 3, Marksmanship 1         | Every stack that dies blows up, and hurts your enemies next to it    |
 
+**Long shots.** Beyond 8 hexes a shot does half damage
+([RULES_V2.md](RULES_V2.md) 1.8). Marksmanship 3 lifts that, and Two at a
+Time already asks for it, so Greenwood, The Choir and Bombardment shoot
+across the whole field from the day they come together; until then their
+shooters step up or wait for the enemy. The limit comes off with the skill
+that makes the build, not with Lookout, which any scout has.
+
 The first five need no magic and serve every faction. A class that rarely
 sees a skill rarely gets there.
 

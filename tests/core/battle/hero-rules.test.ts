@@ -14,6 +14,7 @@ import {
   deployZone,
   hasAbility,
   heroActError,
+  isLongShot,
   neighbors,
   registerAct,
   type BattleSide,
@@ -1246,6 +1247,26 @@ function PROFILE_SWITCH_CHECK(id: string) {
   } as unknown as HeroBattleProfile;
   return magicFromProfile(p);
 }
+
+describe("long shots", () => {
+  rule("sure-shot", "Marksmanship: shots as strong from any distance", () => {
+    const s = battle({
+      mine: [{ creature: BOW, hex: { col: 0, row: 5 } }],
+      theirs: [{ hex: { col: 12, row: 5 } }],
+      enemyMagic: { power: 0, mana: 0, pages: [] },
+    });
+    const far = { col: 12, row: 5 };
+    const a0 = stack(s, "a0");
+    expect(isLongShot(s, a0, a0.hex, far)).toBe(true);
+    expect(
+      isLongShot(withRules(s, "attacker", ["sure-shot"]), a0, a0.hex, far),
+    ).toBe(false);
+    // The enemy's marksmen do not lengthen this side's bows.
+    expect(
+      isLongShot(withRules(s, "defender", ["sure-shot"]), a0, a0.hex, far),
+    ).toBe(true);
+  });
+});
 
 describe("coverage", () => {
   it("every rule id has a case above", () => {

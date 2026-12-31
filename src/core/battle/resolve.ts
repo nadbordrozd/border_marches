@@ -42,6 +42,9 @@ import {
   adjacentStacks,
   hasRule,
   heroShootsTwice,
+  isLongShot,
+  LONG_SHOT,
+  LONG_SHOT_PERCENT,
   nearestStack,
   retaliationLimit,
 } from "./rules.ts";
@@ -417,6 +420,15 @@ export function collectDamageMultipliers(
       source: "siege-walls",
       label: "Over the walls",
       percent: SIEGE_SHOT_OVER_WALLS_PERCENT,
+    });
+  if (
+    ctx.kind === "shot" &&
+    isLongShot(ctx.state, ctx.attacker, ctx.attacker.hex, ctx.defender.hex)
+  )
+    mods.push({
+      source: LONG_SHOT,
+      label: "Long shot",
+      percent: LONG_SHOT_PERCENT,
     });
   return dedupeMultipliers(mods);
 }

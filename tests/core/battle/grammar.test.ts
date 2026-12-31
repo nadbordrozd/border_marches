@@ -776,7 +776,8 @@ describe("1.5 Ground", () => {
 
   it("a surface can stop shooting from it and scale Strikes into it", () => {
     const { state } = battle(
-      [{ creature: { ...SPITTER, speed: 9 }, count: 4, hex: at(1, 5) }],
+      // Within 8 hexes: no long shot (bead bzc.321.7).
+      [{ creature: { ...SPITTER, speed: 9 }, count: 4, hex: at(4, 5) }],
       [{ creature: dummy({ speed: 3, hp: 100 }), count: 5, hex: at(12, 5) }],
       { ground: [{ hex: at(12, 5), kind: "mist" }] },
     );
@@ -785,7 +786,7 @@ describe("1.5 Ground", () => {
       { source: "mist", label: "Mist", percent: 50 },
     ]);
     const inMist = withFx(state, (fx) =>
-      fx.addGround({ hex: at(1, 5), kind: "mist" }),
+      fx.addGround({ hex: at(4, 5), kind: "mist" }),
     ).state;
     expect(
       actionError(inMist, { type: "shoot", stackId: "a0", targetId: "d0" }),

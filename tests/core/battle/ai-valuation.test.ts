@@ -65,12 +65,13 @@ describe("battle AI: the side well ahead presses at the end", () => {
       stacks: b.stacks.map((x) => (x.id === "d0" ? { ...x, count: 10 } : x)),
     };
     // The board has no shooter, where the standoff rule would make both
-    // sides press anyway: it is switched off to see this rule alone.
+    // sides press anyway, as closing in does from round 2 (bead bzc.321.7):
+    // both are switched off to see this rule alone.
     const diff = (round: number, side: "attacker" | "defender"): number => {
       const at = { ...s, round };
       const value = (aheadRounds: number): number =>
         evaluateFor(at, side, {
-          weights: { aheadRounds, standoffRounds: 0 },
+          weights: { aheadRounds, standoffRounds: 0, closeRound: 0 },
         });
       return value(3) - value(0);
     };

@@ -355,6 +355,11 @@ damage = max(1, floor(count x Dmg x M x P x (1/2 if ranged in melee)))
 - A Strike described by a rule states its kind (`melee`, `shot`,
   `retaliation` or `special`) and whether it can be retaliated; `special`
   Strikes are not retaliated unless the rule says so.
+- **Long shots.** A shooter's shot at a stack more than 8 hexes away is
+  x 50%, for both sides; a splash is judged by each stack it hits. A
+  creature without shots that throws (Spear Toss) is exempt, and so is a
+  side whose hero has Marksmanship 3. The pointer is a broken arrow, the
+  forecast says it before the click, and the shooter's card says it once.
 
 **Harm.** A plain number: spell damage, Burning, a hazard, a debt, damage
 carried by a link.
@@ -1457,6 +1462,7 @@ These map the rules onto the existing code; they add no rules.
 | A hero in a town is fought first, then the garrison, as two battles                                    | Avoids merging two armies into seven slots                                                                                   |
 | Fort is a flat Defense bonus and, at level 3, a scheduled tower shot; no walls                         | The cheap version the brief allowed                                                                                          |
 | Explored cells stay visible (Heroes 1-3 fog)                                                           | No stale-memory model for the interface or the AI                                                                            |
+| Shots beyond 8 hexes do half damage; Marksmanship 3 lifts it                                           | The armies start 14 apart: closing in must be worth it, and the marksman's builds keep the whole field                       |
 | Neutrals do not grow                                                                                   | Keeps guard value in proportion to prizes on maze maps and gives the AI a stable target                                      |
 | Morale and luck become four ordinary conditions placed at battle start                                 | Deterministic, visible, and movable like every other condition; no new subsystem                                             |
 | The global start-of-day step pays every player before player 0 moves                                   | Simpler than per-turn upkeep and no player gains from order                                                                  |

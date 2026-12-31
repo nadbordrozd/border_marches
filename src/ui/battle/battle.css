@@ -399,6 +399,15 @@
   font-weight: bold;
 }
 
+/* A long shot: the broken arrow before the words (bead bzc.321.7). */
+.bm-tip-arrow {
+  width: 32px;
+  height: 32px;
+  margin: -4px 4px -4px 0;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+
 /* A siege hover card's wall, moat and shot lines. */
 .bm-cond-siege .bm-cond-text {
   color: #f0dcb0;

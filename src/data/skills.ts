@@ -164,7 +164,7 @@ const ROWS: SkillDef[] = [
       [
         "Your stacks' shots deal 10% more damage.",
         "Your stacks' shots deal 20% more damage.",
-        "Your stacks' shots deal 30% more damage.",
+        "Your stacks' shots deal 30% more damage, and are as strong from any distance.",
       ],
       (r) => [
         {
@@ -173,6 +173,7 @@ const ROWS: SkillDef[] = [
           direction: "dealt",
           percent: 10 * r,
         },
+        ...(r === 3 ? [{ kind: "switch", id: "sure-shot" } as const] : []),
       ],
     ),
   },

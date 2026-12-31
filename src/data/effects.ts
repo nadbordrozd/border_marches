@@ -146,6 +146,7 @@ export const RULE_SWITCH_IDS = [
   // Gates, shooting, timeline, the Command
   "gates-double-hp", // Vow of Bare Hands
   "soaked-powder",
+  "sure-shot", // Marksmanship 3: no long shots (rules.ts isLongShot)
   "heartened-survives-once", // Vow of Flesh and Blood
   "mob-rule",
   "drill-sergeant-1", // Drill Sergeant ranks 1-2

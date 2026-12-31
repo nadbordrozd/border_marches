@@ -150,7 +150,8 @@ describe("Steam (FACTION_DWARVES 3)", () => {
     ]);
     const s = steam(
       battle(
-        { stacks: [unit("rivet-gunner", 10, at(1, 5))] },
+        // Within 8 hexes: no long shot (bead bzc.321.7).
+        { stacks: [unit("rivet-gunner", 10, at(4, 5))] },
         { stacks: [unit("orc-brute", 5, at(12, 5))] },
       ),
       "a0",
@@ -313,14 +314,14 @@ describe("Ram (Steam Tank)", () => {
 });
 
 describe("Lob (cut; old saves)", () => {
-  // The Mortars at (1, 5); enemy Tanks at T and east of it; a friendly
+  // The Mortars at (3, 5), within 8 hexes of all; enemy Tanks at T and east of it; a friendly
   // Gyrocopter west of T (it spots, and it is in the splash).
   const T = at(10, 5);
   const lobBattle = (extra: string[] = []) =>
     battle(
       {
         stacks: [
-          unit("mortar", 4, at(1, 5), { abilities: ["lob", ...extra] }),
+          unit("mortar", 4, at(3, 5), { abilities: ["lob", ...extra] }),
           unit("gyrocopter", 3, stepHex(T, W)),
         ],
       },
@@ -532,8 +533,9 @@ describe("FACTION_DWARVES 6.2: spot and burst", () => {
         hero: { attack: 1, defense: 3 },
         stacks: [
           unit("gyrocopter", 8, at(5, 5), native),
-          unit("rivet-gunner", 15, at(0, 3), native),
-          unit("mortar", 4, at(0, 7), native),
+          // Within 8 hexes of the crowd: no long shot (bead bzc.321.7).
+          unit("rivet-gunner", 15, at(4, 3), native),
+          unit("mortar", 4, at(4, 7), native),
         ],
       },
       {
@@ -580,7 +582,8 @@ describe("Spotter, Rotors and Turret", () => {
     const s = battle(
       {
         stacks: [
-          unit("rivet-gunner", 10, at(1, 5)),
+          // Within 8 hexes of every target: no long shot (bead bzc.321.7).
+          unit("rivet-gunner", 10, at(6, 3)),
           unit("gyrocopter", 2, stepHex(D, W)),
           unit("gyrocopter", 2, stepHex(D, 1)),
         ],
@@ -673,7 +676,8 @@ describe("Hot Rivets and Red-Hot Rivets (Rivet Gunner)", () => {
   const range = (count: number, extra: string[] = []) =>
     until(
       battle(
-        { stacks: [unit("rivet-gunner", count, at(1, 5), { extra })] },
+        // Within 8 hexes: no long shot (bead bzc.321.7).
+        { stacks: [unit("rivet-gunner", count, at(4, 5), { extra })] },
         { stacks: [unit("orc-brute", 30, at(12, 5))] },
       ),
       "a0",

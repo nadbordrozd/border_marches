@@ -18,6 +18,7 @@ import { STRAY_ABILITY_TEXT } from "../data/strays.ts";
 import type { BuildingId, FactionId } from "../data/types.ts";
 import { growthText } from "../core/game/index.ts";
 import type { TownState } from "../core/game/index.ts";
+import { LONG_SHOT_SENTENCE } from "./battle/long-shot.ts";
 import { SCHOOL_COLOURS } from "./battle/magic.ts";
 import { costView, el, img } from "./dom.ts";
 import { tipCard } from "./tooltip.ts";
@@ -149,7 +150,10 @@ export function creatureTip(
     ...(def.shots > 0 ? stat("Shots", def.shots) : stat("Melee", "")),
   );
   stats.style.gridTemplateColumns = "auto auto auto auto";
-  const lines: Array<HTMLElement | string | null> = [stats];
+  const lines: Array<HTMLElement | string | null> = [
+    stats,
+    def.shots > 0 ? LONG_SHOT_SENTENCE : null,
+  ];
   const card = creatureCardLines(id, drills);
   if (card.length > 0) {
     lines.push(el("div.gm-tip-section", "Abilities"));

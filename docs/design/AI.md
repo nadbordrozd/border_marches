@@ -1792,9 +1792,9 @@ look at the odds: a hopeless guard attacks as well.
 The same battle now ends in round 7: the Brutes attack every round from
 round 4 and win by killing the army, not on the clock.
 
-Left as it was: a guard that nothing out-shoots can still stop outside the
-enemy's reach until its fear fades in round 7 (`fearRounds`), then comes
-in. Bead bzc.321.7 takes up how soon battles get going.
+Left as it was then: a guard that nothing out-shoots could still stop
+outside the enemy's reach until its fear faded in round 7 (`fearRounds`).
+The next section ends that.
 
 In the last three rounds the battle screen says beside the round counter
 who wins if time runs out and by how much (`roundLimitInfo`'s `warning`).
@@ -1805,6 +1805,60 @@ battles: these Brutes, 41 Brutes against 37 Squires, a mixed guard, a
 shooter guard, a naval guard, each in both modes; the old weight shown to
 stand off; each reason to hold on its own). No simulation was run, so the
 effect on guard difficulty and on the AI's expansion is not measured.
+
+## Battles get going (bead bzc.321.7)
+
+Two armies could stand one hex outside each other's reach for ten rounds.
+From round 2 (`closeRound`) a side that gains nothing by standing off
+**closes in** (`Context.closes`), whether a guard, a rival hero's army or
+the player's own in Quick combat. Not in a siege.
+
+**Who may wait** (`gainsByWaiting`, weight `standOff`, 0.05): the side whose
+shots from where they stand, and whose hero's next damage spell (while the
+hero has been casting), do at least 5% more of the enemy's value a round
+than the enemy's do of its own. Through round 6 (`standOffRounds`) it
+chooses as before; then it closes in too.
+
+**How it closes in**
+
+- A stack with an enemy in reach strikes (`guardStrikes`, now for any
+  closing side, with the same reasons to hold).
+- A stack out of reach walks at least a turn nearer (`walksToFight`): Defend
+  is no choice while it can. Which of those hexes it takes is still the
+  search's, with its usual fear of the enemy's reach.
+- Together: through round 3 a stack does not go in while most of its side's
+  other walkers, by value, could not strike next round (`aheadOfFriends`).
+- Its shooters stay behind and shoot.
+
+**Shooters step up** (`stepsUpToShoot`): from round 2 a shooter with four
+shots or more, whose every target is a long shot (half damage), walks to
+where its next is not, if the enemy has no shooter and none of its stacks
+could strike there next turn.
+
+**Measured**: 32 single battles (six factions, early and late, guards with
+and without shooters, rival heroes, a save). In 19 of them the player
+attacks what is in reach and otherwise Defends; in 13 the AI plays both
+sides. Full mode, then fast:
+
+| Before → after                       | Full            | Fast            |
+| ------------------------------------ | --------------- | --------------- |
+| Round of the first melee blow        | 3.75 → 2.81     | 3.88 → 3.00     |
+| Rounds in all                        | 8.66 → 7.53     | 9.25 → 7.81     |
+| Defends with nothing in reach        | 198 → 43        | 214 → 54        |
+| the same stack two rounds running    | 126 → 23        | 138 → 29        |
+| of these, guards v a waiting player  | 55 → 0          | 54 → 0          |
+| Battles that hit the round limit     | 4 → 0           | 5 → 0           |
+| Attacker's losses, defender's losses | 52, 79 → 51, 84 | 51, 79 → 52, 85 |
+| Battles the attacker won             | 21 → 23         | 22 → 23         |
+| Options tried a turn                 | 31.1 → 29.8     | 9.8 → 9.9       |
+
+A guard of Speed 4 or 5 starts 14 hexes from a player who stays at the
+edge, so its first blow cannot fall before round 3; against one who comes
+forward it falls in round 1 or 2. What still stands off is mostly late
+dwarves, who win the exchange with their guns.
+
+Tests: `tests/core/battle/ai-closes-in.test.ts` (each also shown with
+`closeRound: 0`), `tests/core/battle/long-shots.test.ts`.
 
 ## Top dwellings at Heroes prices (bead bzc.243)
 

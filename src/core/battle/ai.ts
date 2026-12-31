@@ -128,6 +128,7 @@ import {
   echoError,
   fuelError,
   heroCastError,
+  heroCastPower,
   manaCost,
   touchedStacks,
 } from "./magic.ts";
@@ -167,7 +168,14 @@ import {
   strikesTwice,
   walkAfterSteps,
 } from "./resolve.ts";
-import { hasRule, nearestStack } from "./rules.ts";
+import {
+  hasRule,
+  isLongShot,
+  LONG_SHOT,
+  LONG_SHOT_HEXES,
+  LONG_SHOT_PERCENT,
+  nearestStack,
+} from "./rules.ts";
 import { STEAM, STEAM_PERCENT_PER_SIZE } from "./steam.ts";
 import type {
   GroundFeature,
@@ -269,6 +277,23 @@ export interface AiWeights {
   readonly lastStand: number;
   /** The rounds at the end in which `lastStand` applies. */
   readonly lastStandRounds: number;
+  /**
+   * From this round a side that gains nothing by standing off closes in
+   * ({@link Context.closes}, bead bzc.321.7): each stack out of reach walks a
+   * turn nearer ({@link walksToFight}) and each in reach strikes
+   * ({@link guardStrikes}), once its friends are near enough to join in (0:
+   * never).
+   */
+  readonly closeRound: number;
+  /**
+   * A side gains by standing off when its shots and spells of a round do
+   * this share of the enemy's value more than the enemy's do of its own
+   * ({@link gainsByWaiting}): less than that would not win before the round
+   * limit.
+   */
+  readonly standOff: number;
+  /** The last round in which that lets a side stand off. */
+  readonly standOffRounds: number;
   /** Fraction of a stack's value that a shooter in enemy reach loses. */
   readonly shooterExposure: number;
   /** Fraction of a stack's value it deals per round (condition values). */
@@ -373,6 +398,9 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   standoffRounds: 2,
   lastStand: 0.5,
   lastStandRounds: 7,
+  closeRound: 2,
+  standOff: 0.05,
+  standOffRounds: 6,
   shooterExposure: 0.15,
   tempo: 0.2,
   harmShare: 0.2,
@@ -666,6 +694,70 @@ function meleeStandoff(state: BattleState, w: AiWeights): boolean {
   );
 }
 
+/**
+ * What `side` does to the enemy in a round with the armies apart, in value:
+ * each of its shooters' best shot from where it stands, and its hero's best
+ * damage spell still to cast, as long as the hero has been casting (a spell
+ * kept for later wins no exchange).
+ */
+function rangedGain(
+  ctx: Context,
+  state: BattleState,
+  side: BattleSide,
+): number {
+  const foes = state.stacks.filter((b) => isAlive(b) && b.side !== side);
+  let total = 0;
+  for (const a of state.stacks) {
+    if (a.side !== side || !isAlive(a) || !liveShooter(a)) continue;
+    if (bears(a, "cannotAct") || bears(a, "cannotShoot")) continue;
+    const twice = strikesAgain(state, a, traitsOf(a.creature), true, 0);
+    let best = 0;
+    for (const b of foes) {
+      const long = isLongShot(state, a, a.hex, b.hex);
+      const dmg = ctx.rate(state, a, b, true) * a.count * (twice ? 2 : 1);
+      best = Math.max(
+        best,
+        harmValue(b, long ? (dmg * LONG_SHOT_PERCENT) / 100 : dmg),
+      );
+    }
+    total += best;
+  }
+  const { hero, magic, castRound } = state.sides[side];
+  if (hero === null || !magic || castRound < state.round - 1) return total;
+  let cast = 0;
+  for (const scroll of [false, true])
+    for (const id of scroll ? magic.scrolls : magic.pages) {
+      if (!hasAct(id)) continue;
+      const def = actDef(id);
+      const harm = def.aiHarm?.(heroCastPower(magic, def, scroll)) ?? 0;
+      if (harm <= 0 || heroCastError(state, side, id, scroll) !== null)
+        continue;
+      for (const b of foes) cast = Math.max(cast, harmValue(b, harm));
+    }
+  return total + cast;
+}
+
+/** What `damage` to stack `b` costs its side, in value. */
+function harmValue(b: BattleStack, damage: number): number {
+  const hp = totalHp({ count: b.count, hp: b.creature.hp, topHp: b.topHp });
+  return Math.min(damage, hp) * aiValuePerHp(b.creature);
+}
+
+/**
+ * Whether `side` gains by standing off (`AiWeights.standOff`): its shots and
+ * spells win the exchange across the field, so the enemy must come to it.
+ */
+function gainsByWaiting(
+  ctx: Context,
+  state: BattleState,
+  side: BattleSide,
+): boolean {
+  const foe = enemySide(side);
+  const share = (by: BattleSide, of: BattleSide): number =>
+    rangedGain(ctx, state, by) / Math.max(1, sideValue(state, of));
+  return share(side, foe) - share(foe, side) >= ctx.w.standOff;
+}
+
 /** Fight value of a side's stacks that can still shoot. */
 function shootingValue(state: BattleState, side: BattleSide): number {
   return state.stacks.reduce(
@@ -807,6 +899,134 @@ function closesOnShooter(
   );
 }
 
+/** Up to this round a closing side's stacks wait for friends behind. */
+const GATHER_ROUNDS = 3;
+
+/** Turns `s` standing on `hex` needs before it can strike an enemy (0: now). */
+function turnsToStrike(
+  ctx: Context,
+  state: BattleState,
+  s: BattleStack,
+  hex: Hex = s.hex,
+): number {
+  const at = sameAt(s, hex) ? s : { ...s, hex };
+  // Striking range is one step more than the turns to stand by count.
+  let best = Infinity;
+  for (const e of state.stacks)
+    if (isAlive(e) && e.side !== s.side)
+      best = Math.min(best, turnsToStandBy(ctx, at, e.hex));
+  return Math.max(0, best - 1);
+}
+
+/**
+ * Whether `self` would fight alone if it went in now: early in the battle,
+ * with most of its side's other walking stacks (by value) unable to strike
+ * even next round. A closing side goes in together.
+ */
+function aheadOfFriends(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+): boolean {
+  if (state.round > GATHER_ROUNDS) return false;
+  let near = 0;
+  let far = 0;
+  for (const s of state.stacks) {
+    if (s.id === self.id || s.side !== self.side || !isAlive(s)) continue;
+    if (liveShooter(s) || bears(s, "cannotAct")) continue;
+    const t = turnsToStrike(ctx, state, s) - (hasActed(state, s) ? 0 : 1);
+    if (t <= 0) near += stackValue(s);
+    else far += stackValue(s);
+  }
+  return far > near;
+}
+
+/** Walking hexes from `hex` to the nearest enemy of `s`. */
+function nearestEnemy(
+  ctx: Context,
+  state: BattleState,
+  s: BattleStack,
+  hex: Hex = s.hex,
+): number {
+  let best = Infinity;
+  for (const e of state.stacks)
+    if (isAlive(e) && e.side !== s.side)
+      best = Math.min(
+        best,
+        ctx.distance(hex, e.hex, traitsOf(s.creature).swims),
+      );
+  return best;
+}
+
+/**
+ * The walks among `legal` that bring a closing side's stack nearer to a
+ * fight, or null when it may stay: it can strike already, it shoots, it
+ * cannot walk, or it is ahead of its friends. Where among them it stops it
+ * chooses with its usual care for the enemy's reach. A stack whose friends
+ * stand round the only enemy in reach comes up behind them.
+ */
+function walksToFight(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+  legal: readonly BattleAction[],
+): ReadonlySet<BattleAction> | null {
+  if (!ctx.closes || liveShooter(self)) return null;
+  if (legal.some((a) => a.type === "attack")) return null;
+  const now = turnsToStrike(ctx, state, self);
+  if (now === Infinity || aheadOfFriends(ctx, state, self)) return null;
+  const near = nearestEnemy(ctx, state, self);
+  const nearer = (hex: Hex): boolean =>
+    now > 0
+      ? turnsToStrike(ctx, state, self, hex) < now
+      : nearestEnemy(ctx, state, self, hex) < near;
+  const walks = legal.filter(
+    (a) => a.type === "move" && a.swapWith === undefined && nearer(a.to),
+  );
+  return walks.length > 0 ? new Set(walks) : null;
+}
+
+/** Shots a shooter must have left for the turn of walking to pay. */
+const STEP_UP_SHOTS = 4;
+
+/**
+ * The walk of a shooter whose every shot is a long one (half damage) to where
+ * its next will not be, or null: from the round in which sides close in, with
+ * no enemy shooter to answer it, never to where an enemy strikes it next
+ * turn. A turn of walking costs half a shot and doubles all those left.
+ */
+function stepsUpToShoot(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+): BattleAction | null {
+  if (ctx.w.closeRound <= 0 || state.round < ctx.w.closeRound) return null;
+  if (state.siege !== undefined || !liveShooter(self)) return null;
+  if (self.shotsLeft < STEP_UP_SHOTS) return null;
+  const foes = state.stacks.filter((e) => isAlive(e) && e.side !== self.side);
+  if (
+    foes.some(
+      (e) => liveShooter(e) || !isLongShot(state, self, self.hex, e.hex),
+    )
+  )
+    return null;
+  // Out of every reach and near enough at once: not against fast stacks.
+  if (foes.some((e) => effectiveSpeed(e) + 1 >= LONG_SHOT_HEXES)) return null;
+  const off = (hex: Hex): number =>
+    Math.min(...foes.map((e) => hexDistance(hex, e.hex)));
+  let best: BattleAction | null = null;
+  let bestOff = off(self.hex);
+  for (const a of legalActions(state)) {
+    if (a.type !== "move" || a.swapWith !== undefined) continue;
+    const d = off(a.to);
+    if (d < LONG_SHOT_HEXES || d >= bestOff) continue;
+    if (foes.some((e) => turnsToStandBy(ctx, e, a.to) < 2)) continue;
+    best = a;
+    bestOff = d;
+  }
+  return best;
+}
+
 /**
  * What a neutral guard's stack does instead of `best` when `best` is no
  * attack although an enemy is in reach (bead bzc.321.4), or null to leave
@@ -828,7 +1048,11 @@ function guardStrikes(
   best: Scored,
   scored: readonly Scored[],
 ): BattleAction | null {
-  if (ctx.w.guardsStrike <= 0 || !ctx.guard || state.siege !== undefined)
+  if (state.siege !== undefined) return null;
+  if (
+    !(ctx.w.guardsStrike > 0 && ctx.guard) &&
+    !(ctx.closes && !aheadOfFriends(ctx, state, self))
+  )
     return null;
   const { type } = best.action;
   if (type !== "defend" && type !== "wait" && type !== "move") return null;
@@ -992,6 +1216,12 @@ class Context {
    * out of reach costs it shots ({@link underFireCost}).
    */
   readonly outshot: boolean;
+  /**
+   * This side gains nothing by standing off and it is time to fight
+   * (`AiWeights.closeRound`): it closes in and strikes. Not in a siege, whose
+   * walls set the pace.
+   */
+  readonly closes: boolean;
   /** Attacker id -> target id + "s"/"m" -> damage per creature. */
   private readonly rates = new Map<string, Map<string, number>>();
   private readonly memo: AiMemo | null;
@@ -1054,7 +1284,13 @@ class Context {
       state.stacks.some(
         (s) => s.side === me && isAlive(s) && traitsOf(s.creature).swims,
       );
+    this.closes =
+      w.closeRound > 0 &&
+      state.round >= w.closeRound &&
+      state.siege === undefined &&
+      (state.round > w.standOffRounds || !gainsByWaiting(this, state, me));
     this.presses =
+      this.closes ||
       (w.guardsPress > 0 && this.guard) ||
       (w.behindPresses > 0
         ? roundLimitWinner(state) !== me
@@ -1098,8 +1334,8 @@ class Context {
    * Damage per creature of `a` striking `b` (melee or shot), with every
    * modifier of the board it is first asked on (memoised per decision,
    * and per round with a memo) except a spotter's (Spotter), which the
-   * threat map applies by position, and an aura's (Roar), which it applies
-   * by position too. `bare` leaves `a`'s Steam and Ripening out too (what
+   * threat map applies by position, and an aura's (Roar) and a long
+   * shot's, which it applies by position too. `bare` leaves `a`'s Steam and Ripening out too (what
    * they add is their conditions' worth). `run` is a melee attack's run
    * (Running Start; FACTION_LOST_WORLD 3), for a stack that reads it.
    */
@@ -1148,10 +1384,14 @@ class Context {
       ...(r0 > 0 ? { run: r0 } : {}),
     });
     let damage = bd.damage;
-    if (bd.abilityMultipliers.some((m) => auraPercentOf(m.source) > 0)) {
-      // An aura (Roar) on the board the rate is first asked on: the
-      // Strike again without it (and a spotter's), so the rate is the
-      // same whichever board asks first.
+    if (
+      bd.abilityMultipliers.some(
+        (m) => auraPercentOf(m.source) > 0 || m.source === LONG_SHOT,
+      )
+    ) {
+      // An aura (Roar) or a long shot on the board the rate is first asked
+      // on: the Strike again without it (and a spotter's), so the rate is
+      // the same whichever board asks first.
       damage = computeDamage({
         count: bd.count,
         damagePerCreature: bd.damagePerCreature,
@@ -1159,7 +1399,10 @@ class Context {
         defense: bd.defense,
         percents: bd.abilityMultipliers
           .filter(
-            (m) => auraPercentOf(m.source) <= 0 && spotPercentOf(m.source) <= 0,
+            (m) =>
+              auraPercentOf(m.source) <= 0 &&
+              spotPercentOf(m.source) <= 0 &&
+              m.source !== LONG_SHOT,
           )
           .map((m) => m.percent),
         halved: bd.rangedInMelee,
@@ -1833,6 +2076,8 @@ function strikeOnly(
     const p = s.spots.get(hexIndex(bHex));
     if (p !== undefined) dmg *= p / 100;
   }
+  if (s.shooter && isLongShot(state, s.a, s.hex, bHex))
+    dmg *= LONG_SHOT_PERCENT / 100;
   // An enemy aura (Roar) next to the striker, or on the stack it strikes
   // in melee (it stands next to it then).
   let aura = s.aura;
@@ -2916,9 +3161,12 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
   >();
   const shots: Extract<BattleAction, { type: "shoot" }>[] = [];
   const ranking = lim.attackHexes !== Infinity;
-  for (const action of legalActions(state)) {
+  const legal = legalActions(state);
+  // A closing side's stack that is out of reach comes nearer.
+  const come = walksToFight(ctx, state, self, legal);
+  for (const action of legal) {
     if (action.type === "move" && action.swapWith === undefined) {
-      moves.push(action);
+      if (come === null || come.has(action)) moves.push(action);
       continue;
     }
     if (ranking && action.type === "attack" && action.swapWith === undefined) {
@@ -2931,6 +3179,7 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
       shots.push(action);
       continue;
     }
+    if (action.type === "defend" && come !== null) continue;
     out.push(rehearsed(ctx, state, action));
   }
   if (ranking) {
@@ -3440,8 +3689,9 @@ export function chooseAiAction(
   if (!stackBest) throw new Error("no action: the battle is over");
   // What the stack does when no hero act is chosen.
   const stackAction =
+    stepsUpToShoot(ctx, state, self) ??
     guardStrikes(ctx, state, self, stackBest, scored) ??
-    (holdsForSteam(state, self, stackBest.action, ctx.w)
+    (!ctx.closes && holdsForSteam(state, self, stackBest.action, ctx.w)
       ? scored.find((o) => o.action.type === "defend")?.action
       : waitsToStrike(ctx, state, self, stackBest, scored)
         ? scored.find((o) => o.action.type === "wait")?.action

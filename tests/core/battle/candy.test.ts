@@ -480,7 +480,8 @@ describe("FACTION_CANDY 6: the worked combos", () => {
         hero,
         stacks: [
           unit("gingerbread-man", 15, at(5, 5), native),
-          unit("peppermint-archer", 15, at(1, 3), native),
+          // Within 8 hexes: no long shot (bead bzc.321.7).
+          unit("peppermint-archer", 15, at(3, 3), native),
         ],
       },
       { stacks: [unit("bomb-chucker", 14, at(10, 5))] },

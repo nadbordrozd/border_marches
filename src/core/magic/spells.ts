@@ -1348,6 +1348,10 @@ export function registerSpells(): void {
       tier: s.tier,
       mana: s.mana,
       sized: s.fuel !== null,
+      aiHarm: (p) => {
+        const part = s.fuel?.(1, p)[0];
+        return part?.what === "damage" ? Number(part.value) : 0;
+      },
       targets: TARGET_COUNT[s.target],
       check: (state, actorId, targets) =>
         targetRuleError(s.target, state, actorId, targets) ??

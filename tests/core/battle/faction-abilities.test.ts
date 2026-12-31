@@ -101,9 +101,10 @@ describe("The Realm's abilities", () => {
           unit("squire", 10, at(5, 5)), // a0
           unit("squire", 10, at(6, 4)), // a1
           unit("knight", 2, at(6, 5)), // a2: next to both
-          unit("knight", 2, at(2, 2)), // a3: alone
+          unit("knight", 2, at(6, 2)), // a3: alone
         ],
       },
+      // Within 8 hexes of all: no long shot (bead bzc.321.7).
       { stacks: [unit("longbowman", 10, at(12, 5))] },
     );
     const shot = (target: string) =>

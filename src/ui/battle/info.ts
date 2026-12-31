@@ -20,6 +20,7 @@ import type { FactionDef } from "../../data/factions.ts";
 import { isBattleSpell, spellDef } from "../../core/magic/index.ts";
 import {
   HERO_ABILITY_PREFIX,
+  LONG_SHOT_HEXES,
   ability as abilityDef,
   casterOf,
   conditionKind,
@@ -27,6 +28,7 @@ import {
   defendedDefense,
   effectiveSpeed,
   fightValueLeft,
+  hasRule,
   heroStackNotes,
   isAdjacent,
   isAlive,
@@ -267,7 +269,9 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
     stats.push({
       label: "Shots",
       value: `${stack.shotsLeft}/${c.shots ?? 0}`,
-      note: "",
+      note: hasRule(state, stack.side, "sure-shot")
+        ? "as strong from any distance"
+        : `half damage beyond ${LONG_SHOT_HEXES} hexes`,
     });
   }
 

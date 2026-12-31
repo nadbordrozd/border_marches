@@ -1,5 +1,6 @@
 /**
- * The adventure map's action cursors (UI2-07, bead bzc.58), drawn in code
+ * The adventure map's action cursors (UI2-07, bead bzc.58) and the battle's
+ * arrows, whole and broken (bead bzc.321.7), drawn in code
  * from the pixel palette: no new art. Each cursor is a small mask of
  * palette digits, outlined in the effects' near-black, painted at 2x into a
  * 32x32 image and used as a CSS cursor with its hotspot in the middle (the
@@ -22,6 +23,9 @@ export type CursorKind =
   | "meet"
   | "blocked"
   | "cast"
+  /** A shot in battle, and one from too far for full damage. */
+  | "shoot"
+  | "shoot-far"
   | "none";
 
 /** Every kind with a drawn cursor ("none" is the plain arrow). */
@@ -35,6 +39,8 @@ export const CURSOR_KINDS = [
   "meet",
   "blocked",
   "cast",
+  "shoot",
+  "shoot-far",
 ] as const satisfies readonly CursorKind[];
 
 export type DrawnCursor = (typeof CURSOR_KINDS)[number];
@@ -190,6 +196,39 @@ export const CURSOR_MASKS: Readonly<Record<DrawnCursor, readonly string[]>> = {
     "......1.......",
     "..............",
   ],
+  shoot: [
+    "..............",
+    ".......111111.",
+    "........11111.",
+    ".........1111.",
+    "........33111.",
+    ".......33..11.",
+    "......33....1.",
+    ".....33.......",
+    ".5..33........",
+    ".5533.........",
+    ".5533.........",
+    "..5555........",
+    "...5555.......",
+    "..............",
+  ],
+  // The same arrow snapped in two, the halves out of line.
+  "shoot-far": [
+    ".......111111.",
+    "........11111.",
+    ".........1111.",
+    "........33111.",
+    ".......33..11.",
+    "......33....1.",
+    ".....3........",
+    ".........3....",
+    "........33....",
+    "...5...33.....",
+    "...55.33......",
+    "...5533.......",
+    "....5555......",
+    ".....5555.....",
+  ],
 };
 
 /** Colours for digits 1, 2, 3, 4 and 5, from the effects' palettes. */
@@ -212,6 +251,10 @@ export const CURSOR_PALETTES: Readonly<Record<DrawnCursor, CursorPalette>> = {
   blocked: ["#ff9a80", "#d8402a", "#8a2410", OUTLINE, "#ffffff"],
   // Spell aiming: a violet star (PALETTES hush).
   cast: ["#f0e4ff", "#b48cff", "#6b45b0", OUTLINE, "#ffffff"],
+  // Steel head, wooden shaft, red feathers; the broken one in the amber of
+  // the forecast's warning lines.
+  shoot: ["#ffffff", "#f0e6c8", "#c8901e", OUTLINE, "#e0523a"],
+  "shoot-far": ["#e8e0d0", "#f0e6c8", "#ffb060", OUTLINE, "#e0523a"],
 };
 
 /** The CSS keyword used when the drawn cursor is unavailable. */
@@ -225,6 +268,8 @@ export const CURSOR_FALLBACK: Readonly<Record<CursorKind, string>> = {
   meet: "pointer",
   blocked: "not-allowed",
   cast: "crosshair",
+  shoot: "crosshair",
+  "shoot-far": "crosshair",
   none: "default",
 };
 

@@ -512,7 +512,8 @@ describe("ranged rules", () => {
 
   it("Bony halves shots but not melee", () => {
     const s = duel(
-      [{ creature: dummy({ shots: 5, speed: 9 }), count: 10, hex: at(2, 5) }],
+      // Within 8 hexes: no long shot (bead bzc.321.7).
+      [{ creature: dummy({ shots: 5, speed: 9 }), count: 10, hex: at(4, 5) }],
       [{ creature: SKELETON, count: 50, hex: at(12, 5) }],
     );
     const shot = previewAttack(s, shoot("a0", "d0"));
