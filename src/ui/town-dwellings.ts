@@ -15,7 +15,9 @@
  *   "Recruit all" button's toast and disabled tooltip (bead bzc.104).
  */
 import {
+  builtStock,
   dwellingGrowth,
+  growthText,
   maxAffordable,
   posterGrowth,
   scaleResources,
@@ -86,6 +88,19 @@ export function dwellingStrip(town: TownState, percent = 0): DwellingView[] {
       },
     ];
   });
+}
+
+/**
+ * What a dwelling brings, for the Build window: its weekly growth, and
+ * before it stands that it opens full ("7 at once, then +7 a week").
+ */
+export function growthLine(town: TownState, creature: CreatureId): string {
+  const growth = dwellingGrowth(town, creature);
+  if (town.dwellings[creature] !== undefined) return growthText(growth);
+  const bonus = town.buildings.some(
+    (b) => buildingDef(town.faction, b)?.growthBonus === true,
+  );
+  return `${builtStock(growth, bonus).added} at once, then ${growthText(growth)}`;
 }
 
 /** Is anyone waiting to be recruited? The line under "Recruit". */

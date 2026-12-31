@@ -1,7 +1,8 @@
 /**
- * Bead bzc.321.5 (MAP_COMPOSITION.md section 20): by every start two small
- * fights a starting army barely wins, and no creature twice side by side, as a
- * guard or in a dwelling.
+ * Beads bzc.321.5 and bzc.325.4 (MAP_COMPOSITION.md section 20): from the
+ * gate of every start fair fights in sight, each over something worth having,
+ * the weakest for a starting army alone and the others for its first
+ * recruits; and no creature twice side by side, as a guard or in a dwelling.
  */
 import { describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../../timeouts.ts";
@@ -20,7 +21,11 @@ import {
 import { FIRST_FIGHT_DAYS } from "../../../src/core/map/gen/first-fights.ts";
 import { DWELLING_TYPES } from "../../../src/core/map/gen/dwellings.ts";
 import { generateMap } from "../../../src/core/map/generate.ts";
-import type { MapSize, WaterMode } from "../../../src/core/map/generate.ts";
+import type {
+  MapSize,
+  PlayerCount,
+  WaterMode,
+} from "../../../src/core/map/generate.ts";
 import {
   FIRST_FIGHT,
   GUARD_SPACING,
@@ -34,26 +39,40 @@ import {
   objectBlockedSet,
 } from "../../../src/core/map/types.ts";
 import type { GameMap, MapObject } from "../../../src/core/map/types.ts";
+import { artifactTier } from "../../../src/data/artifacts.ts";
+import { HERO_SIGHT } from "../../../src/data/hero.ts";
+import { inSight } from "../../../src/core/game/state.ts";
 import { getHeroClass } from "../../../src/data/classes.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
 import { isGentleGuard } from "../../../src/data/guardPool.ts";
 import { HERO_ROSTER } from "../../../src/data/players.ts";
 import { battleOdds } from "../../../src/ui/hints.ts";
 
-const CASES: ReadonlyArray<[MapSize, WaterMode, number]> = [
-  ["S", "none", 14],
-  ["SM", "none", 10],
-  ["M", "none", 5],
-  ["M", "coast", 3],
-  ["M", "islands", 3],
-  ["L", "none", 1],
+/** The review's good start and its bad one (player review 3), then seeds. */
+const CASES: ReadonlyArray<
+  [MapSize, WaterMode, PlayerCount | undefined, readonly number[]]
+> = [
+  ["M", "none", 2, [77001, 88123, 1, 2]],
+  ["S", "none", undefined, seedsTo(10)],
+  ["S", "none", 3, seedsTo(4)],
+  ["SM", "none", undefined, seedsTo(6)],
+  ["SM", "none", 4, seedsTo(4)],
+  ["M", "none", undefined, seedsTo(4)],
+  ["M", "coast", undefined, seedsTo(3)],
+  ["M", "inland", undefined, seedsTo(2)],
+  ["M", "islands", undefined, seedsTo(3)],
+  ["L", "none", undefined, [1]],
 ];
-const random = CASES.flatMap(([size, water, seeds]) =>
-  Array.from({ length: seeds }, (_, k) => ({
-    label: `${size} ${water} ${k + 1}`,
+function seedsTo(n: number): number[] {
+  return Array.from({ length: n }, (_, k) => k + 1);
+}
+const random = CASES.flatMap(([size, water, players, seeds]) =>
+  seeds.map((seed) => ({
+    label: `${size} ${water} ${players ?? "all"} ${seed}`,
     water,
     size,
-    seed: k + 1,
+    players,
+    seed,
   })),
 );
 const cache = new Map<string, GameMap>();
@@ -64,6 +83,7 @@ const mapOf = (c: (typeof random)[number]): GameMap => {
       size: c.size,
       water: c.water,
       activePlayers: 4,
+      ...(c.players === undefined ? {} : { players: c.players }),
     });
     cache.set(c.label, map);
   }
@@ -103,6 +123,16 @@ function withRecruits(h: HeroState): HeroState {
   return { ...h, army: [...h.army, ...more] as HeroState["army"] };
 }
 
+/** The fights a start has, and what each holds. */
+const FIGHTS = 3;
+const kindOf = (prize: MapObject | undefined): string =>
+  prize?.data["chest"] === true
+    ? "chest"
+    : prize?.data["artifact"] !== undefined
+      ? "trinket"
+      : String(prize?.data["resource"]);
+const recruited = heroes.map(withRecruits);
+
 /** The first fights by each start: the nearest start's. */
 function byStart(map: GameMap): MapObject[][] {
   const starts = startTownsOf(map);
@@ -134,33 +164,101 @@ describe("a start's first fights", { timeout: HEAVY_TIMEOUT }, () => {
     const count = (label: string, map: GameMap): void => {
       byStart(map).forEach((list, k) => {
         starts++;
-        if (list.length === 2) full++;
-        expect(list.length, `${label} start ${k}`).toBeLessThanOrEqual(2);
+        if (list.length === FIGHTS) full++;
+        expect(list.length, `${label} start ${k}`).toBeLessThanOrEqual(FIGHTS);
       });
     };
     for (const c of random) count(c.label, mapOf(c));
-    // A start walled in by its own guards may lack the room for both.
+    // A small island or a start walled in may lack the room for all.
     expect(starts).toBeGreaterThan(80);
-    expect(full / starts).toBeGreaterThan(0.93);
+    expect(full / starts).toBeGreaterThan(0.85);
     for (const { label, map } of named())
-      for (const list of byStart(map)) expect(list.length, label).toBe(2);
+      for (const list of byStart(map))
+        expect(list.length, label).toBeGreaterThanOrEqual(2);
   });
 
-  it("are barely won by a starting army, well with the first recruits", () => {
+  it("are seen from the gate, in front of any harder guard", () => {
+    /** Per start: the fights in first sight, and those within 8 cells. */
+    const looks: Array<{ label: string; seen: number; near: number }> = [];
+    const look = (label: string, map: GameMap): void => {
+      const w = map.width;
+      const guards = guardsOf(map);
+      const fair = new Set(
+        guards.filter((g) => {
+          const foe = [
+            { creature: creatureOf(g), count: Number(g.data["count"]) },
+          ];
+          return recruited.every((h) => battleOdds(h, foe).ratio >= 0.9);
+        }),
+      );
+      const harder = zonesOfControl({
+        ...map,
+        objects: map.objects.filter((o) => !fair.has(o)),
+      });
+      for (const t of startTownsOf(map)) {
+        const ride = travelCosts(map, t.x, t.y, { avoid: harder });
+        const open = [...fair].filter(
+          (g) => (ride[g.y * w + g.x] ?? Infinity) <= 1.5 * DAY_MP,
+        );
+        looks.push({
+          label: `${label} at ${t.x},${t.y}`,
+          seen: open.filter((g) => inSight(g.x - t.x, g.y - t.y, HERO_SIGHT))
+            .length,
+          near: open.filter((g) => apart(g, t) <= 8).length,
+        });
+      }
+    };
+    const share = (ok: (l: (typeof looks)[number]) => boolean): number =>
+      looks.filter(ok).length / looks.length;
+    for (const c of random.filter(
+      (r) => r.water === "none" || r.water === "coast",
+    ))
+      look(c.label, mapOf(c));
+    // A start hemmed in by harder guards may have none (one in thirty).
+    expect(share((l) => l.seen >= 1)).toBeGreaterThan(0.95);
+    expect(share((l) => l.near >= 2)).toBeGreaterThan(0.95);
+    // Before: 3% of the starts had three in sight, 15% had none.
+    expect(share((l) => l.seen >= 2)).toBeGreaterThan(0.9);
+    expect(share((l) => l.seen >= 3)).toBeGreaterThan(0.7);
+    expect(share((l) => l.near >= 3)).toBeGreaterThan(0.9);
+    // Seas leave a start less ground.
+    looks.length = 0;
+    for (const c of random.filter(
+      (r) => r.water === "inland" || r.water === "islands",
+    ))
+      look(c.label, mapOf(c));
+    expect(share((l) => l.seen >= 1)).toBeGreaterThan(0.85);
+    expect(share((l) => l.seen >= 2)).toBeGreaterThan(0.6);
+    // The named maps, as drawn.
+    looks.length = 0;
+    for (const { label, map } of named()) look(label, map);
+    for (const l of looks) expect(l.seen, l.label).toBeGreaterThanOrEqual(1);
+    expect(share((l) => l.seen >= 2)).toBeGreaterThan(0.9);
+  });
+
+  it("rise from one for a starting army to two for its first recruits", () => {
     expect(heroes.length).toBeGreaterThanOrEqual(12);
     const check = (label: string, map: GameMap): void => {
+      const byId = new Map(map.objects.map((o) => [o.id, o]));
       for (const o of firstFights(map)) {
         const def = getCreature(creatureOf(o));
         expect(isGentleGuard(def), `${label} ${def.id}`).toBe(true);
         const foe = [{ creature: def.id, count: Number(o.data["count"]) }];
-        for (const h of heroes) {
+        const kind = kindOf(byId.get((o.data["guards"] as string[])[0] ?? ""));
+        heroes.forEach((h, i) => {
           const what = `${label} ${o.id}: ${def.id} for ${h.heroClass}`;
-          // 0.9 is the border of "Risky" and "An even fight".
           const alone = battleOdds(h, foe).ratio;
-          expect(alone, what).toBeGreaterThan(0.72);
-          expect(alone, what).toBeLessThan(1.08);
-          expect(battleOdds(withRecruits(h), foe).odds, what).toBe("likely");
-        }
+          const helped = battleOdds(recruited[i] as HeroState, foe).odds;
+          if (kind === "gold") {
+            // 0.9 is the border of "Risky" and "An even fight".
+            expect(alone, what).toBeGreaterThan(0.8);
+            expect(alone, what).toBeLessThan(1.2);
+            expect(helped, what).toBe("likely");
+          } else {
+            expect(alone, what).toBeLessThan(0.9);
+            expect(["likely", "even"], what).toContain(helped);
+          }
+        });
       }
     };
     for (const c of random) check(c.label, mapOf(c));
@@ -169,7 +267,7 @@ describe("a start's first fights", { timeout: HEAVY_TIMEOUT }, () => {
       for (const seed of [1, 2, 3]) check(label, rollGuards(map, seed));
   });
 
-  it("hold a pile in plain sight, a day's ride out past no other fight", () => {
+  it("hold one good thing behind them, a day's ride out past no other fight", () => {
     const check = (label: string, map: GameMap): void => {
       const w = map.width;
       const byId = new Map(map.objects.map((o) => [o.id, o]));
@@ -183,9 +281,9 @@ describe("a start's first fights", { timeout: HEAVY_TIMEOUT }, () => {
       );
       for (const o of firstFights(map)) {
         const held = (o.data["guards"] as string[]).map((id) => byId.get(id));
-        expect(held.length, `${label} ${o.id}`).toBe(1);
         const pile = held[0] as MapObject;
-        expect(pile.data["type"], o.id).toBe("resource-pile");
+        expect(["gold", "chest", "trinket"], o.id).toContain(kindOf(pile));
+        expect(held, o.id).toHaveLength(1);
         expect(apart(pile, o), o.id).toBe(1);
         // Every open cell beside the pile is the guard's ground.
         const blocked = objectBlockedSet(map);
@@ -210,16 +308,26 @@ describe("a start's first fights", { timeout: HEAVY_TIMEOUT }, () => {
     for (const { label, map } of named()) check(label, map);
   });
 
-  it("are the same for every start: strength and pile", () => {
+  it("are the same for every start: strength and prize", () => {
     for (const c of random.filter((r) => r.size !== "L")) {
       const map = mapOf(c);
       const byId = new Map(map.objects.map((o) => [o.id, o]));
       const of = (o: MapObject): string => {
-        const pile = byId.get((o.data["guards"] as string[])[0] ?? "");
-        return `${String(pile?.data["resource"])} ${String(pile?.data["amount"])}`;
+        const p = byId.get((o.data["guards"] as string[])[0] ?? "");
+        const what = kindOf(p);
+        // The trinkets differ, so a map has more of them to find.
+        return what === "trinket"
+          ? what
+          : `${what} ${String(p?.data["amount"])}`;
       };
       const kinds = new Set(firstFights(map).map(of));
-      expect(kinds.size, c.label).toBeLessThanOrEqual(2);
+      expect(kinds.size, c.label).toBeLessThanOrEqual(FIGHTS);
+      for (const o of firstFights(map)) {
+        const p = byId.get((o.data["guards"] as string[])[0] ?? "");
+        const id = p?.data["artifact"];
+        if (typeof id === "string")
+          expect(artifactTier(id), `${c.label} ${id}`).toBeLessThanOrEqual(2);
+      }
     }
   });
 

@@ -201,6 +201,12 @@ function artifactValue(id: string | undefined, fallback: number): number {
   return a?.value ?? fallback;
 }
 
+/** A small artifact to wear, for a start's first fights (bead bzc.325.4). */
+export function rollTrinket(rng: Rng): Record<string, unknown> {
+  const artifact = pickArtifact(rng, "trinket", 2);
+  return { artifact, value: artifactValue(artifact, GRADE_VALUES.trinket) };
+}
+
 /** A spell of the tier (battle spells, Tidal Wave on a naval map), or undefined. */
 export function pickSpell(rng: Rng, tier: number): string | undefined {
   const list = battleSpellsOfTier(

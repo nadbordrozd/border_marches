@@ -125,14 +125,16 @@ const startTowns = (map: GameMap): MapObject[] =>
 // Bead bzc.321.5 (MAP_COMPOSITION.md 20): two small fights by each start, in
 // clearings of the woods, with the loose things placed after them; and no
 // guard or dwelling beside its like, so guards and huts hold other creatures.
+// Bead bzc.325.4: three first fights by each start, in sight of its gate,
+// with the loose things placed after them.
 const DRY: Record<string, string> = {
-  "S:1": "5ea39938",
-  "S:2": "6bd5ed40",
-  "S:3": "59778cca",
-  "M:1": "f2bcc515",
-  "M:2": "7bc959b0",
-  "M:3": "45f7e821",
-  "L:1": "b1561c6f",
+  "S:1": "6c4f96b4",
+  "S:2": "c68f19ba",
+  "S:3": "6eb5fda4",
+  "M:1": "1d7aafcc",
+  "M:2": "823cb0cc",
+  "M:3": "f4224e90",
+  "L:1": "86b5ed37",
 };
 
 describe(

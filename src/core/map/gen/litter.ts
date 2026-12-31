@@ -13,8 +13,9 @@
  *    of piles, a chest and sometimes an artifact behind that one guard
  *    (raised to its class by what it holds); a way through gets a guard by
  *    distance, weak at the starts.
- * 2. First fights (gen/first-fights.ts, bead bzc.321.5): by every start
- *    the same two small guards, each over a pile, within a day's ride.
+ * 2. First fights (gen/first-fights.ts, beads bzc.321.5, bzc.325.4): by
+ *    every start the same three small guards in sight of its gate, over
+ *    gold, a chest and a trinket.
  * 3. Loose things: resource piles beside the roads, by the mines and in
  *    nooks, with some chests and campfires.
  * 4. Empty patches: a stretch of open ground with too little on it gets
@@ -46,8 +47,8 @@ import { DAY_MP, startTownsOf, travelCosts } from "../fairness.ts";
 import { isPassable, objectCells } from "../types.ts";
 import type { GameMap, MapObject, Obstacle } from "../types.ts";
 import type { MapObjectRow } from "../../../data/mapObjects.ts";
-import { rollContents } from "./contents.ts";
-import type { GenConfig } from "./config.ts";
+import { rollContents, rollTrinket } from "./contents.ts";
+import type { FirstPrize, GenConfig } from "./config.ts";
 import { placeFirstFights } from "./first-fights.ts";
 import { fortifyObjects } from "./fortify.ts";
 import { guardTarget, ringOf, stackFor } from "./guards.ts";
@@ -170,6 +171,8 @@ export function furnishMap(
   const objectAt = new Map<number, MapObject>();
   /** Cells no guard's zone of control may reach. */
   const quiet = new Uint8Array(n);
+  /** Shore cells of a naval map: only a first fight's guard may reach them. */
+  const shore = new Uint8Array(n);
   const towns: number[] = [];
   const monsters: number[] = [];
   for (const o of map.objects) {
@@ -214,7 +217,7 @@ export function furnishMap(
     // A naval map's shore keeps its landings and docks.
     if (naval && around(i).some((j) => map.cells[j]?.terrain === "water")) {
       banned[i] = 1;
-      quiet[i] = 1;
+      shore[i] = 1;
     }
   }
 
@@ -398,21 +401,28 @@ export function furnishMap(
   const bc = lc.bottlenecks;
   const crng = createRng(deriveSeed(map.seed, "furnish:bottlenecks"));
   const chokes = bc.share > 0 ? crng.shuffle(findChokepoints(map)) : [];
-  /** Whether a guard on `g` keeps off towns, guards and quiet open cells. */
+  /**
+   * Whether a guard on `g` keeps off towns, guards and quiet open cells;
+   * a start's first fight may stand a cell nearer its town, and by a shore.
+   */
   const quietAt = (
     g: number,
     open: (i: number) => boolean,
-    clearance = cfg.objects.guardTownClearance,
+    first = false,
   ): boolean =>
-    !towns.some((t) => cheb(t, g) <= clearance) &&
+    !towns.some(
+      (t) => cheb(t, g) <= cfg.objects.guardTownClearance - (first ? 1 : 0),
+    ) &&
     !monsters.some((m) => cheb(m, g) <= 1) &&
-    [g, ...around(g)].every((j) => quiet[j] !== 1 || !open(j));
+    [g, ...around(g)].every(
+      (j) => !open(j) || (quiet[j] !== 1 && (first || shore[j] !== 1)),
+    );
   /** Whether a guard may stand on `g` (its zone of control included). */
-  const post = (g: number): boolean =>
+  const post = (g: number, first = false): boolean =>
     ground[g] === 1 &&
     !objectAt.has(g) &&
     !pickupAt.has(g) &&
-    quietAt(g, () => true);
+    quietAt(g, () => true, first);
   const placeGuard = (g: number, data: Record<string, unknown>): MapObject => {
     const x = g % w;
     const obj: MapObject = {
@@ -543,15 +553,13 @@ export function furnishMap(
     for (const j of [m.y * w + m.x, ...around(m.y * w + m.x)]) holding[j] = 1;
   };
   let free = freePrizes(holding);
-  /** Whether a guard at `g` near the starts takes a free prize away. */
-  const takesPrize = (g: number): boolean => {
-    if (nearest(g) > near) return false;
+  /** Whether a guard at `g` near the starts takes free prizes away. */
+  const takesPrize = (g: number, spare = 0): boolean => {
+    // A cell of a clearing had no way to it when the ways were measured.
+    if (![g, ...around(g, 4)].some((i) => nearest(i) <= near)) return false;
     const next = holding.slice();
     for (const j of [g, ...around(g)]) next[j] = 1;
-    const after = freePrizes(next);
-    if (after < free) return true;
-    free = after;
-    return false;
+    return freePrizes(next) < free - spare;
   };
 
   // 1. Bottlenecks.
@@ -560,7 +568,7 @@ export function furnishMap(
     const days = nearest(c.cell);
     if (!Number.isFinite(days)) continue;
     const g = [c.cell, ...around(c.cell)]
-      .filter(post)
+      .filter((i) => post(i))
       .sort((a, b) => cheb(a, c.cell) - cheb(b, c.cell) || a - b)[0];
     if (g === undefined) continue;
     const ring = ringOf(days);
@@ -596,6 +604,22 @@ export function furnishMap(
     banned[i] = obstacle === "none" ? 0 : 1;
     return was;
   };
+  const prize = (rng: Rng, holds: FirstPrize): Thing | undefined => {
+    if (holds === "chest") {
+      const row = rowOf("chest");
+      return row === undefined ? undefined : roll(rng, row);
+    }
+    if (holds !== "trinket") return pile(rng, holds);
+    const row = rowOf("loose-artifact");
+    const taken = new Set(map.objects.map((o) => o.data["artifact"]));
+    let got = rollTrinket(rng);
+    // One the map does not hold yet, where there is one.
+    for (let k = 0; k < 8 && taken.has(got["artifact"]); k++)
+      got = rollTrinket(rng);
+    return row === undefined
+      ? undefined
+      : { row, data: { ...row.data, type: row.type, ...got } };
+  };
   const first = placeFirstFights(
     {
       map,
@@ -608,23 +632,61 @@ export function furnishMap(
       corridor,
       objectAt,
       around,
-      post,
+      post: (g) => post(g, true),
       room,
+      loose: (i) => {
+        const o = objectAt.get(i);
+        return (
+          lc.movePiles && o?.data["type"] === "resource-pile" && !held.has(o.id)
+        );
+      },
+      roomFor: (i, shut) => {
+        const zone = map.zones?.[i];
+        const cells = around(i, 6).filter(
+          (c) =>
+            !shut.has(c) &&
+            holding[c] !== 1 &&
+            map.zones?.[c] === zone &&
+            around(c).some((j) => walk[j] === 1 && holding[j] !== 1) &&
+            fits(c),
+        );
+        return cells.reduce(
+          (a, c) => (a < 0 || cheb(c, i) < cheb(a, i) ? c : a),
+          -1,
+        );
+      },
+      move: (from, to) => {
+        const o = objectAt.get(from);
+        if (o === undefined) return;
+        o.x = to % w;
+        o.y = (to - o.x) / w;
+        objectAt.delete(from);
+        objectAt.set(to, o);
+        const k = prizes.indexOf(from);
+        if (k >= 0) prizes[k] = to;
+        pickupAt.delete(from);
+        pickupAt.add(to);
+        walk[from] = 1;
+        walk[to] = 0;
+        banned[from] = 0;
+        banned[to] = 1;
+      },
+      kept: (i) => held.has(objectAt.get(i)?.id ?? ""),
       takesPrize,
-      // In a wall it may stand a cell nearer a town than in the open.
-      quietAt: (g) =>
-        quietAt(g, (i) => ground[i] === 1, cfg.objects.guardTownClearance - 1),
+      quietAt: (g) => quietAt(g, (i) => ground[i] === 1, true),
       turn,
-      putPile: put,
+      putPrize: put,
       putGuard: (g, data) => {
         const m = placeGuard(g, data);
         hold(m);
+        for (const id of data["guards"] as string[]) held.add(id);
+        free = freePrizes(holding);
         return m;
       },
     },
     cfg,
     createRng(deriveSeed(map.seed, "furnish:first-fights")),
-    pile,
+    prize,
   );
   report.firstFights.push(...first.map((m) => m.id));
 

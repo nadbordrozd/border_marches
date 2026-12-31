@@ -25,6 +25,7 @@ import {
 import {
   daysToGrowth,
   dwellingStrip,
+  growthLine,
   growthNote,
   RECRUIT_ALL_BLOCKED,
   recruitAllSummary,
@@ -344,6 +345,11 @@ describe("dwellingStrip", () => {
     const s = start("humans");
     const first = dwellingStrip(s.towns["t0"]!).find((d) => !d.built)!;
     const def = buildingDef("humans", first.building)!;
+    const { growth } = getCreature(first.creature);
+    // The Build window says so before it stands (bead bzc.325.4).
+    expect(growthLine(s.towns["t0"]!, first.creature)).toBe(
+      `${growth} at once, then +${growth} a week`,
+    );
     let next = s;
     for (const need of def.requires) {
       if (!next.towns["t0"]!.buildings.includes(need)) {
@@ -357,7 +363,10 @@ describe("dwellingStrip", () => {
       (d) => d.building === first.building,
     )!;
     expect(after.built).toBe(true);
-    expect(after.available).toBe(getCreature(first.creature).growth);
+    expect(after.available).toBe(growth);
+    expect(growthLine(next.towns["t0"]!, first.creature)).toBe(
+      `+${growth} a week`,
+    );
   });
 
   it("counts the +50% growth of a growth building", () => {

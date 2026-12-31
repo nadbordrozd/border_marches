@@ -570,10 +570,10 @@ bzc.250 re-checked the guards' XP under attrition (BALANCE.md 19.4). The
 estimate left out the Learning Stones and the chest's XP near home, which
 the measurement of 9.2 counts.
 
-### 9.6 The first fights (bead bzc.321.5)
+### 9.6 The first fights (beads bzc.321.5 and bzc.325.4)
 
-Two small fights stand by nearly every start (MAP_COMPOSITION.md 20). Both
-together pay 741 XP (median of the starts that have both; p10 610, p90 1043,
+Bead bzc.321.5 put two small fights by nearly every start
+(MAP_COMPOSITION.md 20). Both together paid 741 XP (median of the starts that have both; p10 610, p90 1043,
 most 1155): alone they rarely reach level 2 (1000 XP). The supply of 9.2,
 measured the same way (`--guard-scale 1`) right before and after, p10 /
 median / p90:
@@ -591,6 +591,24 @@ at the ends of weeks 1 (3) and 2 (5), and fall by one at the end of week 4 (9
 to 8). The later drop has two likely causes, not separated: the tour spends
 capped fights on the small guards, and other creatures of the same strength
 hold less health.
+
+Bead bzc.325.4 made them three, over gold, a chest and a trinket. Measured the
+same way right before and after, p10 / median / p90:
+
+| By         | Guard XP before          | Guard XP now             | Total before             | Total now                |
+| ---------- | ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| Day 2      | 710 / 917 / 1043         | 678 / 856 / 1080         | 1741 / 2908 / 4654       | 1934 / 3006 / 4823       |
+| End week 1 | 1432 / 1809 / 2200       | 1523 / 1861 / 2172       | 2834 / 4753 / 8234       | 3512 / 5482 / 9023       |
+| End week 2 | 4700 / 6190 / 7477       | 4687 / 5861 / 7206       | 7261 / 9940 / 16,697     | 7517 / 10,337 / 16,935   |
+| End week 4 | 12,497 / 15,538 / 18,350 | 12,646 / 14,584 / 17,648 | 16,726 / 21,746 / 29,818 | 17,565 / 21,613 / 30,762 |
+
+The guarded chest lifts the first week, most for the poorest starts: 65 of the
+70 end it at level 3 or more, 55 before. The median levels stay (2, 3, 5 and 8
+at day 2 and weeks 1, 2 and 4). Against the supply before bead bzc.321.5 the
+total is 11% lower at the end of week 2 and 10% lower at the end of week 4.
+Decision (bead bzc.321.20): the later weeks' XP stays as it is. The only
+median level this costs is one at week 4, a fair price for a first week of
+fights that can be won.
 
 ## 10. Changes
 

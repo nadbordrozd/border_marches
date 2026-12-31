@@ -32,6 +32,12 @@ export function everySize<T>(value: T): Record<MapSize, T> {
 export type PlayerCount = 2 | 3 | 4;
 
 /**
+ * What a start's first fight holds (`litter.firstFights`): a pile of a
+ * resource, a treasure chest, or a small artifact to wear.
+ */
+export type FirstPrize = "gold" | "wood" | "ore" | "chest" | "trinket";
+
+/**
  * The setup screen's Water (docs/design/NAVAL.md 8.1, bead bzc.155):
  * "none" is today's generator byte for byte (its lakes and short coasts are
  * scenery); "coast" a real coast whose sea ships sail; "inland" a sea in
@@ -887,19 +893,24 @@ export interface GenConfig {
      */
     patches: ReadonlyArray<{ side: number; open: number; things: number }>;
     /**
-     * Each start's first fights (bead bzc.321.5), one an entry: small
-     * guards over one pile each, the same for every start.
+     * Each start's first fights (beads bzc.321.5 and bzc.325.4), one an
+     * entry, weakest first: small guards in sight of its gate over one
+     * good thing each, the same for every start.
      */
     firstFights: ReadonlyArray<{
       /** Strength in recruit weeks (guardClasses.ts recruitWeek). */
       weeks: number;
       /** Tiers its creature may come from, one drawn for the map. */
       tiers: readonly number[];
-      /** The pile's resource. */
-      pile: string;
+      holds: FirstPrize;
       /** Movement points from the start it stands at, as near as fits. */
       from: number;
     }>;
+    /**
+     * A loose pile where a first fight's guard would reach it moves a few
+     * cells aside (never on a named map: its piles stay as drawn).
+     */
+    movePiles: boolean;
   };
 
   movement: {
@@ -1419,14 +1430,16 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
       { side: 8, open: 40, things: 3 },
       { side: 10, open: 60, things: 5 },
     ],
-    // About 2250 and 2430 fight value: on the border of "Risky" and "An
-    // even fight" for a starting army (rated 1930 to 2190), which should
-    // barely win with real losses; a likely win with the town's first
-    // recruits. Below the weakest other guard (about 3120).
+    // About 2080, 3120 and 3810 fight value, by measured battles
+    // (MAP_COMPOSITION section 20.5): the first a starting army wins alone,
+    // losing about a fifth; the others ask for the town's first recruits,
+    // who win losing about a tenth and a seventh.
     firstFights: [
-      { weeks: 0.65, tiers: [1], pile: "gold", from: 500 },
-      { weeks: 0.7, tiers: [1, 2, 3], pile: "wood", from: 900 },
+      { weeks: 0.6, tiers: [1], holds: "gold", from: 400 },
+      { weeks: 0.9, tiers: [2, 3], holds: "chest", from: 500 },
+      { weeks: 1.1, tiers: [1, 3], holds: "trinket", from: 650 },
     ],
+    movePiles: true,
   },
 
   movement: {

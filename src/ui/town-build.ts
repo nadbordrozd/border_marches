@@ -15,7 +15,6 @@ import { buildingSprite } from "../assets/town-panorama.ts";
 import {
   buildingShown,
   buildStatus,
-  growthText,
   heroInTownOf,
   isDemo,
   shipBuyReason,
@@ -43,6 +42,7 @@ import {
   townBuildGroups,
 } from "./town-hall.ts";
 import type { BuildCard, BuildLine } from "./town-hall.ts";
+import { growthLine } from "./town-dwellings.ts";
 import { buildingOnLand } from "./town-panorama.ts";
 
 /** What the player left the dialog to do; null: just closed it. */
@@ -284,7 +284,7 @@ function detailView(
     const line = el(
       "p.gm-build-note.gm-build-creature-line",
       img(`portrait-${c.sprite}`),
-      `${c.plural}, tier ${c.tier}: ${growthText(c.growth)}`,
+      `${c.plural}, tier ${c.tier}: ${growthLine(town, c.id)}`,
     );
     setTip(line, () => creatureTip(c.id));
     pane.append(line);

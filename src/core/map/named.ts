@@ -1048,7 +1048,14 @@ function buildFrom(def: NamedMapDef): GameMap {
   const byHand = def.gen?.guardsByHand === true;
   furnishMap(
     map,
-    byHand ? { ...cfg, litter: { ...cfg.litter, firstFights: [] } } : cfg,
+    {
+      ...cfg,
+      litter: {
+        ...cfg.litter,
+        movePiles: false,
+        ...(byHand ? { firstFights: [] } : {}),
+      },
+    },
     clear,
     freeBelow,
   );

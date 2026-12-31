@@ -80,8 +80,9 @@ describe("the first hero", { timeout: HEAVY_TIMEOUT }, () => {
   });
 });
 
-describe("from the gate, the start's two first fights", () => {
-  // Bead bzc.321.5 measures them on the map; this walks the real hero there.
+describe("from the gate, the start's first fights", () => {
+  // Beads bzc.321.5 and bzc.325.4 (three a start where they fit) measure them
+  // on the map; this walks the real hero there.
   const seats = (n: number) =>
     Array.from({ length: n }, (_, i) => ({
       kind: i === 0 ? ("human" as const) : ("ai" as const),
@@ -101,7 +102,8 @@ describe("from the gate, the start's two first fights", () => {
       const starts = startTownsOf(map).length;
       const s = newGame(map, { players: seats(starts) });
       const fights = s.map.objects.filter((o) => o.data[FIRST_FIGHT] === true);
-      expect(fights).toHaveLength(2 * starts);
+      expect(fights.length).toBeGreaterThan(2 * starts);
+      expect(fights.length).toBeLessThanOrEqual(3 * starts);
       // What lies on the way is picked up or visited in passing.
       s.collected = s.map.objects
         .filter((o) =>
@@ -120,7 +122,7 @@ describe("from the gate, the start's two first fights", () => {
         expect(near.length, `seat ${p.id}`).toBeGreaterThanOrEqual(2);
         for (const o of near) taken.add(o.id);
       }
-      expect(taken.size).toBe(2 * starts);
+      expect(taken.size).toBe(fights.length);
     },
     HEAVY_TIMEOUT,
   );

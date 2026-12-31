@@ -1833,7 +1833,8 @@ async function pinScreens() {
         const h = g.state().heroes.find((x) => x.id === g.selectedHero());
         for (const [dx, dy] of [[2, 1], [-2, 1], [2, -1], [-2, -1], [1, 2], [-1, -2]]) {
           const p = g.cellToClient(h.x + dx, h.y + dy);
-          if (p) return p;
+          // Not under the card, which lies over the hero's side at times.
+          if (p && document.elementFromPoint(p.x, p.y)?.tagName === 'CANVAS') return p;
         }
         return null;
       })()`);

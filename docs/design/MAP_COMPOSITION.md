@@ -525,7 +525,8 @@ week 4 21,500; week 5 31,000. A player may play better than the battle AI.
 
 A last pass over the finished map (named maps: after their edits), from its
 own random streams; it moves and renames nothing (the first fights alone may
-clear a few cells of a wood or range).
+clear a few cells of a wood or range, plant a few trees, and shift a random
+map's loose pile a few cells).
 
 1. **Bottlenecks** (`src/core/map/chokepoints.ts`: a cell with walls within
    two cells on both sides whose guard's zone of control splits the open
@@ -535,8 +536,8 @@ clear a few cells of a wood or range).
    class. A way through gets a guard by ring (`choke: true`, no class). Left
    open: those in a town's yard, and those whose guard would take a mine or
    loose pickup from a start's first two days.
-2. **First fights** (bead bzc.321.5, section 20): two small guards by every
-   start, each over a pile.
+2. **First fights** (beads bzc.321.5 and bzc.325.4, section 20): three small
+   guards in sight of every start, over gold, a chest and a trinket.
 3. **Loose things:** five piles for every start within two days (the same
    list), then by the mines (1-2), beside the roads and in nooks (1.2 per 100
    open cells each), chests and campfires (0.4). Each is worth less than its
@@ -1323,7 +1324,7 @@ Warlord's Hold in the north.
   (every named map without `demo`); those that check a map is sound loop over
   `NAMED_MAPS`. `players: 2` on the definition only feeds the generator.
 
-## 20. Beads bzc.321.5 and bzc.264: two small fights by each start, no repeats
+## 20. Beads bzc.321.5, bzc.264 and bzc.325.4: three fair fights by each start, no repeats
 
 A walk round two starts found 43 guards within 16 cells: 36 Deadly, 7 Risky,
 and the same guards and huts side by side. The user on guards (2026-12-05):
@@ -1333,7 +1334,7 @@ mines you have to buy some units from you town and you'll probably still take
 losses. attrition is the key mechanic in the game." So many Deadly guards by a
 start are meant, and none was weakened.
 
-### 20.1 Measured first
+### 20.1 Measured first (bead bzc.321.5)
 
 ```text
 node tests/sim/run.mjs ./tests/start-fights.ts     # no battles: the map card's rating
@@ -1364,26 +1365,38 @@ guards sat low in Risky (own strength 0.59 of the guard's, median).
 
 ### 20.2 The first fights (`gen/first-fights.ts`)
 
-- **Two a start, the same for every start:** one over gold, one over wood, of
-  0.65 and 0.7 recruit weeks (about 2250 and 2430 fight value;
-  `litter.firstFights`). A starting army is rated 1930 to 2190, so alone the
-  fights lie on the border of "Risky" and "An even fight" (0.9), and with
-  recruits every class rates them "Likely victory". The weakest other guard
-  is about 3120, and no other guard changed its strength.
+Bead bzc.321.5 set two a start, of 0.65 and 0.7 recruit weeks over gold and
+wood. A player's review (seed 77001, the Realm) then found no fight worth
+having in sight, so bead bzc.325.4 made them three and moved them to where the
+player looks: from the gate there is always a next thing to fight for.
+
+| Fight  | Recruit weeks | Fight value | Tiers  | Holds                       | Meant for               |
+| ------ | ------------: | ----------: | ------ | --------------------------- | ----------------------- |
+| First  |           0.6 |        2080 | 1      | gold                        | the starting army alone |
+| Second |           0.9 |        3120 | 2 or 3 | a treasure chest            | the first recruits      |
+| Third  |           1.1 |        3810 | 1 or 3 | a trinket (another a start) | the first recruits      |
+
+- **The same for every start:** strength and prize, and the creature where
+  it can be. No other guard changed its strength. The chest gives the first
+  level; the trinket is something to wear.
 - **Creatures:** "gentle" ones, tame creatures that walk up and trade blows
-  (no shots, spells or first strike, Speed 6 or less): the first of tier 1,
-  the second of a tier from 1 to 3 drawn for the map. They are drawn with the
-  map's other guards.
-- **Where:** within 1.2 days of the start, reached past no other guard. The
-  pile lies where the guard's zone of control covers every side of it.
-- **Clearings:** the ground by a start has almost no such nook, so the pile
-  and its guard may stand in a clearing cut into a wood or a range (at most
-  five cells). A clearing never opens a way or a landing, and rocks it leaves
-  thin turn to forest.
-- **Coverage:** of 192 starts counted (S 1-24, SM 1-12, M and M Coast 1-8, M
-  Islands 1-12) 181 have both, nine have one and two none: starts shut in by
-  other guards. Every start of the named maps has both.
-- The Grand Tour, whose guards are drawn by hand, has none.
+  (no shots, spells or first strike, Speed 6 or less), drawn with the map's
+  other guards.
+- **Where:** in the first sight of the start's hero (6 cells) where they fit,
+  else as near to it as they do, within 1.2 days and reached past no other
+  guard. The three spots are chosen together, since the nearest one for each
+  in turn left the last out of sight.
+- **A nook for each:** the prize lies where the guard's zone of control covers
+  every side of it. The ground by a start has almost none, so one is made: a
+  clearing of a few cells cut into a wood or a range, or on open ground a few
+  trees planted at the prize's back.
+- **What it never does:** shut a cell in, or put one behind a harder guard;
+  take a free mine or pile from a start within two days; open a landing, a
+  harder guard's prize, or a way that saves more than 0.6 of a day; stand on
+  a road or a corridor. A random map's loose pile in the guard's reach moves a
+  few cells aside; a named map's piles stay as drawn.
+- **Seeds:** a seed gives another map near its starts than before. The Grand
+  Tour, whose guards are drawn by hand, has none and did not change.
 
 ### 20.3 No creature twice within 12 cells
 
@@ -1414,11 +1427,69 @@ had to repeat. Now tier 2 has five (Notary and Crooner join) and tier 4 nine
 Still kept out: flyers, long shooters, creatures that deny retaliation, and
 casters below tier 4.
 
-### 20.5 Cost
+### 20.5 What they cost, by battle (bead bzc.325.4)
 
-Generation takes about a quarter more processor time (medians: S 313 to 388
-ms, SM 311 to 410, M 934 to 1239, L 3149 to 4051; one busy machine). Experience: ECONOMY.md
-9.6.
+```text
+node tests/sim/run.mjs ./tests/sim/first-fights.ts --by class      # or --by creature, --chain 1
+```
+
+Single battles by the engine and the battle AI of Quick combat: each of the 12
+hero classes against every creature a first fight may be, in its stacks, on two
+battlefields (2448 battles). Each cell: battles won, share of the army's fight
+value lost in a win (mean), and the worst class's mean loss.
+
+| Guard, recruit weeks | Starting army alone | With the first recruits |
+| -------------------- | ------------------- | ----------------------- |
+| 0.6                  | 99%, 19%, 40%       | 100%, 4%, 12%           |
+| 0.9                  | 45%, 46%, 76%       | 100%, 9%, 19%           |
+| 1.1                  | 13%, 50%, 85%       | 100%, 13%, 27%          |
+
+- The first is what the user asked of the weakest guards, won alone and with
+  losses; the other two ask for the town's recruits.
+- All three in a row with the recruits of day 1 and nothing bought since (six
+  runs a class): no run of 72 lost a fight, and 39% (Mortician) to 98%
+  (Weatherwitch) of the army is left, most 60-90%. At 1.15 weeks two runs lost
+  the third fight, at 1.25 four.
+- The Weatherwitch's and the Enchanter's spells spare their armies most of the
+  losses; the undead classes pay most.
+
+### 20.6 First sight, before and after
+
+```text
+node tests/sim/run.mjs ./tests/start-fights.ts --sight 1 --only M --players 2,3,4 --seeds 6
+```
+
+A fair fight here is one that every class with its first recruits rates "An
+even fight" or better, reached past no harder guard. S and SM with eight
+seeds, M six, L three, XL two, for 2, 3 and 4 players (L and XL 2 and 4):
+
+| Maps         | Starts | Fair fights in first sight, 0 / 1 / 2 / 3+: before | now                | Mean before, now | Three within 8 cells before, now |
+| ------------ | -----: | -------------------------------------------------- | ------------------ | ---------------- | -------------------------------- |
+| S, SM        |    144 | 19 / 71 / 45 / 9                                   | 2 / 15 / 20 / 107  | 1.3, 2.7         | 54%, 90%                         |
+| M dry        |     54 | 8 / 30 / 16 / 0                                    | 1 / 1 / 10 / 42    | 1.2, 2.9         | 61%, 98%                         |
+| M Coast      |     54 | 17 / 23 / 11 / 3                                   | 1 / 6 / 8 / 39     | 1.0, 2.7         | 63%, 93%                         |
+| M Inland Sea |     54 | 9 / 31 / 12 / 2                                    | 4 / 12 / 5 / 33    | 1.1, 2.3         | 39%, 80%                         |
+| M Islands    |     54 | 8 / 33 / 11 / 2                                    | 1 / 12 / 15 / 26   | 1.1, 2.2         | 26%, 81%                         |
+| L            |     18 | 2 / 12 / 4 / 0                                     | 0 / 2 / 1 / 15     | 1.1, 2.9         | 61%, 100%                        |
+| XL           |     12 | 4 / 5 / 2 / 1                                      | 2 / 1 / 2 / 7      | 1.0, 2.3         | 59%, 92%                         |
+| Named maps   |     19 | 2 / 11 / 6 / 0                                     | 0 / 1 / 5 / 13     | 1.2, 2.7         | 42%, 90%                         |
+| All          |    409 | 69 / 216 / 107 / 17                                | 11 / 50 / 66 / 282 | 1.2, 2.6         | 50%, 89%                         |
+
+- The median ride to the first, second and third is 0.35, 0.45 and 0.55 days
+  (0.42, 0.56 and 0.7 before). From the Realm's gate on seed 77001 the player
+  saw only 72 Raptors; now also a chest and a gold pile, each behind a fair
+  guard, and a cell out of sight a trinket.
+- They hold gold (36%), a chest (31%), a trinket (25%), the way on (5%) and
+  piles; before, gold (59%), wood (25%) and the way (11%).
+- The starts left with none are hemmed in by harder guards or by water: a few
+  open cells and no room for a nook. Another ground for them needs the zones'
+  own guards or roads to move, which this pass never does.
+
+### 20.7 Cost
+
+Bead bzc.321.5 added about a quarter to the generator's processor time; bead
+bzc.325.4 adds nothing that shows beside the noise of a busy machine.
+Experience: ECONOMY.md 9.6.
 
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
