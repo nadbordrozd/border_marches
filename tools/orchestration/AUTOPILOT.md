@@ -20,10 +20,13 @@ export PATH="$HOME/.local/pulp-wars-tools/beads:$PATH"
    same files: name in each prompt the files that the others own.
 5. **Review** the diff and look at the screenshots yourself, in
    `.orchestration/evidence/<bead-id>/`.
-6. **Integrate**, with `VITEST_MAX_WORKERS=4` in front of `integrate.sh` while
-   another project loads the computer (until bzc.321.18 is published). Then,
-   with the sha from the PUBLISHED line, run in the background
-   `tools/orchestration/live-check.sh <sha>`:
+6. **Integrate.** `integrate.sh` runs as many test files at once as there are
+   idle processors (at most `VITEST_MAX_WORKERS`, when set). What only timed
+   out it runs again by itself: test files up to 6 times, browser checks whose
+   browser died twice. `TIMEOUT` after all reruns means the computer, not the
+   change: integrate again when it is awake. Only if the same file times out
+   on an awake, quiet computer too, give it to the worker. After PUBLISHED,
+   run in the background `tools/orchestration/live-check.sh <sha>`:
    - `OK`: go on.
    - `BROKEN site`: [revert](#a-publish-broke-the-live-site) at once.
    - `BROKEN deploy`: players still have the old build.

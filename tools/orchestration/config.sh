@@ -19,6 +19,9 @@ CHECK_TYPECHECK="npm run typecheck"
 # The routine unit tier: fast, never whole-game simulations.
 CHECK_UNIT="npx vitest run"
 CHECK_BUILD="npm run build"
+# When nothing but time limits failed, the files that failed are appended to
+# the same command and run again; the number of files at once follows the idle
+# processors, at most VITEST_MAX_WORKERS when that is set (rerun.mjs).
 # Focused tests: the test files named for a bead are appended to this command.
 FOCUSED_TEST_CMD="npx vitest run"
 # Asset hygiene: hash-checked masters and derived files (zero dependencies),
@@ -31,6 +34,9 @@ CHECK_ART="node tools/art/studio-art.mjs validate && node tools/art/ground-bake.
 # matches CHECK_UI_PATHS (extended regular expression). Docs, tests and tools
 # alone skip it, and so does SKIP_CHECKS=1, as every other step.
 CHECK_UI="npm run ui:gate"
+# The same for some of its checks, when only their browser died: --only=<names>
+# is appended. In a folder of its own, so that the whole gate's logs stay.
+CHECK_UI_SOME="npm run ui:gate -- --out=.orchestration/ui/gate-rerun"
 CHECK_UI_PATHS='^(src/|public/|index\.html$|vite\.config\.ts$|package(-lock)?\.json$)|\.css$'
 
 # What integrate.sh runs before publishing, in order (names of the checks above

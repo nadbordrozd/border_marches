@@ -53,4 +53,23 @@ export default tseslint.config(
     files: ["tests/**/*.ts"],
     rules: { "@typescript-eslint/no-non-null-assertion": "off" },
   },
+  {
+    // A clock runs on while the computer sleeps or does something else. (The
+    // awake timer's own test sets a false clock.)
+    files: ["tests/**/*.test.ts"],
+    ignores: ["tests/ui/awake-timer.test.ts"],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        ...[
+          ["performance", "now"],
+          ["Date", "now"],
+        ].map(([object, property]) => ({
+          object,
+          property,
+          message: "Measure work with cpuMs (tests/cpu-time.ts).",
+        })),
+      ],
+    },
+  },
 );

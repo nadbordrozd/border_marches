@@ -27,6 +27,7 @@ import {
   pickup,
   town,
 } from "../game/helpers.ts";
+import { cpuMs } from "../../cpu-time.ts";
 
 /** The attacker always wins without losses (rules plumbing only). */
 const winAll: BattleResolver = (setup) => ({
@@ -305,8 +306,8 @@ describe("AdventureAi iteration 1", () => {
   it("respects the turn budget for simulated fights", () => {
     // A resolver that takes 60 ms a battle and many close calls in view.
     const slow: BattleResolver = (setup) => {
-      const t = Date.now();
-      while (Date.now() - t < 60) {
+      const t = cpuMs();
+      while (cpuMs() - t < 60) {
         // busy
       }
       return winAll(setup);
@@ -325,9 +326,9 @@ describe("AdventureAi iteration 1", () => {
       ),
     );
     const ai = new AdventureAi({ resolver: slow });
-    const t0 = Date.now();
+    const t0 = cpuMs();
     turnActions(s, ai);
-    const ms = Date.now() - t0;
+    const ms = cpuMs() - t0;
     // Six simulations a turn at most (and 500 predicted ms of them),
     // however many close fights are in view.
     expect(ai.simulations).toBeLessThanOrEqual(6);

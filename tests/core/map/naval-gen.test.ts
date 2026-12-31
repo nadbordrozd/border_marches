@@ -34,6 +34,7 @@ import { SEA_GUARD_IDS, SEA_HOMES } from "../../../src/data/sea.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../../src/data/sea-objects.ts";
 import { getCreature, isCreatureId } from "../../../src/data/creatures.ts";
 import { strayDoors } from "./strait-doors.ts";
+import { cpuMs } from "../../cpu-time.ts";
 
 const cache = new Map<string, { map: GameMap; info: GenerateInfo }>();
 function gen(
@@ -581,9 +582,9 @@ describe("generation time per size", { timeout: HEAVY_TIMEOUT }, () => {
   it("makes Islands maps of every size in reasonable time", () => {
     const times: string[] = [];
     for (const size of ["S", "M", "L"] as const) {
-      const t = performance.now();
+      const t = cpuMs();
       const map = generateMap(7, { size, water: "islands" });
-      const ms = performance.now() - t;
+      const ms = cpuMs() - t;
       times.push(`${size} ${Math.round(ms)} ms`);
       expect(map.naval).toBe(true);
       expect(ms).toBeLessThan(60_000);

@@ -32,6 +32,11 @@ everything that is the same for every worker is here.
 - Do not spawn agents.
 - Other workers share this computer. Remember the PID of what you start
   (`$!`) and stop only that, by PID: never `pkill` or `killall`.
+- The scratchpad folder is shared by all workers: use only a sub-folder of it
+  named after your bead, and never write into one you did not make.
+- `VITEST_MAX_WORKERS=<n>` stands in front of each test command
+  (`VITEST_MAX_WORKERS=2 npx vitest run ...`): an `export` does not carry over
+  from one shell call to the next.
 - The Mac sleeps at times, up to 17 minutes. A timeout or a browser that
   gives no answer may be that: look at `pmset -g log | tail`, then run again.
 

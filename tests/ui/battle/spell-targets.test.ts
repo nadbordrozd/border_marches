@@ -22,6 +22,7 @@ import {
   withTargetStatus,
 } from "../../../src/ui/battle/spell-targets.ts";
 import { H, S, battle, withConditions } from "../../core/magic/helpers.ts";
+import { cpuMs } from "../../cpu-time.ts";
 
 const page = (id: string) => ({ id, source: "page" as const });
 
@@ -169,10 +170,10 @@ describe("pages with nothing to aim at", () => {
 
   it("checks the whole book quickly", () => {
     const s = field();
-    const t0 = performance.now();
+    const t0 = cpuMs();
     const book = withTargetStatus(s, heroBook(s, "attacker"));
     expect(book.length).toBeGreaterThan(40);
-    expect(performance.now() - t0).toBeLessThan(1500);
+    expect(cpuMs() - t0).toBeLessThan(1500);
   });
 });
 
