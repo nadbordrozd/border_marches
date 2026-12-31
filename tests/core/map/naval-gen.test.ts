@@ -127,12 +127,14 @@ const startTowns = (map: GameMap): MapObject[] =>
 // guard or dwelling beside its like, so guards and huts hold other creatures.
 // Bead bzc.325.4: three first fights by each start, in sight of its gate,
 // with the loose things placed after them.
+// Bead bzc.323.5: nobody can strike back at Gingerbread Men after a run-up, so
+// they no longer guard start areas (with them in that pool main's pins hold).
 const DRY: Record<string, string> = {
-  "S:1": "6c4f96b4",
-  "S:2": "c68f19ba",
-  "S:3": "6eb5fda4",
+  "S:1": "92cdd062",
+  "S:2": "0455bd5c",
+  "S:3": "3d8a84c4",
   "M:1": "1d7aafcc",
-  "M:2": "823cb0cc",
+  "M:2": "f18bd539",
   "M:3": "f4224e90",
   "L:1": "86b5ed37",
 };

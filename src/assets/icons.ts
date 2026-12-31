@@ -660,6 +660,9 @@ export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {};
 export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {
   // Nap Time's sleep, which nothing ends early (bead bzc.319).
   napping: "asleep",
+  // The Candy Kingdom's builds (bead bzc.323.5).
+  loose: "quickened",
+  uncaught: "fired-up",
 };
 
 /**
@@ -696,6 +699,15 @@ export const FEAT_ICON_ALIASES: Readonly<
   "one-thing-led-to-another": {
     name: "One Thing Led to Another",
     from: ["spell", "boom-barrel"],
+  },
+  "you-cant-catch-me": {
+    name: "You Can't Catch Me",
+    from: ["spell", "sugar-rush"],
+  },
+  "one-big-bite": { name: "One Big Bite", from: ["spell", "slice-of-cake"] },
+  "while-you-were-sleeping": {
+    name: "While You Were Sleeping",
+    from: ["spell", "nap-time"],
   },
 };
 

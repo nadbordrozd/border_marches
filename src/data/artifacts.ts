@@ -636,7 +636,7 @@ const ROWS: ArtifactDef[] = [
     "Flypaper Ribbon",
     "pocket",
     4000,
-    "The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds.",
+    "An enemy that attacks one of your stacks, from near or far, cannot walk until the end of the next round.",
     [sw("flypaper-ribbon")],
   ),
   // FACTION_DWARVES 5.2 (it made Steam until bead bzc.307).

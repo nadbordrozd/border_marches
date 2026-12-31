@@ -37,6 +37,7 @@ import {
   isRangedCreature,
   roundLimitOf,
   roundLimitWinner,
+  ruleUsed,
   sameHex,
 } from "../../core/battle/index.ts";
 import type {
@@ -124,9 +125,17 @@ function factionOf(creatureId: string): FactionDef | null {
   return FACTIONS.find((f) => f.id === def.faction) ?? null;
 }
 
-function activatedNote(id: string, stack: BattleStack): string | null {
+function activatedNote(
+  id: string,
+  stack: BattleStack,
+  state: BattleState,
+): string | null {
   const def = abilityDef(id);
-  if (def.act === undefined) return null;
+  // A rule that works once a battle by itself (Nighty-Night).
+  if (def.act === undefined)
+    return ruleUsed(state, stack.side, `${id}:${stack.id}`)
+      ? "Used this battle."
+      : null;
   const every = def.everyTurn === true;
   const used = !every && stack.abilitiesUsed.includes(id);
   // Plain words, as the action bar's hover card says it (UI2-05).
@@ -140,7 +149,10 @@ function activatedNote(id: string, stack: BattleStack): string | null {
 }
 
 /** Every ability of the stack with where it came from and its full text. */
-export function abilityLines(stack: BattleStack): AbilityLine[] {
+export function abilityLines(
+  stack: BattleStack,
+  state: BattleState,
+): AbilityLine[] {
   const c = stack.creature;
   const own = isCreatureId(c.id)
     ? creatureAbilities(getCreature(c.id))
@@ -166,7 +178,7 @@ export function abilityLines(stack: BattleStack): AbilityLine[] {
       name: def.name,
       text: def.description,
       source,
-      activated: activatedNote(id, stack),
+      activated: activatedNote(id, stack, state),
     });
   }
   return out.sort((a, b) => rank[a.source] - rank[b.source]);
@@ -328,7 +340,7 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
           text: abilityDef(abilityId).description,
         };
 
-  const abilities = abilityLines(stack);
+  const abilities = abilityLines(stack, state);
   const faction = stack.native ? factionOf(c.id) : null;
   const birthright = faction?.birthright
     ? { name: faction.birthright.name, text: faction.birthright.text }

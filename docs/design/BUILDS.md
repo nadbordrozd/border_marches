@@ -22,21 +22,24 @@ skill. A hero holds six skills of three ranks.
 before they are there, and is then in every draft until taken. The earliest
 is level 6, the usual one level 9.
 
-| Mighty feat              | Needs                                  | What changes                                                         |
-| ------------------------ | -------------------------------------- | -------------------------------------------------------------------- |
-| Who's Next?              | Onslaught 3, Vanguard 1                | A stack that destroys another in melee takes an extra turn           |
-| Two at a Time            | Marksmanship 3, Lookout 1              | The strongest shooter shoots twice each turn                         |
-| Ask Questions Later      | Riposte 3, Bulwark 2                   | Your stacks strike back before the blow lands                        |
-| Three Cheers             | Banner 3, Drill Sergeant 1             | In round 3 every stack may take an extra turn                        |
-| And Again!               | Drill Sergeant 3, Vanguard 1           | The Command works twice a battle                                     |
-| One for All              | Covenant 2, Greencraft 2 (Enchanter)   | A Sworn stack's partner strikes the same enemy too, for half damage  |
-| As I Was Saying          | Drill Sergeant 2, Riposte 2 (Restless) | A stack that gets up strikes every enemy next to it as if whole      |
-| Seconds, Please          | Onslaught 3, Riposte 2 (Restless)      | Stacks that heal from the damage they deal attack twice              |
-| Joint and Several        | Quietus 2, Horology 2                  | A debt falling due hits the enemies next to the debtor as hard       |
-| Room for One More        | Quietus 3, Deep Wells 2 (Restless)     | Skeletons worth 15% of all the dead join after a battle won          |
-| Pass It On               | Lucky Streak 3, Onslaught 1            | Luck used goes to your next stack to act                             |
-| Incoming!                | Drill Sergeant 2, Vanguard 1 (Horde)   | Goblins strike what they are thrown at, harder the farther they flew |
-| One Thing Led to Another | Stormcalling 3, Marksmanship 1         | Every stack that dies blows up, and hurts your enemies next to it    |
+| Mighty feat              | Needs                                      | What changes                                                                   |
+| ------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------ |
+| Who's Next?              | Onslaught 3, Vanguard 1                    | A stack that destroys another in melee takes an extra turn                     |
+| Two at a Time            | Marksmanship 3, Lookout 1                  | The strongest shooter shoots twice each turn                                   |
+| Ask Questions Later      | Riposte 3, Bulwark 2                       | Your stacks strike back before the blow lands                                  |
+| Three Cheers             | Banner 3, Drill Sergeant 1                 | In round 3 every stack may take an extra turn                                  |
+| And Again!               | Drill Sergeant 3, Vanguard 1               | The Command works twice a battle                                               |
+| One for All              | Covenant 2, Greencraft 2 (Enchanter)       | A Sworn stack's partner strikes the same enemy too, for half damage            |
+| As I Was Saying          | Drill Sergeant 2, Riposte 2 (Restless)     | A stack that gets up strikes every enemy next to it as if whole                |
+| Seconds, Please          | Onslaught 3, Riposte 2 (Restless)          | Stacks that heal from the damage they deal attack twice                        |
+| Joint and Several        | Quietus 2, Horology 2                      | A debt falling due hits the enemies next to the debtor as hard                 |
+| Room for One More        | Quietus 3, Deep Wells 2 (Restless)         | Skeletons worth 15% of all the dead join after a battle won                    |
+| Pass It On               | Lucky Streak 3, Onslaught 1                | Luck used goes to your next stack to act                                       |
+| Incoming!                | Drill Sergeant 2, Vanguard 1 (Horde)       | Goblins strike what they are thrown at, harder the farther they flew           |
+| One Thing Led to Another | Stormcalling 3, Marksmanship 1             | Every stack that dies blows up, and hurts your enemies next to it              |
+| You Can't Catch Me       | Vanguard 3, Onslaught 2 (Kingdom)          | Every Candy stack runs home after it attacks, and hits harder until it is hurt |
+| One Big Bite             | Onslaught 3, Drill Sergeant 2 (Nutcracker) | One stack strikes every blow of Crack!                                         |
+| While You Were Sleeping  | Horology 3, Ambush 1 (Kingdom)             | Double damage to enemies that are asleep, Dazed or Frozen                      |
 
 **Long shots.** Beyond 8 hexes a shot does half damage
 ([RULES_V2.md](RULES_V2.md) 1.8). Marksmanship 3 lifts that, and Two at a
@@ -113,20 +116,47 @@ its luck with Double or Nothing keeps the jinx.
 keep out of a straight line of 4 hexes from the mob; shoot the small stacks
 before they arrive.
 
-## The other three
+## The Candy Kingdom
+
+| Build (class)                                     | Fantasy                | Pieces                                                                                                                                     | Together   | Mighty moment                                                                                                                       | State |
+| ------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| **Flypaper** (Nutcracker, no magic)               | Nobody leaves the shop | Sticky, Lasso; Crack!; Pile On; Peppermint Archers with Sitting Ducks; Flypaper Ribbon; Drill Sergeant, Vanguard                           | L9, week 4 | Four stacks Crack! the one that is stuck, and then all four do it again (And Again!)                                                | now   |
+| **One Big Bite** (Nutcracker, no magic)           | One enormous sweet     | One great stack of Gummy Bears or Rock Candy Dragons, and something small to stick the enemy; Onslaught, Drill Sergeant; Whetstone Pendant | L9, week 4 | The Dragon bites five times in one Crack!, and a horde of trolls is crumbs (One Big Bite)                                           | now   |
+| **Straight from the Oven** (Nutcracker, no magic) | Catch me if you can    | Gingerbread Men, Lasso, the Dragon's wings; Vanguard, Onslaught; Hot from the Oven, The Four O'Clock                                       | L6 to 9    | The whole army raids the enemy line and is home again, everyone they hit is stuck, and the next raid is harder (You Can't Catch Me) | now   |
+| **Bedtime** (Confectioner)                        | Hush, now              | Sugarplums with Nighty-Night; Brain Freeze, Sugar Crash, Nap Time; Horology, Ambush; Long Echo                                             | L9, week 4 | The whole enemy army sleeps, and every blow is double (While You Were Sleeping)                                                     | now   |
+
+Before bead bzc.323.5 Stuck was worth a quarter more damage, running home
+saved only the walk, and a sleeping enemy was hit no harder than one awake.
+
+**Early** the first creatures do more: Gingerbread Men with a run-up are gone
+before the answer, the Archers do half as much again to what is stuck, a Sugarplum puts
+the first she hits to sleep, and the Confectioner starts with Ambush.
+
+**Not measured yet:** the prices that pay for it, 50 gold for a Gingerbread
+Man and 600 for a Sugarplum. Just before them the Kingdom won 27 of 40
+battles early and 30 of 40 mid ([BALANCE.md](BALANCE.md)), so the next wide
+run looks at it first.
+
+**Waiting pays only at home.** Runners wait because the enemy must come to
+them, one stuck stack at a time; the other three builds walk in.
+
+**Tricks to find:** with the Flypaper Ribbon enemy shooters stick too, and
+the Archers love it; Late Bell and Sugar Crash wake Pile On as well; leave a
+Sugarplum's sleeper alone, or send the hardest hitter first; stacks nobody
+can strike back at (Gingerbread Men, Wranglers) keep what running home gave
+them; Come In, Dear sets the next victim beside the Bears.
+
+**The way out:** Defend pulls a stuck stack free, and for a round nothing
+sticks to it; one that has slept is not put to sleep again at once; stand
+where they started and they cannot get home; one arrow and the runners' extra
+Attack is gone; keep many stacks, as Crack! breaks only one.
+
+## The other two
 
 When they come together: the first pieces work in week 1 or 2; a build without
 magic is whole with its tier 5 creatures and mighty feat, around level 9 in
 week 4; a spell build when its level 4 and 5 spells are learnt (hero levels 6
 and 9, guild levels 4 and 5), in weeks 3 to 5.
-
-### Candy Kingdom
-
-| Build                                             | Fantasy                | Pieces                                                                       | Mighty moment                                       | State                                                    |
-| ------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
-| **Flypaper** (Nutcracker, no magic)               | Nobody leaves the shop | Sticky, Lasso, Flypaper Ribbon, Crack!, Pile On, Sitting Ducks               | Everything is stuck and the Archers take their time | Now; planned: Pile On doubles against Stuck              |
-| **Straight from the Oven** (Nutcracker, no magic) | Catch me if you can    | Gingerbread Men, Hot from the Oven, Drum Major's Baton, Vanguard, And Again! | The nut cracks twice                                | Now, thin; planned: a payoff for running home            |
-| **Bedtime** (Confectioner)                        | Hush, now              | Late Bell, Sugar Crash, Brain Freeze, Nap Time, Horology                     | The whole enemy sleeps while you carve              | Now; planned: a feat for blows on stacks that cannot act |
 
 ### Deepforge
 
@@ -184,15 +214,27 @@ and 9, guild levels 4 and 5), in weeks 3 to 5.
 | Boomshaman: one cast, then a plain fighter                            | Boom Stick: what it attacks is blown back, too far away to strike back |
 | Stink Bomb silenced goblins the Launch Ramp had thrown clear          | It does nothing to a stack it does not hurt                            |
 
+**Fixed for the Candy Kingdom (bead bzc.323.5)**
+
+| Was                                                               | Now                                                 |
+| ----------------------------------------------------------------- | --------------------------------------------------- |
+| Pile On: a quarter more against anything slow                     | Half as much again against Stuck                    |
+| Run, Run: the raiders were struck back at                         | With a run-up, gone before the answer               |
+| Sugarplum: one cast, then a plain fighter                         | Nighty-Night: the first she attacks falls asleep    |
+| Flypaper Ribbon: did nothing for Candy, whose touch sticks anyway | Whoever attacks you sticks, shooters too            |
+| Long Echo: one more round for an Echo, true but tiny              | Your spells' effects last a round longer            |
+| A stack raided every round from out of reach never got to act     | Defend pulls it free, and it stays free for a round |
+| Confectioner's Silver Tongue: nothing in a battle                 | Ambush                                              |
+
 **Still open**
 
-| What                                    | Why nobody picks it                                                             | For                |
-| --------------------------------------- | ------------------------------------------------------------------------------- | ------------------ |
-| Soaked Powder, Chain Lightning          | Only see Drenched, one guest spell                                              | Deepforge          |
-| Burr, Green Thumb                       | Only see Thorned and Mending: guest spells, the Thornmail Vest, the Hot Springs | Lost World         |
-| Long Echo, Mirror Ward                  | True but tiny                                                                   | Candy; Realm later |
-| Quick Study, Wayfinder for might heroes | Pay late or never; fine as fillers                                              | -                  |
-| Silver Tongue                           | Cheaper things, no moment; neutrals that join would be one                      | An adventure bead  |
+| What                                    | Why nobody picks it                                                             | For               |
+| --------------------------------------- | ------------------------------------------------------------------------------- | ----------------- |
+| Soaked Powder, Chain Lightning          | Only see Drenched, one guest spell                                              | Deepforge         |
+| Burr, Green Thumb                       | Only see Thorned and Mending: guest spells, the Thornmail Vest, the Hot Springs | Lost World        |
+| Mirror Ward                             | True but tiny                                                                   | Realm later       |
+| Quick Study, Wayfinder for might heroes | Pay late or never; fine as fillers                                              | -                 |
+| Silver Tongue                           | Cheaper things, no moment; neutrals that join would be one                      | An adventure bead |
 
 Older text that the code never had: Lookout 3 showing an enemy hero's army
 on hover (CONTENT_HEROES 1). The table there now says what the code does.

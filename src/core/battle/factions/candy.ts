@@ -12,6 +12,10 @@
  *
  * The cut Sugar Rush, Reel In, Afters and Long Pull stay registered: old
  * battle saves carry them.
+ *
+ * The mighty feats of the Kingdom's builds (docs/design/BUILDS.md): You
+ * Can't Catch Me here and in engine.ts (returnHome), One Big Bite in
+ * common.ts (stampede), While You Were Sleeping in src/data/feats.ts alone.
  */
 
 import { COMMANDS } from "../../../data/classes.ts";
@@ -28,6 +32,7 @@ import {
 } from "../registry.ts";
 import type { Effects } from "../registry.ts";
 import { stackTotalHp } from "../resolve.ts";
+import { ruleUsed } from "../rules.ts";
 import { clockText } from "../standard.ts";
 import type { ActTarget, BattleStack, BattleState, StackId } from "../types.ts";
 import {
@@ -45,6 +50,10 @@ import {
 export const STUCK_CLOCK = 2;
 /** Tight Knot: the clock of a Taffy Wrangler's own Stuck. */
 export const TIGHT_KNOT_CLOCK = 3;
+/** Run, Run: after a run this long he is gone before the answer. */
+export const RUN_IN = 2;
+/** You Can't Catch Me: the Attack each run home adds. */
+export const HOME_ATTACK = 4;
 /** Reel In: range and HP per Wrangler (FACTION_CANDY 5, 5.1). */
 export const REEL_IN_RANGE = 6;
 export const LONG_PULL_RANGE = 8;
@@ -116,8 +125,36 @@ export function registerCandy(): void {
     polarity: "bane",
     defaultClock: STUCK_CLOCK,
     cannotWalk: true,
-    text: (c) =>
-      `Cannot walk ${stuckClockText(c.clock)}; it may still attack a stack next to it, shoot, cast and act, and other rules may still move it.`,
+    refusedBy: "loose",
+    text: (c) => `Cannot walk ${stuckClockText(c.clock)}. Defend to pull free.`,
+    // The way out: a turn spent on Defending, and then a round in which
+    // nothing sticks, so nobody is held a whole battle from out of reach.
+    onDefend(fx, holder, c) {
+      fx.endCondition(holder, c.uid);
+      fx.addCondition(holder, { kind: "loose" });
+    },
+  });
+  registerConditionKind({
+    id: "loose",
+    name: "Pulled Free",
+    school: "clock",
+    polarity: "boon",
+    defaultClock: 2,
+    text: (c) => `Nothing sticks to it ${stuckClockText(c.clock)}.`,
+  });
+  // You Can't Catch Me: what a stack has gained by running home unhurt.
+  registerConditionKind({
+    id: "uncaught",
+    name: "Uncaught",
+    school: "clock",
+    polarity: "boon",
+    defaultClock: null,
+    endsOnDamage: true,
+    text: (c) => `+${c.size} Attack until something hurts it.`,
+    attackModifier(ctx, holder, c) {
+      if (holder.id !== ctx.attacker.id || c.size === 0) return null;
+      return { source: "uncaught", label: "Uncaught", amount: c.size };
+    },
   });
 
   // --- Birthright ----------------------------------------------------------
@@ -142,8 +179,57 @@ export function registerCandy(): void {
   registerAbility({
     id: "run-run",
     name: "Run, Run",
-    description: "Strikes and runs back to where he started.",
+    description:
+      "Strikes and runs home. After a run of 2 or more hexes nobody can strike back.",
     strikeAndReturn: true,
+    preventsRetaliation(ctx, owner) {
+      return owner.id === ctx.attacker.id && (ctx.run ?? 0) >= RUN_IN;
+    },
+  });
+
+  // The feat You Can't Catch Me gives it to every native (resolver.ts).
+  registerAbility({
+    id: "you-cant-catch-me",
+    name: "You Can't Catch Me",
+    description:
+      "Runs home after it attacks, and gains 4 Attack each time until something hurts it.",
+    strikeAndReturn: true,
+    onReturnHome(fx, ownerId) {
+      const old = fx
+        .stack(ownerId)
+        .conditions.find((c) => c.kind === "uncaught");
+      if (old !== undefined) fx.feedCondition(ownerId, old.uid, HOME_ATTACK);
+      else
+        fx.addCondition(ownerId, {
+          kind: "uncaught",
+          size: HOME_ATTACK,
+          maxSize: 99,
+        });
+    },
+  });
+
+  registerAbility({
+    id: "nighty-night",
+    name: "Nighty-Night",
+    description:
+      "Once a battle, what she attacks falls asleep until something hurts it.",
+    onStrike(ctx, owner) {
+      if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
+      // Her own attack only: not a Command's Strike.
+      if (ctx.run === undefined) return null;
+      const spent = `nighty-night:${owner.id}`;
+      if (ruleUsed(ctx.state, owner.side, spent)) return null;
+      const target = ctx.defender.id;
+      // Through its next turn, whether that is in this round or the next.
+      return (fx) => {
+        if (!fx.isAlive(target)) return;
+        const acted = turnOver(fx.state, target);
+        const clock = acted ? 2 : 1;
+        // One that will not sleep does not cost her the lullaby.
+        if (fx.addCondition(target, { kind: "asleep", clock }).landed)
+          fx.useRule(owner.side, spent);
+      };
+    },
   });
 
   registerAbility({
@@ -211,7 +297,7 @@ export function registerCandy(): void {
     id: "sitting-ducks",
     name: "Sitting Ducks",
     description:
-      "The Peppermint Archers' shots deal 50% more damage to a Stuck stack.",
+      "The Peppermint Archers' shots deal +50% damage to a Stuck stack.",
     damageMultiplier(ctx, owner) {
       if (owner.id !== ctx.attacker.id || ctx.kind !== "shot") return null;
       return bearsKind(ctx.defender, "stuck")

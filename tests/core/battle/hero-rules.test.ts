@@ -945,40 +945,42 @@ describe("condition-kind rules", () => {
     expect(mod(withRules(s, "attacker", ["quickstep"]))).toBe(4);
   });
 
-  rule("flypaper-ribbon", "a stack's first retaliation sticks", () => {
-    const s = withRules(
-      patch(patch(board(), "d0", { count: 200, initialCount: 200 }), "a1", {
-        count: 100,
-        initialCount: 100,
-      }),
-      "defender",
-      ["flypaper-ribbon"],
-    );
-    const { d, fx: r } = fx(s);
+  rule("flypaper-ribbon", "whoever attacks a stack sticks", () => {
+    const many = { count: 200, initialCount: 200 };
+    const plain = patch(patch(board(), "d0", many), "a1", many);
+    const ribbon = withRules(plain, "defender", ["flypaper-ribbon"]);
+    const clock = (s: BattleState, kind: "melee" | "shot") => {
+      const { d, fx: r } = fx(s);
+      r.strikeKind("a1", "d0", kind, 0);
+      r.resolveReactions();
+      return cond(d.toState(), "a1", "stuck")?.clock;
+    };
+    expect(clock(plain, "melee")).toBeUndefined();
+    expect(clock(ribbon, "melee")).toBe(2);
+    expect(clock(ribbon, "shot")).toBe(2);
+    // The side's own attacks stick nothing.
+    const mine = withRules(plain, "attacker", ["flypaper-ribbon"]);
+    const { d, fx: r } = fx(mine);
     r.strikeKind("a1", "d0", "melee", 0);
     r.resolveReactions();
-    expect(cond(d.toState(), "a1", "stuck")?.clock).toBe(2);
-    // Only the first retaliation of each stack in a battle.
-    const later = patch(
-      {
-        ...d.toState(),
-        round: 2,
-        stacks: d
-          .toState()
-          .stacks.map((x) => (x.id === "a1" ? { ...x, conditions: [] } : x)),
-      },
-      "d0",
-      { retaliatedThisRound: false, retaliationsThisRound: 0 },
-    );
-    const again = fx(later);
-    again.fx.strikeKind("a1", "d0", "melee", 0);
-    again.fx.resolveReactions();
-    expect(cond(again.d.toState(), "a1", "stuck")).toBeUndefined();
-    expect(
-      again.d.events.some(
-        (e) => e.type === "retaliation" && e.stackId === "d0",
-      ),
-    ).toBe(true);
+    expect(cond(d.toState(), "a1", "stuck")).toBeUndefined();
+  });
+
+  rule("long-echo", "a spell's effects last a round longer", () => {
+    const s = board({ magic: { power: 2, mana: 50, pages: ["treacle"] } });
+    const clocks = (st: BattleState, kind: string, by: "page" | "item") => {
+      const { d, fx: r } = fx(st);
+      d.acting = { side: "attacker", by, school: "clock", fuelFactor: 2 };
+      r.addCondition("d0", { kind, size: 1, clock: 1 });
+      return cond(d.toState(), "d0", kind)?.clock;
+    };
+    const echo = withRules(s, "attacker", ["long-echo"]);
+    expect(clocks(s, "slowed", "page")).toBe(1);
+    expect(clocks(echo, "slowed", "page")).toBe(2);
+    expect(clocks(echo, "slowed", "item")).toBe(1);
+    // Never a lost turn more, nor a debt that falls due later.
+    expect(clocks(echo, "dazed", "page")).toBe(1);
+    expect(clocks(echo, "reckoning", "page")).toBe(1);
   });
 
   rule("scalding", "spent Steam leaves Burning of 5 x its size", () => {
@@ -1220,13 +1222,13 @@ describe("mighty feats", () => {
   });
 });
 
+/** Played in builds-candy.test.ts, on whole hand-built battles. */
+for (const id of ["you-cant-catch-me", "one-big-bite"]) covered.add(id);
+
 describe("profile switches (adventure to battle)", () => {
-  // fuel-uses-plus-1 and echo-adds-2 are read by the resolver adapter.
+  // fuel-uses-plus-1 is read by the resolver adapter.
   rule("fuel-uses-plus-1", "two Fuels per battle", () => {
     expect(PROFILE_SWITCH_CHECK("fuel-uses-plus-1").fuelMax).toBe(2);
-  });
-  rule("echo-adds-2", "Echo adds 2 rounds", () => {
-    expect(PROFILE_SWITCH_CHECK("echo-adds-2").echoRounds).toBe(2);
   });
 });
 

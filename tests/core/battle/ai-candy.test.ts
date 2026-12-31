@@ -258,9 +258,20 @@ describe("the Commands", () => {
       ),
       "d0",
     );
-    const a = heroAct(chooseAiAction(s));
-    expect(a.act).toBe("crack");
-    expect(a.targets).toEqual([{ stack: "d0" }]);
+    // The first may run round for an unanswered blow (Run, Run) before it.
+    let cur = s;
+    let a = chooseAiAction(cur);
+    for (
+      let i = 0;
+      i < 4 && a.type !== "heroAct" && cur.round === s.round;
+      i++
+    ) {
+      cur = applyAction(cur, a).state;
+      a = chooseAiAction(cur);
+    }
+    expect(cur.round).toBe(s.round);
+    expect(heroAct(a).act).toBe("crack");
+    expect(heroAct(a).targets).toEqual([{ stack: "d0" }]);
   });
 
   it("Come In, Dear pulls the enemy shooter, not the brute", () => {

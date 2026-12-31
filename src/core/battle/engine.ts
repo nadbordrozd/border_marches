@@ -1226,6 +1226,12 @@ function returnHome(
   if (!findPath(d.toState(), id, home)) return;
   d.beginStep({ actorId: id, targetIds: [] });
   d.within(null, STRIKE_AND_RETURN, () => walkTo(d, fx, id, home));
+  for (const a of d.get(id).creature.abilities) {
+    const def = ability(a);
+    if (!def.onReturnHome || !fx.isAlive(id) || !sameHex(d.get(id).hex, home))
+      continue;
+    d.within(null, `ability:${a}`, () => def.onReturnHome?.(fx, id));
+  }
   fx.resolveReactions();
 }
 
@@ -1432,6 +1438,12 @@ export function applyAction(
         const def = ability(a);
         if (!def.onDefend || !fx.isAlive(id)) continue;
         d.within(null, `ability:${a}`, () => def.onDefend?.(fx, id));
+      }
+      // And of what it bears: a Stuck stack pulls free (FACTION_CANDY 3).
+      for (const c of s.conditions) {
+        const def = conditionKind(c.kind);
+        if (!def.onDefend || !fx.isAlive(id)) continue;
+        d.within(null, `condition:${c.kind}`, () => def.onDefend?.(fx, id, c));
       }
       break;
     }

@@ -773,7 +773,7 @@ export const CONFECTIONER: HeroClassDef = {
     },
     6,
   ),
-  startingSkills: ["horology", "silver-tongue"],
+  startingSkills: ["horology", "ambush"],
   startingPage: "appointment",
   command: "come-in-dear",
   startingArmy: [

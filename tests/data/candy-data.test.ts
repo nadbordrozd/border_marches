@@ -63,8 +63,9 @@ describe("Candy Kingdom roster (section 4)", () => {
     // Gingerbread Men at 44 gold since balance round 6 (BALANCE.md 12);
     // deeper tiers 4-6 since bzc.253 (BALANCE.md 17); the Taffy Wrangler
     // 230, the Sugarplum 470 and the Gummy Bear 1350 since balance round 7
-    // (BALANCE.md 20: the Kingdom won 60% pooled).
-    expect(week).toEqual([10385, 0, 0, 1.5, 8415.5]);
+    // (BALANCE.md 20: the Kingdom won 60% pooled); the Gingerbread Man 50 and
+    // the Sugarplum 600 since bead bzc.323.5 gave them more to do.
+    expect(week).toEqual([10995, 0, 0, 1.5, 8415.5]);
   });
 
   it("abilities registered, sweets for remains, sprites as section 10.2", () => {
@@ -73,7 +74,7 @@ describe("Candy Kingdom roster (section 4)", () => {
       ["run-run"],
       ["sitting-ducks"],
       ["lasso"],
-      [],
+      ["nighty-night"],
       ["chewy"],
       ["crystal-breath", "flight"],
     ]);
@@ -284,7 +285,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
       "lore power lore defense power lore attack power lore defense",
     );
     expect(nut.startingSkills).toEqual(["bulwark", "vanguard"]);
-    expect(con.startingSkills).toEqual(["horology", "silver-tongue"]);
+    expect(con.startingSkills).toEqual(["horology", "ambush"]);
     expect(con.startingPage).toBe("appointment");
     expect(spellInfo("appointment").school).toBe("clock");
     // Storm is 0 for both; Armour leads the Nutcracker, Clock the Confectioner.

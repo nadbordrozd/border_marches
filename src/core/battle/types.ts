@@ -840,6 +840,7 @@ export type RefusalReason =
   | "gate"
   | "hold"
   | "wary"
+  | "loose"
   | "full"
   | "sameStack"
   | "dead"

@@ -514,7 +514,7 @@ describe("hero model rules carried into the battle", () => {
     ).toBe(70);
   });
 
-  it("Echo adds 2 with the echo-adds-2 switch", () => {
+  it("Echo adds as many rounds as the setup says", () => {
     const s0 = withConditions(basic({ echoRounds: 2 }), "d0", [
       { kind: "venomed", size: 2, clock: 2 },
     ]);

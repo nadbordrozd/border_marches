@@ -101,7 +101,7 @@ uses before one of its stacks acts; it does not use the round's spell.
 | **Bloodstone Ring**                  | Ring   | 5000  | Your strongest stack heals a quarter of the damage it deals, bringing back its dead.                                       |
 | **Leaky Bucket**                     | Head   | 4000  | Your damage spells deal 30% more damage.                                                                                   |
 | **Whetstone Pendant**                | Neck   | 6000  | Your strongest stack deals 25% more damage.                                                                                |
-| **Flypaper Ribbon**                  | Pocket | 4000  | The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds.                        |
+| **Flypaper Ribbon**                  | Pocket | 4000  | An enemy that attacks one of your stacks, from near or far, cannot walk until the end of the next round.                   |
 | **Pocket Boiler**                    | Pocket | 4000  | Your stacks that Defend take half damage from attacks until their next turn.                                               |
 
 ### 3.1 Wonders of the map (6)
@@ -273,7 +273,7 @@ ones this catalogue uses, artifacts, feats and vows together.
 | Scrolls are not destroyed                                      | Bookbinder's Thread (the first each battle); Vow of the Borrowed Book (all, at mana cost, once per battle each) | One cast a round                   |
 | Fuel uses +1                                                   | Vow of Empty Pockets                                                                                            | Fuel 3 per battle                  |
 | Fuel triples                                                   | Bonfire                                                                                                         | Harm and Strike caps               |
-| Echo adds 2                                                    | Long Echo                                                                                                       | Clock 9                            |
+| A side's spell effects last 1 round longer                     | Long Echo                                                                                                       | Clock 9; no Hold, no Reckoning     |
 | Own Storm pages do not harm own stacks                         | Vow of the Pyre                                                                                                 | -                                  |
 | Gates read own stacks at twice their HP                        | Vow of Bare Hands                                                                                               | -                                  |
 

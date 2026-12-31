@@ -1574,9 +1574,14 @@ function conditionWorth(
     case "jinxed":
       worth = (0.01 * s + 0.2) * t * rounds * value;
       break;
+    case "loose":
+      // Its use is in the Stuck it has ended, counted there.
+      worth = 0;
+      break;
     case "venomed":
     case "shielded":
     case "fired-up":
+    case "uncaught":
       worth = 0.05 * s * t * rounds * value;
       break;
     case "mollified":

@@ -59,14 +59,14 @@ is the only creature upgrade the game has.
 
 **Candy**
 
-| Tier | Creature          | Ability                                                          | Drill adds                                       |
-| ---: | ----------------- | ---------------------------------------------------------------- | ------------------------------------------------ |
-|    1 | Gingerbread Man   | Run, Run: strikes and runs back to where he started.             | Bread Oven, Hot from the Oven (as today).        |
-|    2 | Peppermint Archer | Sitting Ducks: +50% damage to stuck stacks (as today).           | Mint Press, Cool Mint: every other volley.       |
-|    3 | Taffy Wrangler    | Lasso: what he attacks cannot retaliate.                         | Pulling Hooks, Tight Knot: Stuck lasts 3 rounds. |
-|    4 | Sugarplum         | Late Bell (cast once): the target acts last.                     | -                                                |
-|    5 | Gummy Bear        | Chewy: the first melee blow each round does half (as today).     | -                                                |
-|    6 | Rock Candy Dragon | Crystal Breath: also hits the stack behind the target. It flies. | -                                                |
+| Tier | Creature          | Ability                                                                                                                               | Drill adds                                       |
+| ---: | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+|    1 | Gingerbread Man   | Run, Run: strikes and runs home; after a run of 2 or more hexes nobody strikes back.                                                  | Bread Oven, Hot from the Oven (as today).        |
+|    2 | Peppermint Archer | Sitting Ducks: +50% damage to stuck stacks (bzc.323.5).                                                                               | Mint Press, Cool Mint: every other volley.       |
+|    3 | Taffy Wrangler    | Lasso: what he attacks cannot retaliate.                                                                                              | Pulling Hooks, Tight Knot: Stuck lasts 3 rounds. |
+|    4 | Sugarplum         | Late Bell (cast once): the target acts last. Nighty-Night (once a battle): what she attacks falls asleep until hurt (bead bzc.323.5). | -                                                |
+|    5 | Gummy Bear        | Chewy: the first melee blow each round does half (as today).                                                                          | -                                                |
+|    6 | Rock Candy Dragon | Crystal Breath: also hits the stack behind the target. It flies.                                                                      | -                                                |
 
 **Deepforge**
 
@@ -630,37 +630,37 @@ Trait lines:
 Ability lines (new or changed; unchanged abilities keep their names, with
 these shorter sentences):
 
-| Ability         | Card text                                                     |
-| --------------- | ------------------------------------------------------------- |
-| Shield Bearer   | Shots at friendly stacks next to it do half damage.           |
-| Covering Fire   | Shoots an enemy that attacks a friend next to it, for half.   |
-| Double Shot     | A second arrow: shots deal 25% more damage.                   |
-| Guard           | Retaliates twice a round.                                     |
-| Two Claws       | Attacks twice.                                                |
-| Wail            | Its shot also hits enemies next to the target for half.       |
-| Charm           | Retaliations against it deal half damage.                     |
-| Well Stitched   | Rises with half of its health.                                |
-| Royal Dread     | What he attacks cannot retaliate.                             |
-| Dirty Fighting  | No retaliation if another goblin stack is next to the target. |
-| Sharp Sticks    | Ignores half of the target's Defense.                         |
-| Splash Bomb     | Also hits enemies next to the target for half.                |
-| Smash           | +50% damage to a stack that has already retaliated.           |
-| Cleave          | Also hits every other enemy next to him for half.             |
-| Run, Run        | Strikes and runs back to where he started.                    |
-| Lasso           | What he attacks cannot retaliate.                             |
-| Tight Knot      | His Stuck lasts 3 rounds.                                     |
-| Crystal Breath  | Also hits the stack behind the target.                        |
-| Shellburst      | Also hits enemies next to the target for half.                |
-| Full Toolbox    | Patch Up heals twice as much.                                 |
-| Armour Piercing | Ignores 40% of the target's Defense.                          |
-| Thick Skin      | Retaliates twice a round.                                     |
-| Takes a Beating | Retaliates twice a round.                                     |
-| Ambush          | When attacked, strikes first.                                 |
-| Skittish        | Strikes and returns to where it started.                      |
-| Torch           | What it hits burns.                                           |
-| Objection       | When attacked, strikes first.                                 |
-| Wind Down       | What it hits loses 1 Speed.                                   |
-| Close Work      | Fights at full strength with enemies next to it.              |
+| Ability         | Card text                                                                     |
+| --------------- | ----------------------------------------------------------------------------- |
+| Shield Bearer   | Shots at friendly stacks next to it do half damage.                           |
+| Covering Fire   | Shoots an enemy that attacks a friend next to it, for half.                   |
+| Double Shot     | A second arrow: shots deal 25% more damage.                                   |
+| Guard           | Retaliates twice a round.                                                     |
+| Two Claws       | Attacks twice.                                                                |
+| Wail            | Its shot also hits enemies next to the target for half.                       |
+| Charm           | Retaliations against it deal half damage.                                     |
+| Well Stitched   | Rises with half of its health.                                                |
+| Royal Dread     | What he attacks cannot retaliate.                                             |
+| Dirty Fighting  | No retaliation if another goblin stack is next to the target.                 |
+| Sharp Sticks    | Ignores half of the target's Defense.                                         |
+| Splash Bomb     | Also hits enemies next to the target for half.                                |
+| Smash           | +50% damage to a stack that has already retaliated.                           |
+| Cleave          | Also hits every other enemy next to him for half.                             |
+| Run, Run        | Strikes and runs home. After a run of 2 or more hexes nobody can strike back. |
+| Lasso           | What he attacks cannot retaliate.                                             |
+| Tight Knot      | His Stuck lasts 3 rounds.                                                     |
+| Crystal Breath  | Also hits the stack behind the target.                                        |
+| Shellburst      | Also hits enemies next to the target for half.                                |
+| Full Toolbox    | Patch Up heals twice as much.                                                 |
+| Armour Piercing | Ignores 40% of the target's Defense.                                          |
+| Thick Skin      | Retaliates twice a round.                                                     |
+| Takes a Beating | Retaliates twice a round.                                                     |
+| Ambush          | When attacked, strikes first.                                                 |
+| Skittish        | Strikes and returns to where it started.                                      |
+| Torch           | What it hits burns.                                                           |
+| Objection       | When attacked, strikes first.                                                 |
+| Wind Down       | What it hits loses 1 Speed.                                                   |
+| Close Work      | Fights at full strength with enemies next to it.                              |
 
 The battle preview already names each modifier it applies, so splash,
 breath and trait bonuses need no new panel. Splash and breath should outline

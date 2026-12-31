@@ -108,7 +108,7 @@ export const RULE_SWITCH_IDS = [
   "hush-unspent-own", // Vow of the Grave
   "fuel-uses-plus-1", // Vow of Empty Pockets
   "fuel-triples", // Bonfire
-  "echo-adds-2", // Long Echo
+  "long-echo", // Long Echo (resolve.ts land)
   "storm-spares-own", // Vow of the Pyre
   "chain-lightning", // Chain Lightning
   "spillover", // Spillover
@@ -143,6 +143,8 @@ export const RULE_SWITCH_IDS = [
   "pass-it-on", // Luck used goes to the next stack (resolve.ts passLuck)
   "incoming", // natives strike where they are thrown (resolver.ts)
   "one-thing-led-to-another", // the dead blow up (resolve.ts kill)
+  "you-cant-catch-me", // natives run home after attacks (resolver.ts)
+  "one-big-bite", // the strongest makes all of Crack! (factions/common.ts)
   // Gates, shooting, timeline, the Command
   "gates-double-hp", // Vow of Bare Hands
   "soaked-powder",
@@ -173,7 +175,7 @@ export const RULE_SWITCH_IDS = [
   "bloodletting",
   "thicker-than-water",
   "blaze-of-glory",
-  // Retaliation reactions (core/battle/resolve.ts retaliate)
+  // Reactions to an attack (core/battle/resolve.ts queueStrikeReactions)
   "flypaper-ribbon", // Flypaper Ribbon (FACTION_CANDY 5.2)
   // Steam (core/battle/factions/dwarves.ts)
   "scalding", // Scalding (FACTION_DWARVES 5.2)

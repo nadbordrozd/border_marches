@@ -319,6 +319,7 @@ export {
   LONG_SHOT_PERCENT,
   hasRule,
   isLongShot,
+  ruleUsed,
 } from "./rules.ts";
 export { SIEGE_CATAPULT_RULE, SIEGE_TOWER_RULE } from "./siege-round.ts";
 export { ARTIFACT_RULE } from "./engine.ts";

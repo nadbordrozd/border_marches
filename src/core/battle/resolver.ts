@@ -109,7 +109,7 @@ export function magicFromProfile(p: HeroBattleProfile): MagicSetup {
     scrollPower: p.scrollPower,
     costPercent: Math.max(1, 100 + p.manaCostPercent),
     fuelMax: p.switches.includes("fuel-uses-plus-1") ? 2 : 1,
-    echoRounds: p.switches.includes("echo-adds-2") ? 2 : 1,
+    echoRounds: 1,
     neverCast,
     ...(noCastRounds !== undefined ? { noCastRounds } : {}),
     ...(Object.keys(p.spellPower ?? {}).length > 0
@@ -155,6 +155,9 @@ function armyFromGame(
     ...(specials.includes(SPECIALS.launchRamp) ? ["launched"] : []),
     ...(flinger ? ["cannonball"] : []),
     ...(profile?.switches.includes("incoming") === true ? ["incoming"] : []),
+    ...(profile?.switches.includes("you-cant-catch-me") === true
+      ? ["you-cant-catch-me"]
+      : []),
     ...(specials.includes(SPECIALS.larder) ? ["larder"] : []),
     ...(specials.includes(SPECIALS.fourOClock) ? ["the-four-oclock"] : []),
     ...(specials.includes(SPECIALS.greatBoiler) ? ["the-great-boiler"] : []),

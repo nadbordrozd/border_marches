@@ -852,7 +852,7 @@ spellbook and in the cast strip (`src/ui/battle/switches.ts`):
 
 - "Fuel, once a battle: uses up one effect on the target to double the
   spell." and "Echo: also makes one effect on the target last 1 round
-  longer.", with the numbers of the Bonfire, second-Fuel and Long Echo feats.
+  longer.", with the numbers of the Bonfire and second-Fuel feats.
 - A button that can do nothing for any spell of the open book, or for the
   chosen spell on any target it can reach, is greyed; its card, or a press,
   gives the reason.

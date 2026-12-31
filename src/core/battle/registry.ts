@@ -320,6 +320,8 @@ export interface ConditionKindDef {
   readonly endsWhenStruck?: boolean;
   /** Ends when the bearer loses HP (Asleep). */
   readonly endsOnDamage?: boolean;
+  /** Does not land on a bearer of this kind (Stuck: one just pulled free). */
+  readonly refusedBy?: string;
   /** One-sentence rule text for tooltips. */
   text(c: Condition): string;
 
@@ -357,6 +359,8 @@ export interface ConditionKindDef {
     c: Condition,
   ): Reaction | null;
   onRoundEnd?(fx: Effects, holder: StackId, c: Condition): void;
+  /** The bearer spends its turn on Defending (Stuck: it pulls free). */
+  onDefend?(fx: Effects, holder: StackId, c: Condition): void;
   onExpire?(fx: Effects, holder: StackId, c: Condition): void;
   /**
    * The bearer was the target of a Heal of `x` (a link kind's heal-sharing
@@ -569,6 +573,8 @@ export interface AbilityDef {
    * a walk after the attack.
    */
   readonly strikeAndReturn?: boolean;
+  /** The owner is back home from its attack (You Can't Catch Me). */
+  onReturnHome?(fx: Effects, owner: StackId): void;
   /**
    * The owner's strike and return comes only when the stack it struck has
    * already taken its turn this round (Fern Dash: it fades after striking a

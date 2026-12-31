@@ -596,8 +596,22 @@ export const KEYWORDS: readonly KeywordDef[] = [
     "stuck",
     "Stuck",
     "Clock bane",
-    "Cannot walk; it may still attack a stack next to it, shoot, cast and act, and pushes and pulls still move it.",
+    "Cannot walk, but can still attack what stands next to it, and shoot. A turn spent on Defend pulls it free.",
     "bane",
+  ),
+  condition(
+    "loose",
+    "Pulled Free",
+    "Clock boon",
+    "Nothing sticks to it for now.",
+    "boon",
+  ),
+  condition(
+    "uncaught",
+    "Uncaught",
+    "Clock boon",
+    "+size Attack until something hurts it.",
+    "boon",
   ),
   condition(
     "steam",

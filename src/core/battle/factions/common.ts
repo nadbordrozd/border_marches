@@ -19,6 +19,7 @@ import {
 import type { Hex } from "../hex.ts";
 import { registerAct } from "../registry.ts";
 import type { Effects } from "../registry.ts";
+import { strongestOf } from "../rules.ts";
 import type {
   ActTarget,
   BattleSide,
@@ -150,7 +151,8 @@ export function registerStampede(): void {
  * Up to C + 1 stacks of the actor's side next to `enemy` each make a melee
  * Strike on it, in turn order; it retaliates once, against the first (the
  * step's reaction rules fire a stack's retaliation once). Stampede and the
- * Nutcracker's Crack! (FACTION_CANDY 7).
+ * Nutcracker's Crack! (FACTION_CANDY 7). With One Big Bite the strongest of
+ * them makes all C + 1 Strikes.
  */
 export function stampede(
   fx: Effects,
@@ -161,10 +163,16 @@ export function stampede(
   const side = fx.sideOf(actorId);
   const n = commandC(fx.state, side) + 1;
   const order = turnOrder(fx.state);
-  const friends = living(fx.state)
-    .filter(
-      (s) => fx.sideOf(s.id) === side && isAdjacent(s.hex, fx.stack(enemy).hex),
-    )
+  const near = living(fx.state).filter(
+    (s) => fx.sideOf(s.id) === side && isAdjacent(s.hex, fx.stack(enemy).hex),
+  );
+  const biggest = strongestOf(near, side)[0];
+  if (biggest !== undefined && fx.hasRule(side, "one-big-bite")) {
+    for (let i = 0; i < n && fx.isAlive(enemy); i++)
+      fx.strike(biggest.id, enemy, { kind: "melee", label });
+    return;
+  }
+  const friends = near
     .sort((a, b) => {
       const ia = order.indexOf(a.id);
       const ib = order.indexOf(b.id);

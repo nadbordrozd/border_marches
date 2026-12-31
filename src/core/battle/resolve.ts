@@ -1386,6 +1386,21 @@ export class Resolver implements Effects {
           order: 100 + order,
         });
     });
+    // Flypaper Ribbon (FACTION_CANDY 5.2): an enemy that attacks a stack of
+    // the side, in melee or with a shot, is Stuck.
+    if (
+      (ctx.kind === "melee" || ctx.kind === "shot") &&
+      ctx.attacker.side !== ctx.defender.side &&
+      hasRule(d, ctx.defender.side, "flypaper-ribbon")
+    )
+      d.trigger(
+        ctx.defender.id,
+        "flypaper-ribbon",
+        idx,
+        (fx) =>
+          void fx.addCondition(ctx.attacker.id, { kind: "stuck", clock: 2 }),
+        { sub: 0, order: 200, onDeath: true },
+      );
     // Retaliation: a reaction of the target, after its on-being-struck.
     const retaliable =
       ctx.kind === "melee" ||
@@ -1464,16 +1479,6 @@ export class Resolver implements Effects {
     d.within(idx, null, () =>
       this.strikeKind(retaliatorId, targetId, "retaliation", 0),
     );
-    // Flypaper Ribbon (FACTION_CANDY 5.2): the first time each stack of
-    // the side retaliates in a battle, the stack it strikes becomes Stuck.
-    const side = d.get(retaliatorId).side;
-    if (
-      hasRule(d, side, "flypaper-ribbon") &&
-      this.useRule(side, `flypaper-ribbon:${retaliatorId}`)
-    )
-      d.within(idx, "flypaper-ribbon", () =>
-        this.addCondition(targetId, { kind: "stuck", clock: 2 }),
-      );
     return true;
   }
 
@@ -2202,6 +2207,17 @@ export class Resolver implements Effects {
         `${target.creature.name ?? target.creature.id} cannot bear ${def.name}`,
       );
     }
+    // 1b. A kind this stack is rid of for now (Stuck, once pulled free).
+    if (
+      def.refusedBy !== undefined &&
+      target.conditions.some((x) => x.kind === def.refusedBy)
+    )
+      return this.refuse(
+        targetId,
+        incoming,
+        "loose",
+        `${conditionKind(def.refusedBy).name}: it is not ${def.name} again yet`,
+      );
     // 2. Gate (tested on every landing, never afterwards).
     if (incoming.gate) {
       const g = incoming.gate;
@@ -2235,6 +2251,17 @@ export class Resolver implements Effects {
       const maker = d.acting.side;
       if (hasRule(d, maker, "links-clockless")) c = { ...c, clock: null };
     }
+    // Long Echo: what the side's spells leave on a stack lasts a round
+    // longer, but not a Hold, nor a debt (it would only fall due later).
+    if (
+      mode === "landed" &&
+      c.clock !== null &&
+      !c.hold &&
+      c.kind !== "reckoning" &&
+      (d.acting?.by === "page" || d.acting?.by === "scroll") &&
+      hasRule(d, d.acting.side, "long-echo")
+    )
+      c = { ...c, clock: Math.min(MAX_CLOCK, c.clock + 1) };
     // The Bulbs: on the side's stacks banes last 1 round less (never less
     // than 1), boons 1 round more.
     if (mode === "landed" && c.clock !== null) {

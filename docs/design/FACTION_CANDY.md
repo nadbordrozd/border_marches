@@ -99,6 +99,10 @@ as ever), casting, abilities that do not walk, Wait and Defend. Other rules
 may still move it: pushes, pulls, swaps and teleports (Launched, Hurl,
 Heave-Ho, the Change Places page, Come In, Dear).
 
+- **The way out** (bead bzc.323.5). A stack that Defends ends its Stuck and
+  is **Pulled Free** (condition `loose`, clock 2): nothing sticks to it until
+  the end of the next round. Raiders that strike from out of reach can cost a
+  stack a turn, never the whole battle.
 - **It is "you cannot leave", never "you cannot come".** Stuck comes from
   melee, so a stuck stack is always one already in contact, and it can
   always hit what holds it. No Candy shot makes it. That is why it is not a
@@ -119,8 +123,8 @@ Heave-Ho, the Change Places page, Come In, Dear).
   factions or schools). Makers: Sticky; the Confectioner's Command Come In,
   Dear (section 7); a new Wonder, the Flypaper Ribbon (section 5.2). Users:
   the Peppermint Archers' Sitting Ducks; the Nutcracker's Command Crack!;
-  the feat Pile On, whose list grows to "a Delayed, Slowed, Shaken or Stuck
-  stack" (CONTENT_HEROES 2).
+  the feat Pile On, which counts twice against a Stuck stack
+  (CONTENT_HEROES 2).
 - The concept's sketch of this faction (the Sweetlands, Bloom, birthright
   Edible: eat an adjacent friendly stack whole) is not used: Bloom is the
   Horde's heaviest school, and eating a living stack needs a new verb and
@@ -129,24 +133,25 @@ Heave-Ho, the Change Places page, Come In, Dear).
 
 ## 4. Roster
 
-| Tier | Unit              |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Abilities             |
-| ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | --------------------- |
-|    1 | Gingerbread Man   |   9 |   6 |   3 |   3 |     6 |     - |          15 | 44 gold               |   75 | Run, Run              |
-|    2 | Peppermint Archer |  16 |   7 |   3 |   3 |     5 |    10 |           9 | 115 gold              |  130 | Sitting Ducks         |
-|    3 | Taffy Wrangler    |  18 |   6 |   7 |   4 |     6 |     - |           7 | 230 gold              |  140 | Lasso                 |
-|    4 | Sugarplum         |  40 |   9 |  10 |  12 |     6 |     - |           4 | 470 gold              |  427 | Caster: Late Bell     |
-|    5 | Gummy Bear        | 110 |  11 |  14 |  12 |     4 |     - |           2 | 1350 gold             |  817 | Chewy                 |
-|    6 | Rock Candy Dragon | 300 |  19 |  17 |  55 |     8 |     - |         0.5 | 5000 gold + 3 essence | 3597 | Crystal Breath, Flies |
+| Tier | Unit              |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Abilities                       |
+| ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | ------------------------------- |
+|    1 | Gingerbread Man   |   9 |   6 |   3 |   3 |     6 |     - |          15 | 50 gold               |   75 | Run, Run                        |
+|    2 | Peppermint Archer |  16 |   7 |   3 |   3 |     5 |    10 |           9 | 115 gold              |  130 | Sitting Ducks                   |
+|    3 | Taffy Wrangler    |  18 |   6 |   7 |   4 |     6 |     - |           7 | 230 gold              |  140 | Lasso                           |
+|    4 | Sugarplum         |  40 |   9 |  10 |  12 |     6 |     - |           4 | 600 gold              |  427 | Caster: Late Bell; Nighty-Night |
+|    5 | Gummy Bear        | 110 |  11 |  14 |  12 |     4 |     - |           2 | 1350 gold             |  817 | Chewy                           |
+|    6 | Rock Candy Dragon | 300 |  19 |  17 |  55 |     8 |     - |         0.5 | 5000 gold + 3 essence | 3597 | Crystal Breath, Flies           |
 
 **Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
 section 17).** Tiers 4-6 are stronger and dearer. The Rock Candy Dragon is
 a **heavyweight**, the Heroes dragon: 300 health, Speed 8, flying, 5000 gold
 and 3 essence, and its Grotto grows **one every two weeks** (one the day it
-is built). One week of all six dwellings: 10,385 gold, 1.5 essence; fight
+is built). One week of all six dwellings: 10,995 gold, 1.5 essence; fight
 value about 8416 (9965 gold before balance round 7 ([BALANCE.md](BALANCE.md) section 20), which made the Taffy Wrangler 230 gold (210), the Sugarplum 470 (440) and the Gummy Bear 1350 (1270): the Kingdom won 60% pooled; 9065 gold, 1 essence and 7808 before bzc.253) on
 paper: Crystal Breath, Chewy (half of one blow a round), Lasso and Sticky
 are not in the fight value formula. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
-but the Gingerbread Man: 44 gold since balance round 6 ([BALANCE.md](BALANCE.md)
+but the Gingerbread Man: 50 gold and the Sugarplum 600 since bead bzc.323.5,
+which gave both more to do; the Gingerbread Man was 44 since balance round 6 ([BALANCE.md](BALANCE.md)
 section 12; it was 42, and the Kingdom won 61-66% in four report cells).
 The slowest creature has Speed 4 (Gummy Bears), so a full army moves 1500 a
 day; an early army of Gingerbread Men and Peppermint Archers moves 1550.
@@ -160,16 +165,19 @@ health and Chewy. Every creature is new art
 
 "Adjacent" means sharing a hex edge.
 
-| Unit              | Ability            | Exact rule                                                                                                                                                |
-| ----------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gingerbread Man   | **Run, Run**       | After their melee attack, the retaliation and every reaction, the Gingerbread Men walk back to the hex they started the attack on (CREATURES_V3 3.8, P3). |
-| Peppermint Archer | **Sitting Ducks**  | The Peppermint Archers' shots are x 150% against a Stuck stack.                                                                                           |
-| Taffy Wrangler    | **Lasso**          | Stacks the Wranglers attack cannot retaliate.                                                                                                             |
-| Sugarplum         | **Caster**         | One page: **Late Bell**, cast once. `castPower` 1, `castDivisor` 2, `castCap` 8.                                                                          |
-| Gummy Bear        | **Chewy**          | The first melee Strike against the Gummy Bears each round, an attack or a retaliation, is x 50%.                                                          |
-| Rock Candy Dragon | **Crystal Breath** | The Dragons' melee attack also strikes the enemy on the hex behind the target, in a straight line, at full damage. Never a friend; it does not stick.     |
-| Rock Candy Dragon | **Flies**          | Their walk goes to any free hex within Speed, whatever is in the way.                                                                                     |
+| Unit              | Ability            | Exact rule                                                                                                                                                                                                            |
+| ----------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gingerbread Man   | **Run, Run**       | After the attack and every reaction they walk back to the hex they started it on (CREATURES_V3 3.8, P3). The target cannot retaliate if the hex they strike from is 2 or more from there, so running round it counts. |
+| Peppermint Archer | **Sitting Ducks**  | The Peppermint Archers' shots are x 150% against a Stuck stack.                                                                                                                                                       |
+| Taffy Wrangler    | **Lasso**          | Stacks the Wranglers attack cannot retaliate.                                                                                                                                                                         |
+| Sugarplum         | **Caster**         | One page: **Late Bell**, cast once. `castPower` 1, `castDivisor` 2, `castCap` 8.                                                                                                                                      |
+| Sugarplum         | **Nighty-Night**   | Once a battle for each Sugarplum stack: the stack it attacks falls Asleep through its next turn, before it retaliates. Any damage wakes it. A target that cannot be put to sleep does not use it up.                  |
+| Gummy Bear        | **Chewy**          | The first melee Strike against the Gummy Bears each round, an attack or a retaliation, is x 50%.                                                                                                                      |
+| Rock Candy Dragon | **Crystal Breath** | The Dragons' melee attack also strikes the enemy on the hex behind the target, in a straight line, at full damage. Never a friend; it does not stick.                                                                 |
+| Rock Candy Dragon | **Flies**          | Their walk goes to any free hex within Speed, whatever is in the way.                                                                                                                                                 |
 
+- **Nighty-Night** is a Hold: the sleeper is Wary afterwards, so it is never
+  put down twice in a row, and while it is Wary it strikes back.
 - **Run, Run** needs no choice: it takes the place of a walk after the
   attack. They stay where they struck if they are Stuck or the start hex is
   taken.
@@ -194,10 +202,10 @@ stacks of the creature (ECONOMY 6.3).
 
 Stuck needs makers and users outside the Kingdom (section 3):
 
-| Kind   | Name                 | Slot, value  | Rule                                                                                                                 | Kinds       |
-| ------ | -------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Wonder | **Flypaper Ribbon**  | Pocket, 4000 | The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds (Stuck, clock 2). | makes Stuck |
-| Feat   | **Pile On** (change) | -            | Strikes by your stacks against a Delayed, Slowed, Shaken or Stuck stack are x 125%.                                  | uses Stuck  |
+| Kind   | Name                 | Slot, value  | Rule                                                                                                        | Kinds       |
+| ------ | -------------------- | ------------ | ----------------------------------------------------------------------------------------------------------- | ----------- |
+| Wonder | **Flypaper Ribbon**  | Pocket, 4000 | An enemy that attacks one of your stacks, in melee or with a shot, becomes Stuck, clock 2.                  | makes Stuck |
+| Feat   | **Pile On** (change) | -            | Strikes by your stacks are x 125% against a Delayed, Slowed or Shaken stack and x 150% against a Stuck one. | uses Stuck  |
 
 ## 6. Combos
 
@@ -215,12 +223,11 @@ Orc Brutes (HP 28, Atk 9, Def 6, Dmg 6, Speed 4) and neutral Bomb Chuckers
 15 Gingerbread Men stand four hexes from 14 enemy Bomb Chuckers; 15
 Peppermint Archers wait behind.
 
-| Step                                     | Result                                        |
-| ---------------------------------------- | --------------------------------------------- |
-| The Gingerbread Men walk up and attack   | 34: 2 kills. The Chuckers are Stuck           |
-| The Chuckers retaliate (ranged in melee) | 18: 2 Gingerbread Men                         |
-| Run, Run                                 | The Gingerbread Men are back on their own hex |
-| The Archers shoot, Sitting Ducks x 150%  | 87: 8 kills. **Chuckers 4**                   |
+| Step                                    | Result                                        |
+| --------------------------------------- | --------------------------------------------- |
+| The Gingerbread Men walk up and attack  | 34: 2 kills. The Chuckers are Stuck           |
+| Run, Run                                | The Gingerbread Men are back on their own hex |
+| The Archers shoot, Sitting Ducks x 150% | 87: 8 kills. **Chuckers 4**                   |
 
 The raiders end where nothing can reach them first, and the shooters fire
 into a stack that cannot walk away.
@@ -236,25 +243,34 @@ other.
 | One retaliation                         | 37: no Dragon falls                            |
 | The Wranglers attack the same stack     | 48: 2 kills, **no retaliation** (Lasso), Stuck |
 
+### 6.3 The builds
+
+[BUILDS.md](BUILDS.md#the-candy-kingdom) lists the ways to play the Kingdom
+and its mighty feats (bead bzc.323.5): Flypaper (And Again!), One Big Bite,
+Straight from the Oven (You Can't Catch Me) and Bedtime (While You Were
+Sleeping). Each is played on a hand-built battle in
+`tests/core/battle/builds-candy.test.ts`.
+
 ## 7. Hero classes
 
 Skill names are the kinds of [CONTENT_TAXONOMY.md](CONTENT_TAXONOMY.md)
 section 3.2, as in the other faction documents. Weights are 0 to 10
 (RULES_V2 3.3).
 
-| Property        | Nutcracker (might)                                 | Confectioner (magic)                                                              |
-| --------------- | -------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Starting stats  | Attack 2, Defense 2, Power 1, Lore 1               | Attack 1, Defense 1, Power 2, Lore 2                                              |
-| Stat pattern    | D, A, D, P, A, D, L, A, D, P                       | L, P, L, D, P, L, A, P, L, D                                                      |
-| Starting skills | Armour 1, Tactics 1                                | Clock 1, Parley 1; page: Appointment (the Clock tier 1 scheduled Harm, 24 + 12 P) |
-| Starting army   | 15 Gingerbread Men, 5 Peppermint Archers (FV 1775) | 7 Gingerbread Men, 3 Peppermint Archers, 2 Sugarplums (FV 1769)                   |
-| Native terrain  | Chocolate (`frosting`)                             | Chocolate (`frosting`)                                                            |
-| Command         | Crack!                                             | Come In, Dear                                                                     |
-| Mount (art)     | a candy-striped rocking horse                      | a marzipan pig                                                                    |
+| Property        | Nutcracker (might)                                 | Confectioner (magic)                                                             |
+| --------------- | -------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Starting stats  | Attack 2, Defense 2, Power 1, Lore 1               | Attack 1, Defense 1, Power 2, Lore 2                                             |
+| Stat pattern    | D, A, D, P, A, D, L, A, D, P                       | L, P, L, D, P, L, A, P, L, D                                                     |
+| Starting skills | Armour 1, Tactics 1                                | Clock 1, Omens 1; page: Appointment (the Clock tier 1 scheduled Harm, 24 + 12 P) |
+| Starting army   | 15 Gingerbread Men, 5 Peppermint Archers (FV 1775) | 7 Gingerbread Men, 3 Peppermint Archers, 2 Sugarplums (FV 1769)                  |
+| Native terrain  | Chocolate (`frosting`)                             | Chocolate (`frosting`)                                                           |
+| Command         | Crack!                                             | Come In, Dear                                                                    |
+| Mount (art)     | a candy-striped rocking horse                      | a marzipan pig                                                                   |
 
 **Crack!** (Nutcracker). Choose an enemy stack that bears Stuck. Up to
 C + 1 friendly stacks adjacent to it each make a melee Strike against it,
-in timeline order; it retaliates once, against the first. (The concept's
+in timeline order; it retaliates once, against the first. With the feat One
+Big Bite the strongest of them makes all C + 1 Strikes. (The concept's
 Stampede, opened only by Stuck; each native Strike refreshes the Stuck.)
 
 **Come In, Dear** (Confectioner). Choose an enemy stack and a friendly
@@ -264,8 +280,8 @@ stack until it is adjacent to it, and gains Stuck, clock 2.
 Appointment is the starting page rather than Late Bell: balance rounds 1
 to 3 found that the battle AI casts damage better than set-up
 ([BALANCE.md](BALANCE.md) section 7), and the Sugarplums already carry Late
-Bell. Parley (Silver Tongue) is the sweet talk of a host who wants guests:
-cheaper hirelings and small neutral stacks that stand aside.
+Bell. Omens (Ambush) came in place of Parley (Silver Tongue) with bead
+bzc.323.5: it does something in the first battle, and Bedtime asks for it.
 
 | Skill      | Nutcracker | Confectioner |     | Skill       | Nutcracker | Confectioner |
 | ---------- | ---------: | -----------: | --- | ----------- | ---------: | -----------: |
@@ -577,7 +593,7 @@ go-ahead).
 2. Stuck's clock (2) and Sticky's reach (melee only). Clock 1 is the first
    lever if the Kingdom locks melee armies too well.
 3. Run, Run on a tier 1 that also sticks what it raids.
-4. Sitting Ducks (x 150%; x 125% is the step down) and Chewy (x 50%).
+4. Sitting Ducks (x 150%) and Chewy (x 50%).
 5. Guild weights and cap, the Bakery, and both Commands' reach (C + 4
    hexes for Come In, Dear).
 

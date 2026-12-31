@@ -96,8 +96,9 @@ describe("each spell", () => {
     expect(strike(s1, "d0", "a1").hp).toBeGreaterThan(0);
     expect(() => cast(s0, "sticky-toffee", [S("a1")])).toThrow();
     // "for 3 rounds": this one and the next two.
-    expect(kinds(defendRounds(s1, 2).state, "d0")).toEqual(["stuck"]);
-    expect(kinds(defendRounds(s1, 3).state, "d0")).toEqual([]);
+    expect(stack(s1, "d0").conditions[0]?.clock).toBe(3);
+    // Or until it spends a turn on pulling free.
+    expect(kinds(defendRounds(s1, 1).state, "d0")).toEqual(["loose"]);
   });
 
   it("Slice of Cake: heals, brings back the dead, ends what harms", () => {

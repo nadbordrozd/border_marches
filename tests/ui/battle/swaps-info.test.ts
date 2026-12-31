@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  applyAction,
   createBattle,
   getStack,
   legalActions,
@@ -174,6 +175,28 @@ describe("the info panel's abilities", () => {
     ).toBe(
       "Once per battle, instead of attacking. It may walk first. Not used yet.",
     );
+  });
+
+  it("says when a Sugarplum has sung her lullaby (Nighty-Night)", () => {
+    const s = giveTurn(
+      battle(
+        { stacks: [unit("sugarplum", 4, at(2, 5))] },
+        { stacks: [unit("orc-brute", 20, at(3, 5))] },
+      ),
+      "a0",
+    );
+    const note = (x: BattleState) =>
+      stackInfo(x, getStack(x, "a0")).abilities.find(
+        (a) => a.id === "nighty-night",
+      )?.activated;
+    expect(note(s)).toBeNull();
+    const { state } = applyAction(s, {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(2, 5),
+    });
+    expect(note(state)).toBe("Used this battle.");
   });
 
   it("counts the Shield Wall in the standing Defense", () => {

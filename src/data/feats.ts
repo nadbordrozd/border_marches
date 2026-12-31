@@ -75,6 +75,8 @@ function mighty(
 const RESTLESS = ["revenant", "mortician"] as const;
 /** The same for the Goblin Horde. */
 const HORDE = ["warlord", "weatherwitch"] as const;
+/** The same for the Candy Kingdom. */
+const KINGDOM = ["nutcracker", "confectioner"] as const;
 
 /** A vow: a restriction and its rule. */
 function vow(
@@ -108,8 +110,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "long-echo",
     "Long Echo",
     ["covenant", "horology"],
-    "Your Echo makes an effect last 2 rounds longer instead of 1.",
-    "echo-adds-2",
+    "The effects of your spells last 1 round longer.",
   ),
   rule(
     "gleaner",
@@ -206,15 +207,22 @@ export const FEAT_LIST: readonly FeatDef[] = [
     id: "pile-on",
     name: "Pile On",
     tags: ["horology", "onslaught"],
-    text: "Your stacks' Strikes deal 25% more damage to Delayed, Slowed, Shaken or Stuck stacks.",
+    text: "Your stacks deal 25% more damage to Delayed, Slowed or Shaken stacks, and 50% more to Stuck ones.",
     effects: [
       {
         kind: "strike-percent",
         strike: "all",
         direction: "dealt",
         percent: 25,
-        // Stuck since the Candy Kingdom (FACTION_CANDY 5.2).
-        targetBears: ["delayed", "slowed", "shaken", "stuck"],
+        targetBears: ["delayed", "slowed", "shaken"],
+      },
+      // Twice as much for the Candy Kingdom's own (FACTION_CANDY 5.2).
+      {
+        kind: "strike-percent",
+        strike: "all",
+        direction: "dealt",
+        percent: 50,
+        targetBears: ["stuck"],
       },
     ],
   },
@@ -382,6 +390,42 @@ export const FEAT_LIST: readonly FeatDef[] = [
     { stormcalling: 3, marksmanship: 1 },
     "Every stack that dies, yours or theirs, blows up: enemies next to it take a quarter of the health it started with.",
   ),
+  {
+    ...mighty(
+      "you-cant-catch-me",
+      "You Can't Catch Me",
+      { vanguard: 3, onslaught: 2 },
+      "All your Candy stacks run home after they attack, and gain 4 Attack each time until something hurts them.",
+    ),
+    classes: KINGDOM,
+  },
+  // Crack! is the Nutcracker's Command.
+  {
+    ...mighty(
+      "one-big-bite",
+      "One Big Bite",
+      { onslaught: 3, "drill-sergeant": 2 },
+      "When you Crack! a stack, your strongest stack next to it strikes every one of the blows.",
+    ),
+    classes: ["nutcracker"],
+  },
+  // Nap Time, Brain Freeze and the Sugarplums put them there.
+  {
+    ...mighty(
+      "while-you-were-sleeping",
+      "While You Were Sleeping",
+      { horology: 3, ambush: 1 },
+      "Your stacks deal double damage to enemies that are asleep, Dazed or Frozen.",
+      {
+        kind: "strike-percent",
+        strike: "all",
+        direction: "dealt",
+        percent: 100,
+        targetBears: ["asleep", "napping", "dazed", "frozen"],
+      },
+    ),
+    classes: KINGDOM,
+  },
   // Vows (12).
   vow(
     "vow-of-the-grave",

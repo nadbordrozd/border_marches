@@ -210,22 +210,24 @@ the Dragonslayer 3200 to 3000, the Late King 2100 to 1900, the Taffy Wrangler
 210 to 230, the Sugarplum 440 to 470, the Gummy Bear 1270 to 1350, the Mortar
 490 to 470, the Steam Tank 1400 to 1200, the Ironclad 3200 to 2600, the
 Caveman 40 to 44, the Spitter 115 to 125, the Raptor 220 to 250, the Shaman
-440 to 470 and the Triceratops 1310 to 1450.
+440 to 470 and the Triceratops 1310 to 1450. Bead bzc.323.5 gave the
+Gingerbread Man and the Sugarplum more to do and changed them from 44 to 48
+and from 470 to 500.
 
 | Tier | Realm                          | Restless                    | Horde                         | Candy                               | Deepforge                        | Lost World              |
 | ---: | ------------------------------ | --------------------------- | ----------------------------- | ----------------------------------- | -------------------------------- | ----------------------- |
-|    1 | Squire 42 (0.53)               | Skeleton 40 (0.53)          | Goblin 30 (0.50)              | Gingerbread Man 44 (0.59)           | Tinker 44 (0.56)                 | Caveman 44 (0.63)       |
+|    1 | Squire 42 (0.53)               | Skeleton 40 (0.53)          | Goblin 30 (0.50)              | Gingerbread Man 50 (0.67)           | Tinker 44 (0.56)                 | Caveman 44 (0.63)       |
 |    2 | Longbowman 115 (0.88)          | Ghoul 115 (1.01)            | Bomb Chucker 100 (0.77)       | Peppermint Archer 115 (0.88)        | Rivet Gunner 115 (0.94)          | Spitter 125 (0.92)      |
 |    3 | Man-at-Arms 200 (1.00)         | Banshee 220 (1.20)          | Wolf Rider 200 (1.40)         | Taffy Wrangler 230 (1.64)           | Gyrocopter 220 (1.45)            | Raptor 250 (1.81)       |
-|    4 | Friar 450 (1.18)               | Gravecaller 440 (1.17)      | Boomshaman 470 (1.44)         | Sugarplum 470 (1.10)                | Mortar 470 (1.09)                | Shaman 470 (1.24)       |
+|    4 | Friar 450 (1.18)               | Gravecaller 440 (1.17)      | Boomshaman 470 (1.44)         | Sugarplum 600 (1.41)                | Mortar 470 (1.09)                | Shaman 470 (1.24)       |
 |    5 | Knight 1000 (1.28)             | Vampire 1100 (1.57)         | Ogre 1300 (1.43)              | Gummy Bear 1350 (1.65)              | Steam Tank 1200 + 2 o (1.06)     | Triceratops 1450 (1.65) |
 |    6 | Dragonslayer 3000 + 2 e (1.27) | Late King 1900 + 1 e (1.29) | Orc Warboss 3000 + 2 o (1.43) | Rock Candy Dragon 5000 + 3 e (1.39) | Ironclad 2600 + 3 o + 1 e (1.23) | T-Rex 6000 + 4 e (1.55) |
 
 | Per week, all six dwellings |  Realm | Restless |  Horde |  Candy | Deepforge | Lost World |
 | --------------------------- | -----: | -------: | -----: | -----: | --------: | ---------: |
 | Fight value                 |   9152 |     8574 |   8860 |   8416 |      8816 |       8384 |
-| Gold                        |   9823 |     9985 | 10,680 | 10,385 |      9471 |     11,271 |
-| Gold-equivalent of all      | 10,623 |   10,585 | 10,980 | 10,985 |    10,771 |     12,071 |
+| Gold                        |   9823 |     9985 | 10,680 | 10,995 |      9471 |     11,271 |
+| Gold-equivalent of all      | 10,623 |   10,585 | 10,980 | 11,595 |    10,771 |     12,071 |
 | Tier 6 chain, gold          | 46,000 |   46,000 | 43,200 | 45,950 |    46,000 |     46,000 |
 
 - **A full week costs about 11,000 gold-equivalent** (wood and ore 150,

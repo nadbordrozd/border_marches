@@ -40,6 +40,7 @@ export const NO_RETALIATION_ABILITY_IDS: readonly string[] = [
   "terror",
   "royal-dread",
   "lasso",
+  "run-run",
 ];
 
 /** Abilities that strike first (the registry's `firstStrike` abilities). */

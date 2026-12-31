@@ -3150,6 +3150,33 @@ Tried:
 
 - **The Kingdom early 36% and the Deepforge early 64%**: armies (23.1). Their
   own pairing (14%) is most of it. Creatures or prices are the lever.
+- **The Kingdom, bead bzc.323.5** (cells of 40 battles, seeds 1000-1003, both
+  sides, each error 8; half cells of 20, seeds 1000-1001, each error 11).
+  "First prices": Gingerbread Man 44 to 48 gold, Sugarplum 470 to 500.
+
+  | Rules                                       | Early                        | Mid                    |
+  | ------------------------------------------- | ---------------------------- | ---------------------- |
+  | Before (81d0eaea)                           | 25 of 40                     | 21 of 40 (half: 8/20)  |
+  | First creatures do more, old prices         | 34 of 40                     | -                      |
+  | The same at the first prices                | 26 of 40; seeds 2000-2003 27 | 32 of 40 (half: 18/20) |
+  | Sitting Ducks back to x 150%, Sugarplum 560 | half: 13/20 (14/20 before)   | half: 17/20            |
+  | - with Run, Run answered                    | 16 of 40                     | 25 of 40               |
+  | - without Nighty-Night                      | 23 of 40                     | 25 of 40               |
+  | Both bounded                                | 27 of 40                     | 30 of 40               |
+
+  The might heroes of these battles are the same before and after and carry
+  neither Pile On nor a new mighty feat, so their rise comes from the
+  creatures. Run, Run unanswered and Nighty-Night share it about equally mid;
+  early it is Run, Run. Bounded: Run, Run is unanswered only after a run of 2
+  hexes, Nighty-Night comes once a battle for each stack of Sugarplums. **Mid
+  was still above the aim** (20 to 26 of 40), early at its upper edge (27).
+  **So the Gingerbread Man went to 50 gold and the Sugarplum to 600, the
+  current prices: these two are not measured. The next wide run looks at the
+  Kingdom first**, against early 27 and mid 30 of 40.
+  The Realm early (6 to 8 of 8) loses 5 of 8 even with Run, Run answered and
+  6 of 8 without Nighty-Night, and lost 7 of 8 before: neither ability is
+  what makes it so (for bzc.323.2).
+
 - **The Restless mid 37% and late 35%.** Mid it was 45% on seeds 5000-5039
   and 34% on 4000-4039; late 35 to 41% on every fresh set. The Realm beats
   them 71-83% mid and late. The largest gap left that is not early.

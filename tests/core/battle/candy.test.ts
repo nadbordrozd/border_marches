@@ -186,7 +186,7 @@ describe("Stuck (FACTION_CANDY 3)", () => {
 describe("Sticky (birthright)", () => {
   it("a native melee attack sticks the target, before its retaliation", () => {
     const s = battle(
-      { ...STICKY, stacks: [unit("gingerbread-man", 10, C, native)] },
+      { ...STICKY, stacks: [unit("gummy-bear", 1, C, native)] },
       { stacks: [unit("orc-brute", 5, stepHex(C, E))] },
     );
     const { state, events } = play(s, {
@@ -389,7 +389,7 @@ describe("Run, Run, Lasso, Tight Knot and Crystal Breath", () => {
     from,
   });
 
-  it("Run, Run: strikes, takes the reply and runs back; the target stays Stuck", () => {
+  it("Run, Run: strikes and runs back unanswered; the target stays Stuck", () => {
     const s = battle(
       { ...STICKY, stacks: [unit("gingerbread-man", 10, at(4, 5), native)] },
       { stacks: [unit("orc-brute", 10, at(8, 5))] },
@@ -397,9 +397,27 @@ describe("Run, Run, Lasso, Tight Knot and Crystal Breath", () => {
     const t = until(s, "a0");
     expect(previewAttack(t, melee(at(7, 5))).returnsTo).toEqual(at(4, 5));
     const { state, events } = play(t, melee(at(7, 5)));
-    expect(strikes(events).map((x) => x[2])).toEqual(["melee", "retaliation"]);
+    expect(strikes(events).map((x) => x[2])).toEqual(["melee"]);
     expect(getStack(state, "a0").hex).toEqual(at(4, 5));
     expect(kinds(state, "d0")).toEqual(["stuck"]);
+  });
+
+  it("Run, Run: without a run-up of 2 hexes he is struck back at", () => {
+    for (const [start, answered] of [
+      [at(7, 5), true],
+      [at(6, 5), true],
+      [at(5, 5), false],
+    ] as const) {
+      const s = battle(
+        { ...STICKY, stacks: [unit("gingerbread-man", 40, start, native)] },
+        { stacks: [unit("orc-brute", 10, at(8, 5))] },
+      );
+      const { state, events } = play(until(s, "a0"), melee(at(7, 5)));
+      expect(strikes(events).map((x) => x[2])).toEqual(
+        answered ? ["melee", "retaliation"] : ["melee"],
+      );
+      expect(getStack(state, "a0").hex).toEqual(start);
+    }
   });
 
   it("Lasso: no retaliation; its Stuck lasts 2 rounds, 3 with Tight Knot", () => {
@@ -428,9 +446,9 @@ describe("Run, Run, Lasso, Tight Knot and Crystal Breath", () => {
   it("Stuck's clock reads in rounds a player can count", () => {
     const text = (clock: number) =>
       conditionKind("stuck").text(cond("stuck", { clock }, 1));
-    expect(text(1)).toMatch(/^Cannot walk until the end of this round;/);
-    expect(text(2)).toMatch(/^Cannot walk until the end of the next round;/);
-    expect(text(3)).toMatch(/^Cannot walk for 3 rounds;/);
+    expect(text(1)).toMatch(/^Cannot walk until the end of this round\./);
+    expect(text(2)).toMatch(/^Cannot walk until the end of the next round\./);
+    expect(text(3)).toMatch(/^Cannot walk for 3 rounds\./);
   });
 
   it("Crystal Breath: the Dragon flies and hits the enemy behind, never a friend", () => {
@@ -492,10 +510,7 @@ describe("FACTION_CANDY 6: the worked combos", () => {
       targetId: "d0",
       from: at(9, 5),
     });
-    expect(strikes(raid.events)).toEqual([
-      ["a0", "d0", "melee", 34, 2],
-      ["d0", "a0", "retaliation", 18, 2],
-    ]);
+    expect(strikes(raid.events)).toEqual([["a0", "d0", "melee", 34, 2]]);
     expect(getStack(raid.state, "a0").hex).toEqual(at(5, 5));
     const volley = play(until(raid.state, "a1"), {
       type: "shoot",
@@ -780,7 +795,7 @@ describe("Reel In (cut; old saves)", () => {
 });
 
 describe("Sitting Ducks, Sugar Rush and the Drills", () => {
-  it("Sitting Ducks: shots on a Stuck stack deal 50% more (doc 6.1: 87)", () => {
+  it("Sitting Ducks: shots on a Stuck stack deal half again (doc 6.1: 87)", () => {
     const s = battle(
       {
         hero: { attack: 2, defense: 2 },
@@ -953,9 +968,9 @@ describe("Commands", () => {
       {
         hero: { attack: 0, defense: 0, command: "crack", commandC: 1 },
         stacks: [
-          unit("gingerbread-man", 10, stepHex(D, 1)),
-          unit("gingerbread-man", 10, stepHex(D, 5)),
-          unit("gingerbread-man", 10, stepHex(D, 0)),
+          unit("gummy-bear", 1, stepHex(D, 1)),
+          unit("gummy-bear", 1, stepHex(D, 5)),
+          unit("gummy-bear", 1, stepHex(D, 0)),
         ],
       },
       { stacks: [unit("orc-brute", 20, D)] },
@@ -1009,8 +1024,8 @@ describe("Commands", () => {
 });
 
 describe("Outside the faction", () => {
-  it("Pile On: Strikes on a Stuck stack deal 25% more", () => {
-    const effect = FEATS["pile-on"]!.effects[0]!;
+  it("Pile On: Strikes on a Stuck stack deal 50% more", () => {
+    const effect = FEATS["pile-on"]!.effects[1]!;
     if (effect.kind !== "strike-percent") throw new Error("pile-on");
     expect(effect.targetBears).toContain("stuck");
     const id = strikeAbilityId("attacker", { ...effect, label: "Pile On" });
@@ -1031,7 +1046,7 @@ describe("Outside the faction", () => {
         (m) => m.percent,
       );
     expect(src(s)).toEqual([]);
-    expect(src(stuck(s, "d0"))).toEqual([125]);
+    expect(src(stuck(s, "d0"))).toEqual([150]);
   });
 });
 
