@@ -291,11 +291,11 @@ async function extraTurn(on) {
   await open(HEARTENED);
   const label = `${TAG} Heartened, the switch ${on ? "on" : "left alone"}`;
   const said = await evaluate(
-    `document.querySelector('.bm-act[data-key="hearten"]')?.innerText ?? ''`,
+    `document.querySelector('.bm-act[data-key="hearten"]')?.getAttribute('aria-label') ?? ''`,
   );
   if (!on)
     check(
-      /extra turn/i.test(said) && /off/i.test(said),
+      /extra turn: saved/i.test(said),
       `${label}: it is off and named Extra turn ("${said.replace(/\s+/g, " ")}")`,
     );
   const press = TOUCH ? tap : (p) => mouse(p, true);

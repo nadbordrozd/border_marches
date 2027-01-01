@@ -210,7 +210,7 @@ describe("statusLine", () => {
       act: { ...NETTLE, prompt: "Choose +2 or −2", pickIn: "strip" },
     });
     expect(strip.text).toBe(
-      "Choose +2 or −2 for Nettle: click one at the top (Esc to cancel)",
+      "Choose +2 or −2 for Nettle: click one on the parchment (Esc to cancel)",
     );
   });
 

@@ -2408,32 +2408,33 @@ async function battleScreens() {
       await armiesInView(name);
     }
     if (want(name)) await shot(name);
-    // UI2-05: with a full hero (items=1&magic=1) every action label shows
-    // whole and the bar row does not overflow.
+    // With a full hero (items=1&magic=1) everything on the rail has its own
+    // place: inside the rail or a hero's frame, and nothing over another.
     if (name === "battle-book" && want(name)) {
-      // The book lies over the bar: put it away, look, and take it again.
+      // The book lies over the rail: put it away, look, and take it again.
       await key("b");
       await sleep(300);
-      const cut = await evaluate(`(() => {
+      const wrong = await evaluate(`(() => {
         const out = [];
-        for (const l of document.querySelectorAll('.bm-act-label'))
-          if (l.scrollWidth > l.clientWidth + 1 || l.scrollHeight > l.clientHeight + 1 || l.getClientRects().length === 0)
-            out.push(l.textContent);
-        for (const sel of ['.bm-actionbar', '.bm-actbar-main']) {
-          const row = document.querySelector(sel);
-          if (row && row.scrollWidth > row.clientWidth + 1) out.push(sel + ' overflows');
-        }
-        // The hero's group is the crowded one: its last button must end
-        // before the Keys, Auto and Speed cluster starts.
-        const acts = [...document.querySelectorAll('.bm-act')];
-        const sys = document.querySelector('.bm-sys');
-        const last = acts[acts.length - 1];
-        if (last && sys && last.getBoundingClientRect().right > sys.getBoundingClientRect().left)
-          out.push('the bar runs under the cluster');
+        const rail = document.querySelector('.bm-actionbar').getBoundingClientRect();
+        const wide = document.querySelector('.bm-battle').classList.contains('bm-wide');
+        const parts = [...document.querySelectorAll('.bm-hero, .bm-act, .bm-sys-btn, .bm-active' + (wide ? ', .bm-status' : ''))]
+          .map((n) => ({ n: n.dataset.key ?? n.className, r: n.getBoundingClientRect() }));
+        const over = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+        parts.forEach((p, i) => {
+          if (p.r.width === 0) out.push(p.n + ' is not shown');
+          if (p.r.left < rail.left - 1 || p.r.right > rail.right + 1 || p.r.bottom > rail.bottom + 1)
+            out.push(p.n + ' stands off the rail');
+          for (const q of parts.slice(i + 1))
+            if (over(p.r, q.r) && !/bm-active|bm-status/.test(p.n + q.n)) out.push(p.n + ' over ' + q.n);
+        });
+        const cut = document.querySelector('.bm-status-text');
+        if (cut.scrollHeight > cut.clientHeight + 1) out.push('the status line is cut');
         return out;
       })()`);
-      if (cut.length > 0) fail(name, `action labels cut: ${cut.join(", ")}`);
-      else note("action bar: every label whole");
+      if (wrong.length > 0) fail(name, `the rail: ${wrong.join(", ")}`);
+      else note("the rail: everything in its place");
       await key("b");
       await sleep(300);
     }

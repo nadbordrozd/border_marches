@@ -4,8 +4,6 @@
   position: fixed;
   inset: 0;
   z-index: 10;
-  display: flex;
-  flex-direction: column;
   background: #15110c;
   color: #f0e6c8;
   font:
@@ -20,272 +18,6 @@
   font: inherit;
 }
 
-/* The top bar (UI2-03): the round chip at the left, the turn queue of
-   portraits centred over the field. 30 px + 2 px border: the HUD budget. */
-.bm-top {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  column-gap: 8px;
-  height: 30px;
-  padding: 0 10px;
-  background: #241c13;
-  border-bottom: 2px solid #5c4626;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.bm-hourglass {
-  display: inline-flex;
-}
-
-/* In the last rounds the warning takes the empty third on the right too. */
-.bm-top.bm-top-warned {
-  grid-template-columns: auto 1fr;
-}
-
-.bm-top-warned .bm-queue {
-  justify-self: center;
-}
-
-.bm-clock {
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Who wins if time runs out, beside the round (bead bzc.321.4). */
-.bm-round-warning {
-  font:
-    bold 14px Georgia,
-    serif;
-  color: #ffd65c;
-}
-
-.bm-round-ours + .bm-round-warning {
-  color: #c8e6a8;
-}
-
-.bm-round-theirs + .bm-round-warning {
-  color: #ffb9a0;
-}
-
-/* "Round 3 / 15"; the limit's verdict is in its hover card (RULES_V2 1.12). */
-.bm-round {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 1px 9px 1px 7px;
-  border: 1px solid #5c4626;
-  border-radius: 10px;
-  background: #1a140d;
-  font:
-    bold 14px Georgia,
-    serif;
-  color: #ffd65c;
-  cursor: help;
-}
-
-.bm-round.bm-round-near {
-  border-color: #ffd65c;
-  animation: bm-limit-pulse 1.2s ease-in-out infinite alternate;
-}
-
-.bm-round.bm-round-ours {
-  color: #c8e6a8;
-  background: #1f3317;
-}
-
-.bm-round.bm-round-theirs {
-  color: #ffb9a0;
-  background: #3a1f17;
-}
-
-@keyframes bm-limit-pulse {
-  from {
-    box-shadow: 0 0 0 rgba(255, 214, 92, 0);
-  }
-  to {
-    box-shadow: 0 0 6px rgba(255, 214, 92, 0.8);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bm-round.bm-round-near {
-    animation: none;
-  }
-}
-
-/* Tile widths are mirrored in queue.ts (QUEUE_TILE_W, QUEUE_NOW_W). */
-.bm-queue {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.bm-q {
-  position: relative;
-  flex: 0 0 auto;
-  box-sizing: border-box;
-  width: 26px;
-  height: 26px;
-  border: 1px solid #6f93cf;
-  border-radius: 2px;
-  background: #13203a;
-  cursor: pointer;
-}
-
-.bm-q.bm-defender {
-  border-color: #cf6f6f;
-  background: #3a1313;
-}
-
-.bm-q:hover {
-  border-color: #fff0a0;
-  filter: brightness(1.15);
-}
-
-.bm-q-img {
-  display: block;
-  width: 24px;
-  height: 24px;
-}
-
-.bm-q.bm-q-now {
-  width: 30px;
-  height: 30px;
-  border: 2px solid #ffd65c;
-}
-
-.bm-q.bm-q-now .bm-q-img {
-  margin: 1px;
-}
-
-.bm-q.bm-q-next {
-  opacity: 0.8;
-}
-
-.bm-q.bm-q-next:hover {
-  opacity: 1;
-}
-
-/* Afters, a round-end second turn (FACTION_CANDY 5): a dashed gold frame
-   and a small "+" so it reads as the same stack acting again. */
-.bm-q.bm-q-afters {
-  border-style: dashed;
-  border-color: #ffd65c;
-}
-
-.bm-q.bm-q-afters::before {
-  content: "+";
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  z-index: 1;
-  padding: 0 2px;
-  border-radius: 0 0 2px;
-  background: #8a6c3a;
-  font:
-    bold 9px/10px Verdana,
-    Geneva,
-    sans-serif;
-  color: #fff;
-  text-shadow: 0 1px 0 #000;
-}
-
-/* The count in the side's colour, Heroes style. */
-.bm-q-count {
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  padding: 0 2px;
-  border-radius: 2px 0 0;
-  background: #24477e;
-  font:
-    bold 9px/10px Verdana,
-    Geneva,
-    sans-serif;
-  color: #fff;
-  text-shadow: 0 1px 0 #000;
-}
-
-.bm-q.bm-defender .bm-q-count {
-  background: #7e2424;
-}
-
-.bm-q.bm-q-now .bm-q-count {
-  right: -2px;
-  bottom: -2px;
-  font-size: 10px;
-  line-height: 11px;
-}
-
-.bm-q-event {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffd65c;
-  border-style: dashed;
-  cursor: help;
-}
-
-/* A Mortar shell (FACTION_DWARVES 5, Lob) on the round boundary: its own
-   16 px marker in a red frame, as it is drawn on its hex. */
-.bm-q.bm-q-shell {
-  border-style: solid;
-  border-color: #ff4a3a;
-  background: #2a1410;
-  cursor: pointer;
-}
-
-.bm-q-shell-img {
-  display: block;
-  width: 16px;
-  height: 16px;
-  image-rendering: pixelated;
-}
-
-/* A ship's deck gun (NAVAL.md 3.3) on the round boundary: a cannonball
-   drawn in CSS (placeholder until the deck art, bead 9d). */
-.bm-q.bm-q-deckgun {
-  border-style: solid;
-  border-color: #c8a060;
-  background: #1c2a34;
-}
-
-.bm-q-cannonball {
-  display: block;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 35%,
-    #8a8f96 0 2px,
-    #3a3d42 3px,
-    #121316 7px
-  );
-  box-shadow: 0 0 0 1px #0d0b08;
-}
-
-.bm-q-card-img.bm-q-card-shell {
-  width: 32px;
-  height: 32px;
-  image-rendering: pixelated;
-}
-
-.bm-q-div {
-  flex: 0 0 auto;
-  margin: 0 3px;
-  padding: 2px 6px;
-  border-left: 2px solid #8a6c3a;
-  font-size: 10px;
-  color: #c9b88f;
-}
-
 .bm-q-card-img {
   width: 48px;
   height: 48px;
@@ -295,13 +27,11 @@
   color: #ffd65c;
 }
 
+/* The field fills the window; the turn order and the rail lie over it
+   (rail.css). */
 .bm-stage-wrap {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
 
@@ -413,104 +143,12 @@
   color: #f0dcb0;
 }
 
-/* The status line (UI2-05): one sentence, what a click does now, coloured
-   by what it does; the last battle event dim at the right. 30 px + 2 px
-   border, so the field keeps the room the old bottom panel took. */
-.bm-status {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 32px;
-  box-sizing: border-box;
-  padding: 0 14px;
-  background: #241c13;
-  border-top: 2px solid #5c4626;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.bm-status-text {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font:
-    bold 14px Georgia,
-    serif;
-  color: #f0e6c8;
-}
-
-/* A small window: a long forecast takes a second line, its end is what a
-   second tap does. */
-@media (max-width: 1100px) {
-  .bm-status-text {
-    font-size: 13px;
-    line-height: 14px;
-    white-space: normal;
-  }
-}
-
-.bm-status-log {
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: right;
-  font-size: 12px;
-  color: #a89a80;
-}
-
-.bm-tone-go .bm-status-text {
-  color: #8ff5e6;
-}
-
-.bm-tone-attack .bm-status-text {
-  color: #ffb070;
-}
-
-.bm-tone-warn .bm-status-text {
-  color: #ff8a6a;
-}
-
-.bm-tone-enemy .bm-status-text {
-  color: #e8a0a0;
-}
-
-/* The heroes leading the sides, at the ends of the action bar row (the
-   attacker's at the left): the face at 48 px in a gold frame with the
-   side's colour round it. */
-.bm-hero-portrait {
-  --side: #4a7fd0;
-
-  flex: 0 0 auto;
-  align-self: center;
-  margin: 0 4px;
-  background: #1a2a44;
-  box-shadow:
-    0 0 0 1px #0b0805,
-    0 0 0 3px #c99a3c,
-    0 0 0 4px var(--side);
-  cursor: help;
-}
-
-.bm-hero-portrait.bm-defender {
-  --side: #d05050;
-
-  background: #3d1a1a;
-}
-
 .bm-portrait {
   width: 48px;
   height: 48px;
   image-rendering: pixelated;
   border: 1px solid #0d0b08;
   background: #2e2619;
-}
-
-.bm-pv-label {
-  color: #d8ccb0;
-  font-size: 14px;
 }
 
 .bm-tip-why {
@@ -583,32 +221,6 @@
 
 .bm-help-close {
   margin-top: 6px;
-}
-
-.bm-btn {
-  min-width: 96px;
-  padding: 7px 10px;
-  color: #f0e6c8;
-  background: #4a3a22;
-  border: 2px solid #8a6c3a;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.bm-btn:hover:not(:disabled) {
-  background: #5e4a2b;
-  border-color: #ffd65c;
-}
-
-.bm-btn:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.bm-btn.bm-on {
-  background: #6b5320;
-  border-color: #ffd65c;
-  color: #ffd65c;
 }
 
 .bm-info {
@@ -757,17 +369,6 @@
   border-top: 1px solid rgba(255, 214, 92, 0.3);
 }
 
-.bm-pv-chain {
-  margin-top: 3px;
-  font-size: 12px;
-  color: #ffd9a0;
-}
-
-.bm-pv-cond {
-  font-size: 12px;
-  color: #d8ccb0;
-}
-
 /* Spellbook and cast strip (src/ui/battle/spellbook.ts, RULES_V2 2.4). */
 
 /*
@@ -801,11 +402,6 @@
   display: none;
 }
 
-.bm-reading > .bm-actionbar,
-.bm-reading > .bm-status {
-  display: none;
-}
-
 .bm-battle .bm-book-close {
   position: absolute;
   z-index: 4;
@@ -823,28 +419,6 @@
   }
 }
 
-.bm-cast-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.bm-cast-name {
-  font-weight: bold;
-  color: #fff;
-}
-
-.bm-cast-name {
-  font:
-    bold 16px Georgia,
-    serif;
-}
-
-.bm-spell-text {
-  font-size: 12px;
-  color: #e8dcc0;
-}
-
 /* The target-type line: a pictogram and plain words. */
 .bm-spell-target {
   display: flex;
@@ -860,127 +434,10 @@
   color: #c8e8e0;
 }
 
-.bm-cast-valid {
-  margin: 2px 0 4px;
-  font-size: 11px;
-  color: #8ff5e6;
-}
-
-/* In the left margin beside the field, so it never hides a target. */
-.bm-cast {
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  box-sizing: border-box;
-  width: clamp(230px, calc((100% - 900px) / 2 - 12px), 330px);
-  max-height: calc(100% - 16px);
-  overflow-y: auto;
-  z-index: 4;
-  padding: 8px 10px;
-  background: rgba(30, 23, 15, 0.96);
-  border: 2px solid var(--school, #8a6c3a);
-  border-radius: 6px;
-  box-shadow: 0 3px 0 #000;
-}
-
-/* Away from targets on the left half of the field (refreshAim). */
-.bm-cast.bm-cast-right {
-  left: auto;
-  right: 8px;
-}
-
-.bm-cast-prompt {
-  margin: 4px 0;
-  color: #ffd65c;
-}
-
-/*
- * The cast strip (bead bzc.234): over the sky above the field, where no
- * hex lies, so it never hides a target. One line says the spell, its cost
- * and what to click; a second, only when needed, holds the chips of a
- * choice and Echo and Fuel. There is no Cast button: the click casts.
- */
-.bm-cast.bm-cast-strip {
-  top: 4px;
-  left: 50%;
-  width: max-content;
-  max-width: min(860px, calc(100% - 16px));
-  max-height: 40%;
-  padding: 4px 8px;
-  transform: translateX(-50%);
-}
-
-.bm-strip-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 8px;
-}
-
-.bm-strip-head .bm-cast-prompt {
-  margin: 0;
-}
-
-.bm-strip-cost {
-  font-size: 12px;
-  color: #9cc8ff;
-}
-
-.bm-strip-buttons {
-  display: flex;
-  gap: 4px;
-  margin-left: auto;
-}
-
-.bm-strip-buttons .bm-btn {
-  min-width: 0;
-  padding: 3px 8px;
-  font-size: 12px;
-}
-
-.bm-cast-strip .bm-strip-more {
-  margin: 4px 0 0;
-  column-gap: 8px;
-}
-
-.bm-cast-strip .bm-cast-sum,
-.bm-cast-strip .bm-cast-refused {
-  font-size: 12px;
-}
-
-.bm-cast-strip .bm-cast-effect {
-  width: auto;
-}
-
 .bm-toggle:disabled,
 .bm-toggle.bm-off {
   cursor: default;
   opacity: 0.5;
-}
-
-/* A finger needs bigger targets (bead bzc.223). */
-@media (hover: none) and (pointer: coarse) {
-  .bm-battle .bm-btn {
-    min-height: 40px;
-  }
-
-  .bm-strip-buttons .bm-btn,
-  .bm-cast-strip .bm-toggle {
-    min-height: 40px;
-    padding: 4px 12px;
-  }
-}
-
-.bm-cast-preview {
-  margin: 4px 0;
-  padding: 4px 6px;
-  background: #241c13;
-  border-radius: 3px;
-}
-
-.bm-cast-preview.bm-hovered {
-  opacity: 0.85;
-  border: 1px dashed #8a6c3a;
 }
 
 .bm-cast-sum {
@@ -990,14 +447,6 @@
 
 .bm-cast-refused {
   color: #ff7a5c;
-}
-
-.bm-cast-toggles {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin: 4px 0;
 }
 
 .bm-toggle {
@@ -1015,27 +464,6 @@
   background: #ffd65c;
 }
 
-.bm-cast-effect {
-  width: 100%;
-  font-size: 11px;
-  color: #9be07a;
-}
-
-.bm-cast-buttons {
-  display: flex;
-  gap: 6px;
-  margin-top: 6px;
-}
-
-.bm-cast-buttons .bm-btn {
-  min-width: 0;
-}
-
-.bm-btn.bm-primary:not(:disabled) {
-  border-color: #ffd65c;
-  color: #ffd65c;
-}
-
 .bm-battle .gm-icon {
   display: inline-block;
   line-height: 0;
@@ -1045,222 +473,6 @@
 .bm-battle .gm-icon-framed {
   padding: var(--icon-px, 1px);
   border: calc(2 * var(--icon-px, 1px)) solid var(--icon-frame);
-}
-
-/* Action bar (actionbar.ts): the active stack's, its hero's and the turn's
-   actions, each with an icon, a hotkey and a use badge. */
-
-/* The bar row (UI2-05): the attacker's hero, the actions, the Keys, Auto
-   and Speed cluster, the defender's hero. 56 px with its border. */
-.bm-actionbar {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: stretch;
-  gap: 12px;
-  height: 72px;
-  padding: 0 10px;
-  box-sizing: border-box;
-  background: #1d160e;
-  border-top: 2px solid #5c4626;
-  overflow: hidden;
-}
-
-.bm-actbar-main {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  align-items: stretch;
-  gap: 14px;
-  padding: 7px 0 2px;
-}
-
-.bm-sys {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding-left: 10px;
-  border-left: 1px solid #3e3020;
-}
-
-.bm-sys-btn {
-  height: 30px;
-  min-width: 30px;
-  padding: 0 7px;
-  font-size: 11px;
-  font-weight: bold;
-  color: #d8ccb0;
-  background: #2a2015;
-  border: 1px solid #6b5228;
-  border-radius: 4px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.bm-sys-btn:hover:not(:disabled) {
-  color: #ffd65c;
-  border-color: #ffd65c;
-}
-
-.bm-sys-btn:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
-
-.bm-sys-btn.bm-on {
-  color: #ffd65c;
-  background: #6b5320;
-  border-color: #ffd65c;
-}
-
-.bm-sys-help {
-  font:
-    bold 15px Georgia,
-    serif;
-}
-
-.bm-act-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-left: 8px;
-  border-left: 1px solid #3e3020;
-}
-
-.bm-act-group:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.bm-act-turn {
-  margin-left: auto;
-}
-
-.bm-act-caption {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #7d6c4e;
-}
-
-.bm-act-group,
-.bm-act-wrap {
-  flex: 0 0 auto;
-}
-
-.bm-act-wrap {
-  display: inline-flex;
-}
-
-/* UI2-05: the icon above a short label (one or two lines), so a full
-   hero's bar fits 1280 px with every label whole. */
-.bm-act {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1px;
-  min-width: 50px;
-  padding: 2px 5px 1px;
-  color: #f0e6c8;
-  background: #3a2d1a;
-  border: 2px solid #8a6c3a;
-  border-radius: 5px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.bm-act:hover:not(:disabled) {
-  background: #4f3d23;
-  border-color: #ffd65c;
-}
-
-.bm-act:disabled {
-  cursor: default;
-  opacity: 0.45;
-}
-
-.bm-act.bm-act-st-used {
-  opacity: 0.35;
-  filter: grayscale(0.8);
-}
-
-.bm-act.bm-act-st-used .bm-act-label {
-  text-decoration: line-through;
-}
-
-.bm-act.bm-aiming {
-  background: #1d4741;
-  border-color: #8ff5e6;
-  box-shadow: 0 0 0 1px #8ff5e6;
-}
-
-.bm-act.bm-on {
-  border-color: #ffd65c;
-}
-
-.bm-act-key {
-  position: absolute;
-  top: -6px;
-  left: -5px;
-  min-width: 14px;
-  padding: 0 3px;
-  font:
-    bold 10px/14px Verdana,
-    Geneva,
-    sans-serif;
-  text-align: center;
-  color: #1b1712;
-  background: #ffd65c;
-  border: 1px solid #0d0b08;
-  border-radius: 3px;
-}
-
-.bm-act-drawn {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  background: #241a0f;
-  border-radius: 3px;
-}
-
-.bm-act-drawn > svg {
-  display: block;
-}
-
-.bm-act .gm-icon.bm-act-icon,
-.bm-act-tip .gm-icon.bm-act-icon {
-  width: 32px;
-  height: 32px;
-  background: #241a0f;
-  border-radius: 3px;
-}
-
-.bm-act-label {
-  font-size: 11px;
-  font-weight: bold;
-}
-
-/* The use badge ("C2", "once", mana) as a chip on the top-right corner,
-   matching the hotkey chip at the top-left: the label keeps the width. */
-.bm-act-badge {
-  position: absolute;
-  top: -7px;
-  right: -4px;
-  padding: 0 4px;
-  font-size: 9px;
-  line-height: 12px;
-  color: #d8ccb0;
-  background: #241a0f;
-  border: 1px solid #5c4626;
-  border-radius: 7px;
-}
-
-.bm-aiming .bm-act-badge {
-  border-color: #8ff5e6;
 }
 
 .bm-act-tip {
@@ -1308,12 +520,6 @@
   font-size: 12px;
   font-weight: bold;
   color: #ff8a6a;
-}
-
-.bm-act-chosen {
-  margin-top: 3px;
-  font-size: 12px;
-  color: #ffd65c;
 }
 
 .bm-tip-act {
@@ -1402,114 +608,4 @@
   content: "";
   display: block;
   clear: both;
-}
-
-.bm-act-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.bm-act-title .bm-cast-name {
-  line-height: 1.1;
-}
-
-.bm-act-conds {
-  margin: 4px 0;
-}
-
-.bm-act-cond {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin: 3px 0;
-}
-
-.bm-act-cond .bm-toggle {
-  flex: 0 0 auto;
-}
-
-.bm-act-cond-effect {
-  font-size: 11px;
-  color: #9be07a;
-}
-
-.bm-cast-buttons .bm-btn {
-  flex: 1 1 0;
-  padding: 6px 4px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-/* In the narrow side panel the cast header's meta goes on its own line. */
-.bm-cast .bm-cast-head {
-  flex-wrap: wrap;
-}
-
-.bm-cast .bm-cast-head > .bm-dim {
-  flex-basis: 100%;
-}
-
-/* UI2-05: labels are never cut. A long label wraps at a word break onto a
-   second line (shortLabel keeps every act name to two lines of 11
-   characters); the hover card has the full name. */
-.bm-act-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 76px;
-  min-height: 22px;
-  white-space: normal;
-  text-align: center;
-  font-size: 10px;
-  line-height: 11px;
-  text-wrap: balance;
-}
-
-/* Below 1520 px the bar tightens its spacing; the labels stay. */
-@media (max-width: 1520px) {
-  .bm-actionbar,
-  .bm-actbar-main {
-    gap: 8px;
-  }
-
-  .bm-actionbar {
-    padding-left: 6px;
-    padding-right: 6px;
-  }
-
-  .bm-act-group {
-    gap: 9px;
-    padding-left: 6px;
-  }
-}
-
-/* A small tablet with a full hero: every item, page and Command on the bar
-   (bead bzc.321.2; the row was 5 px too long). */
-@media (max-width: 1100px) {
-  .bm-act-group {
-    gap: 7px;
-  }
-}
-
-/* Bead bzc.34: the deployment phase (Vanguard): its buttons in the action
-   bar's place, its sentence on the status line. */
-.bm-deploy-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.bm-deploy-title {
-  margin-right: 6px;
-  font:
-    bold 15px Georgia,
-    serif;
-  color: #ffd65c;
-}
-
-.bm-deploy-buttons .bm-btn {
-  min-width: 0;
-  padding: 6px 12px;
 }

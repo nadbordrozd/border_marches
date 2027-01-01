@@ -111,6 +111,11 @@ export interface BarContext {
   readonly heartenSpend: boolean;
   /** The hero's name, for tooltips. */
   readonly heroName?: string;
+  /**
+   * Whose bar it is: while the other side's stack acts it keeps this side's
+   * hero and turn, so nothing on the rail jumps. Left out: the active side's.
+   */
+  readonly side?: BattleSide;
 }
 
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
@@ -356,7 +361,7 @@ function heroActions(
     group: "hero",
     label: "Spells",
     hotkey: "B",
-    icon: { icon: "stat", id: "power" },
+    icon: { drawn: "book" },
     rule: "The hero casts one page or scroll a round, before this stack acts; a creature caster's own pages are in the book too.",
     usage: magic
       ? `Mana ${magic.mana} · ${castThisRound ? "the hero has cast this round" : "one cast this round"}`
@@ -503,7 +508,7 @@ function turnActions(
       group: "turn",
       label: defend.label,
       hotkey: "D",
-      icon: { icon: "stat", id: "defense" },
+      icon: { drawn: "shield" },
       rule: defend.rule,
       usage: "Ends the turn",
       state: ctx.playerTurn ? "ready" : "blocked",
@@ -538,7 +543,9 @@ export function actionBar(state: BattleState, ctx: BarContext): BarAction[] {
   const id = state.activeStackId;
   const s = id === null || state.winner !== null ? null : getStack(state, id);
   const out: BarAction[] = [];
-  if (s !== null) {
+  if (s !== null && ctx.side !== undefined && s.side !== ctx.side)
+    out.push(...heroActions(state, ctx.side, ctx));
+  else if (s !== null) {
     out.push(...abilityActions(state, s, ctx));
     const hex = shootHexAction(state, s, ctx);
     if (hex) out.push(hex);

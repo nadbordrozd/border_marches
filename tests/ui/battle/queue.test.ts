@@ -4,6 +4,7 @@ import {
   QUEUE_MAX,
   QUEUE_MOST,
   queueCount,
+  queueLap,
   queueSlots,
   turnQueue,
 } from "../../../src/ui/battle/queue.ts";
@@ -207,25 +208,36 @@ describe("turnQueue", () => {
 describe("queueSlots", () => {
   it("fits every stack of a full battle at 1024 wide, fewer in a narrow bar, never none", () => {
     // Was cut at eight: with twelve stacks four were on no tile (bzc.321.6).
-    expect(queueSlots(1024 - 2 * 120 - 36)).toBeGreaterThanOrEqual(14);
+    // The banners of bzc.322.6 have the window less the round's plaque.
+    expect(queueSlots(1024 - 150)).toBeGreaterThanOrEqual(14);
     expect(queueSlots(3000)).toBe(QUEUE_MOST);
     expect(queueSlots(200)).toBeLessThan(QUEUE_MAX);
     expect(queueSlots(200)).toBeGreaterThan(1);
     expect(queueSlots(0)).toBe(1);
   });
 
+  it("laps the banners when all stacks need more room than there is", () => {
+    expect(queueLap(12, 874)).toBe(0);
+    const lap = queueLap(20, 874);
+    expect(lap).toBeGreaterThan(0);
+    expect(62 + 32 + 19 * (54 - lap)).toBeLessThanOrEqual(874);
+    // Never so far that a face is gone.
+    expect(queueLap(24, 300)).toBe(27);
+    expect(queueLap(1, 10)).toBe(0);
+  });
+
   it("never asks for more width than it has", () => {
-    for (let w = 100; w <= 400; w += 7) {
+    for (let w = 150; w <= 900; w += 7) {
       const n = queueSlots(w);
       if (n === 1) continue;
       // The active tile, the divider and n - 1 plain tiles.
-      expect(33 + 64 + (n - 1) * 29).toBeLessThanOrEqual(w);
+      expect(62 + 32 + (n - 1) * 54).toBeLessThanOrEqual(w);
     }
   });
 });
 
 describe("queueCount", () => {
-  it("keeps counts short enough for a 24 px tile", () => {
+  it("keeps counts short enough for a portrait", () => {
     expect(queueCount(7)).toBe("7");
     expect(queueCount(999)).toBe("999");
     expect(queueCount(1000)).toBe("1k");

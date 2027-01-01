@@ -1,19 +1,21 @@
 /**
- * The action bar and the act panel (DOM only; the rules are in actions.ts
- * and targeting.ts): one button per action with its icon above a short
- * label that is never cut (UI2-05), its hotkey and use badge as corner
- * chips, a hover card with the full name, the exact rule text, when it may
- * be used and why it is disabled, and
- * the targeting panel of an act (prompt, condition choices, the exact
- * rehearsed chain, Use, Back and Cancel). Hit and Run's "then step to"
+ * The commands on the battle's rail and the parchment of an act being aimed
+ * (DOM only; the rules are in actions.ts and targeting.ts): one picture per
+ * action, its hover card with the full name, the key, the exact rule text,
+ * when it may be used and why it is disabled; and the targeting panel of an
+ * act (its choices, Use, Back and Cancel). Hit and Run's "then step to"
  * choice uses the same panel.
  */
 
 import { iconElement } from "../icons.ts";
 import { rulesText } from "../keywords.ts";
+import { painted } from "../painted-scene.ts";
+import { setTip, tipCard } from "../tooltip.ts";
+import { BATTLE_RAIL, SCENE_CLOSE } from "../../assets/painted-ui.ts";
 import { fromLongPress, keysShown, words } from "../touch.ts";
-import { actionTooltip, shortLabel } from "./actions.ts";
+import { actionTooltip } from "./actions.ts";
 import { drawnIcon } from "./bar-icons.ts";
+import { dress } from "./rail.ts";
 import type { ActionIcon, BarAction } from "./actions.ts";
 import type { CastPreview, ConditionOption } from "./magic.ts";
 
@@ -47,12 +49,29 @@ export function actionIcon(icon: ActionIcon): HTMLElement {
   return e;
 }
 
-const GROUP_NAMES = {
-  stack: "Stack",
-  hero: "Hero",
-  siege: "Siege",
-  turn: "Turn",
-} as const;
+/** The commands on the rail's brass discs, with their 64 px pictures. */
+function discOf(a: BarAction): HTMLElement | null {
+  if (a.key === "spells") return drawnIcon("book", 64);
+  if (a.key === "wait") return drawnIcon("wait", 64);
+  if (a.key === "defend") return drawnIcon("shield", 64);
+  if (!a.key.startsWith("command:") || !("icon" in a.icon)) return null;
+  // The icon's 64 px picture at its own size.
+  const picture = iconElement(a.icon.icon, a.icon.id, {
+    framed: false,
+    scale: 2,
+  });
+  picture.removeAttribute("title");
+  picture.querySelector("img")?.setAttribute("alt", "");
+  return picture;
+}
+
+/** Small compartments a rail has room for beside its discs. */
+const CELLS = { wide: 12, narrow: 8 } as const;
+
+/** What a badge says that the picture does not: how many shots are left. */
+function badgeOf(a: BarAction): string | null {
+  return a.key.startsWith("shoot-hex:") ? a.badge : null;
+}
 
 export interface BarHandlers {
   onPress(a: BarAction): void;
@@ -60,58 +79,69 @@ export interface BarHandlers {
   onHover(a: BarAction | null, button: HTMLElement | null): void;
 }
 
-/** Fills `box` with the bar's buttons, grouped. */
+/**
+ * Fills `box` with the commands: the hero's book and Command and the turn's
+ * Wait and Defend as pictures on brass discs, everything else in small
+ * compartments two deep. No words on them: the name, the key and the rule
+ * are in the card on hover (or a long press).
+ */
 export function renderActionBar(
   box: HTMLElement,
   actions: readonly BarAction[],
   active: ReadonlySet<string>,
   h: BarHandlers,
+  wide = true,
 ): void {
   box.replaceChildren();
-  for (const group of ["stack", "hero", "siege", "turn"] as const) {
-    const list = actions.filter((a) => a.group === group);
-    if (list.length === 0) continue;
-    const g = el("div", `bm-act-group bm-act-${group}`);
-    g.append(el("span", "bm-act-caption", GROUP_NAMES[group]));
-    for (const a of list) {
-      const b = el("button", `bm-act bm-act-st-${a.state}`);
-      b.type = "button";
-      b.dataset["key"] = a.key;
-      b.disabled = a.state !== "ready";
-      b.setAttribute(
-        "aria-label",
-        `${a.label}${a.hotkey ? ` (${a.hotkey})` : ""}${a.reason ? `: ${a.reason}` : ""}`,
-      );
-      if (a.on !== undefined) b.classList.toggle("bm-on", a.on);
-      if (active.has(a.key)) b.classList.add("bm-aiming");
-      if (a.hotkey) b.append(el("span", "bm-act-key", a.hotkey));
-      // The short label, whole on one or two lines (UI2-05); the hover
-      // card has the full name.
-      b.append(
-        actionIcon(a.icon),
-        el("span", "bm-act-label", a.short ?? shortLabel(a.label)),
-      );
-      if (a.badge) b.append(el("span", "bm-act-badge", a.badge));
-      b.addEventListener("click", () => h.onPress(a));
-      // Disabled buttons get no pointer events in some browsers: listen on
-      // a wrapper so the tooltip still explains why.
-      const wrap = el("span", "bm-act-wrap");
-      wrap.append(b);
-      // A finger has no hover (bead bzc.223): its long press shows the
-      // card, and its next press anywhere closes it (screen.ts).
-      wrap.addEventListener("pointerenter", (e) => {
-        if (e.pointerType !== "touch") h.onHover(a, wrap);
-      });
-      wrap.addEventListener("pointerleave", (e) => {
-        if (e.pointerType !== "touch") h.onHover(null, null);
-      });
-      wrap.addEventListener("contextmenu", (e) => {
-        if (fromLongPress(e)) h.onHover(a, wrap);
-      });
-      g.append(wrap);
-    }
-    box.append(g);
+  const hero = el("div", "bm-act-group bm-act-hero");
+  const cells = el("div", "bm-act-group bm-act-cells");
+  const turn = el("div", "bm-act-group bm-act-turn");
+  const small = actions.filter((a) => discOf(a) === null).length;
+  // A very full hero in a small window: the turn's two go small as well.
+  const crowded = small > (wide ? CELLS.wide : CELLS.narrow);
+  for (const a of actions) {
+    const ending = a.group === "turn";
+    const picture = crowded && ending ? null : discOf(a);
+    const b = el("button", `bm-act bm-act-st-${a.state}`);
+    b.type = "button";
+    b.dataset["key"] = a.key;
+    b.disabled = a.state !== "ready";
+    b.setAttribute(
+      "aria-label",
+      `${a.label}${a.hotkey ? ` (${a.hotkey})` : ""}${a.reason ? `: ${a.reason}` : ""}`,
+    );
+    if (a.on !== undefined) b.classList.toggle("bm-on", a.on);
+    if (active.has(a.key)) b.classList.add("bm-aiming");
+    b.classList.add(picture === null ? "bm-cell" : "bm-disc");
+    dress(b, picture === null ? BATTLE_RAIL.cell : BATTLE_RAIL.disc);
+    b.append(picture ?? actionIcon(a.icon));
+    const badge = badgeOf(a);
+    if (badge !== null) b.append(el("span", "bm-act-badge", badge));
+    b.addEventListener("click", () => h.onPress(a));
+    // Disabled buttons get no pointer events in some browsers: listen on
+    // a wrapper so the tooltip still explains why.
+    const wrap = el("span", "bm-act-wrap");
+    wrap.append(b);
+    // A finger has no hover (bead bzc.223): its long press shows the
+    // card, and its next press anywhere closes it (screen.ts).
+    wrap.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "touch") h.onHover(a, wrap);
+    });
+    wrap.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "touch") h.onHover(null, null);
+    });
+    wrap.addEventListener("contextmenu", (e) => {
+      if (fromLongPress(e)) h.onHover(a, wrap);
+    });
+    // By keyboard: the card of the button that Tab reached.
+    b.addEventListener("focus", () => {
+      if (b.matches(":focus-visible")) h.onHover(a, wrap);
+    });
+    b.addEventListener("blur", () => h.onHover(null, null));
+    (picture === null ? cells : ending ? turn : hero).append(wrap);
   }
+  for (const group of [hero, cells, turn])
+    if (group.childElementCount > 0) box.append(group);
 }
 
 /** Fills the tooltip box for an action and places it above `anchor`. */
@@ -151,7 +181,6 @@ export interface ActPanelModel {
   /** "Ogres' ability · every turn" and the like. */
   readonly kind: string;
   readonly rule: string;
-  readonly prompt: string;
   readonly conditions: readonly ConditionOption[] | null;
   readonly preview: CastPreview | null;
   /** The preview is of a hovered target, not of the chosen ones. */
@@ -171,66 +200,113 @@ export interface ActPanelHandlers {
   onCancel(): void;
 }
 
-/** Fills `box` with the act panel. */
+/** Kinds of icon that were painted at 64 px. */
+const LARGE: ReadonlySet<string> = new Set(["spell", "artifact", "skill"]);
+
+/** The picture of what is aimed, on the parchment; its card is the rule. */
+export function slipIcon(
+  icon: ActionIcon,
+  name: string,
+  rule: string,
+): HTMLElement {
+  const box = el("span", "bm-slip-icon");
+  if ("drawn" in icon)
+    box.append(drawnIcon(icon.drawn, icon.drawn === "catapult" ? 64 : 32));
+  else {
+    const picture = iconElement(icon.icon, icon.id, {
+      framed: false,
+      ...(LARGE.has(icon.icon) ? { scale: 2 as const } : {}),
+    });
+    picture.removeAttribute("title");
+    picture.querySelector("img")?.setAttribute("alt", "");
+    box.append(picture);
+  }
+  setTip(box, () => tipCard(name, [rule]));
+  return box;
+}
+
+/** A round way back or out of what is being aimed: a picture, its name. */
+export function slipButton(
+  kind: "back" | "cancel",
+  press: () => void,
+): HTMLButtonElement {
+  const b = el("button", `bm-slip-btn bm-slip-${kind}`);
+  b.type = "button";
+  if (kind === "back") dress(b, BATTLE_RAIL.cell);
+  b.append(kind === "back" ? drawnIcon("undo") : painted(SCENE_CLOSE));
+  setTip(b, kind === "back" ? "Back one target (Backspace)" : "Cancel (Esc)");
+  b.setAttribute(
+    "aria-label",
+    kind === "back" ? "Back (Backspace)" : "Cancel (Esc)",
+  );
+  b.addEventListener("click", press);
+  return b;
+}
+
+/** Fills `box`, the parchment on the rail, with the act being aimed. */
 export function renderActPanel(
   box: HTMLElement,
   m: ActPanelModel,
   h: ActPanelHandlers,
 ): void {
   box.replaceChildren();
-  box.style.setProperty("--school", "#5fd3c4");
-  const head = el("div", "bm-act-head");
-  const title = el("div", "bm-act-title");
-  title.append(el("div", "bm-cast-name", m.name), el("div", "bm-dim", m.kind));
-  head.append(actionIcon(m.icon), title);
-  box.append(
-    head,
-    rulesText(m.rule, { tag: "div", className: "bm-spell-text", hover: true }),
+  const head = el("div", "bm-slip-head");
+  head.append(
+    el("span", "bm-cast-name", m.name),
+    el("span", "bm-strip-cost", m.kind),
   );
+  setTip(head, () => tipCard(m.name, [m.rule]));
+  const more = el("div", "bm-slip-more");
   if (m.chosen.length > 0)
-    box.append(el("div", "bm-act-chosen", `Chosen: ${m.chosen.join(" · ")}`));
-  box.append(el("div", "bm-cast-prompt", m.prompt));
+    more.append(el("span", "bm-act-chosen", m.chosen.join(" · ")));
   if (m.conditions) {
-    const list = el("div", "bm-act-conds");
     if (m.conditions.length === 0)
-      list.append(el("span", "bm-dim", "No condition there can be chosen."));
+      more.append(el("span", "bm-slip-note", "Nothing there to choose."));
     for (const c of m.conditions) {
-      const b = el("button", "bm-toggle", c.label);
+      const b = el("button", "bm-toggle bm-toggle-two");
       b.type = "button";
-      b.title = c.effect;
+      b.append(
+        el("b", "", c.label),
+        el("span", "bm-act-cond-effect", c.effect),
+      );
       b.addEventListener("click", () => h.onCondition(c));
-      const row = el("div", "bm-act-cond");
-      row.append(b, el("span", "bm-act-cond-effect", c.effect));
-      list.append(row);
+      more.append(b);
     }
-    box.append(list);
   }
   const p = m.preview;
-  if (p) {
-    const pv = el("div", `bm-cast-preview${m.hovered ? " bm-hovered" : ""}`);
+  // What is chosen and waits for Use; a pointed target has its own card.
+  if (p && !m.hovered) {
     if (!p.legal)
-      pv.append(el("div", "bm-cast-refused", `Cannot: ${p.message ?? ""}`));
-    else {
-      for (const line of p.summary) pv.append(el("div", "bm-cast-sum", line));
-      if (p.lines.length > 0)
-        pv.append(el("div", "bm-pv-chain", p.lines.join(" → ")));
-      if (p.summary.length === 0 && p.lines.length === 0)
-        pv.append(el("div", "bm-dim", "No visible effect."));
-    }
-    box.append(pv);
+      more.append(el("span", "bm-cast-refused", `Cannot: ${p.message ?? ""}`));
+    else
+      more.append(
+        el(
+          "span",
+          "bm-cast-sum",
+          (p.summary.length > 0 ? p.summary : p.lines).join("; ") ||
+            "No visible effect.",
+        ),
+      );
   }
-  const row = el("div", "bm-cast-buttons");
-  const use = el("button", "bm-btn bm-primary", m.useLabel);
-  use.type = "button";
-  use.disabled = !m.canUse;
-  use.addEventListener("click", h.onUse);
-  const back = el("button", "bm-btn", "Back ⌫");
-  back.type = "button";
-  back.disabled = !m.canBack;
-  back.addEventListener("click", h.onBack);
-  const cancel = el("button", "bm-btn", "Cancel Esc");
-  cancel.type = "button";
-  cancel.addEventListener("click", h.onCancel);
-  row.append(use, back, cancel);
-  box.append(row);
+  // The status line says what to click; here is what the act does.
+  if (more.childElementCount === 0)
+    more.append(
+      rulesText(m.rule, {
+        tag: "span",
+        className: "bm-slip-rule",
+        hover: true,
+      }),
+    );
+  box.classList.toggle("bm-many", (m.conditions?.length ?? 0) > 3);
+  const row = el("div", "bm-slip-buttons");
+  if (m.canUse) {
+    const use = el("button", "bm-btn bm-primary", m.useLabel);
+    dress(use, BATTLE_RAIL.cell, "round");
+    use.type = "button";
+    use.addEventListener("click", h.onUse);
+    row.append(use);
+  }
+  if (m.canBack) row.append(slipButton("back", h.onBack));
+  row.append(slipButton("cancel", h.onCancel));
+  box.append(slipIcon(m.icon, m.name, m.rule), head, more, row);
 }

@@ -25,6 +25,7 @@ import { readOut } from "../painted-book.ts";
 import { painted } from "../painted-scene.ts";
 import { spellCard, spellLines, spellMeta } from "../spell-card.ts";
 import type { SpellView } from "../spell-card.ts";
+import { slipButton, slipIcon } from "./actionbar.ts";
 import { pinTipAt, setTip, tipCard } from "../tooltip.ts";
 import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps, isOwnLoss } from "./magic.ts";
 import type { BookEntry } from "./magic.ts";
@@ -480,8 +481,6 @@ export interface StripSwitch {
 
 export interface CastStripModel {
   readonly entry: BookEntry;
-  /** What to click now: "Click an enemy stack". */
-  readonly prompt: string;
   /** Why the last click was refused, or null. */
   readonly notice: string | null;
   /** The chips of a choice the field cannot show, or null. */
@@ -538,10 +537,10 @@ export function switchButton(
 }
 
 /**
- * Fills `box` with the cast strip (bead bzc.234): one line with the spell,
- * its cost, what to click, the Echo and Fuel switches, Back and Cancel;
- * a second line only when needed: the chips of a choice, what the pointed
- * chip does, why a click was refused, what an armed switch does.
+ * Fills `box`, the parchment on the rail, with the cast being aimed (bead
+ * bzc.234): the spell and its cost; below, what it does, or the chips of a
+ * choice, what the pointed chip does, why a click was refused, what an armed
+ * switch does; at the right Echo and Fuel, Back and Cancel.
  */
 export function renderCastStrip(
   box: HTMLElement,
@@ -550,43 +549,26 @@ export function renderCastStrip(
 ): void {
   box.replaceChildren();
   const item = m.entry.source === "item";
-  box.style.setProperty(
-    "--school",
-    item ? "#c9a227" : SCHOOL_COLOURS[m.entry.school],
-  );
   box.dataset["spell"] = m.entry.id;
-  const head = el("div", "bm-strip-head");
+  const icon = slipIcon(
+    { icon: item ? "artifact" : "spell", id: m.entry.id },
+    m.entry.name,
+    m.entry.text,
+  );
+  const head = el("div", "bm-slip-head");
   head.append(
-    iconElement(item ? "artifact" : "spell", m.entry.id, {
-      className: "bm-spell-icon",
-    }),
     el("span", "bm-cast-name", m.entry.name),
     el(
       "span",
       "bm-strip-cost",
       m.entry.source === "creature" ? "the stack's action" : costText(m.entry),
     ),
-    el("span", "bm-cast-prompt", m.prompt),
   );
-  const buttons = el("span", "bm-strip-buttons");
-  if (m.echo) buttons.append(switchButton("echo", m.echo, h.onEcho));
-  if (m.fuel) buttons.append(switchButton("fuel", m.fuel, h.onFuel));
-  if (m.canBack) {
-    const back = el("button", "bm-btn", "Back ⌫");
-    back.type = "button";
-    back.addEventListener("click", h.onBack);
-    buttons.append(back);
-  }
-  const cancel = el("button", "bm-btn bm-strip-cancel", "Cancel Esc");
-  cancel.type = "button";
-  cancel.addEventListener("click", h.onCancel);
-  buttons.append(cancel);
-  head.append(buttons);
-  box.append(head);
-  const more = el("div", "bm-cast-toggles bm-strip-more");
+  setTip(head, () => tipCard(m.entry.name, [m.entry.text]));
+  const more = el("div", "bm-slip-more");
   if (m.options) {
     if (m.options.length === 0)
-      more.append(el("span", "bm-dim", "Nothing there to choose."));
+      more.append(el("span", "bm-slip-note", "Nothing there to choose."));
     m.options.forEach((o, i) => {
       const b = el("button", "bm-toggle", o.label);
       b.type = "button";
@@ -604,11 +586,32 @@ export function renderCastStrip(
       more.append(b);
     });
   }
+  const notes: HTMLElement[] = [];
   if (m.forecast !== null && m.forecast.length > 0)
-    more.append(el("span", "bm-cast-sum", m.forecast.join("; ")));
-  if (m.notice) more.append(el("span", "bm-cast-refused", m.notice));
+    notes.push(el("span", "bm-cast-sum", m.forecast.join("; ")));
+  if (m.notice) notes.push(el("span", "bm-cast-refused", m.notice));
   for (const s of [m.echo, m.fuel])
     if (s?.on && s.off === null && s.effect)
-      more.append(el("span", "bm-cast-effect", s.effect));
-  if (more.childElementCount > 0) box.append(more);
+      notes.push(el("span", "bm-cast-effect", s.effect));
+  // The status line says what to click; here is what the spell does.
+  if (notes.length === 0 && m.options === null)
+    notes.push(
+      rulesText(m.entry.text, {
+        tag: "span",
+        className: "bm-slip-rule",
+        hover: true,
+      }),
+    );
+  more.append(...notes);
+  box.classList.toggle("bm-many", (m.options?.length ?? 0) > 3);
+  const buttons = el("div", "bm-slip-buttons");
+  const pair = el("span", "bm-slip-switches");
+  if (m.echo) pair.append(switchButton("echo", m.echo, h.onEcho));
+  if (m.fuel) pair.append(switchButton("fuel", m.fuel, h.onFuel));
+  if (pair.childElementCount > 0) buttons.append(pair);
+  if (m.canBack) buttons.append(slipButton("back", h.onBack));
+  const cancel = slipButton("cancel", h.onCancel);
+  cancel.classList.add("bm-strip-cancel");
+  buttons.append(cancel);
+  box.append(icon, head, more, buttons);
 }

@@ -40,7 +40,7 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["Hover", "An enemy shows the exact damage, kills and retaliation"],
   [
     "1–9, C, H",
-    "The action bar: abilities, pages, the Command, items, a Heartened stack's extra turn",
+    "The rail's pictures: abilities, pages, the Command, items, a Heartened stack's extra turn; point at one for its name and key",
   ],
   [
     "B",
@@ -65,6 +65,7 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["Esc", "Cancel the chosen spell or act; close a panel"],
   ["A", "Auto-combat on or off"],
   ["S", "Animation speed"],
+  ["L", "What happened: the last blows and spells"],
   ["Space", "Skip the animation (so does a click)"],
   ["?", "This list"],
 ];
@@ -85,7 +86,7 @@ export const BATTLE_TOUCH: ReadonlyArray<readonly [string, string]> = [
 
 /**
  * What the key list explains besides the keys, for a device without any
- * (bead bzc.286): the same rules under the names on the buttons.
+ * (bead bzc.286): the same rules under the names of the buttons.
  */
 export const BATTLE_TOUCH_BUTTONS: ReadonlyArray<readonly [string, string]> = [
   [
@@ -109,6 +110,7 @@ export const BATTLE_TOUCH_BUTTONS: ReadonlyArray<readonly [string, string]> = [
   ["Back, Cancel", "Back one target; leave the chosen spell or act"],
   ["Auto", "The computer plays your side; tap again to take over"],
   ["Speed", "How fast the animations run; a tap on the field skips one"],
+  ["Scroll", "What happened: the last blows and spells"],
 ];
 
 /**
@@ -155,8 +157,8 @@ export interface ActStatus {
    */
   readonly prompt: string | null;
   /**
-   * Where the next pick is made: on the field, among the cast strip's
-   * buttons at the top (bead bzc.234), or in the act box at the top left.
+   * Where the next pick is made: on the field, or on the parchment on the
+   * rail (a spell's strip, bead bzc.234, or an act's box).
    */
   readonly pickIn: "field" | "strip" | "box";
   /** Valid targets of the next step on the field (0: nothing to aim at). */
@@ -370,12 +372,7 @@ function actLine(a: ActStatus): StatusLine {
     };
   }
   // Bead bzc.234: say what to do, not where a panel is ("tap" by finger).
-  const where =
-    a.pickIn === "strip"
-      ? ": click one at the top"
-      : a.pickIn === "box"
-        ? ": click one at the top left"
-        : "";
+  const where = a.pickIn === "field" ? "" : ": click one on the parchment";
   // A pick on the field names the click itself ("tap" by finger).
   const prompt =
     a.pickIn === "field" ? a.prompt.replace(/^Choose /, "Click ") : a.prompt;

@@ -374,8 +374,41 @@ export const TREASURE_MAP = {
   icon: { path: "assets/ui/treasure-map/icon.webp", w: 32, h: 32 },
 } as const satisfies Record<string, PaintedPicture>;
 
+// ------------------------------------------------------------ the battle
+
+function battle(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/battle/${name}.webp`, w, h };
+}
+
+/** The carved rail at the foot of a battle and the banners over it. */
+export const BATTLE_RAIL = {
+  /** The oak, repeating sideways. */
+  rail: battle("rail", 286, 108),
+  /** A hero's frame round a 96 px face. */
+  frame: battle("frame", 118, 118),
+  disc: battle("disc", 84, 84),
+  cell: battle("cell", 42, 41),
+  /** The dark plaque of the status line: ends of 43 px, a plain middle. */
+  plaque: battle("plaque", 288, 46),
+  /** The same for three lines. */
+  plaqueTall: battle("plaque-tall", 288, 62),
+  /** The parchment a chosen spell is written on. */
+  slip: battle("slip", 880, 84),
+  lance: battle("lance", 360, 18),
+  attacker: battle("banner-attacker", 52, 62),
+  defender: battle("banner-defender", 52, 62),
+  wait: battle("wait", 64, 64),
+  book: battle("book", 64, 64),
+  catapult: battle("catapult", 64, 64),
+  undo: battle("undo", 32, 32),
+  auto: battle("auto", 32, 32),
+  speed: battle("speed", 32, 32),
+  log: battle("log", 32, 32),
+} as const;
+
 /** Every painted picture (the test checks the files). */
 export const PAINTED_PICTURES: readonly PaintedPicture[] = [
+  ...Object.values(BATTLE_RAIL),
   ...heroScenePictures(TOWN_ART_FACTIONS),
   ...TITLE_PARTS.map((p) => p.picture),
   TITLE_KNIGHT,

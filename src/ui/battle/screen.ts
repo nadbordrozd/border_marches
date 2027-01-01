@@ -26,7 +26,6 @@ import {
   engineSetupFromGame,
   gameResultFromEngine,
   getStack,
-  BATTLE_WIDTH,
   hexIndex,
   isAlive,
   legalActions,
@@ -113,9 +112,11 @@ import {
 } from "./switches.ts";
 import type { SwitchKind } from "./switches.ts";
 import { roundLimitInfo, stackInfo } from "./info.ts";
-import { queueCount, queueSlots, turnQueue } from "./queue.ts";
+import { queueCount, queueLap, queueSlots, turnQueue } from "./queue.ts";
+import { drawnIcon } from "./bar-icons.ts";
+import { dress, heroEnd, railFit, renderActive } from "./rail.ts";
+import type { HeroEnd, RailFit } from "./rail.ts";
 import type { QueueEntry } from "./queue.ts";
-import { heroFace, heroStory, specialLine } from "../hero-portrait.ts";
 import { setTip, tipCard } from "../tooltip.ts";
 import { hoverIntent, indexLegalActions, pointAtField } from "./intent.ts";
 import type { HoverIntent, LegalIndex } from "./intent.ts";
@@ -139,7 +140,8 @@ import {
 } from "./magic.ts";
 import type { BookEntry, CastPreview, ConditionOption } from "./magic.ts";
 import { BOOK_STAGE, manaLeft } from "../painted-book.ts";
-import { stageScale } from "../painted-scene.ts";
+import { preloadPainted, stageScale } from "../painted-scene.ts";
+import { BATTLE_RAIL } from "../../assets/painted-ui.ts";
 import { renderBook, renderCastStrip, switchButton } from "./spellbook.ts";
 import type { StripSwitch } from "./spellbook.ts";
 import {
@@ -205,10 +207,11 @@ import type { SiegePieceId } from "../../core/battle/index.ts";
 import { DeployPhase } from "./deploy.ts";
 import type { ActionIcon, BarAction, BarContext } from "./actions.ts";
 import {
-  actionIcon,
   renderActPanel,
   renderActionBar,
   showActionTip,
+  slipButton,
+  slipIcon,
 } from "./actionbar.ts";
 import {
   BATTLE_TOUCH,
@@ -248,6 +251,7 @@ import type { ActMode, AfterChoice, Choice, ModeKind } from "./targeting.ts";
 import {
   fromLongPress,
   isTouch,
+  keysShown,
   touchCapable,
   touchDevice,
   words,
@@ -422,17 +426,9 @@ const QUEUE_FLASH_MS = 1300;
 /** Clicks this soon after one that skipped an animation do nothing. */
 const SKIP_GRACE_MS = 400;
 
-/** A small hourglass (the round chip, scheduled events). */
-function hourglass(): HTMLElement {
-  const span = el("span", "bm-hourglass");
-  span.setAttribute("aria-hidden", "true");
-  span.innerHTML =
-    '<svg viewBox="0 0 10 14" width="10" height="14">' +
-    '<path d="M1 1.5h8M1 12.5h8M2 1.5c0 4 3 4.5 3 5.5s-3 1.5-3 5.5' +
-    'M8 1.5c0 4-3 4.5-3 5.5s3 1.5 3 5.5" stroke="currentColor" ' +
-    'stroke-width="1.4" fill="none"/>' +
-    '<path d="M3 11.6h4L5 9.2z" fill="currentColor"/></svg>';
-  return span;
+/** The key of a rail button on its card, when there are keys. */
+function keyLine(key: string): string | null {
+  return keysShown() ? `Key: ${key}` : null;
 }
 
 /** The page hook the scripted touch check reads (window.__bmBattle). */
@@ -479,6 +475,8 @@ class BattleScreen {
   private readonly top = el("div", "bm-top");
   private readonly stageWrap = el("div", "bm-stage-wrap");
   private readonly canvas = el("canvas", "bm-canvas");
+  /** The ground beside and under the rail: still, drawn once a layout. */
+  private readonly apron = el("canvas", "bm-canvas bm-apron");
   private readonly tip = el("div", "bm-tip");
   /** The status line (UI2-05): what a click does now, and the last event. */
   private readonly status = el("div", "bm-status");
@@ -487,8 +485,10 @@ class BattleScreen {
   private statusLook = "";
   /** Auto, Speed and the Keys help: a small cluster at the bar's right. */
   private readonly sys = el("div", "bm-sys");
-  private readonly autoBtn = el("button", "bm-sys-btn", "Auto");
-  private readonly speedBtn = el("button", "bm-sys-btn", "");
+  private readonly autoBtn = el("button", "bm-sys-btn bm-sys-auto");
+  private readonly speedBtn = el("button", "bm-sys-btn bm-sys-speed");
+  private readonly speedText = el("span", "bm-act-badge");
+  private readonly logBtn = el("button", "bm-sys-btn bm-sys-log");
   private readonly helpBtn = el("button", "bm-sys-btn bm-sys-help", "?");
   private readonly help = el("div", "bm-help");
   /** The bar row: hero portraits at its ends, the actions, the cluster. */
@@ -497,6 +497,13 @@ class BattleScreen {
   private readonly actTip = el("div", "bm-act-tip");
   private readonly book = el("div", "bm-book");
   private readonly castBox = el("div", "bm-cast");
+  /** The stack whose turn it is, on the rail. */
+  private readonly active = el("button", "bm-active");
+  private activeLook = "";
+  private readonly logBox = el("div", "bm-log");
+  private readonly heroes: Partial<Record<BattleSide, HeroEnd>> = {};
+  /** How the rail lies in the window (rail.ts). */
+  private rail: RailFit = railFit(1280, 800);
   private casting: Casting | null = null;
   /** Echo and Fuel, armed for the next cast (E and F; bead bzc.234). */
   private switches: { echo: CastSwitch; fuel: CastSwitch } = {
@@ -558,11 +565,11 @@ class BattleScreen {
   private view: StageView = { zoom: 1, x: 0, y: 0 };
   /** Canvas pixels per CSS pixel (canvasBacking). */
   private backing = 1;
-  /** The ground pattern for the canvas beyond the stage. */
-  private ground: {
-    ctx: CanvasRenderingContext2D;
-    fill: CanvasPattern;
-  } | null = null;
+  /** The ground pattern of each canvas, for beyond the stage. */
+  private readonly grounds = new WeakMap<
+    CanvasRenderingContext2D,
+    CanvasPattern
+  >();
   /** Ends the frame loop. */
   private stopFrames: () => void = () => undefined;
   /** The last frame was cut short by an error. */
@@ -661,9 +668,30 @@ class BattleScreen {
 
   private buildDom(): void {
     const { root } = this;
-    this.stageWrap.append(this.canvas, this.tip);
-    this.sys.append(this.helpBtn, this.autoBtn, this.speedBtn);
-    this.barRow.append(this.actionBarEl, this.sys);
+    this.stageWrap.append(this.canvas, this.apron, this.tip);
+    preloadPainted(Object.values(BATTLE_RAIL));
+    dress(this.barRow, BATTLE_RAIL.rail);
+    dress(this.status, BATTLE_RAIL.plaque, "round");
+    dress(this.castBox, BATTLE_RAIL.slip, "round");
+    for (const b of [this.autoBtn, this.speedBtn, this.logBtn, this.helpBtn])
+      dress(b, BATTLE_RAIL.cell);
+    for (const b of [
+      this.autoBtn,
+      this.speedBtn,
+      this.logBtn,
+      this.helpBtn,
+      this.active,
+    ])
+      b.type = "button";
+    this.autoBtn.append(drawnIcon("auto"));
+    this.speedBtn.append(drawnIcon("speed"), this.speedText);
+    this.logBtn.append(drawnIcon("log"));
+    this.sys.append(this.autoBtn, this.speedBtn, this.logBtn, this.helpBtn);
+    const centre = el("div", "bm-centre");
+    centre.append(this.active, this.status);
+    this.barRow.append(this.castBox, this.actionBarEl, centre, this.sys);
+    this.barRow.setAttribute("role", "group");
+    this.barRow.setAttribute("aria-label", "Commands");
     this.renderHeroes();
     this.status.append(this.statusText, this.statusLog);
     this.status.setAttribute("role", "status");
@@ -672,27 +700,59 @@ class BattleScreen {
     this.castBox.hidden = true;
     this.actTip.hidden = true;
     this.help.hidden = true;
-    this.stageWrap.append(this.book, this.castBox, this.help);
+    this.logBox.hidden = true;
+    this.stageWrap.append(this.book);
     root.append(
-      this.top,
       this.stageWrap,
+      this.top,
       this.barRow,
-      this.status,
       this.info,
+      this.logBox,
+      this.help,
       this.actTip,
     );
     this.container.append(root);
 
-    this.autoBtn.title = "Auto-combat: the AI plays your side (A)";
-    this.speedBtn.title =
-      "Animation speed (S); a click on the field or Space skips an animation";
-    this.helpBtn.title = "Keys and how to play a battle (?)";
+    setTip(this.autoBtn, () =>
+      tipCard(this.auto ? "Auto-combat: on" : "Auto-combat", [
+        this.auto
+          ? "The AI plays your side; press to take over."
+          : "The AI plays your side.",
+        keyLine("A"),
+      ]),
+    );
+    setTip(this.speedBtn, () =>
+      tipCard(speedLabel(this.animator.speed), [
+        "How fast the animations run. A click on the field or Space skips one.",
+        keyLine("S"),
+      ]),
+    );
+    setTip(this.logBtn, () =>
+      tipCard("What happened", [
+        ...(this.log.length === 0 ? ["Nothing yet."] : this.log.slice(-6)),
+        keyLine("L"),
+      ]),
+    );
+    setTip(this.helpBtn, () =>
+      tipCard("Keys and how to play a battle", [keyLine("?")]),
+    );
     this.helpBtn.setAttribute("aria-label", "Keys and controls (?)");
+    this.logBtn.setAttribute("aria-label", "What happened (L)");
 
     this.on(this.autoBtn, "click", () => this.toggleAuto());
     this.on(this.speedBtn, "click", () => this.cycleSpeed());
     this.on(this.helpBtn, "click", () => this.toggleHelp());
     this.on(this.help, "click", () => this.toggleHelp(false));
+    this.on(this.logBtn, "click", () => this.toggleLog());
+    this.on(this.logBox, "click", () => this.toggleLog(false));
+    // The stack on the rail: its full card, also for a finger.
+    this.on(this.active, "click", () => {
+      const a = activeStack(this.state);
+      if (a === null) return;
+      if (this.infoFor === a.id) this.closeInfo();
+      else this.openInfo(a.id);
+    });
+    setTip(this.active, () => this.activeCard());
     this.on<PointerEvent>(this.canvas, "pointermove", (e) =>
       this.onPointerMove(e),
     );
@@ -717,6 +777,11 @@ class BattleScreen {
     );
     this.on<PointerEvent>(this.canvas, "pointerup", (e) => this.onPointerUp(e));
     this.on<MouseEvent>(this.canvas, "contextmenu", (e) =>
+      this.onContextMenu(e),
+    );
+    // Beside the rail there is ground to press too, off every hex.
+    this.on<MouseEvent>(this.apron, "click", (e) => this.onClick(e));
+    this.on<MouseEvent>(this.apron, "contextmenu", (e) =>
       this.onContextMenu(e),
     );
     this.on(this.info, "click", () => this.closeInfo());
@@ -760,22 +825,41 @@ class BattleScreen {
   }
 
   /**
-   * The canvas fills the stage wrapper; the stage is zoomed in quarter steps
-   * to fit the field (bead UI2-02) and the ground runs on to the edges.
+   * The canvas fills the stage wrapper down to the rail; the stage is zoomed
+   * in quarter steps to fit the field (bead UI2-02) and the ground runs on to
+   * the edges, under the rail on a canvas of its own (`apron`): the one that
+   * is drawn every frame stays as small as it can be.
    */
   private layout(): void {
     const w = this.stageWrap.clientWidth;
     const h = this.stageWrap.clientHeight;
     if (w === 0 || h === 0) return;
     const dpr = window.devicePixelRatio || 1;
-    // An open book lies over the foot of the ground: the field draws back.
-    this.view = stageView(w, h - this.bookHeight(), dpr);
+    this.rail = railFit(w, h, dpr);
+    const { style } = this.root;
+    style.setProperty("--rail-scale", String(this.rail.scale));
+    style.setProperty("--rail-w", `${this.rail.width}px`);
+    style.setProperty("--rail-h", `${this.rail.height}px`);
+    this.root.classList.toggle("bm-wide", this.rail.wide);
+    this.root.classList.toggle("ps-shrunk", this.rail.scale < 1);
+    // The ground runs on under the rail; the field stands above it. An open
+    // book takes the rail's place and the field draws back.
+    this.view = stageView(w, h - this.footHeight(), dpr);
     this.backing = canvasBacking(this.view.zoom, dpr);
-    this.canvas.style.width = `${w}px`;
-    this.canvas.style.height = `${h}px`;
-    this.canvas.style.imageRendering = this.backing === dpr ? "" : "auto";
-    this.canvas.width = Math.round(w * this.backing);
-    this.canvas.height = Math.round(h * this.backing);
+    const field = h - this.rail.height;
+    for (const [canvas, top, height] of [
+      [this.canvas, 0, field],
+      [this.apron, field, h - field],
+    ] as const) {
+      canvas.style.top = `${top}px`;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${height}px`;
+      canvas.style.imageRendering = this.backing === dpr ? "" : "auto";
+      canvas.width = Math.round(w * this.backing);
+      canvas.height = Math.round(height * this.backing);
+    }
+    const under = this.apron.getContext("2d");
+    if (under !== null) this.drawGround(under, field);
     // For the debug routes' pointer helper (debug.ts).
     this.canvas.dataset.zoom = String(this.view.zoom);
     this.canvas.dataset.x = String(this.view.x);
@@ -783,11 +867,12 @@ class BattleScreen {
     this.placeTip();
     // The queue shows as many portraits as the new width holds.
     this.renderTop(false);
+    this.refreshBar();
   }
 
-  /** How much of the stage the open book covers, from below. */
-  private bookHeight(): number {
-    if (this.book.hidden) return 0;
+  /** How much of the stage the rail, or the open book, covers from below. */
+  private footHeight(): number {
+    if (this.book.hidden) return this.rail.height;
     const scale = stageScale(
       { w: innerWidth, h: innerHeight },
       BOOK_STAGE.full,
@@ -820,6 +905,11 @@ class BattleScreen {
       ],
       { duration: 180, easing: "ease-out" },
     );
+  }
+
+  /** The height of the window above the rail, in CSS pixels. */
+  private fieldRoom(): number {
+    return this.stageWrap.clientHeight - this.footHeight();
   }
 
   /** CSS pixel position of a stage point, relative to the stage wrapper. */
@@ -1073,13 +1163,18 @@ class BattleScreen {
     });
   }
 
-  private draw(): void {
-    const ctx = this.canvas.getContext("2d");
-    if (!ctx || !this.art || !this.background) return;
-    const { zoom, x, y } = this.view;
+  /**
+   * The ground and the scene, `top` CSS pixels down the window, on a canvas
+   * that starts there; leaves it in the stage's own pixels.
+   */
+  private drawGround(ctx: CanvasRenderingContext2D, top: number): void {
+    if (!this.art) return;
+    const { canvas } = ctx;
+    const { zoom, x } = this.view;
+    const y = this.view.y - top;
     const k = zoom * this.backing;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.imageSmoothingEnabled = false;
     ctx.setTransform(
       k,
@@ -1090,30 +1185,31 @@ class BattleScreen {
       Math.round(y * this.backing),
     );
     // The ground beyond the stage, in step with the stage's own pattern.
-    if (this.ground?.ctx !== ctx) {
-      const fill = ctx.createPattern(this.art.ground, "repeat");
-      this.ground = fill ? { ctx, fill } : null;
+    let fill = this.grounds.get(ctx) ?? null;
+    if (fill === null) {
+      fill = ctx.createPattern(this.art.ground, "repeat");
+      if (fill !== null) this.grounds.set(ctx, fill);
     }
+    const room = [
+      -x / zoom,
+      -y / zoom,
+      canvas.width / k,
+      canvas.height / k,
+    ] as const;
     if (this.art.scenery) {
       // The terrain's scene runs on past the stage (bead bzc.224).
-      drawSceneryView(
-        ctx,
-        this.art.scenery,
-        this.ground?.fill ?? null,
-        -x / zoom,
-        -y / zoom,
-        this.canvas.width / k,
-        this.canvas.height / k,
-      );
-    } else if (this.ground) {
-      ctx.fillStyle = this.ground.fill;
-      ctx.fillRect(
-        -x / zoom,
-        -y / zoom,
-        this.canvas.width / k,
-        this.canvas.height / k,
-      );
+      drawSceneryView(ctx, this.art.scenery, fill, ...room);
+    } else if (fill !== null) {
+      ctx.fillStyle = fill;
+      ctx.fillRect(...room);
     }
+  }
+
+  private draw(): void {
+    const ctx = this.canvas.getContext("2d");
+    if (!ctx || !this.art || !this.background) return;
+    this.drawGround(ctx, 0);
+    const { zoom, y } = this.view;
     const overlay = this.scene.overlay;
     const queued = this.queueOverlay();
     if (queued) this.scene.overlay = queued;
@@ -1312,6 +1408,14 @@ class BattleScreen {
     }
     if (!this.help.hidden && e.key === "Escape") {
       this.toggleHelp(false);
+      return;
+    }
+    if (e.key === "l" || e.key === "L") {
+      this.toggleLog();
+      return;
+    }
+    if (!this.logBox.hidden && e.key === "Escape") {
+      this.toggleLog(false);
       return;
     }
     if (this.deploying !== null) {
@@ -1558,33 +1662,6 @@ class BattleScreen {
           };
   }
 
-  /**
-   * Where the mode tip whose foot is at `p` clears the cast strip (bead
-   * bzc.309: the strip hid what a cast in the top row costs): moved aside
-   * as long as it still stands over its hex; null when it cannot.
-   */
-  private besideStrip(p: Point): Point | null {
-    if (this.castBox.hidden) return p;
-    const host = this.tip.offsetParent?.getBoundingClientRect();
-    if (!host) return p;
-    const strip = this.castBox.getBoundingClientRect();
-    const left = strip.left - host.left;
-    const right = strip.right - host.left;
-    const half = this.tip.offsetWidth / 2;
-    if (
-      p.y - this.tip.offsetHeight >= strip.bottom - host.top ||
-      p.x + half <= left ||
-      p.x - half >= right
-    )
-      return p;
-    const x = p.x < (left + right) / 2 ? left - 4 - half : right + 4 + half;
-    return Math.abs(x - p.x) <= half - 12 &&
-      x - half >= 2 &&
-      x + half <= host.width - 2
-      ? { x, y: p.y }
-      : null;
-  }
-
   /** The floating damage tooltip above the hovered target. */
   private placeTip(): void {
     const it = this.intent;
@@ -1598,19 +1675,14 @@ class BattleScreen {
       const c = hexToStage(modeTip.hex);
       const above = this.toWrap({ x: c.x, y: c.y - 62 });
       const below = this.toWrap({ x: c.x, y: c.y + 40 });
-      // Never past the sides (bead bzc.310), and beside or below the cast
-      // strip when that would lie over it: a forecast is read whole.
+      // Never past the sides (bead bzc.310): a forecast is read whole.
       const half = this.tip.offsetWidth / 2;
       const room = this.stageWrap.clientWidth;
       const x = Math.max(half + 4, Math.min(above.x, room - half - 4));
-      const beside =
-        above.y - this.tip.offsetHeight < 2
-          ? null
-          : this.besideStrip({ x, y: above.y });
-      this.tip.classList.toggle("bm-below", beside === null);
-      const p = beside ?? { x, y: below.y };
-      this.tip.style.left = `${Math.round(p.x)}px`;
-      this.tip.style.top = `${Math.round(p.y)}px`;
+      const under = above.y - this.tip.offsetHeight < 2;
+      this.tip.classList.toggle("bm-below", under);
+      this.tip.style.left = `${Math.round(x)}px`;
+      this.tip.style.top = `${Math.round(under ? below.y : above.y)}px`;
       return;
     }
     if (it.kind !== "attack") {
@@ -1688,7 +1760,7 @@ class BattleScreen {
     const stacks = this.standing();
     const p = tipSpot(
       { w: this.tip.offsetWidth, h: this.tip.offsetHeight },
-      { w: this.stageWrap.clientWidth, h: this.stageWrap.clientHeight },
+      { w: this.stageWrap.clientWidth, h: this.fieldRoom() },
       stacks.find((x) => x.id === target.id)?.body ?? {
         ...this.toWrap(hexToStage(target.hex)),
         w: 0,
@@ -1990,7 +2062,7 @@ class BattleScreen {
     const right = this.toWrap({ x: c.x + 34, y: c.y - 16 });
     const left = this.toWrap({ x: c.x - 34, y: c.y - 16 });
     const roomW = this.stageWrap.clientWidth;
-    const roomH = this.stageWrap.clientHeight;
+    const roomH = this.fieldRoom();
     const x = right.x + w <= roomW - 4 || left.x - w < 4 ? right.x : left.x - w;
     const y = Math.min(Math.max(4, right.y - tall / 2), roomH - tall - 4);
     this.tip.style.left = `${Math.round(Math.max(4, x))}px`;
@@ -2009,9 +2081,15 @@ class BattleScreen {
   private refreshButtons(): void {
     this.refreshBar();
     this.autoBtn.disabled = this.state.winner !== null;
-    this.autoBtn.textContent = this.auto ? "Auto: on" : "Auto";
     this.autoBtn.classList.toggle("bm-on", this.auto);
-    this.speedBtn.textContent = speedLabel(this.animator.speed);
+    this.autoBtn.setAttribute("aria-pressed", String(this.auto));
+    this.autoBtn.setAttribute("aria-label", "Auto-combat (A)");
+    const speed = speedLabel(this.animator.speed);
+    this.speedText.textContent =
+      this.animator.speed === Infinity ? "»" : `×${this.animator.speed}`;
+    this.speedText.hidden = this.animator.speed === 1;
+    this.speedBtn.setAttribute("aria-label", `${speed} (S)`);
+    this.refreshRail();
   }
 
   // ---------------------------------------------------------- action bar
@@ -2040,9 +2118,12 @@ class BattleScreen {
             : a && !this.playerSides.has(a.side)
               ? "The enemy's turn"
               : "Not your turn yet";
-    const side = a?.side ?? "attacker";
+    // The rail is the player's; two players at one screen take turns at it.
+    const side =
+      this.playerSides.size === 1 ? this.playerSide() : (a?.side ?? "attacker");
     const heroName = this.setup[side]?.hero?.name;
     return {
+      side,
       playerTurn,
       notTurnReason,
       canUndo: this.takeBackPoint() !== null,
@@ -2053,6 +2134,7 @@ class BattleScreen {
 
   private refreshBar(): void {
     // No turn during deployment: the bar holds the phase's buttons.
+    this.barRow.classList.toggle("bm-deploying", this.deploying !== null);
     if (this.deploying) {
       if (this.barLook !== "deploy") {
         this.barLook = "deploy";
@@ -2083,16 +2165,22 @@ class BattleScreen {
     if (this.casting?.entry.source === "creature")
       on.add(`page:${this.casting.entry.id}`);
     // Rebuild the buttons only when something on them changed.
-    const look = JSON.stringify([this.bar, [...on]]);
+    const look = JSON.stringify([this.bar, [...on], this.rail.wide]);
     if (look === this.barLook) return;
     this.barLook = look;
-    renderActionBar(this.actionBarEl, this.bar, on, {
-      onPress: (a) => this.onBarPress(a),
-      onHover: (a, anchor) => {
-        this.barHover = a && anchor ? { key: a.key, anchor } : null;
-        this.placeBarTip();
+    renderActionBar(
+      this.actionBarEl,
+      this.bar,
+      on,
+      {
+        onPress: (a) => this.onBarPress(a),
+        onHover: (a, anchor) => {
+          this.barHover = a && anchor ? { key: a.key, anchor } : null;
+          this.placeBarTip();
+        },
       },
-    });
+      this.rail.wide,
+    );
     // The buttons were rebuilt: re-anchor an open tooltip.
     if (this.barHover) {
       const wrap = this.actionBarEl.querySelector(
@@ -2297,30 +2385,18 @@ class BattleScreen {
     pointed: SiegePieceId | null,
   ): void {
     const box = this.castBox;
-    box.classList.remove("bm-cast-strip", "bm-cast-right");
+    box.classList.remove("bm-cast-strip");
+    box.classList.add("bm-many");
     box.replaceChildren();
-    box.style.setProperty("--school", "#d8a24a");
-    const head = el("div", "bm-act-head");
-    const title = el("div", "bm-act-title");
-    title.append(
-      el("div", "bm-cast-name", "Catapult"),
-      el("div", "bm-dim", "· siege engine, aimed for free"),
+    const head = el("div", "bm-slip-head");
+    head.append(
+      el("span", "bm-cast-name", "Catapult"),
+      el("span", "bm-strip-cost", "one stone a round, 75% to hit"),
     );
-    head.append(actionIcon({ drawn: "catapult" }), title);
-    box.append(
-      head,
-      el(
-        "div",
-        "bm-spell-text",
-        "At every round start your catapult throws one stone at a standing wall piece: 75% to hit, 1 HP a hit. Pick where its next throws go; the aim holds until that piece falls.",
-      ),
-      el(
-        "div",
-        "bm-cast-prompt",
-        "Click a piece on the field, or ↑ ↓ and Enter.",
-      ),
-    );
-    const rows = el("div", "bm-act-conds");
+    const rule =
+      "At every round start your catapult throws one stone at a standing wall piece: 75% to hit, 1 HP a hit. Pick where its next throws go; the aim holds until that piece falls. Click a piece on the field, or ↑ ↓ and Enter.";
+    setTip(head, () => tipCard("Catapult", [rule]));
+    const rows = el("div", "bm-slip-more");
     list.forEach((choice, i) => {
       const b = el("button", "bm-toggle", choice.label);
       b.type = "button";
@@ -2335,24 +2411,18 @@ class BattleScreen {
           this.refreshCatapult();
         }
       });
-      const note = [
-        choice.current ? "aim" : "",
-        choice.next ? "next throw" : "",
-        choice.target === null ? "key 0" : `key ${i + 1}`,
-      ]
-        .filter((x) => x !== "")
-        .join(" · ");
-      const row = el("div", "bm-act-cond");
-      row.append(b, el("span", "bm-act-cond-effect", note));
-      rows.append(row);
+      if (choice.next) b.append(el("span", "bm-act-cond-effect", "next"));
+      setTip(b, choice.target === null ? "Key 0" : `Key ${i + 1}`);
+      rows.append(b);
     });
-    box.append(rows);
-    const buttons = el("div", "bm-cast-buttons");
-    const cancel = el("button", "bm-btn", "Cancel Esc");
-    cancel.type = "button";
-    cancel.addEventListener("click", () => this.cancelCatapult());
-    buttons.append(cancel);
-    box.append(buttons);
+    const buttons = el("div", "bm-slip-buttons");
+    buttons.append(slipButton("cancel", () => this.cancelCatapult()));
+    box.append(
+      slipIcon({ drawn: "catapult" }, "Catapult", rule),
+      head,
+      rows,
+      buttons,
+    );
   }
 
   private cancelAim(): void {
@@ -2569,15 +2639,6 @@ class BattleScreen {
             : `· ${who}' ability${abilityDef(mode.id).everyTurn ? ", every turn" : ", once per battle"}`;
     const usePreview = a.hover?.preview ?? preview;
     this.castBox.classList.remove("bm-cast-strip");
-    // The panel grows with its forecast: it stands on the side away from the
-    // targets, or a second tap on your own stack would press its Cancel.
-    this.castBox.classList.toggle(
-      "bm-cast-right",
-      a.choices.length > 0 &&
-        a.choices.length < ANYWHERE &&
-        a.choices.reduce((n, c) => n + c.hex.col, 0) / a.choices.length <
-          BATTLE_WIDTH / 2,
-    );
     renderActPanel(
       this.castBox,
       {
@@ -2585,7 +2646,6 @@ class BattleScreen {
         name: modeName(mode),
         kind: kindLine,
         rule: a.bar.rule,
-        prompt: modePrompt(s, mode),
         conditions,
         preview: usePreview,
         hovered: (a.hover?.preview ?? null) !== null,
@@ -2597,7 +2657,7 @@ class BattleScreen {
           (preview?.legal ?? false) &&
           (!isFull(s, mode) || mode.targets.length === 0),
         useLabel: "Use ⏎",
-        canBack: true,
+        canBack: mode.targets.length > 0 || mode.pickFor !== null,
       },
       {
         onCondition: (o) => this.aimAdd(o.ref, null),
@@ -2688,7 +2748,7 @@ class BattleScreen {
     );
     const def = id ? abilityDef(id) : null;
     const icon: ActionIcon = { icon: "stat", id: "movement" };
-    this.castBox.classList.remove("bm-cast-strip", "bm-cast-right");
+    this.castBox.classList.remove("bm-cast-strip");
     renderActPanel(
       this.castBox,
       {
@@ -2696,14 +2756,13 @@ class BattleScreen {
         name: def?.name ?? "Hit and Run",
         kind: `· ${creatureName(me.creature, me.count)}, after the attack`,
         rule: def?.description ?? "",
-        prompt: `Attack, then step to: click a green hex (up to ${walkAfterRange(me)} hexes from where they strike), or Stay (Enter).`,
         conditions: null,
         preview: s.preview,
         hovered: s.hover !== null,
         chosen: [],
         canUse: true,
         useLabel: "Stay ⏎",
-        canBack: true,
+        canBack: false,
       },
       {
         onCondition: () => {},
@@ -2717,36 +2776,88 @@ class BattleScreen {
   }
 
   /**
-   * The portraits of the heroes leading the two sides at the ends of the
-   * action bar row, the attacker's at the left (as the armies stand).
+   * The heroes leading the two sides at the ends of the rail, the
+   * attacker's at the left (as the armies stand).
    */
   private renderHeroes(): void {
     for (const side of ["attacker", "defender"] as const) {
       const hero = this.setup[side].hero;
-      if (hero === null) continue;
-      const who = {
-        defId: hero.defId ?? "",
-        ...(hero.heroClass === undefined ? {} : { heroClass: hero.heroClass }),
-      };
-      const img = heroFace(who, 48, `bm-hero-portrait bm-${side}`);
-      img.alt = hero.name ?? "Hero";
-      const story = heroStory(who.defId);
-      setTip(img, () =>
-        tipCard(
-          hero.name ?? "Hero",
-          [
-            `Attack ${hero.attack}, Defense ${hero.defense}`,
-            story === null ? null : specialLine(story),
-          ],
-          {
-            icon: heroFace(who, 96),
-            subtitle: this.playerSides.has(side) ? "Your hero" : "Enemy hero",
-          },
-        ),
+      const first = this.state.stacks.find((s) => s.owner === side);
+      const end = heroEnd(
+        side,
+        hero === null
+          ? null
+          : {
+              name: hero.name ?? "Hero",
+              defId: hero.defId ?? "",
+              ...(hero.heroClass === undefined
+                ? {}
+                : { heroClass: hero.heroClass }),
+              attack: hero.attack,
+              defense: hero.defense,
+            },
+        first?.creature.id ?? null,
+        this.playerSides.has(side),
       );
-      if (side === "attacker") this.barRow.prepend(img);
-      else this.barRow.append(img);
+      this.heroes[side] = end;
+      if (side === "attacker") this.barRow.prepend(end.node);
+      else this.barRow.append(end.node);
     }
+  }
+
+  /** The heroes' mana, whose turn it is, and the stack that has it. */
+  private refreshRail(): void {
+    const a = this.deploying === null ? activeStack(this.state) : null;
+    for (const side of ["attacker", "defender"] as const)
+      this.heroes[side]?.refresh(
+        this.state.sides[side].magic?.mana ?? null,
+        a?.side === side,
+      );
+    const look = a === null ? "" : JSON.stringify([a, this.state.round]);
+    if (look === this.activeLook) return;
+    this.activeLook = look;
+    renderActive(this.active, a, a !== null && this.playerSides.has(a.side));
+  }
+
+  /** The card of the stack on the rail: its stats, then its conditions. */
+  private activeCard(): HTMLElement | null {
+    const a = activeStack(this.state);
+    if (a === null) return null;
+    const info = stackInfo(this.state, a);
+    const stats = el("div", "gm-tip-stats");
+    for (const st of info.stats) {
+      const cell = el("span", "", `${st.label} `);
+      cell.append(el("b", "", st.value));
+      stats.append(cell);
+    }
+    return tipCard(
+      `${info.title} \u00d7${info.count}`,
+      [
+        stats,
+        conditionCard(this.state, a, null),
+        el("div", "gm-tip-line bm-dim", "Click for its full card."),
+      ],
+      {
+        subtitle: `${this.playerSides.has(a.side) ? "Your army" : "Enemy"} \u00b7 acting now`,
+      },
+    );
+  }
+
+  /** What happened: the last blows and spells, the newest at the foot. */
+  private toggleLog(open = this.logBox.hidden): void {
+    this.logBox.hidden = !open;
+    if (open) this.renderLog();
+  }
+
+  private renderLog(): void {
+    if (this.logBox.hidden) return;
+    const list = el("ol", "bm-log-list");
+    for (const line of this.log) list.append(el("li", "", line));
+    this.logBox.replaceChildren(
+      el("div", "bm-help-title", "What happened"),
+      this.log.length === 0 ? el("div", "bm-dim", "Nothing yet.") : list,
+    );
+    list.scrollTop = list.scrollHeight;
   }
 
   /** The Keys help (?): the controls and the battle's click rules. */
@@ -2836,7 +2947,16 @@ class BattleScreen {
           : ""
       }`,
     );
-    round.append(hourglass(), this.deploying ? "Deployment" : limit.label);
+    dress(round, BATTLE_RAIL.cell, "round");
+    round.append(drawnIcon("wait"));
+    if (!this.deploying)
+      round.append(
+        el("b", "", limit.label.replace(/^Round /, "").replaceAll(" ", "")),
+      );
+    round.setAttribute(
+      "aria-label",
+      this.deploying ? "Deployment" : limit.label.replace("/", "of"),
+    );
     setTip(round, () =>
       this.deploying
         ? tipCard("Deployment", [
@@ -2849,28 +2969,35 @@ class BattleScreen {
             el("div", "gm-tip-line bm-dim", limit.rule),
           ]),
     );
-    // The last rounds say beside the chip who wins if time runs out.
-    const clock = el("div", "bm-clock");
-    clock.append(round);
-    if (warning !== null) clock.append(el("span", "bm-round-warning", warning));
-    this.top.classList.toggle("bm-top-warned", near);
-    this.top.append(clock);
+    // The last rounds say under the plaque who wins if time runs out.
+    const order = el("div", "bm-order");
+    order.append(
+      dress(el("span", "bm-lance"), BATTLE_RAIL.lance, "round"),
+      round,
+    );
+    if (warning !== null) order.append(el("span", "bm-round-warning", warning));
     const queue = el("div", "bm-queue");
-    this.top.append(queue);
-    // The queue is centred, so it has the bar less the chip on both sides
-    // (and the padding and gaps); beside a warning it has what is left. A bar
-    // not laid out yet gets the full queue.
+    order.append(queue);
+    this.top.append(order);
+    // What the round's plaque and the ends of the lance leave (a screen not
+    // laid out yet gets the full queue).
     const width = this.top.clientWidth;
-    const room = width - (near ? 1 : 2) * clock.offsetWidth - 36;
+    const room = width - 150;
     const entries = turnQueue(s, width > 0 ? queueSlots(room) : undefined);
     for (const e of entries) queue.append(this.queueTile(e));
+    const tiles = entries.filter((e) => e.kind !== "divider").length;
+    const lap = width > 0 ? queueLap(tiles, room) : 0;
+    queue.style.setProperty("--lap", `${-lap}px`);
     flip(queue);
   }
 
   /** One tile of the turn queue: a portrait, an event or the divider. */
   private queueTile(e: QueueEntry): HTMLElement {
     if (e.kind === "divider") {
-      const d = el("span", "bm-q-div", `Round ${e.round}`);
+      const d = el("span", "bm-q-div", String(e.round));
+      dress(d, BATTLE_RAIL.cell, "round");
+      d.setAttribute("aria-label", `Round ${e.round}`);
+      setTip(d, `Round ${e.round} begins`);
       d.dataset["flip"] = e.key;
       return d;
     }
@@ -2881,11 +3008,12 @@ class BattleScreen {
           e.deckGun ? " bm-q-deckgun" : ""
         }`,
       );
+      dress(t, BATTLE_RAIL[e.side]);
       t.dataset["flip"] = e.key;
       if (e.shell) {
         const shell = e.shell;
         const img = el("img", "bm-q-shell-img");
-        img.src = assetUrl(MARKER_ICONS.shell[16], import.meta.env.BASE_URL);
+        img.src = assetUrl(MARKER_ICONS.shell[32], import.meta.env.BASE_URL);
         img.alt = "";
         img.draggable = false;
         t.append(img);
@@ -2900,7 +3028,7 @@ class BattleScreen {
       } else if (e.deckGun) {
         // A ship's deck gun (NAVAL.md 3.3): a cannonball tile.
         const gun = e.deckGun;
-        t.append(el("span", "bm-q-cannonball"));
+        t.append(iconElement("spell", "broadside", { framed: false }));
         t.setAttribute("aria-label", e.label);
         const whose = this.playerSides.has(e.side) ? "Your ship" : "Enemy ship";
         setTip(t, () =>
@@ -2913,7 +3041,7 @@ class BattleScreen {
           ),
         );
       } else {
-        t.append(hourglass());
+        t.append(drawnIcon("wait"));
         setTip(t, () =>
           tipCard("Scheduled", [e.label, e.note ? `Set by ${e.note}.` : null]),
         );
@@ -2926,6 +3054,7 @@ class BattleScreen {
         e.round > this.state.round ? " bm-q-next" : ""
       }${e.afters || e.extra === true ? " bm-q-afters" : ""}`,
     );
+    dress(t, BATTLE_RAIL[e.side]);
     t.dataset["flip"] = e.key;
     t.setAttribute("aria-label", `${e.name} ${e.count}`);
     const img = el("img", "bm-q-img");
@@ -3207,7 +3336,21 @@ class BattleScreen {
     this.statusText.textContent = text;
     this.statusText.title = text;
     this.statusLog.textContent = log;
+    // More than two lines: smaller letters, then the taller plaque.
+    this.status.classList.remove("bm-tight", "bm-long");
+    for (const step of ["bm-tight", "bm-long"]) {
+      const { scrollHeight, clientHeight } = this.statusText;
+      if (scrollHeight <= clientHeight + 1) break;
+      this.status.classList.add(step);
+    }
+    const long = this.status.classList.contains("bm-long");
+    dress(
+      this.status,
+      long ? BATTLE_RAIL.plaqueTall : BATTLE_RAIL.plaque,
+      "round",
+    );
     this.statusLog.title = this.log.slice(-6).join("\n");
+    this.renderLog();
   }
 
   private logEvent(e: BattleEvent, before: BattleState): void {
@@ -3873,16 +4016,6 @@ class BattleScreen {
       .join(" ");
   }
 
-  /** What to click now, in the strip's words. */
-  private castPrompt(c: Casting, step: string | null): string {
-    if (step === "condition" && c.pickFor !== null)
-      return `Click an effect on ${this.targetName(c.pickFor)}`;
-    if (step === "choice") return "Click +2 or −2";
-    return stepPrompt(c.entry.id, c.targets)
-      .replace(/^Choose\b/, "Click")
-      .replace(/\.$/, "");
-  }
-
   /**
    * The cast strip (bead bzc.234): the spell, what to click, the chips of
    * a choice the field cannot show, Echo and Fuel, Back and Cancel.
@@ -3921,7 +4054,6 @@ class BattleScreen {
       this.castBox,
       {
         entry: c.entry,
-        prompt: this.castPrompt(c, step),
         notice: c.notice,
         options: chips
           ? c.options.map((o) => ({
@@ -3952,7 +4084,6 @@ class BattleScreen {
         onCancel: () => this.cancelCast(),
       },
     );
-    this.castBox.classList.remove("bm-cast-right");
     this.castBox.classList.add("bm-cast-strip");
     this.updateOverlay();
     this.refreshButtons();

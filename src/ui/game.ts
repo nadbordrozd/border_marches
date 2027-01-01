@@ -10,6 +10,7 @@
  */
 import { CELL_PX } from "../assets/manifest.ts";
 import {
+  BATTLE_RAIL,
   bookPictures,
   heroScenePictures,
   PARCHMENT,
@@ -569,6 +570,7 @@ class GameScreen {
         PARCHMENT,
         ...heroScenePictures(factions),
         ...bookPictures(factions),
+        ...Object.values(BATTLE_RAIL),
       ]);
     }, PORTRAITS_AFTER_MS);
     this.rehearse();

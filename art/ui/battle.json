@@ -1,0 +1,931 @@
+[
+ {
+  "size": [
+   286,
+   108
+  ],
+  "output": "public/assets/ui/battle/rail.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/rail-b#0",
+    "cols": [
+     [
+      40,
+      183,
+      286
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      100
+     ],
+     [
+      104,
+      112
+     ]
+    ],
+    "tone": [
+     0.86,
+     0.86,
+     0.86
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   118,
+   118
+  ],
+  "output": "public/assets/ui/battle/frame.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/frame-a#0",
+    "cols": [
+     [
+      5,
+      12
+     ],
+     [
+      19,
+      23
+     ],
+     [
+      23,
+      44
+     ],
+     [
+      41,
+      44,
+      15
+     ],
+     [
+      44,
+      68
+     ],
+     [
+      68,
+      71,
+      15
+     ],
+     [
+      68,
+      89
+     ],
+     [
+      89,
+      93
+     ],
+     [
+      99,
+      106
+     ]
+    ],
+    "rows": [
+     [
+      5,
+      12
+     ],
+     [
+      19,
+      23
+     ],
+     [
+      23,
+      44
+     ],
+     [
+      41,
+      44,
+      15
+     ],
+     [
+      44,
+      68
+     ],
+     [
+      68,
+      71,
+      15
+     ],
+     [
+      68,
+      89
+     ],
+     [
+      89,
+      93
+     ],
+     [
+      99,
+      106
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   84,
+   84
+  ],
+  "output": "public/assets/ui/battle/disc.webp",
+  "pieces": {
+   "p": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      208,
+      292
+     ]
+    ],
+    "rows": [
+     [
+      43,
+      127
+     ]
+    ],
+    "round": true
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   42,
+   41
+  ],
+  "output": "public/assets/ui/battle/cell.webp",
+  "pieces": {
+   "p": {
+    "from": "hero-screen/drawers-a#0",
+    "cols": [
+     [
+      239,
+      260
+     ],
+     [
+      257,
+      278
+     ]
+    ],
+    "rows": [
+     [
+      12,
+      53
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   288,
+   46
+  ],
+  "output": "public/assets/ui/battle/plaque.webp",
+  "pieces": {
+   "l": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      237,
+      280
+     ]
+    ],
+    "rows": [
+     [
+      34,
+      52
+     ],
+     [
+      52,
+      53,
+      9
+     ],
+     [
+      53,
+      72
+     ]
+    ],
+    "clear": [
+     "#422222",
+     "#6c3a24",
+     "#4f2622",
+     "#321920",
+     "#673521",
+     "#42222a"
+    ],
+    "within": [
+     [
+      0,
+      0,
+      18,
+      16
+     ],
+     [
+      0,
+      30,
+      18,
+      16
+     ]
+    ]
+   },
+   "m": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      280,
+      340,
+      202
+     ]
+    ],
+    "rows": [
+     [
+      34,
+      52
+     ],
+     [
+      52,
+      53,
+      9
+     ],
+     [
+      53,
+      72
+     ]
+    ]
+   },
+   "r": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      237,
+      280
+     ]
+    ],
+    "rows": [
+     [
+      34,
+      52
+     ],
+     [
+      52,
+      53,
+      9
+     ],
+     [
+      53,
+      72
+     ]
+    ],
+    "flip": true,
+    "clear": [
+     "#422222",
+     "#6c3a24",
+     "#4f2622",
+     "#321920",
+     "#673521",
+     "#42222a"
+    ],
+    "within": [
+     [
+      25,
+      0,
+      18,
+      16
+     ],
+     [
+      25,
+      30,
+      18,
+      16
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "l",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "m",
+    "at": [
+     43,
+     0
+    ]
+   },
+   {
+    "piece": "r",
+    "at": [
+     245,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   288,
+   62
+  ],
+  "output": "public/assets/ui/battle/plaque-tall.webp",
+  "pieces": {
+   "l": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      237,
+      280
+     ]
+    ],
+    "rows": [
+     [
+      34,
+      52
+     ],
+     [
+      52,
+      53,
+      25
+     ],
+     [
+      53,
+      72
+     ]
+    ],
+    "clear": [
+     "#422222",
+     "#6c3a24",
+     "#4f2622",
+     "#321920",
+     "#673521",
+     "#42222a"
+    ],
+    "within": [
+     [
+      0,
+      0,
+      18,
+      16
+     ],
+     [
+      0,
+      46,
+      18,
+      16
+     ]
+    ]
+   },
+   "m": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      280,
+      340,
+      202
+     ]
+    ],
+    "rows": [
+     [
+      34,
+      52
+     ],
+     [
+      52,
+      53,
+      25
+     ],
+     [
+      53,
+      72
+     ]
+    ]
+   },
+   "r": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      237,
+      280
+     ]
+    ],
+    "rows": [
+     [
+      34,
+      52
+     ],
+     [
+      52,
+      53,
+      25
+     ],
+     [
+      53,
+      72
+     ]
+    ],
+    "flip": true,
+    "clear": [
+     "#422222",
+     "#6c3a24",
+     "#4f2622",
+     "#321920",
+     "#673521",
+     "#42222a"
+    ],
+    "within": [
+     [
+      25,
+      0,
+      18,
+      16
+     ],
+     [
+      25,
+      46,
+      18,
+      16
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "l",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "m",
+    "at": [
+     43,
+     0
+    ]
+   },
+   {
+    "piece": "r",
+    "at": [
+     245,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   52,
+   62
+  ],
+  "output": "public/assets/ui/battle/banner-attacker.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/banner-blue-a#0",
+    "cols": [
+     [
+      2,
+      54
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      30
+     ],
+     [
+      38,
+      70
+     ]
+    ],
+    "clear": [
+     "#474748",
+     "#ff00ff",
+     "#510054"
+    ],
+    "within": [
+     [
+      0,
+      44,
+      52,
+      18
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   52,
+   62
+  ],
+  "output": "public/assets/ui/battle/banner-defender.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/banner-red-b#0",
+    "cols": [
+     [
+      2,
+      54
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      30
+     ],
+     [
+      38,
+      70
+     ]
+    ],
+    "clear": [
+     "#373737",
+     "#474038",
+     "#03f800",
+     "#584a3a"
+    ],
+    "erase": [
+     [
+      0,
+      0,
+      2,
+      62
+     ],
+     [
+      50,
+      0,
+      2,
+      62
+     ]
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   360,
+   18
+  ],
+  "output": "public/assets/ui/battle/lance.webp",
+  "pieces": {
+   "tip": {
+    "from": "battle-rail/lance-a#0",
+    "cols": [
+     [
+      41,
+      116
+     ]
+    ],
+    "rows": [
+     [
+      6,
+      24
+     ]
+    ],
+    "clear": [
+     "#9a2039",
+     "#af1946",
+     "#a51d40",
+     "#64292c",
+     "#5a1e26"
+    ]
+   },
+   "shaft": {
+    "from": "battle-rail/lance-a#0",
+    "cols": [
+     [
+      116,
+      326
+     ]
+    ],
+    "rows": [
+     [
+      6,
+      24
+     ]
+    ],
+    "clear": [
+     "#9a2039",
+     "#af1946",
+     "#a51d40",
+     "#64292c",
+     "#5a1e26"
+    ]
+   },
+   "end": {
+    "from": "battle-rail/lance-a#0",
+    "cols": [
+     [
+      41,
+      116
+     ]
+    ],
+    "rows": [
+     [
+      6,
+      24
+     ]
+    ],
+    "clear": [
+     "#9a2039",
+     "#af1946",
+     "#a51d40",
+     "#64292c",
+     "#5a1e26"
+    ],
+    "flip": true
+   }
+  },
+  "layers": [
+   {
+    "piece": "tip",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "shaft",
+    "at": [
+     75,
+     0
+    ]
+   },
+   {
+    "piece": "end",
+    "at": [
+     285,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   880,
+   84
+  ],
+  "output": "public/assets/ui/battle/slip.webp",
+  "pieces": {
+   "p": {
+    "from": "spellbook-screen/slip-a#0",
+    "cols": [
+     [
+      24,
+      300
+     ],
+     [
+      300,
+      430,
+      290
+     ],
+     [
+      430,
+      744
+     ]
+    ],
+    "rows": [
+     [
+      6,
+      48
+     ],
+     [
+      52,
+      94
+     ]
+    ],
+    "clear": [
+     "#000000",
+     "#0a0a0a"
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ],
+  "page": [
+   {
+    "paper": [
+     60,
+     22,
+     760,
+     40
+    ],
+    "edge": 1
+   }
+  ]
+ },
+ {
+  "size": [
+   64,
+   64
+  ],
+  "output": "public/assets/ui/battle/wait.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/wait-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   64,
+   64
+  ],
+  "output": "public/assets/ui/battle/book.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/book-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   64,
+   64
+  ],
+  "output": "public/assets/ui/battle/catapult.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/catapult-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   32,
+   32
+  ],
+  "output": "public/assets/ui/battle/undo.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/undo-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   32,
+   32
+  ],
+  "output": "public/assets/ui/battle/auto.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/auto-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   32,
+   32
+  ],
+  "output": "public/assets/ui/battle/speed.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/speed-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   32,
+   32
+  ],
+  "output": "public/assets/ui/battle/log.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/log-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+]

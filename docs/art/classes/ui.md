@@ -334,6 +334,45 @@ booth being the left one flipped.
 - `node tests/ui/town-check.mjs --part=rooms` looks at all of this in every
   faction's colours; it is part of `npm run ui:gate`.
 
+## The battle
+
+`src/ui/battle/rail.ts` and `rail.css`, set `art/sets/battle-rail`, layout
+`art/ui/battle.json` (bead `border_marches-bzc.322.6`). The field fills the
+whole window; two things lie over it.
+
+| Thing | Means |
+| --- | --- |
+| The rail at the foot, a general's carved parapet | everything a player can order |
+| A face in a gilded frame at each end | the two heroes, the attacker's at the left; a crystal with the mana left; the frame in the light belongs to the side that acts. An army without a hero hangs its banner there |
+| Brass discs | what every turn has: the spellbook, the Command, Wait, Defend |
+| Gold-lined compartments, two deep | the stack's abilities and pages, item acts, the catapult, the extra turn, Undo; at the right Auto, Speed, what happened (the scroll), help |
+| The niche in the middle | the stack whose turn it is: face, health of the creature in front, count, shots, effects with the rounds they last; a press opens its full card |
+| The dark plaque | the status line: what a click does now, and under it the last thing that happened |
+| Parchment over the commands | a spell or an act being aimed: what it does, its choices, Echo and Fuel, the way back and the red way out |
+| Banners on a gilded lance over the sky | the turn order in the sides' colours, the first one lower and in the light; a small board starts the next round |
+
+- **No words on the commands.** A picture dark on its brass cannot be used
+  now, a black one is spent, a lit one is being aimed or switched on. The
+  card on hover, focus or a long press has the name, the key, the rule and
+  the reason.
+- **A strip, not a stage.** The oak repeats sideways: the rail is as wide as
+  a window up to 1300 px and 1248 px in a larger one. `railFit` gives the
+  whole rail one scale, the largest that keeps the field at the size it had
+  (`tests/ui/battle/rail.test.ts`). Under 1240 px the plaque stands on the
+  rail's edge instead of between the commands.
+- **Nothing covers the field**: the aim's parchment takes the place of the
+  commands, the turn order hangs in the sky, and `stageView` puts the field
+  above the rail (`footHeight` in `screen.ts`).
+- **A frame of any size at 1:1** is a `border-image` whose border is as wide
+  as its slice, with `repeat` (`.bm-status`, `.bm-cast`, `.bm-round`).
+- **The canvas drawn every frame ends at the rail.** The ground beside and
+  under it is a still canvas of its own (`apron` in `screen.ts`): a canvas of
+  the whole window made each frame about a tenth slower on a 4K screen.
+- A status of more than two lines gets smaller letters, then the taller
+  plaque in the place of the stack's name.
+- While the enemy acts the rail keeps the player's own commands (dark), so
+  nothing on it jumps.
+
 ## The market
 
 `src/ui/town-market.ts`, set `art/sets/market-screen`, layout

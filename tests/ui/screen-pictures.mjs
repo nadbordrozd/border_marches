@@ -80,7 +80,10 @@ export async function lookAtPictures(excused) {
     return [x * zoom, y * zoom];
   };
   const stage = (n) => {
-    const box = n.closest(".ps-backdrop")?.querySelector(".ps-stage");
+    // The battle's rail and its turn order are strips scaled as one.
+    const box =
+      n.closest(".bm-actionbar, .bm-top") ??
+      n.closest(".ps-backdrop")?.querySelector(".ps-stage");
     return box ? grown(box)[0] : null;
   };
   const list = [];

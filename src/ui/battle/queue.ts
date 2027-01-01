@@ -80,12 +80,24 @@ export const QUEUE_MAX = 8;
 /** No bar has room for more than this many. */
 export const QUEUE_MOST = 24;
 
-/** Widths in CSS pixels of the queue's parts (battle.css keeps them). */
-export const QUEUE_TILE_W = 29;
-export const QUEUE_NOW_W = 33;
-export const QUEUE_DIVIDER_W = 64;
+/** Widths in CSS pixels of the queue's parts (rail.css keeps them). */
+export const QUEUE_TILE_W = 54;
+export const QUEUE_NOW_W = 62;
+export const QUEUE_DIVIDER_W = 32;
 
-/** A count that fits a 24 px tile: 999, then 1.2k, 12k. */
+/**
+ * How far each tile laps over the one before it when every stack has to
+ * show in less room than the tiles take, at most half a banner.
+ */
+export function queueLap(tiles: number, width: number): number {
+  const more = tiles - 1;
+  const over =
+    QUEUE_NOW_W + QUEUE_DIVIDER_W + more * QUEUE_TILE_W - Math.floor(width);
+  if (over <= 0 || more <= 0) return 0;
+  return Math.min(QUEUE_TILE_W / 2, Math.ceil(over / more));
+}
+
+/** A count that fits a 48 px portrait: 999, then 1.2k, 12k. */
 export function queueCount(n: number): string {
   if (n < 1000) return String(n);
   if (n < 9950) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;

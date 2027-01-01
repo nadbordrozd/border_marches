@@ -1505,7 +1505,15 @@ async function battleScreen(size) {
     await sleep(300);
   }
   if (!size.touch) {
-    check((await badges()).length >= 3, "the battle shows its key badges");
+    // The pictures carry no letters: the card on hover names the key.
+    const book = await evaluate(
+      `(() => { const r = document.querySelector('.bm-act[data-key="spells"]').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`,
+    );
+    await mouseMove(book.x, book.y, 400);
+    const card = await evaluate(
+      "(() => { const t = document.querySelector('.bm-act-tip'); return t.hidden ? '' : t.innerText; })()",
+    );
+    check(/Spells \(B\)/.test(card), `a command's card names it and its key`);
     // Desktop unchanged: a mouse click on a lit hex moves at once.
     const acts = await legal();
     const mv = acts.find((a) => a.type === "move");
@@ -1634,9 +1642,7 @@ async function battleScreen(size) {
       "document.querySelector('.bm-help').innerText",
     );
     check(
-      (await badges()).length >= 3 &&
-        /Battle keys/.test(listed) &&
-        !/Buttons/.test(listed),
+      /Battle keys/.test(listed) && !/Buttons/.test(listed),
       "a real key brings the battle's badges and key list",
     );
     check((await over()) <= 0, `with keys it fits (${await over()} px over)`);
@@ -1776,31 +1782,81 @@ async function skipScene(size, how) {
   );
 }
 
-/** Spells in battle while a hero spell is aimed: only the aim ends. */
+/**
+ * A hero spell aimed in battle: the parchment lies over the commands, and its
+ * red seal, or Spells by its key, ends the aim and opens nothing.
+ */
 async function battleAimCancel(size) {
   if (size.touch && size.h > size.w) return;
   await go("?mute=1&view=battle&scenario=realm&steps=0");
   await waitFor("window.__bmBattle", "battle", 30000);
   await sleep(2800);
-  const spells = async () =>
-    press(size, await boxOf('.bm-actionbar [data-key="spells"]'));
-  await spells();
-  const name = await evaluate(`(() => {
-    const list = [...document.querySelectorAll('.bm-book .sb-cell:not(.sb-off)')];
-    for (const n of list) {
-      n.click();
-      if (window.__bmBattle.cast() !== null) return window.__bmBattle.cast().spell;
-    }
-    return null;
-  })()`);
-  if (name === null) return fail("no battle spell to aim");
-  await sleep(300);
-  await spells();
-  check(
-    (await battle("cast()")) === null &&
-      (await evaluate("document.querySelector('.bm-book').hidden")),
-    `Spells while aiming ${name} in battle only cancels`,
+  for (const how of ["the red seal", "B"]) {
+    await press(size, await boxOf('.bm-actionbar [data-key="spells"]'));
+    const name = await evaluate(`(() => {
+      const list = [...document.querySelectorAll('.bm-book .sb-cell:not(.sb-off)')];
+      for (const n of list) {
+        n.click();
+        if (window.__bmBattle.cast() !== null) return window.__bmBattle.cast().spell;
+      }
+      return null;
+    })()`);
+    if (name === null) return fail("no battle spell to aim");
+    await sleep(300);
+    if (how === "B") await scriptKey("b");
+    else await press(size, await boxOf(".bm-cast .bm-strip-cancel"));
+    await sleep(300);
+    check(
+      (await battle("cast()")) === null &&
+        (await evaluate("document.querySelector('.bm-book').hidden")),
+      `${how} while aiming ${name} in battle only cancels`,
+    );
+  }
+}
+
+/**
+ * What happened (bzc.322.6): the scroll on the rail opens the last lines, L
+ * and Escape close it; the niche names the stack whose turn it is.
+ */
+async function battleRail(size) {
+  if (size.touch && size.h > size.w) return;
+  await go("?mute=1&view=battle&scenario=realm&steps=0");
+  await waitFor("window.__bmBattle", "battle", 30000);
+  await sleep(2800);
+  const name = await evaluate(
+    "document.querySelector('.bm-active-name').textContent.trim()",
   );
+  const first = await evaluate(
+    "document.querySelector('.bm-q')?.getAttribute('aria-label') ?? ''",
+  );
+  check(
+    name !== "" && first.includes(name),
+    `the niche and the first banner are one stack ("${name}", "${first}")`,
+  );
+  // One act, so that there is something to tell.
+  await press(size, await boxOf('.bm-actionbar [data-key="defend"]'));
+  await sleep(2500);
+  const log = () =>
+    evaluate(
+      "(() => { const n = document.querySelector('.bm-log'); return n && !n.hidden ? n.innerText.trim() : ''; })()",
+    );
+  await press(size, await boxOf(".bm-sys-log"));
+  await sleep(300);
+  const told = await log();
+  check(
+    told.length > 20 && !/Nothing yet/.test(told),
+    `the scroll shows what happened ("${told.slice(0, 60)}")`,
+  );
+  await shot("battle-log");
+  await scriptKey("Escape");
+  await sleep(200);
+  check((await log()) === "", "Escape puts it away");
+  await scriptKey("l");
+  await sleep(200);
+  check((await log()) !== "", "L opens it");
+  await scriptKey("l");
+  await sleep(200);
+  check((await log()) === "", "L closes it");
 }
 
 /** The last blow, then the result: its buttons, and OK by a tap. */
@@ -1867,6 +1923,7 @@ async function main(sizes) {
       await fresh(size);
       await skipScreen(size);
       await battleAimCancel(size);
+      await battleRail(size);
       await resultScreen(size);
     }
     if (!size.touch) await narrowDesktop();

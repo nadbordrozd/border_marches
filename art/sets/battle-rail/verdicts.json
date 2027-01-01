@@ -1,0 +1,97 @@
+{
+  "rail-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The rail: a plain gilded moulding, red-brown boards with fine grain and one symmetrical swag; repeats without a visible join. Darkened a little in the layout.",
+    "at": "2026-12-31T17:19:22.395Z"
+  },
+  "rail-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The beaded gold edge is louder than anything it carries and the swag is off centre.",
+    "at": "2026-12-31T17:19:22.492Z"
+  },
+  "frame-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Even gold border, clear corners; opened to 96 px in the layout for a hero's face at its own size.",
+    "at": "2026-12-31T17:19:22.597Z"
+  },
+  "frame-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Dull brown metal beside the bright brass discs.",
+    "at": "2026-12-31T17:19:22.707Z"
+  },
+  "wait-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Reads as an hourglass at 64 and at 32 px.",
+    "at": "2026-12-31T17:19:22.828Z"
+  },
+  "book-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The purple spellbook of the hero's cabinet and the spell screen, closed.",
+    "at": "2026-12-31T17:19:22.946Z"
+  },
+  "catapult-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Wheels, arm and stone read at 32 px.",
+    "at": "2026-12-31T17:19:23.056Z"
+  },
+  "undo-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A thick arrow that turns back; clear at 32 px.",
+    "at": "2026-12-31T17:19:23.184Z"
+  },
+  "auto-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A clockwork key; clear at 32 px beside the others.",
+    "at": "2026-12-31T17:19:23.298Z"
+  },
+  "speed-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A winged boot; the same thing the movement stat shows, golden.",
+    "at": "2026-12-31T17:19:23.406Z"
+  },
+  "log-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A scroll with a quill: what happened.",
+    "at": "2026-12-31T17:19:23.521Z"
+  },
+  "skull-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Not needed: the forecast says it in words.",
+    "at": "2026-12-31T17:19:23.628Z"
+  },
+  "pennant-blue-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The cloth is narrower than a 48 px portrait.",
+    "at": "2026-12-31T17:19:23.738Z"
+  },
+  "pennant-red-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The cloth is narrower than a 48 px portrait.",
+    "at": "2026-12-31T17:19:23.859Z"
+  },
+  "banner-blue-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Wide cloth, gold braid, fringed point; a portrait sits on it at its own size.",
+    "at": "2026-12-31T17:19:23.993Z"
+  },
+  "banner-blue-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Pale, with a patch of light across the cloth.",
+    "at": "2026-12-31T17:19:24.149Z"
+  },
+  "banner-red-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Its foot is round, not pointed like the blue one's.",
+    "at": "2026-12-31T17:19:24.316Z"
+  },
+  "banner-red-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The same cut as the blue banner; the painted background is cut away in the layout.",
+    "at": "2026-12-31T17:19:24.560Z"
+  },
+  "lance-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Straight gilded shaft with rings; the head is used at both ends, mirrored.",
+    "at": "2026-12-31T17:19:24.924Z"
+  }
+}

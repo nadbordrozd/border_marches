@@ -25,8 +25,10 @@ import type {
   Hex,
 } from "../../core/battle/index.ts";
 import type { HexMark, Overlay } from "../../render/battle/scene.ts";
+import { BATTLE_RAIL, TAVERN } from "../../assets/painted-ui.ts";
 import { words } from "../touch.ts";
 import { creatureName } from "./preview.ts";
+import { dress } from "./rail.ts";
 import type { StatusLine } from "./status.ts";
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -232,27 +234,26 @@ export class DeployPhase {
       label: string,
       title: string,
       fn: () => void,
-      cls = "bm-btn",
+      large = false,
     ): void => {
-      const b = el("button", cls, label);
+      const b = el("button", "bm-btn", label);
+      if (large) {
+        b.classList.add("bm-primary", "bm-deploy-start");
+        dress(b, TAVERN.hire);
+      } else dress(b, BATTLE_RAIL.cell, "round");
       b.type = "button";
       b.title = title;
       b.addEventListener("click", fn);
       row.append(b);
     };
-    row.append(el("span", "bm-deploy-title", "Deployment (Vanguard)"));
+    row.append(el("span", "bm-deploy-title", "Deployment"));
     button("Reset", "Back to the starting positions", () => this.reset());
     button(
       "Suggest",
       "The battle AI's placement: shooters and casters back, blockers forward",
       () => this.suggest(),
     );
-    button(
-      "Start battle",
-      "Begin round 1 (Enter)",
-      () => this.start(),
-      "bm-btn bm-primary",
-    );
+    button("Start battle", "Begin round 1 (Enter)", () => this.start(), true);
     return row;
   }
 }

@@ -1,0 +1,182 @@
+{
+  "set": "battle-rail",
+  "bead": "border_marches-bzc.322.6",
+  "class": "ui",
+  "exploration": false,
+  "_doc": "The battle's interface: a general's carved rail at the foot of the field and the banners of the turn order. Class contract: docs/art/classes/ui.md. Drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted"
+  },
+  "outputs": [],
+  "recipes": [
+    {
+      "id": "rail-a",
+      "concept": "THE RAIL: what holds the commands",
+      "width": 768,
+      "height": 112,
+      "seed": 32651,
+      "subject": "The front of a long low carved oak rail, like the parapet of a general's lookout, very wide and low, seen straight from the front, filling the whole picture edge to edge: a rounded gilded moulding runs along the whole top edge, below it wide flat red-brown oak boards with fine grain and small brass studs, a thin gilded moulding runs along the whole bottom edge. In the middle of the boards one symmetrical gilded acanthus scroll carving, the boards to its left and right are plain. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "rail-b",
+      "concept": "THE RAIL: what holds the commands",
+      "width": 768,
+      "height": 112,
+      "seed": 32652,
+      "subject": "The front of a long low carved oak rail, like the parapet of a general's lookout, very wide and low, seen straight from the front, filling the whole picture edge to edge: a rounded gilded moulding runs along the whole top edge, below it wide flat red-brown oak boards with fine grain and small brass studs, a thin gilded moulding runs along the whole bottom edge. In the middle of the boards one symmetrical gilded acanthus scroll carving, the boards to its left and right are plain. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "frame-a",
+      "concept": "THE FRAME of a hero at the rail's end",
+      "width": 112,
+      "height": 112,
+      "seed": 32653,
+      "subject": "One square ornate gilded picture frame of carved acanthus leaves with a small leaf crest in each corner, a thin border, seen straight from the front, filling the whole picture edge to edge. Inside the frame there is nothing but one flat plain black square. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "frame-b",
+      "concept": "THE FRAME of a hero at the rail's end",
+      "width": 112,
+      "height": 112,
+      "seed": 32654,
+      "subject": "One square ornate gilded picture frame of carved acanthus leaves with a small leaf crest in each corner, a thin border, seen straight from the front, filling the whole picture edge to edge. Inside the frame there is nothing but one flat plain black square. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "wait-a",
+      "concept": "EMBLEM Wait",
+      "width": 64,
+      "height": 64,
+      "seed": 32661,
+      "subject": "One hourglass with turned gold caps and two gold posts, pale blue glass, golden sand half run through, standing upright, seen from the front. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "book-a",
+      "concept": "EMBLEM the spellbook",
+      "width": 64,
+      "height": 64,
+      "seed": 32662,
+      "subject": "One thick closed purple leather spellbook with gold corners, a gold clasp and a big gold star on its cover, seen from the front and slightly from the side. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "catapult-a",
+      "concept": "EMBLEM the catapult",
+      "width": 64,
+      "height": 64,
+      "seed": 32663,
+      "subject": "One wooden siege catapult with two spoked wheels, its throwing arm drawn back with a round grey stone in the cup, seen from the side, facing right. It fills most of the picture, dark outline, rich metal shine, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "undo-a",
+      "concept": "SMALL Take back",
+      "width": 32,
+      "height": 32,
+      "seed": 32671,
+      "subject": "One thick golden arrow that curves back on itself to the left like a U-turn, its head pointing left. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "auto-a",
+      "concept": "SMALL Auto: a winding key",
+      "width": 32,
+      "height": 32,
+      "seed": 32672,
+      "subject": "One big brass winding key of a clockwork toy, with a butterfly-shaped double loop handle at the top and a short round shaft. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "speed-a",
+      "concept": "SMALL Speed: a winged boot",
+      "width": 32,
+      "height": 32,
+      "seed": 32673,
+      "subject": "One brown leather boot with a white feathered wing at its heel, seen from the side, toe pointing right. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "log-a",
+      "concept": "SMALL what happened: a scroll",
+      "width": 32,
+      "height": 32,
+      "seed": 32674,
+      "subject": "One small rolled-open cream parchment scroll with curled ends and a white feather quill lying across it. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "skull-a",
+      "concept": "SMALL the fallen",
+      "width": 32,
+      "height": 32,
+      "seed": 32675,
+      "subject": "One small round cartoon white skull with big dark eye holes, seen from the front, cute and simple. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "pennant-blue-a",
+      "concept": "A BANNER of the turn order, blue",
+      "width": 52,
+      "height": 72,
+      "seed": 32681,
+      "subject": "One small hanging heraldic banner of deep blue velvet cloth, seen straight from the front, a tall narrow rectangle with a straight top edge touching the top of the picture and a swallow-tailed forked bottom edge, a thin gold braid along its sides and bottom. The cloth is completely plain: no emblem, no picture. It almost fills the picture; around it nothing but one single flat plain colour, bright magenta #ff00ff. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "pennant-red-a",
+      "concept": "A BANNER of the turn order, red",
+      "width": 52,
+      "height": 72,
+      "seed": 32682,
+      "subject": "One small hanging heraldic banner of deep crimson red velvet cloth, seen straight from the front, a tall narrow rectangle with a straight top edge touching the top of the picture and a swallow-tailed forked bottom edge, a thin gold braid along its sides and bottom. The cloth is completely plain: no emblem, no picture. It almost fills the picture; around it nothing but one single flat plain colour, bright green #00ff00. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "lance-a",
+      "concept": "WHAT THE BANNERS HANG ON",
+      "width": 768,
+      "height": 32,
+      "seed": 32683,
+      "subject": "One very long thin horizontal gilded spear shaft, perfectly straight, running through the middle of the picture from the left edge to the right edge, with a small gold leaf-shaped spearhead at the far left end and another at the far right end, thin gold rings along it. Around it nothing but one single flat plain colour, bright magenta #ff00ff. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "banner-blue-a",
+      "concept": "A BANNER of the turn order, blue, as wide as a portrait",
+      "width": 56,
+      "height": 72,
+      "seed": 32684,
+      "subject": "One heraldic banner of deep royal blue velvet cloth, seen straight from the front, filling the whole width of the picture: its left edge runs down the left edge of the picture and its right edge down the right edge of the picture. Straight along the top; along the bottom it ends in one wide shallow V-shaped point with a short gold fringe. A narrow gold braid along its two sides. Soft vertical folds. The cloth is completely plain: no emblem, no picture, no pole. Only below the point, in the two lower corners, one single flat plain colour shows, bright magenta #ff00ff. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "banner-blue-b",
+      "concept": "A BANNER of the turn order, blue, as wide as a portrait",
+      "width": 56,
+      "height": 72,
+      "seed": 32685,
+      "subject": "One heraldic banner of deep royal blue velvet cloth, seen straight from the front, filling the whole width of the picture: its left edge runs down the left edge of the picture and its right edge down the right edge of the picture. Straight along the top; along the bottom it ends in one wide shallow V-shaped point with a short gold fringe. A narrow gold braid along its two sides. Soft vertical folds. The cloth is completely plain: no emblem, no picture, no pole. Only below the point, in the two lower corners, one single flat plain colour shows, bright magenta #ff00ff. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "banner-red-a",
+      "concept": "A BANNER of the turn order, red, as wide as a portrait",
+      "width": 56,
+      "height": 72,
+      "seed": 32686,
+      "subject": "One heraldic banner of deep crimson red velvet cloth, seen straight from the front, filling the whole width of the picture: its left edge runs down the left edge of the picture and its right edge down the right edge of the picture. Straight along the top; along the bottom it ends in one wide shallow V-shaped point with a short gold fringe. A narrow gold braid along its two sides. Soft vertical folds. The cloth is completely plain: no emblem, no picture, no pole. Only below the point, in the two lower corners, one single flat plain colour shows, bright green #00ff00. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "banner-red-b",
+      "concept": "A BANNER of the turn order, red, as wide as a portrait",
+      "width": 56,
+      "height": 72,
+      "seed": 32687,
+      "subject": "One heraldic banner of deep crimson red velvet cloth, seen straight from the front, filling the whole width of the picture: its left edge runs down the left edge of the picture and its right edge down the right edge of the picture. Straight along the top; along the bottom it ends in one wide shallow V-shaped point with a short gold fringe. A narrow gold braid along its two sides. Soft vertical folds. The cloth is completely plain: no emblem, no picture, no pole. Only below the point, in the two lower corners, one single flat plain colour shows, bright green #00ff00. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    }
+  ]
+}
