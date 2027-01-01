@@ -137,7 +137,9 @@ describe(
             objectId: m.id,
             heroId: hero.id,
           })!;
-          expect(e.win, m.id).toBe(false);
+          // Fought out since bead bzc.324.3, no longer written off by fight
+          // value: one of them can be beaten, at a price nobody pays.
+          expect(e.lossShare, m.id).toBeGreaterThan(0.5);
         }
       }
     });

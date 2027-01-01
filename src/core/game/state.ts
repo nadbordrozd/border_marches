@@ -128,14 +128,21 @@ export function findObject(
   return map.objects.find((o) => o.id === objectId);
 }
 
+/** The towns among each map's objects, which no turn changes. */
+const townObjects = new WeakMap<readonly MapObject[], readonly MapObject[]>();
+
 /** The town whose entrance the hero stands on, if any. */
 export function townAtHero(
   state: GameState,
   hero: HeroState,
 ): TownState | undefined {
-  const obj = state.map.objects.find(
-    (o) => o.kind === "town" && o.x === hero.x && o.y === hero.y,
-  );
+  const { objects } = state.map;
+  let towns = townObjects.get(objects);
+  if (towns === undefined) {
+    towns = objects.filter((o) => o.kind === "town");
+    townObjects.set(objects, towns);
+  }
+  const obj = towns.find((o) => o.x === hero.x && o.y === hero.y);
   return obj === undefined ? undefined : state.towns[obj.id];
 }
 

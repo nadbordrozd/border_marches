@@ -1,22 +1,22 @@
 /**
- * Army strength and fight estimates for the adventure AI (bead bzc.19).
+ * Army strength and fight estimates for the adventure AI (bead bzc.19;
+ * rewritten in iteration 7, bead bzc.324.3).
  *
- * The fast estimate compares fight values (GAME_DESIGN 8.2) with a small
- * factor for hero Attack and Defense, a side's flat Defense bonus and a
- * siege's walls ({@link SIEGE_STRENGTH}, docs/design/SIEGE.md 9). Close
- * calls are fought for real on a copy: the battle the hero would start now
- * is set up exactly as the rules would (battleSetup) and auto-resolved by
- * the game's resolver, so the estimate knows the survivors. That resolver
- * plays the battle AI's fast mode (UNWATCHED_BATTLE_AI in
- * core/battle/resolver.ts, bead bzc.37); the AI's turn budget counts it
- * with {@link fastPredictedMs} (iteration 3, bead bzc.23), so a turn
- * affords about four times the simulations the full mode's
- * {@link predictedMs} allowed.
+ * Two ways to judge a fight:
+ *
+ * - the **guess** ({@link guessLoss}) from fight values, the hero's Attack
+ *   and Defense, its mana, shooters and walls. It costs nothing and only
+ *   sorts what is worth a closer look; docs/design/AI.md "Iteration 7" says
+ *   how far off it is.
+ * - the **quick battle** itself, fought on a copy (game/fight-price.ts) with
+ *   the resolver that will fight it for real, one battle after another where
+ *   several stacks attack in turn. An army only marches on this one's word.
+ *   The AI's turn budget counts it with {@link fastSpentMs}.
  */
 import { getCreature } from "../../data/creatures.ts";
 import { deriveSeed } from "../rng.ts";
+import { battlesAhead, fightPrice } from "../game/fight-price.ts";
 import {
-  battleSetup,
   heroStats,
   type ArmySlots,
   type BattleResolver,
@@ -84,32 +84,79 @@ export interface FightEstimate {
   lossFv: number;
   /** lossFv as a share of the attacker's fight value, 0..1. */
   lossShare: number;
-  /** Attacker strength over defender strength (fast estimate). */
+  /** Attacker strength over defender strength (the lowest of several). */
   ratio: number;
   /** Experience the hero gains on a win (HP of the enemies killed). */
   xp: number;
   /** Whether a real battle was simulated. */
   simulated: boolean;
-  /** Not judged yet: the turn's thinking budget ran out (then not won). */
-  waiting?: boolean;
+  /**
+   * Good enough to march on: fought out on a copy, or too one-sided to need
+   * it. False: a guess that only sorts.
+   */
+  sure: boolean;
 }
 
+/** One fight: a battle, or several fought in turn with the losses carried. */
+export type Fight = PendingBattle | readonly PendingBattle[];
+
 /** Below this strength ratio a fight is lost without simulating. */
-export const HOPELESS_RATIO = 0.8;
+export const HOPELESS_RATIO = 0.7;
 /**
- * Above this ratio a fight is won with small losses, not simulated.
- * Fight values can be far off (before the 15-round limit was adjudicated
- * by fight value, bead bzc.24, 33 bellhops beat 72 undead troops at a
- * ratio of 6.1 in 19 seeds of 20), so fights up to this ratio are
- * simulated while the time budget lasts (iteration 1, bead bzc.21; it
- * was 3).
+ * From this ratio on a fight is won with small losses, not simulated: against
+ * a guard (31 fights at 3 or more cost 10% at most), and against a rival hero
+ * or walls, whose spells and towers the ratio does not see.
  */
-export const EASY_RATIO = 6;
+export const EASY_RATIO = 3;
+export const EASY_RIVAL_RATIO = 6;
+/** A guess of this loss or more is a fight lost. */
+const GUESS_LOST = 0.6;
+
+/** Whether the side's hero has something to cast and the mana for it. */
+function casts(side: BattleSide): boolean {
+  const p = side.hero?.profile;
+  return (
+    p !== undefined && p.mana >= 8 && p.pages.length + p.scrolls.length > 0
+  );
+}
+
+const sigmoid = (x: number): number => 1 / (1 + Math.exp(-x));
+/** The inverse of {@link sigmoid}, for shares of 1% to 98%. */
+const logit = (p: number): number => {
+  const q = Math.min(0.98, Math.max(0.01, p));
+  return Math.log(q / (1 - q));
+};
+
 /**
- * Below this ratio an unsimulated fight waits for the budget; above it a
- * guess (losses counted double) will do unless its creatures are suspect.
+ * The guess as a point on the scale {@link sigmoid} turns into a loss share.
+ * Fitted to 600 quick battles of every hero class's armies from day 1 to week
+ * 6, worn down or out of mana every third time, against map guards of 0.35 to
+ * 1.5 times their fight value (bead bzc.324.3).
  */
-export const CLOSE_RATIO = 3;
+function guessPoint(setup: BattleSetup, ratio: number): number {
+  let theirs = 0;
+  let shots = 0;
+  for (const s of setup.defender.stacks) {
+    const fv = stackFv(s.creature, s.count);
+    theirs += fv;
+    if (getCreature(s.creature).shots > 0) shots += fv;
+  }
+  return (
+    -0.5 -
+    3.8 * Math.log(ratio) -
+    (casts(setup.attacker) ? 0.85 : 0) +
+    (casts(setup.defender) ? 0.85 : 0) +
+    (theirs <= 0 ? 0 : (0.8 * shots) / theirs)
+  );
+}
+
+/**
+ * The share of its army the attacker is guessed to lose at this strength
+ * ratio, 0..1; from {@link GUESS_LOST} on it is guessed to lose the battle.
+ */
+export function guessLoss(setup: BattleSetup, ratio: number): number {
+  return ratio <= 0 ? 1 : sigmoid(guessPoint(setup, ratio));
+}
 
 /** Reads a monotonic clock where one exists (Node, browsers), else 0. */
 export function nowMs(): number {
@@ -124,50 +171,55 @@ function enemyHp(side: BattleSide): number {
   );
 }
 
+function sideFv(side: BattleSide): number {
+  return side.stacks.reduce((n, s) => n + stackFv(s.creature, s.count), 0);
+}
+
 /**
- * Predicted milliseconds of one simulated battle: the battle AI's cost
- * grows with the square of the stacks on the field (measured on M maps,
- * about 0.7-1 ms per stack squared and round, 6 rounds typical).
+ * Milliseconds of CPU a round of a simulated battle takes in the battle AI's
+ * fast mode: it grows with the square of the stacks on the field and with the
+ * spells a hero has mana for. Counted, never timed. Measured again in bead
+ * bzc.324.3 (600 battles: median 90 ms, one in twenty above 295, the longest
+ * 844); the battle AI had grown to four times what bead bzc.324.1 charged.
+ */
+function roundMs(setup: BattleSetup): number {
+  const n = setup.attacker.stacks.length + setup.defender.stacks.length;
+  const spells = [setup.attacker, setup.defender].reduce(
+    (m, s) => m + (casts(s) ? (s.hero?.profile?.pages.length ?? 0) : 0),
+    0,
+  );
+  return (0.15 + 0.03 * Math.min(8, spells)) * n * n;
+}
+
+/** Rounds of a usual battle. */
+const USUAL_ROUNDS = 5;
+
+/** Predicted milliseconds of one simulated battle in the fast mode. */
+export function fastPredictedMs(setup: BattleSetup): number {
+  return USUAL_ROUNDS * roundMs(setup);
+}
+
+/** What a simulated battle of so many rounds really took. */
+export function fastSpentMs(setup: BattleSetup, rounds: number): number {
+  return rounds * roundMs(setup);
+}
+
+/**
+ * Predicted milliseconds of one simulated battle with the battle AI's full
+ * mode: three to four times the fast mode's (docs/design/AI.md "What a fight
+ * will cost").
  */
 export function predictedMs(setup: BattleSetup): number {
-  const n = setup.attacker.stacks.length + setup.defender.stacks.length;
-  return 5 * n * n;
-}
-
-/**
- * Predicted milliseconds of one simulated battle with the battle AI's fast
- * mode (bead bzc.37; the default of {@link createBattleResolver} and so of
- * the adventure AI's simulations): 4.2-5.2 times cheaper than the full
- * mode by the timing table in docs/design/AI.md. Measured again since
- * guards fight as five or six stacks (bead bzc.324.1): 96 battles of 9-13
- * stacks took 14-129 ms of CPU, 0.45 ms per stack squared. At the old 1.2
- * one such battle ate half of Normal's turn.
- */
-export function fastPredictedMs(setup: BattleSetup): number {
-  const n = setup.attacker.stacks.length + setup.defender.stacks.length;
-  return 0.5 * n * n;
-}
-
-/**
- * What a simulated battle really took, in the budget's milliseconds: the
- * rounds it went on for, counted, never timed (bead bzc.324.1: 72 battles
- * of 9-13 stacks took 0.085 ms of CPU per round and stack squared; half of
- * them ended within five rounds, the longest went on for seven). Long
- * battles cost their turn more than fastPredictedMs promised.
- */
-export function fastSpentMs(setup: BattleSetup, rounds: number): number {
-  const n = setup.attacker.stacks.length + setup.defender.stacks.length;
-  return 0.1 * rounds * n * n;
+  return 3.5 * fastPredictedMs(setup);
 }
 
 /**
  * The fight's family (iteration 2, bead bzc.22): what stays the same while
  * the armies grow or shrink. The defender's creature types and fort
  * bonus, and the attacker's main faction (of its lead stack) and ranged
- * share in quarters. Fights of one family differ mainly by the strength
- * ratio, so a result seen at one ratio predicts others (see
- * {@link FightOracle}). Defenders with a hero are never grouped (spells,
- * artifacts and skills differ).
+ * share in quarters. How far the guess was off in one such fight corrects
+ * the next (see {@link FightOracle}). Defenders with a hero are never
+ * grouped (spells, artifacts and skills differ).
  */
 export function familyKey(setup: BattleSetup): string | null {
   if (setup.defender.hero !== null) return null;
@@ -201,93 +253,37 @@ export function familyKey(setup: BattleSetup): string | null {
   ].join("|");
 }
 
-/** One worst-of-two simulated outcome of a family, at its ratio. */
-interface Observation {
+/**
+ * What an earlier fight of a family says about the next: how far its cost lay
+ * from the guess, on the guess's own scale, and at which ratio.
+ */
+interface Lesson {
   ratio: number;
-  win: boolean;
-  lossShare: number;
+  off: number;
 }
 
 /**
- * Losses of a won fight shrink with the square of the strength advantage
- * (the fast estimate's model); a result seen at `seenRatio` scales to
- * `ratio` by this factor.
+ * How much of an earlier fight's miss the next guess corrects: half of it was
+ * best over 400 pairs of the same army against the same guard, the second a
+ * quarter smaller or a third bigger (10.1 points off became 7.8).
  */
-export function scaleLoss(
-  lossShare: number,
-  seenRatio: number,
-  ratio: number,
-): number {
-  if (ratio <= 0) return 1;
-  return Math.min(1, lossShare * (seenRatio / ratio) ** 2);
-}
+const LESSON_WEIGHT = 0.5;
 
 /**
- * Predicts a fight from its family's observations, or null when they do
- * not bracket `ratio`: a loss seen at this ratio or above means a loss; a
- * win seen at this ratio or below (the closest one) means a win, its
- * losses scaled by the ratio. A win seen slightly above this ratio (within
- * NEAR_MISS) also counts, its scaled losses padded by a quarter. A loss
- * between the win and this ratio (a stubborn outlier) blocks the guess.
+ * Which fight it is: all that decides it but the field it is fought on. The
+ * hero's mana and spells count (bead bzc.324.3: a fight judged with a full
+ * book was still thought won once the mana was gone).
  */
-export function inferFromFamily(
-  obs: readonly Observation[],
-  ratio: number,
-): { win: boolean; lossShare: number; seenRatio: number } | null {
-  for (const o of obs) {
-    if (!o.win && o.ratio >= ratio * 0.97) {
-      return { win: false, lossShare: 1, seenRatio: o.ratio };
-    }
-  }
-  let best: Observation | undefined;
-  for (const o of obs) {
-    if (!o.win || o.ratio > ratio) continue;
-    if (best === undefined || o.ratio > best.ratio) best = o;
-  }
-  if (best !== undefined) {
-    const b = best;
-    const blocked = obs.some(
-      (o) => !o.win && o.ratio >= b.ratio && o.ratio <= ratio,
-    );
-    if (!blocked) {
-      return {
-        win: true,
-        lossShare: scaleLoss(b.lossShare, b.ratio, ratio),
-        seenRatio: b.ratio,
-      };
-    }
-  }
-  // A win a little above this ratio: the losses grow, padded.
-  let above: Observation | undefined;
-  for (const o of obs) {
-    if (!o.win || o.ratio <= ratio || o.ratio > ratio / NEAR_MISS) continue;
-    if (above === undefined || o.ratio < above.ratio) above = o;
-  }
-  if (above !== undefined) {
-    const share = scaleLoss(above.lossShare, above.ratio, ratio) * 1.25;
-    if (share <= 0.5) {
-      return { win: true, lossShare: share, seenRatio: above.ratio };
-    }
-  }
-  return null;
-}
-
-/** A family win seen this much above a ratio still predicts it. */
-export const NEAR_MISS = 0.9;
-
-function setupKey(setup: BattleSetup): string {
-  const side = (s: BattleSide): unknown[] => [
-    s.stacks.map((x) => `${x.creature}:${x.count}`).join(","),
-    s.hero === null ? "" : `${s.hero.id}:${s.hero.attack}:${s.hero.defense}`,
-    s.defenseBonus,
-  ];
-  return JSON.stringify([
-    setup.battle.kind,
-    setup.battle.objectId,
-    side(setup.attacker),
-    side(setup.defender),
-    setup.siege?.fortLevel ?? 0,
-  ]);
+function fightKey(ahead: readonly BattleSetup[]): string {
+  return JSON.stringify(
+    ahead.map((s) => [
+      s.battle.kind,
+      s.battle.objectId,
+      s.attacker,
+      s.defender,
+      s.siege?.fortLevel ?? 0,
+    ]),
+  );
 }
 
 /** Options of a {@link FightOracle}. */
@@ -304,61 +300,44 @@ export interface OracleOptions {
    * is fought (default: what costOf predicted).
    */
   spent?: (setup: BattleSetup, rounds: number) => number;
-  /** Predict fights from their family's earlier results (default true). */
+  /** Correct guesses by their family's earlier fights (default true). */
   families?: boolean;
 }
 
 /**
- * Estimates fights for one AI. Results are cached by the two armies (not
- * the battle seed), so a fight is simulated at most once while neither
- * side changes; {@link FightOracle.clear} empties the cache.
- *
- * Iteration 2 (bead bzc.22): every full (worst-of-two) simulated result is
- * also kept per fight family ({@link familyKey}: the guard's creature
- * types and the attacker's lead creature, not the counts), and a later
- * fight of the same family is predicted from it, losses scaled by the
- * strength ratio ({@link inferFromFamily}), without a simulation. Army
- * changes (a recruit, a lost stack, a level) no longer reset what the AI
- * knows about a guard type.
+ * Judges fights for one AI. {@link FightOracle.guess} is free and only sorts;
+ * {@link FightOracle.estimate} fights the battle on a copy while the turn's
+ * budget lasts; {@link FightOracle.confirm} does so for an army about to
+ * march, budget or not. What was fought is kept by the two sides
+ * ({@link fightKey}), so nothing is fought twice while neither changes, and
+ * each result corrects the guesses about its family ({@link familyKey}).
  */
 export class FightOracle {
+  /** Fights fought out on a copy. */
   private readonly cache = new Map<string, FightEstimate>();
-  /** Family -> its simulated outcomes (newest last). */
-  private readonly families = new Map<string, Observation[]>();
-  /** Estimates answered from a family instead of a simulation. */
+  /** Family -> what its simulated fights taught (newest last). */
+  private readonly families = new Map<string, Lesson[]>();
+  /** Guesses corrected by an earlier fight of the family (profiling). */
   inferred = 0;
-  /** Fights put off for want of budget (profiling). */
+  /** Fights left at a guess for want of budget (profiling). */
   deferrals = 0;
   private readonly costOf: (setup: BattleSetup) => number;
   private readonly spent: OracleOptions["spent"];
   private readonly useFamilies: boolean;
-  /** Creatures that held out in a simulation against a far bigger army. */
-  private readonly stubborn = new Set<string>();
-  /** Won first simulations still waiting for their second. */
-  private readonly half = new Map<string, FightEstimate>();
   /** Battles simulated since construction (for profiling). */
   simulations = 0;
-  /**
-   * Simulations still allowed (the AI sets it per decision to bound its
-   * time); beyond it close calls get the fast estimate, uncached.
-   */
+  /** Simulations still allowed (the AI sets it per decision). */
   budget = Infinity;
   /** Milliseconds spent simulating since construction (profiling). */
   simMs = 0;
-  /** Predicted milliseconds of all simulations so far (the budget's unit). */
+  /** Counted milliseconds of all simulations so far (the budget's unit). */
   simCost = 0;
   /**
-   * Predicted milliseconds of simulation still allowed (the AI sets it
-   * per decision); a battle predicted to take longer gets the fast
-   * estimate. Predictions, not the clock, keep matches deterministic.
+   * Counted milliseconds of simulation still allowed (the AI sets it per
+   * decision); a fight predicted to take longer stays a guess. Counted, not
+   * timed: that keeps matches deterministic.
    */
   msBudget = Infinity;
-  /**
-   * The longest simulation a turn can afford (the AI's turn budget): a
-   * fight predicted within it is deferred, not guessed, when this turn's
-   * budget is spent.
-   */
-  maxSimMs = 0;
 
   constructor(
     private readonly resolver: BattleResolver | null,
@@ -379,225 +358,198 @@ export class FightOracle {
     return this.costOf(setup);
   }
 
-  private remember(family: string | null, est: FightEstimate): void {
-    if (family === null || !est.simulated) return;
-    let obs = this.families.get(family);
-    if (obs === undefined) {
-      if (this.families.size > 2000) this.families.clear();
-      obs = [];
-      this.families.set(family, obs);
-    }
-    obs.push({ ratio: est.ratio, win: est.win, lossShare: est.lossShare });
-    if (obs.length > 12) obs.shift();
-  }
-
-  /** The battle `battle` would be now (null when it cannot start). */
-  setupOf(state: GameState, battle: PendingBattle): BattleSetup | null {
-    return battleSetup({ ...state, pendingBattle: battle });
-  }
-
-  estimate(state: GameState, battle: PendingBattle): FightEstimate | null {
-    const setup = this.setupOf(state, battle);
-    if (setup === null) return null;
-    return this.estimateSetup(setup);
+  private ahead(state: GameState, fight: Fight): BattleSetup[] | null {
+    return battlesAhead(state, "kind" in fight ? [fight] : fight);
   }
 
   /**
-   * The fight simulated, when its estimate was only a prediction from its
-   * family and the budget still allows a battle; else null (nothing more
-   * to learn now). The result replaces the prediction.
+   * What is known without fighting: the result of this very fight if it was
+   * fought before, else the guess. Null when the fight cannot start.
    */
-  confirm(state: GameState, battle: PendingBattle): FightEstimate | null {
-    const setup = this.setupOf(state, battle);
-    if (setup === null || this.resolver === null) return null;
-    const key = setupKey(setup);
-    const hit = this.cache.get(key);
-    if (hit === undefined || hit.simulated || hit.ratio >= EASY_RATIO) {
-      return null;
-    }
-    if (this.budget <= 0 || this.costOf(setup) > this.msBudget) return null;
-    this.cache.delete(key);
-    const est = this.estimateSetup(setup, false);
-    if (!est.waiting) return est;
-    // Half judged (a rival hero or a siege): keep the prediction.
-    this.cache.set(key, hit);
-    return null;
+  guess(state: GameState, fight: Fight): FightEstimate | null {
+    const ahead = this.ahead(state, fight);
+    if (ahead === null) return null;
+    const guess = this.guessOf(ahead);
+    return guess.sure ? guess : (this.cache.get(fightKey(ahead)) ?? guess);
   }
 
-  estimateSetup(setup: BattleSetup, guess = true): FightEstimate {
-    const key = setupKey(setup);
+  /** The fight fought out on a copy if the budget allows, else the guess. */
+  estimate(state: GameState, fight: Fight): FightEstimate | null {
+    const ahead = this.ahead(state, fight);
+    return ahead === null ? null : this.judge(ahead);
+  }
+
+  /**
+   * As {@link estimate}, but for an army about to march: the turn's budget
+   * for simulating does not count, only that the battles are predicted to
+   * take less than `withinMs`. Not `sure` when they would take longer.
+   */
+  confirm(
+    state: GameState,
+    fight: Fight,
+    withinMs = Infinity,
+  ): FightEstimate | null {
+    const ahead = this.ahead(state, fight);
+    return ahead === null ? null : this.judge(ahead, withinMs);
+  }
+
+  estimateSetup(setup: BattleSetup): FightEstimate {
+    return this.judge([setup]);
+  }
+
+  private judge(
+    ahead: readonly BattleSetup[],
+    withinMs?: number,
+  ): FightEstimate {
+    const guess = this.guessOf(ahead);
+    if (guess.sure) return guess;
+    const key = fightKey(ahead);
     const hit = this.cache.get(key);
     if (hit !== undefined) return hit;
-    const own = setup.attacker.stacks.reduce(
-      (n, s) => n + stackFv(s.creature, s.count),
-      0,
-    );
-    const ours = sidePower(setup.attacker);
-    const theirs = sidePower(setup.defender, siegeFactor(setup));
-    const ratio = theirs <= 0 ? 99 : ours / theirs;
-    let est: FightEstimate;
-    const hopeless = own <= 0 || ratio < HOPELESS_RATIO;
-    const family =
-      hopeless || !guess ? null : this.fromFamily(setup, own, ratio);
-    if (hopeless) {
-      est = {
-        win: false,
-        lossFv: own,
-        lossShare: 1,
-        ratio,
-        xp: 0,
-        simulated: false,
-      };
-    } else if (family !== null) {
-      est = family;
-    } else if (
-      ratio >= EASY_RATIO ||
-      this.resolver === null ||
-      this.budget <= 0 ||
-      this.costOf(setup) > this.msBudget
+    const cost = ahead.reduce((n, s) => n + this.costOf(s), 0);
+    if (
+      withinMs === undefined
+        ? this.budget <= 0 || cost > this.msBudget
+        : cost > withinMs
     ) {
-      // Without a resolver (or simulations left) the fast estimate
-      // decides; a fast answer for want of budget is not cached. Below
-      // EASY_RATIO it is a guess where fight values can be off, so its
-      // losses count double.
-      const unsure = ratio < EASY_RATIO && this.resolver !== null ? 2 : 1;
-      const share =
-        ratio >= 1.2 ? Math.min(1, (unsure * 0.45) / (ratio * ratio)) : 1;
-      // A close fight (or one against creatures a simulation has seen
-      // hold out against a much bigger army) small enough to simulate
-      // within a turn's budget waits for a turn with budget left instead
-      // of being taken on a guess: a budget-starved guess sent whole
-      // armies into stacks the auto-battle cannot finish. Bigger fights,
-      // and clear ones against creatures not suspected, take the guess.
-      const suspect = setup.defender.stacks.some((s) =>
-        this.stubborn.has(s.creature),
-      );
-      const deferred =
-        unsure === 2 &&
-        this.costOf(setup) <= this.maxSimMs &&
-        (ratio < CLOSE_RATIO || suspect);
-      const fast: FightEstimate = {
-        win: ratio >= 1.2 && !deferred,
-        lossFv: Math.round(own * share),
-        lossShare: share,
-        ratio,
-        xp: ratio >= 1.2 ? enemyHp(setup.defender) : 0,
-        simulated: false,
-        ...(deferred ? { waiting: true } : {}),
-      };
-      if (deferred) this.deferrals++;
-      if (ratio < EASY_RATIO && this.resolver !== null) return fast;
-      est = fast;
-    } else {
-      est = this.half.get(key) ?? this.simulate(setup, own, ratio, "a");
-      if (!est.win) this.remember(familyKey(setup), est);
-      // Battles have no dice: the seed only lays the field's few obstacles
-      // and aims a siege's catapult. In 96 battles against neutral stacks
-      // four seeds never disagreed on the winner and the loss moved by 4
-      // points (bead bzc.324.1), so one simulation decides those. A rival
-      // hero or a siege is fought again and the worse outcome counts;
-      // without the budget for the second, the first is kept and the
-      // fight waits (not won yet).
-      const sure = setup.defender.hero === null && setup.siege === undefined;
-      if (est.win && sure) this.remember(familyKey(setup), est);
-      else if (est.win) {
-        if (this.budget > 0 && this.costOf(setup) <= this.msBudget) {
-          this.half.delete(key);
-          const again = this.simulate(setup, own, ratio, "b");
-          if (!again.win || again.lossFv > est.lossFv) est = again;
-          this.remember(familyKey(setup), est);
-        } else {
-          if (this.half.size > 500) this.half.clear();
-          this.half.set(key, est);
-          this.deferrals++;
-          return {
-            ...est,
-            win: false,
-            lossFv: own,
-            lossShare: 1,
-            waiting: true,
-          };
-        }
-      }
+      this.deferrals++;
+      return guess;
     }
+    let est = this.simulate(ahead, guess.ratio, "a");
+    // Battles have no dice: the seed only lays the field's few obstacles and
+    // aims a siege's catapult (other fields moved the loss by 3 points and
+    // changed 6 winners in 600). A rival hero or a siege, where more is at
+    // stake, is fought again and the worse outcome counts.
+    const plain = ahead.every((s) => !guarded(s));
+    if (est.win && !plain) {
+      const again = this.simulate(ahead, guess.ratio, "b");
+      if (!again.win || again.lossFv > est.lossFv) est = again;
+    }
+    if (ahead.length === 1) this.learn(ahead[0] as BattleSetup, est);
     if (this.cache.size > 4000) this.cache.clear();
     this.cache.set(key, est);
     return est;
   }
 
-  /** A prediction from the fight's family, or null (see inferFromFamily). */
-  private fromFamily(
-    setup: BattleSetup,
-    own: number,
-    ratio: number,
-  ): FightEstimate | null {
-    if (!this.useFamilies || this.resolver === null) return null;
-    if (ratio >= EASY_RATIO) return null;
+  private learn(setup: BattleSetup, est: FightEstimate): void {
+    const family = this.useFamilies ? familyKey(setup) : null;
+    if (family === null) return;
+    let lessons = this.families.get(family);
+    if (lessons === undefined) {
+      if (this.families.size > 2000) this.families.clear();
+      lessons = [];
+      this.families.set(family, lessons);
+    }
+    lessons.push({
+      ratio: est.ratio,
+      off: logit(est.lossShare) - guessPoint(setup, est.ratio),
+    });
+    if (lessons.length > 12) lessons.shift();
+  }
+
+  /** What the family's fight nearest to this ratio adds to the guess. */
+  private lesson(setup: BattleSetup, ratio: number): number {
+    if (!this.useFamilies || this.families.size === 0) return 0;
     const family = familyKey(setup);
-    if (family === null) return null;
-    const obs = this.families.get(family);
-    if (obs === undefined || obs.length === 0) return null;
-    const guess = inferFromFamily(obs, ratio);
-    if (guess === null) return null;
+    const lessons = family === null ? undefined : this.families.get(family);
+    if (lessons === undefined) return 0;
+    let best: Lesson | undefined;
+    for (const l of lessons) {
+      if (
+        best === undefined ||
+        Math.abs(Math.log(l.ratio / ratio)) <=
+          Math.abs(Math.log(best.ratio / ratio))
+      ) {
+        best = l;
+      }
+    }
     this.inferred++;
+    return (best?.off ?? 0) * LESSON_WEIGHT;
+  }
+
+  /** The guess, battle after battle with what is left of the army. */
+  private guessOf(ahead: readonly BattleSetup[]): FightEstimate {
+    const first = ahead[0] as BattleSetup;
+    const own = sideFv(first.attacker);
+    const ours = sidePower(first.attacker);
+    let left = own <= 0 ? 0 : 1;
+    let lowest = Infinity;
+    let xp = 0;
+    let easy = true;
+    for (const setup of ahead) {
+      const theirs = sidePower(setup.defender, siegeFactor(setup));
+      const ratio = theirs <= 0 ? 99 : (ours * left) / theirs;
+      lowest = Math.min(lowest, ratio);
+      const loss =
+        ratio < HOPELESS_RATIO
+          ? 1
+          : sigmoid(guessPoint(setup, ratio) + this.lesson(setup, ratio));
+      if (ratio < (guarded(setup) ? EASY_RIVAL_RATIO : EASY_RATIO))
+        easy = false;
+      left = loss >= GUESS_LOST ? 0 : left * (1 - loss);
+      xp += enemyHp(setup.defender);
+      if (left <= 0) break;
+    }
+    const win = left > 0;
     return {
-      win: guess.win,
-      lossFv: guess.win ? Math.round(own * guess.lossShare) : own,
-      lossShare: guess.lossShare,
-      ratio,
-      xp: guess.win ? enemyHp(setup.defender) : 0,
+      win,
+      lossFv: Math.round(own * (1 - left)),
+      lossShare: 1 - left,
+      ratio: lowest,
+      xp: win ? xp : 0,
       simulated: false,
+      // The first battle hopeless, all of them easy, or nothing to fight
+      // them out with.
+      sure:
+        this.resolver === null ||
+        easy ||
+        own <= 0 ||
+        ours < HOPELESS_RATIO * sidePower(first.defender, siegeFactor(first)),
     };
   }
 
   /**
-   * One simulated battle on a copy. The seed is not the one the real
-   * battle will use (the AI must not foresee the dice), so the estimate
-   * is one plausible outcome.
+   * The battles fought in turn on a copy. The seed is not the one the real
+   * battle will use (the AI must not foresee the field), so the estimate is
+   * one plausible outcome.
    */
   private simulate(
-    setup: BattleSetup,
-    own: number,
+    ahead: readonly BattleSetup[],
     ratio: number,
     salt: string,
   ): FightEstimate {
     const resolver = this.resolver;
     if (resolver === null) throw new Error("no resolver");
-    this.simulations++;
-    this.budget--;
     const t0 = nowMs();
-    const r = resolver({ ...setup, seed: deriveSeed(setup.seed, "ai", salt) });
+    const price = fightPrice(
+      ahead.map((s) => ({ ...s, seed: deriveSeed(s.seed, "ai", salt) })),
+      (setup) => {
+        this.simulations++;
+        this.budget--;
+        const r = resolver(setup);
+        const cost =
+          this.spent === undefined || r.rounds === undefined
+            ? this.costOf(setup)
+            : this.spent(setup, r.rounds);
+        this.simCost += cost;
+        this.msBudget -= cost;
+        return r;
+      },
+    );
     this.simMs += nowMs() - t0;
-    const cost =
-      this.spent === undefined || r.rounds === undefined
-        ? this.costOf(setup)
-        : this.spent(setup, r.rounds);
-    this.simCost += cost;
-    this.msBudget -= cost;
-    const win = r.winner === "attacker" && r.retreat !== "attacker";
-    // Lost (or undecided) at twice the defender's fight value: its
-    // creatures are suspected of holding out (always simulated from now).
-    if (!win && ratio >= 2) {
-      for (const s of setup.defender.stacks) this.stubborn.add(s.creature);
-    }
-    let lossFv = 0;
-    setup.attacker.stacks.forEach((s, i) => {
-      const left = win ? (r.attacker[i] ?? 0) : 0;
-      lossFv += stackFv(s.creature, s.count - left);
-    });
-    let xp = 0;
-    if (win) {
-      setup.defender.stacks.forEach((s, i) => {
-        xp += (s.count - (r.defender[i] ?? 0)) * getCreature(s.creature).hp;
-      });
-    }
     return {
-      win,
-      lossFv,
-      lossShare: own <= 0 ? 1 : lossFv / own,
+      win: price.win,
+      lossFv: price.lossFv,
+      lossShare: price.lossShare,
       ratio,
-      xp,
+      xp: price.win ? ahead.reduce((n, s) => n + enemyHp(s.defender), 0) : 0,
       simulated: true,
+      sure: true,
     };
   }
+}
+
+/** A fight against a rival hero or walls. */
+function guarded(setup: BattleSetup): boolean {
+  return setup.defender.hero !== null || setup.siege !== undefined;
 }

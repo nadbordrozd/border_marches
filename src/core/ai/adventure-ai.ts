@@ -23,10 +23,10 @@
  *    shrines and other sites, towns, unexplored ground, own towns with
  *    troops to pick up, the main hero (for a secondary carrying troops),
  *    neutral stacks (worth what they guard plus experience and opened
- *    ground) and enemy heroes. A fight is a target only when the fight
- *    estimate (strength.ts: fast fight-value ratio, then a simulated
- *    battle on a copy for close calls) says the hero wins with decent
- *    survivors; its value is reduced by the troops it costs. Targets
+ *    ground) and enemy heroes. A guess from fight values sorts the fights
+ *    and the quick battle, fought on a copy, decides about the best
+ *    (strength.ts): the hero must win with decent survivors, and the
+ *    troops a fight costs lower its value. Targets
  *    already chosen by another hero are skipped; the hero's previous
  *    target gets a small bonus (goal memory);
  * 6. adventure spells and digging: Dowse early in the week, then a dig
@@ -134,7 +134,7 @@ import {
 import { canCarry } from "../game/artifacts.ts";
 import { scrollCaseSize } from "../game/effects.ts";
 import { featInfo, featWeight, vowBarsCreature } from "../game/hero.ts";
-import { cutsCorner, standsOn } from "../game/pathfinding.ts";
+import { cutsCorner, standsOn, type MoveContext } from "../game/pathfinding.ts";
 import {
   landPointsNow,
   pathIn,
@@ -210,7 +210,7 @@ export type AiNote =
       ratio: number;
       win: boolean;
       loss: number;
-      /** Put off for want of thinking budget, not judged a loss. */
+      /** Turned down on the guess alone, not fought out on a copy. */
       waiting: boolean;
     }
   | { type: "rest"; hero: string; why: string };
@@ -270,13 +270,30 @@ const EXPLORE_CELL = 28;
  * turn under two seconds on the largest map.
  */
 export const TURN_LIMIT_MS = 1400;
+/**
+ * The first turn after a saved game is loaded runs on code the browser has
+ * not compiled yet and takes about twice the time for the same work, so it
+ * may simulate and do less (bead bzc.324.3). A game from day 1 on never
+ * meets these: its first turn is a small one.
+ */
+export const COLD_SIM_MS = 400;
+export const COLD_TURN_LIMIT_MS = 1100;
 /** A battle really fought without the battle screen, with its aftermath. */
-const FOUGHT_MS = 90;
-const CELL_MS = 0.012;
-const OBJECT_MS = 0.023;
+const FOUGHT_MS = 120;
+/**
+ * Measured again in bead bzc.324.3 (tests/sim/ai-turns.ts: twenty turns in
+ * the middle of XL games): a quarter more than a quiet computer takes.
+ */
+const CELL_MS = 0.006;
+const OBJECT_MS = 0.012;
 /** A map cell of a walk field (threat.ts; 5 ms for all of XL's). */
 const FIELD_CELL_MS = 0.00025;
 const MIN_NEW_CELLS = 5;
+/**
+ * A guessed loss this much above what the hero accepts still earns a fight a
+ * look: one guess in ten is further off (bead bzc.324.3).
+ */
+const GUESS_SLACK = 0.2;
 /** Below this fight value a hero is a scout, not an army (bead bzc.324.1). */
 const SCOUT_FV = 1000;
 /** Value of clearing a neutral stack beyond what it guards. */
@@ -290,7 +307,10 @@ const WATCH_DAYS = 6;
 const LEAN_DAYS = 2;
 /** Gold price from which a building may have to wait for troops. */
 const TROOPS_FIRST_PRICE = 1500;
-/** Days from a hall at which even a visiting hero gets no recruits. */
+/**
+ * Days from the building saved for at which recruits wait for it; for a hall
+ * even a visiting hero's.
+ */
 const HALL_WAIT = 2;
 /** Fight value below which troops at home are not worth a hero's price. */
 const COMEBACK_FV = 1500;
@@ -300,6 +320,14 @@ const COMEBACK_FV = 1500;
  */
 const SCARCE_MINE = 2.5;
 const SCARCE_PILE = 1.5;
+/**
+ * From this day of the week, after the first, a fight for such a mine may
+ * cost no more than this share of the army: next week's troops make it
+ * cheaper. (From day 4 and at 15%, 40 games had half a mine and 12% of the
+ * income less on day 14, and no bigger armies.)
+ */
+const MINE_WAIT_DAY = 6;
+const MINE_LOSS = 0.2;
 /** Extra loss share taken after two days with nothing to do, and a third. */
 const BORED_LOSS = 0.05;
 /** Bonus factor for a hero's previous target (goal memory). */
@@ -412,6 +440,55 @@ interface Target {
   fight?: FightEstimate;
 }
 
+/**
+ * What the lists of one hero's targets share. Each list is a method of its
+ * own: as one function of 650 lines the compiler spent 0.5 s on it in the
+ * first turn after loading the page (bead bzc.324.3).
+ */
+interface Scan {
+  turn: Turn;
+  hero: HeroState;
+  reach: Reach;
+  isMain: boolean;
+  /** What a fight with neutrals may cost. */
+  share: number;
+  explore: number;
+  leads: ReadonlyMap<string, number>;
+  /** What each stack guards is worth. */
+  bonusOf: Map<string, number>;
+  /** Stacks before a mine our next building waits for. */
+  mineGuards: Set<string>;
+  claimed: ReadonlySet<string>;
+  goal: string | undefined;
+  tether: { x: number; y: number; cells: number } | null;
+  out: Target[];
+  rejected: string[] | undefined;
+}
+
+/** The objects of each map by id: looking one up is asked per cell. */
+const objectTables = new WeakMap<
+  readonly MapObject[],
+  ReadonlyMap<string, MapObject>
+>();
+
+function objectById(state: GameState, id: string): MapObject | undefined {
+  const { objects } = state.map;
+  let table = objectTables.get(objects);
+  if (table === undefined) {
+    table = new Map(objects.map((o) => [o.id, o]));
+    objectTables.set(objects, table);
+  }
+  return table.get(id);
+}
+
+/**
+ * Whether standing on cell i starts a fight with a stack other than `except`
+ * (its zone of control).
+ */
+function guardedAt(ctx: MoveContext, i: number, except?: string): boolean {
+  return (ctx.guards.get(i) ?? []).some((g) => g !== except);
+}
+
 /** What one decide call knows about the player. */
 interface Turn {
   state: GameState;
@@ -461,6 +538,8 @@ interface Turn {
   reach: Map<string, Reach>;
   /** Seer quest leads (questLeads), computed on first use. */
   leads?: Map<string, number>;
+  /** Unexplored cells left of each cell in its row (unseenOf). */
+  unseen?: Int32Array;
   /** What the heroes ask of the build order (magic guild early). */
   plan: BuildPlan;
   /** Resources the next buildings wait for (economy.ts scarceFor). */
@@ -654,7 +733,7 @@ function chebyshev(ax: number, ay: number, bx: number, by: number): number {
 }
 
 function townObject(state: GameState, id: string): MapObject | undefined {
-  return state.map.objects.find((o) => o.id === id);
+  return objectById(state, id);
 }
 
 export class AdventureAi implements PlayerController {
@@ -688,6 +767,9 @@ export class AdventureAi implements PlayerController {
   private turnPlanAt = 0;
   private turnBattlesAt = 0;
   private readonly workLimit: number;
+  /** This turn's limits: the usual ones, or less on a cold first turn. */
+  private simLimit = 0;
+  private turnLimit = 0;
   /** Player -> its main hero's id (sticky: see mainHero). */
   private readonly mains = new Map<number, string>();
   /** "<player>:<town>" -> last day the main hero took troops there. */
@@ -782,7 +864,7 @@ export class AdventureAi implements PlayerController {
     return this.oracle.inferred;
   }
 
-  /** Fight estimates put off for want of simulation budget (profiling). */
+  /** Fights left at a guess for want of simulation budget (profiling). */
   get deferrals(): number {
     return this.oracle.deferrals;
   }
@@ -800,9 +882,15 @@ export class AdventureAi implements PlayerController {
     // turn fast (the rest get the fast estimate).
     const params = DIFFICULTY[this.difficulty ?? difficultyOf(state)];
     this.params = params;
-    this.oracle.maxSimMs = params.turnSimMs;
     const turnKey = `${state.day}:${player}`;
     if (turnKey !== this.turnKey) {
+      const cold = this.turnKey === "" && state.day > 1;
+      this.simLimit = cold
+        ? Math.min(params.turnSimMs, COLD_SIM_MS)
+        : params.turnSimMs;
+      this.turnLimit = cold
+        ? Math.min(this.workLimit, COLD_TURN_LIMIT_MS)
+        : this.workLimit;
       this.turnKey = turnKey;
       this.turnSims = params.simsPerTurn;
       this.turnSimAt = this.oracle.simCost;
@@ -810,7 +898,7 @@ export class AdventureAi implements PlayerController {
       this.turnBattlesAt = state.battles;
     }
     const before = this.oracle.simulations;
-    const left = params.turnSimMs - (this.oracle.simCost - this.turnSimAt);
+    const left = this.simLimit - (this.oracle.simCost - this.turnSimAt);
     this.oracle.budget =
       left <= 0 ? 0 : Math.min(params.simsPerDecision, this.turnSims);
     this.oracle.msBudget = Math.max(0, left);
@@ -857,7 +945,7 @@ export class AdventureAi implements PlayerController {
       this.upkeep(turn) ??
       this.buyShips(turn) ??
       this.townActions(turn) ??
-      (this.turnWork(state) >= this.workLimit ? { type: "end-turn" } : null) ??
+      (this.turnWork(state) >= this.turnLimit ? { type: "end-turn" } : null) ??
       this.ferry(turn) ??
       this.digging(turn) ??
       this.scouting(turn) ??
@@ -1249,7 +1337,7 @@ export class AdventureAi implements PlayerController {
     const homes = Object.values(state.towns).filter((t) => t.owner === player);
     if (homes.length === 0) return true;
     return homes.some((t) => {
-      const obj = state.map.objects.find((o) => o.id === t.id);
+      const obj = objectById(state, t.id);
       if (obj === undefined) return false;
       const field = this.walkFieldTo(state, player, obj, heroPower(hero), true);
       return walkFrom(field, w, x, y) < Infinity;
@@ -1931,8 +2019,11 @@ export class AdventureAi implements PlayerController {
         if (trade !== null) return trade;
       }
       // Recruit everything when a hero is here, at the week's end or under
-      // threat; otherwise keep back what a key building needs. A hall
-      // (income) is kept back for even with a hero in town.
+      // threat; otherwise keep back what a key building needs in the next
+      // days (bead bzc.324.3: 10,000 to 25,000 gold lay for weeks waiting
+      // for the dearest dwelling, a week of whose creatures is worth less
+      // than what 3,000 gold hires today). A hall (income) is kept back for
+      // even with a hero in town.
       // What was saved for this morning still is after a small building.
       const saved = this.savedFor.get(town.id);
       const saving =
@@ -1945,7 +2036,8 @@ export class AdventureAi implements PlayerController {
         keep ||
         foe !== undefined ||
         watched !== undefined ||
-        ((hero !== undefined || dow >= 6) && !hall);
+        ((hero !== undefined || dow >= 6 || !this.soon(turn, town, saving)) &&
+          !hall);
       const reserve =
         all || saving === null ? {} : holdFor(state, player, saving);
       // The cheapest recruits fill the garrison up to its guard (by value,
@@ -2033,8 +2125,16 @@ export class AdventureAi implements PlayerController {
   ): boolean {
     return (
       def?.hallIncome !== undefined &&
-      town.owner !== null &&
       !this.broke(turn) &&
+      this.soon(turn, town, def)
+    );
+  }
+
+  /** Whether the building a town saves for is at most HALL_WAIT days away. */
+  private soon(turn: Turn, town: TownState, def: BuildingDef | null): boolean {
+    return (
+      def !== null &&
+      town.owner !== null &&
       waitFor(turn.state, town.owner, def).days <= HALL_WAIT
     );
   }
@@ -2071,11 +2171,16 @@ export class AdventureAi implements PlayerController {
   }
 
   /**
-   * Whether a building waits for troops (bead bzc.324.2): without an army,
-   * or with a rival about that is stronger than the town, the troops on
-   * offer come first, and from day 5 of the week next week's. (A City Hall
-   * on day 14 and an Ogre pit on day 21 left three players with an empty
-   * purse, thousands of recruits unhired and the rival at the door.)
+   * Whether a building waits for troops (beads bzc.324.2 and .3): a week's
+   * troops are gone for the hero that leaves without them, a building can
+   * be put up tomorrow. Anyone waits when the gold left would not hire what
+   * is on offer: at once with a hero in town to lead it away, else by the
+   * end of the week; from day 5 next week's troops count too. Income comes
+   * first, it pays the troops back (a hall in five days). Without an army,
+   * or with a rival about that is stronger than the town, everything waits
+   * and no income is counted on. (A City Hall on day 14 and an Ogre pit on
+   * day 21 left three players with an empty purse, thousands of recruits
+   * unhired and the rival at the door.)
    */
   private troopsFirst(
     turn: Turn,
@@ -2089,7 +2194,8 @@ export class AdventureAi implements PlayerController {
     const weak =
       this.broke(turn) ||
       this.rivalAbout(turn, town) > this.townDefence(state, town);
-    if (!weak) return false;
+    const pays = def?.hallIncome !== undefined || (def?.income?.gold ?? 0) > 0;
+    if (!weak && pays) return false;
     const left = 8 - dayOfWeek(state.day);
     let troops = 0;
     for (const [c, d] of Object.entries(town.dwellings)) {
@@ -2099,7 +2205,9 @@ export class AdventureAi implements PlayerController {
     }
     const gold =
       state.players.find((p) => p.id === player)?.resources.gold ?? 0;
-    const comes = left <= 3 ? dailyIncome(state, player).gold * left : 0;
+    const waits = !weak && heroInTownOf(state, town) === undefined;
+    const comes =
+      left <= 3 || waits ? dailyIncome(state, player).gold * left : 0;
     return gold - price + comes < troops;
   }
 
@@ -2716,19 +2824,22 @@ export class AdventureAi implements PlayerController {
           if (part !== null && partial === null) partial = part;
           continue;
         }
-        // About to march in on the word of an earlier, similar fight:
-        // fight this one out first (bead bzc.324.1: on XL one such guess in
-        // twenty-five was off by over 15 points, and armies were halved).
-        if (t.battle !== undefined && today.length === steps.length) {
-          const sure = this.oracle.confirm(turn.state, t.battle);
-          if (
-            sure !== null &&
-            (!sure.win ||
-              sure.lossShare >
-                Math.min(0.95, (t.maxLoss ?? 0.3) * this.params.lossScale))
-          ) {
-            continue;
-          }
+        // No army marches in on a guess: the quick battle has the last
+        // word, as long as the turn's work allows it (bead bzc.324.3). For
+        // a walk of several days the guess will do when there is no budget.
+        if (t.battle !== undefined) {
+          const fights = this.battlesOf(turn.state, t);
+          const arrives = today.length === steps.length;
+          const est = arrives
+            ? this.oracle.confirm(
+                turn.state,
+                fights,
+                this.turnLimit - this.turnWork(turn.state),
+              )
+            : this.oracle.estimate(turn.state, fights);
+          if (est?.sure === false && arrives) continue;
+          if (!this.rateFight(turn, hero, t, est)) continue;
+          if (!this.affordable(hero, t)) continue;
         }
         claimed.add(t.key);
         this.noteGoal(hero, t, targets);
@@ -2792,6 +2903,14 @@ export class AdventureAi implements PlayerController {
         // off for a week because the hero picked up another on the way).
         const grab = this.grabOnTheWay(turn, hero, today, t);
         if (grab !== null) return grab;
+        const sees = this.seenSteps(turn, hero, today);
+        if (sees < today.length) {
+          return {
+            type: "move",
+            heroId: hero.id,
+            path: today.slice(0, sees).map((s) => ({ x: s.x, y: s.y })),
+          };
+        }
         if (reachId !== undefined && !this.firstReach(turn, hero, reachId)) {
           continue;
         }
@@ -2849,6 +2968,51 @@ export class AdventureAi implements PlayerController {
       });
     }
     return null;
+  }
+
+  /**
+   * Whether stepping on the cell starts a fight at a door: a guarded place, or
+   * a town of anyone else's. In 4 of 20 games a scout with one man stepped
+   * into a guarded town for the view, or to hide there (bead bzc.324.3).
+   */
+  private fightsAtDoor(turn: Turn, ctx: MoveContext, cell: number): boolean {
+    const { state } = turn;
+    const id = ctx.buildings.get(cell);
+    if (id === undefined) return false;
+    const town = state.towns[id];
+    if (town !== undefined) return town.owner !== turn.player;
+    const door = objectById(state, id);
+    return door !== undefined && siteGuard(state, door);
+  }
+
+  /**
+   * How many steps of today's walk an army takes before it looks again (bead
+   * bzc.324.3): up to the last cell from which it sees what surrounds the
+   * next one. A stack in the fog beside the way attacks whoever comes near,
+   * and one beside the target attacks after it. Stopping costs no movement.
+   */
+  private seenSteps(
+    turn: Turn,
+    hero: HeroState,
+    today: readonly PathStep[],
+  ): number {
+    if (armyFv(hero.army) < SCOUT_FV) return today.length;
+    const { map } = turn.state;
+    for (let j = 1; j < today.length; j++) {
+      const s = today[j];
+      const before = today[j - 1];
+      if (s === undefined || before === undefined) break;
+      // The attack or the reach for a pickup: no cell is entered.
+      if (s.attack || s.pickup === true) break;
+      if (!standsOn(before)) continue;
+      const hidden = DIRECTIONS_8.some(([dx, dy]) => {
+        const x = s.x + dx;
+        const y = s.y + dy;
+        return inBounds(map, x, y) && turn.explored[y * map.width + x] !== true;
+      });
+      if (hidden) return j;
+    }
+    return today.length;
   }
 
   /**
@@ -3166,6 +3330,7 @@ export class AdventureAi implements PlayerController {
     for (const [cell, cost] of reach.cost) {
       if (cost === 0 || cost > mp) continue;
       if (reach.ctx.guards.has(cell) || !this.safe(turn, hero, cell)) continue;
+      if (this.fightsAtDoor(turn, reach.ctx, cell)) continue;
       const key = (towns.has(cell) ? 0 : 100000) + cost;
       if (key < bestKey) {
         bestKey = key;
@@ -3213,7 +3378,7 @@ export class AdventureAi implements PlayerController {
           if (id === undefined || ctx.guards.has(p)) continue;
           if (target.x === px && target.y === py) continue;
           if (cutsCorner(ctx, s.x, s.y, px, py)) continue;
-          const obj = state.map.objects.find((o) => o.id === id);
+          const obj = objectById(state, id);
           if (obj === undefined || siteGuard(state, obj)) continue;
           if (this.objectValue(turn, hero, obj, 1) <= 0) continue;
           if (!this.firstReach(turn, hero, id)) continue;
@@ -3395,6 +3560,7 @@ export class AdventureAi implements PlayerController {
     const { state } = turn;
     const w = state.map.width;
     const out = new Set<number>();
+    const collected = new Set(state.collected);
     for (const obj of state.map.objects) {
       if (
         obj.kind !== "dwelling" &&
@@ -3406,7 +3572,7 @@ export class AdventureAi implements PlayerController {
       // No path enters ground the player has not seen (bead bzc.324.1:
       // weighing the whole map's objects took a fifth of an XL turn).
       if (turn.explored[obj.y * w + obj.x] !== true) continue;
-      if (state.collected.includes(obj.id)) continue;
+      if (collected.has(obj.id)) continue;
       // A tent's value needs the reach being built: never pointless.
       if (objectTypeOf(obj) === "keymasters-tent") continue;
       if (this.objectValue(turn, hero, obj, 1) > 0) continue;
@@ -3429,100 +3595,168 @@ export class AdventureAi implements PlayerController {
     claimed: Set<string>,
     rejected?: string[],
   ): Target[] {
+    const isMain = hero === turn.main;
+    const scan: Scan = {
+      turn,
+      hero,
+      reach: this.reachOf(turn, hero),
+      isMain,
+      share: isMain ? 0.3 + this.boredom(hero, turn.state.day) : 0.1,
+      explore: this.exploreWeight(turn),
+      leads: this.questLeadsOf(turn),
+      bonusOf: new Map(),
+      mineGuards: new Set(),
+      claimed,
+      goal: this.goals.get(hero.id),
+      tether: this.tether(turn, hero),
+      out: [],
+      rejected,
+    };
+    this.objectTargets(scan);
+    this.stackTargets(scan);
+    this.foeTargets(scan);
+    this.homeTargets(scan);
+    this.meetTarget(scan);
+    const { ctx } = scan.reach;
+    this.exploreTargets(
+      turn,
+      hero,
+      scan.reach.cost,
+      scan.explore,
+      (t) => this.offer(scan, t),
+      (i) => guardedAt(ctx, i) || this.fightsAtDoor(turn, ctx, i),
+    );
+    this.digTargets(scan);
+    return this.rateTargets(scan);
+  }
+
+  /** Lists a target with its best possible score, if it is worth anything. */
+  private offer(scan: Scan, t: Omit<Target, "score" | "bound">): void {
+    const { hero, claimed, out, goal, tether } = scan;
+    const maxMp = Math.max(1, hero.maxMp);
+    if (claimed.has(t.key) || t.value <= 0) return;
+    const days = t.cost / maxMp + DAY_OFFSET;
+    // Early on the main hero stays within reach of home (see tether).
+    const far =
+      tether !== null &&
+      !t.key.startsWith("home:") &&
+      chebyshev(t.x, t.y, tether.x, tether.y) > tether.cells;
+    const bonus = (t.key === goal ? GOAL_BONUS : 1) * (far ? 0.35 : 1);
+    const bound = (t.value / days) * bonus;
+    out.push({ ...t, bound, score: t.battle === undefined ? bound : -1 });
+  }
+
+  /**
+   * The cheapest cell next to (x, y) the hero can stand on without a fight
+   * other than with `except`. With `chain`, a cell in other stacks' zones will
+   * do (fewest first): they attack after the target (a chained fight), listed
+   * in `others`.
+   */
+  private nextTo(
+    scan: Scan,
+    x: number,
+    y: number,
+    except?: string,
+    chain = false,
+  ):
+    | { cost: number; via: { x: number; y: number }; others: string[] }
+    | undefined {
+    const { turn, reach } = scan;
     const { state } = turn;
     const w = state.map.width;
-    const reach = this.reachOf(turn, hero);
     const { cost: dist, ctx } = reach;
-    const isMain = hero === turn.main;
-    // What a fight with neutrals may cost.
-    const share = isMain ? 0.3 + this.boredom(hero, state.day) : 0.1;
-    const maxMp = Math.max(1, hero.maxMp);
-    const out: Target[] = [];
-    const goal = this.goals.get(hero.id);
-    const tether = this.tether(turn, hero);
-    const add = (t: Omit<Target, "score" | "bound">): void => {
-      if (claimed.has(t.key) || t.value <= 0) return;
-      const days = t.cost / maxMp + DAY_OFFSET;
-      // Early on the main hero stays within reach of home (see tether).
-      const far =
-        tether !== null &&
-        !t.key.startsWith("home:") &&
-        chebyshev(t.x, t.y, tether.x, tether.y) > tether.cells;
-      const bonus = (t.key === goal ? GOAL_BONUS : 1) * (far ? 0.35 : 1);
-      const bound = (t.value / days) * bonus;
-      out.push({ ...t, bound, score: t.battle === undefined ? bound : -1 });
-    };
-    // Whether standing on cell i starts a fight with a stack other than
-    // `except` (its zone of control).
-    const guarded = (i: number, except?: string): boolean =>
-      (ctx.guards.get(i) ?? []).some((g) => g !== except);
-    // The cheapest cell next to (x, y) the hero can stand on without a
-    // fight other than with `except`.
-    // With `chain`, a cell in other stacks' zones will do (fewest first):
-    // they attack after the target (a chained fight), listed in `others`.
-    const nextTo = (
-      x: number,
-      y: number,
-      except?: string,
-      chain = false,
-    ):
+    let best:
       | { cost: number; via: { x: number; y: number }; others: string[] }
-      | undefined => {
-      let best:
-        | { cost: number; via: { x: number; y: number }; others: string[] }
-        | undefined;
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          if (dx === 0 && dy === 0) continue;
-          const vx = x + dx;
-          const vy = y + dy;
-          if (!inBounds(state.map, vx, vy)) continue;
-          const i = vy * w + vx;
-          const c = dist.get(i);
-          if (c === undefined) continue;
-          const others = (ctx.guards.get(i) ?? []).filter((g) => g !== except);
-          if (others.length > 0 && !chain) continue;
-          if (cutsCorner(ctx, vx, vy, x, y)) continue;
-          if (
-            best === undefined ||
-            others.length < best.others.length ||
-            (others.length === best.others.length && c < best.cost)
-          ) {
-            best = { cost: c, via: { x: vx, y: vy }, others };
-          }
+      | undefined;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if (dx === 0 && dy === 0) continue;
+        const vx = x + dx;
+        const vy = y + dy;
+        if (!inBounds(state.map, vx, vy)) continue;
+        const i = vy * w + vx;
+        const c = dist.get(i);
+        if (c === undefined) continue;
+        // Only stacks in sight: the hero looks before it strikes instead
+        // of knowing what the fog hides (seenSteps, bead bzc.324.3).
+        const others = (ctx.guards.get(i) ?? []).filter((g) => {
+          const m = state.monsters[g];
+          return (
+            g !== except &&
+            m !== undefined &&
+            turn.explored[m.y * w + m.x] === true
+          );
+        });
+        // Whoever fights from the door of a guarded place fights its
+        // guards next: an army of 12,400 beat 29 Gumshoes and fell to a
+        // Gingerbread Cottage it stood before (bead bzc.324.3).
+        const door = objectById(state, ctx.buildings.get(i) ?? "");
+        if (door !== undefined && siteGuard(state, door)) {
+          others.push(door.id);
+        }
+        if (others.length > 0 && !chain) continue;
+        if (cutsCorner(ctx, vx, vy, x, y)) continue;
+        if (
+          best === undefined ||
+          others.length < best.others.length ||
+          (others.length === best.others.length && c < best.cost)
+        ) {
+          best = { cost: c, via: { x: vx, y: vy }, others };
         }
       }
-      return best;
-    };
-    // The cheapest cell within MONSTER_SPELL_RANGE of (x, y) from which
-    // Parley or Opening Salvo reaches the stack (bzc.39): where the hero
-    // stands, or a cell outside every zone of control.
-    const castSpot = (
-      x: number,
-      y: number,
-    ): { cost: number; x: number; y: number } | undefined => {
-      let best: { cost: number; x: number; y: number } | undefined;
-      const r = MONSTER_SPELL_RANGE;
-      for (let dy = -r; dy <= r; dy++) {
-        for (let dx = -r; dx <= r; dx++) {
-          if (dx === 0 && dy === 0) continue;
-          const vx = x + dx;
-          const vy = y + dy;
-          if (!inBounds(state.map, vx, vy)) continue;
-          const c = dist.get(vy * w + vx);
-          if (c === undefined) continue;
-          if (c > 0 && guarded(vy * w + vx)) continue;
-          if (best === undefined || c < best.cost) {
-            best = { cost: c, x: vx, y: vy };
-          }
+    }
+    return best;
+  }
+
+  /**
+   * The cheapest cell within MONSTER_SPELL_RANGE of (x, y) from which Parley
+   * or Opening Salvo reaches the stack (bzc.39): where the hero stands, or a
+   * cell outside every zone of control.
+   */
+  private castSpot(
+    scan: Scan,
+    x: number,
+    y: number,
+  ): { cost: number; x: number; y: number } | undefined {
+    const { reach, turn } = scan;
+    const { state } = turn;
+    const w = state.map.width;
+    const { cost: dist, ctx } = reach;
+    let best: { cost: number; x: number; y: number } | undefined;
+    const r = MONSTER_SPELL_RANGE;
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        if (dx === 0 && dy === 0) continue;
+        const vx = x + dx;
+        const vy = y + dy;
+        if (!inBounds(state.map, vx, vy)) continue;
+        const c = dist.get(vy * w + vx);
+        if (c === undefined) continue;
+        if (c > 0 && guardedAt(ctx, vy * w + vx)) continue;
+        if (best === undefined || c < best.cost) {
+          best = { cost: c, x: vx, y: vy };
         }
       }
-      return best;
-    };
-    const explore = this.exploreWeight(turn);
-    const leads = this.questLeadsOf(turn);
-    const bonusOf = new Map<string, number>();
-    // --- Objects.
+    }
+    return best;
+  }
+
+  /** Objects on the map, towns included. */
+  private objectTargets(scan: Scan): void {
+    const {
+      turn,
+      hero,
+      reach,
+      isMain,
+      share,
+      explore,
+      leads,
+      bonusOf,
+      mineGuards,
+    } = scan;
+    const { state } = turn;
+    const w = state.map.width;
+    const { cost: dist, ctx } = reach;
     for (const obj of state.map.objects) {
       if (obj.kind === "monster" || obj.kind === "hero-start") continue;
       if (obj.kind === "buried" || obj.kind === "gate") continue;
@@ -3538,7 +3772,7 @@ export class AdventureAi implements PlayerController {
         // (below), as for an entrance.
         const near = this.pickupSpot(reach, obj.x, obj.y);
         if (near !== undefined) {
-          add({
+          this.offer(scan, {
             key: `obj:${obj.id}`,
             x: obj.x,
             y: obj.y,
@@ -3573,107 +3807,23 @@ export class AdventureAi implements PlayerController {
       const guards = ctx.guards.get(i);
       if (guards !== undefined && guards.length > 0) {
         // Behind a stack: the stack's fight carries the value.
+        const mine =
+          obj.kind === "mine" &&
+          turn.scarce.has(String(obj.data["resource"] ?? ""));
         for (const g of guards) {
           bonusOf.set(g, (bonusOf.get(g) ?? 0) + value / guards.length);
+          if (mine) mineGuards.add(g);
         }
         continue;
       }
       if (obj.kind === "town") {
-        const town = state.towns[obj.id];
-        if (town === undefined) continue;
-        const foe = state.heroes.find(
-          (h) =>
-            h.alive &&
-            h.x === obj.x &&
-            h.y === obj.y &&
-            h.owner !== turn.player,
-        );
-        if (foe !== undefined) continue; // an enemy hero target
-        const cost = dist.get(i);
-        if (cost === undefined || cost === 0) continue;
-        const garrison = armyFv(town.garrison) > 0;
-        const enemy = town.owner !== null;
-        // Without a town the player is out in a week: any town will do,
-        // at almost any cost. A town it lost is worth retaking.
-        const townless = turn.towns.length === 0;
-        const lost = enemy && this.worthRetaking(turn, obj.id) ? 6000 : 0;
-        // The difficulty's first day of attacks on players (iteration
-        // 3): no week-one raids on Normal; a town that was ours, or any
-        // town for a townless player, is always fair game.
-        if (
-          enemy &&
-          lost === 0 &&
-          !townless &&
-          state.day < this.params.aggressionDay
-        ) {
-          continue;
-        }
-        // A rival's town in a stalled war is worth less (iteration 2):
-        // armies fed into a stalemate are the third player's gain.
-        const rival = town.owner;
-        // The war plan (iteration 4): towns of a rival we only hold
-        // against are left alone (they flipped back and forth).
-        if (
-          rival !== null &&
-          lost === 0 &&
-          !townless &&
-          this.holding(turn, rival)
-        ) {
-          continue;
-        }
-        // A town its owner's hero would take straight back is barely worth
-        // taking (iteration 3: towns changed hands every few days, 28
-        // times in one match): a hero of the owner seen in the last days
-        // within two days' walk and stronger than most of ours.
-        const chased =
-          rival !== null &&
-          lost === 0 &&
-          !turn.finishing.has(rival) &&
-          this.chaser(
-            state,
-            turn.player,
-            rival,
-            obj.x,
-            obj.y,
-            heroPower(hero) * CHASE_SHARE,
-          );
-        // Iteration 4: such a town is left alone (it was worth 35%, and
-        // still taken and lost again within days: 4-6 flips a match).
-        if (chased && !townless) continue;
-        const cool =
-          rival !== null && turn.stalled.has(rival) && lost === 0 ? 0.6 : 1;
-        const edge =
-          rival === null || townless || lost > 0
-            ? 1.2
-            : this.edgeAgainst(turn, rival, 1.2);
-        // A weakened rival's last towns finish it (iteration 3).
-        const finish = rival !== null && turn.finishing.has(rival) ? 12000 : 0;
-        add({
-          key: `obj:${obj.id}`,
-          x: obj.x,
-          y: obj.y,
-          cost,
-          // A town is income, dwellings and a guild for the rest of the
-          // game; an enemy's also cripples the enemy.
-          value:
-            (value * 2 + (enemy ? 8000 : 0)) * cool +
-            lost +
-            finish +
-            (townless ? 40000 : 0),
-          ...(garrison
-            ? {
-                battle: { kind: "town", objectId: obj.id, heroId: hero.id },
-                maxLoss: townless ? 0.9 : isMain ? 0.45 : 0.2,
-                ...(enemy && !townless ? { minRatio: edge } : {}),
-              }
-            : {}),
-        });
+        this.townTarget(scan, obj, value);
         continue;
       }
       const cost = dist.get(i);
       if (cost === undefined || cost === 0) continue;
       const siteGuarded = siteGuard(state, obj);
-      add({
+      this.offer(scan, {
         key: `obj:${obj.id}`,
         x: obj.x,
         y: obj.y,
@@ -3687,16 +3837,128 @@ export class AdventureAi implements PlayerController {
           : {}),
       });
     }
-    // --- Neutral stacks.
+  }
+
+  /** A town of nobody's or of a rival's. */
+  private townTarget(scan: Scan, obj: MapObject, value: number): void {
+    const { turn, hero, isMain, reach } = scan;
+    const { state } = turn;
+    const w = state.map.width;
+    const { cost: dist } = reach;
+    const i = obj.y * w + obj.x;
+    const town = state.towns[obj.id];
+    if (town === undefined) return;
+    const foe = state.heroes.find(
+      (h) =>
+        h.alive && h.x === obj.x && h.y === obj.y && h.owner !== turn.player,
+    );
+    if (foe !== undefined) return; // an enemy hero target
+    const cost = dist.get(i);
+    if (cost === undefined || cost === 0) return;
+    const garrison = armyFv(town.garrison) > 0;
+    const enemy = town.owner !== null;
+    // Without a town the player is out in a week: any town will do,
+    // at almost any cost. A town it lost is worth retaking.
+    const townless = turn.towns.length === 0;
+    const lost = enemy && this.worthRetaking(turn, obj.id) ? 6000 : 0;
+    // The difficulty's first day of attacks on players (iteration
+    // 3): no week-one raids on Normal; a town that was ours, or any
+    // town for a townless player, is always fair game.
+    if (
+      enemy &&
+      lost === 0 &&
+      !townless &&
+      state.day < this.params.aggressionDay
+    ) {
+      return;
+    }
+    // A rival's town in a stalled war is worth less (iteration 2):
+    // armies fed into a stalemate are the third player's gain.
+    const rival = town.owner;
+    // The war plan (iteration 4): towns of a rival we only hold
+    // against are left alone (they flipped back and forth).
+    if (
+      rival !== null &&
+      lost === 0 &&
+      !townless &&
+      this.holding(turn, rival)
+    ) {
+      return;
+    }
+    // A town its owner's hero would take straight back is barely worth
+    // taking (iteration 3: towns changed hands every few days, 28
+    // times in one match): a hero of the owner seen in the last days
+    // within two days' walk and stronger than most of ours.
+    const chased =
+      rival !== null &&
+      lost === 0 &&
+      !turn.finishing.has(rival) &&
+      this.chaser(
+        state,
+        turn.player,
+        rival,
+        obj.x,
+        obj.y,
+        heroPower(hero) * CHASE_SHARE,
+      );
+    // Iteration 4: such a town is left alone (it was worth 35%, and
+    // still taken and lost again within days: 4-6 flips a match).
+    if (chased && !townless) return;
+    const cool =
+      rival !== null && turn.stalled.has(rival) && lost === 0 ? 0.6 : 1;
+    const edge =
+      rival === null || townless || lost > 0
+        ? 1.2
+        : this.edgeAgainst(turn, rival, 1.2);
+    // A weakened rival's last towns finish it (iteration 3).
+    const finish = rival !== null && turn.finishing.has(rival) ? 12000 : 0;
+    this.offer(scan, {
+      key: `obj:${obj.id}`,
+      x: obj.x,
+      y: obj.y,
+      cost,
+      // A town is income, dwellings and a guild for the rest of the
+      // game; an enemy's also cripples the enemy.
+      value:
+        (value * 2 + (enemy ? 8000 : 0)) * cool +
+        lost +
+        finish +
+        (townless ? 40000 : 0),
+      ...(garrison
+        ? {
+            battle: { kind: "town", objectId: obj.id, heroId: hero.id },
+            maxLoss: townless ? 0.9 : isMain ? 0.45 : 0.2,
+            ...(enemy && !townless ? { minRatio: edge } : {}),
+          }
+        : {}),
+    });
+  }
+
+  /** Neutral stacks, with what stands behind them. */
+  private stackTargets(scan: Scan): void {
+    const {
+      turn,
+      hero,
+      share,
+      explore,
+      leads,
+      bonusOf,
+      mineGuards,
+      rejected,
+      reach,
+    } = scan;
+    const { state } = turn;
+    const w = state.map.width;
+    const { ctx } = reach;
     for (const m of Object.values(state.monsters)) {
       const i = m.y * w + m.x;
       if (turn.explored[i] !== true) continue;
-      const near = nextTo(m.x, m.y, m.id, true);
+      const near = this.nextTo(scan, m.x, m.y, m.id, true);
       if (near === undefined) {
         rejected?.push(`mon:${m.id} at ${m.x},${m.y}: no cell to attack from`);
         continue;
       }
-      const obj = state.map.objects.find((o) => o.id === m.id);
+      const obj = objectById(state, m.id);
       let value =
         this.clearValue(state) +
         (bonusOf.get(m.id) ?? 0) +
@@ -3705,7 +3967,7 @@ export class AdventureAi implements PlayerController {
         const guarded = obj.data["guards"];
         if (Array.isArray(guarded)) {
           for (const id of guarded) {
-            const g = state.map.objects.find((o) => o.id === id);
+            const g = objectById(state, id);
             if (g === undefined) continue;
             // Already counted through the zone of control above?
             const gi = g.y * w + g.x;
@@ -3719,7 +3981,7 @@ export class AdventureAi implements PlayerController {
       const opening = explore < 1 ? 1.5 : 0.6;
       value +=
         this.newCells(turn, m.x, m.y, 6) * EXPLORE_CELL * explore * opening;
-      add({
+      this.offer(scan, {
         key: `mon:${m.id}`,
         x: m.x,
         y: m.y,
@@ -3728,7 +3990,15 @@ export class AdventureAi implements PlayerController {
         value,
         ...(near.others.length > 0 ? { chained: near.others } : {}),
         battle: { kind: "monster", objectId: m.id, heroId: hero.id },
-        maxLoss: share,
+        // A dear mine guard waits for the new week's troops (bead
+        // bzc.324.3): worth 2.5 times as much, such mines were bought with
+        // a third of the army on the last days of the week.
+        maxLoss:
+          mineGuards.has(m.id) &&
+          state.day > 7 &&
+          dayOfWeek(state.day) >= MINE_WAIT_DAY
+            ? Math.min(share, MINE_LOSS)
+            : share,
       });
       // Parley (iteration 2): a small stack in front of something worth
       // having is talked past instead of fought (no losses, no clearing);
@@ -3739,7 +4009,7 @@ export class AdventureAi implements PlayerController {
       const behind = (bonusOf.get(m.id) ?? 0) + (leads.get(m.id) ?? 0);
       const spot =
         behind > 0 && near.others.length === 0 && hero.pages.includes("parley")
-          ? castSpot(m.x, m.y)
+          ? this.castSpot(scan, m.x, m.y)
           : undefined;
       if (
         spot !== undefined &&
@@ -3747,7 +4017,7 @@ export class AdventureAi implements PlayerController {
         stackFv(m.creature, m.count) <=
           300 + 150 * adventurePower(hero, "parley", false)
       ) {
-        add({
+        this.offer(scan, {
           key: `parley:${m.id}`,
           x: spot.x,
           y: spot.y,
@@ -3757,9 +4027,14 @@ export class AdventureAi implements PlayerController {
         });
       }
     }
-    // --- Enemy heroes.
+  }
+
+  /** Enemy heroes. */
+  private foeTargets(scan: Scan): void {
+    const { turn, hero, isMain } = scan;
+    const { state } = turn;
     for (const foe of turn.enemies) {
-      const near = nextTo(foe.x, foe.y);
+      const near = this.nextTo(scan, foe.x, foe.y);
       if (near === undefined) continue;
       const battle = heroBattle(state, hero.id, foe.id);
       // Counter-attack: an enemy hero that can strike one of our towns
@@ -3827,7 +4102,7 @@ export class AdventureAi implements PlayerController {
         continue;
       }
       const cool = !defending && turn.stalled.has(foe.owner) ? 0.6 : 1;
-      add({
+      this.offer(scan, {
         key: `hero:${foe.id}`,
         x: foe.x,
         y: foe.y,
@@ -3844,13 +4119,20 @@ export class AdventureAi implements PlayerController {
           : this.edgeAgainst(turn, foe.owner, 1.3),
       });
     }
-    // --- Own towns: troops to pick up, a town to defend.
+  }
+
+  /** Own towns: troops to pick up, a town to defend. */
+  private homeTargets(scan: Scan): void {
+    const { turn, hero, isMain, reach } = scan;
+    const { state } = turn;
+    const w = state.map.width;
+    const { cost: dist, ctx } = reach;
     for (const town of turn.towns) {
       const obj = townObject(state, town.id);
       if (obj === undefined) continue;
       const i = obj.y * w + obj.x;
       const cost = dist.get(i);
-      if (cost === undefined || cost === 0 || guarded(i)) continue;
+      if (cost === undefined || cost === 0 || guardedAt(ctx, i)) continue;
       let value = 0;
       // The Keystone goes home to a town that can build its hall (bead
       // bzc.116: dug Keystones were carried about and never built).
@@ -3958,9 +4240,19 @@ export class AdventureAi implements PlayerController {
           value += turn.threatened.has(town.id) ? 20000 : 4000;
         }
       }
-      add({ key: `home:${town.id}`, x: obj.x, y: obj.y, cost, value });
+      this.offer(scan, {
+        key: `home:${town.id}`,
+        x: obj.x,
+        y: obj.y,
+        cost,
+        value,
+      });
     }
-    // --- Meet the main hero with troops.
+  }
+
+  /** Meeting the main hero with troops. */
+  private meetTarget(scan: Scan): void {
+    const { turn, hero, isMain } = scan;
     if (!isMain && turn.main !== undefined) {
       const m = turn.main;
       const carried = this.handOffs(hero.army, m).reduce((n, h) => n + h.fv, 0);
@@ -3968,9 +4260,9 @@ export class AdventureAi implements PlayerController {
       // the meeting outranks the secondary's own errands.
       const min = turn.gather ? 300 : Math.max(300, armyFv(m.army) * 0.08);
       if (carried >= min) {
-        const near = nextTo(m.x, m.y);
+        const near = this.nextTo(scan, m.x, m.y);
         if (near !== undefined) {
-          add({
+          this.offer(scan, {
             key: `meet:${m.id}`,
             x: near.via.x,
             y: near.via.y,
@@ -3981,16 +4273,22 @@ export class AdventureAi implements PlayerController {
         }
       }
     }
-    // --- Exploration.
-    this.exploreTargets(turn, hero, dist, explore, add, guarded);
-    // --- Dowse marks to dig.
+  }
+
+  /** Dowse marks to dig. */
+  private digTargets(scan: Scan): void {
+    const { turn, hero, reach } = scan;
+    const { state } = turn;
+    const w = state.map.width;
+    const { cost: dist, ctx } = reach;
     for (const [x, y] of this.digSpots(state, turn.player)) {
       const cost = dist.get(y * w + x);
-      if (cost === undefined || cost === 0 || guarded(y * w + x)) continue;
+      if (cost === undefined || cost === 0 || guardedAt(ctx, y * w + x))
+        continue;
       const keystone = state.map.objects.some(
         (o) => o.x === x && o.y === y && o.data["type"] === "buried-keystone",
       );
-      add({
+      this.offer(scan, {
         key: `dig:${x},${y}`,
         x,
         y,
@@ -3998,137 +4296,144 @@ export class AdventureAi implements PlayerController {
         value: keystone ? 9000 : 2000,
       });
     }
+  }
 
-    // Lazy fight estimates: best bound first (a fight's experience may
-    // lift it above its bound, hence the margin).
+  /** The targets worth going for, best first. */
+  private rateTargets(scan: Scan): Target[] {
+    const { turn, hero, rejected, out } = scan;
+    const { state } = turn;
+    // Fights are guessed best bound first (a fight's experience may lift it
+    // above its bound, hence the margin).
     out.sort((a, b) => b.bound - a.bound || a.cost - b.cost);
     const done: Target[] = [];
     let best = -Infinity;
+    const rate = (t: Target, est: FightEstimate | null): boolean =>
+      this.rateFight(turn, hero, t, est, rejected);
     for (const t of out) {
       if (t.bound * 1.5 < best && done.length >= 3 && rejected === undefined)
         break;
       if (t.battle !== undefined) {
-        let est = this.oracle.estimate(state, t.battle);
-        if (est !== null && est.win && t.chained !== undefined) {
-          est = this.chainedFights(state, hero, est, t.chained);
-        }
-        if (est !== null && est.win && t.battle.townId !== undefined) {
-          est = this.thenGarrison(state, hero, est, t.battle.townId);
-        }
-        if (
-          est === null ||
-          !est.win ||
-          est.lossShare >
-            Math.min(0.95, (t.maxLoss ?? 0.3) * this.params.lossScale) ||
-          est.ratio < (t.minRatio ?? 0)
-        ) {
-          this.note?.({
-            type: "refused",
-            hero: hero.id,
-            key: t.key,
-            value: t.value,
-            ratio: est?.ratio ?? 0,
-            win: est?.win ?? false,
-            loss: est?.lossShare ?? 1,
-            waiting: est?.waiting ?? false,
-          });
-          rejected?.push(
-            `${t.key} value ${Math.round(t.value)} cost ${t.cost} ratio ${est?.ratio.toFixed(2)} win ${est?.win} loss ${est?.lossShare.toFixed(2)}`,
-          );
+        if (!rate(t, this.oracle.guess(state, this.battlesOf(state, t))))
           continue;
-        }
-        const xp = est.xp * XP_VALUE * (isMain ? 1 : 0.5);
-        const net = t.value + xp - est.lossFv * turn.lossCost;
-        if (net <= 0) {
-          rejected?.push(
-            `${t.key} value ${Math.round(t.value)} loses ${Math.round(est.lossFv)} fv: not worth it`,
-          );
-          continue;
-        }
-        t.fight = est;
-        t.score = (t.bound * net) / t.value;
       }
       done.push(t);
       best = Math.max(best, t.score);
     }
-    return done.sort((a, b) => b.score - a.score || a.cost - b.cost);
-  }
-
-  /**
-   * Adds the stacks that attack after a won fight (their zones cover the
-   * cell the hero attacks from) to an estimate, by fight value: each must
-   * be clearly weaker than what is left of the army.
-   */
-  private chainedFights(
-    state: GameState,
-    hero: HeroState,
-    first: FightEstimate,
-    others: readonly string[],
-  ): FightEstimate {
-    const own = armyFv(hero.army);
-    let left = own - first.lossFv;
-    const st = heroStatsFactor(hero);
-    let xp = first.xp;
-    for (const id of others) {
-      const m = state.monsters[id];
-      if (m === undefined) continue;
-      const theirs = stackFv(m.creature, m.count);
-      const ratio = theirs <= 0 ? 99 : (left * st) / theirs;
-      if (ratio < 1.6) {
-        return { ...first, win: false, lossFv: own, lossShare: 1 };
+    // The quick battle decides about the best one, then about the next best
+    // if that one falls, until the first on the list is certain (bead
+    // bzc.324.3); the rest keep the guess for their place.
+    const byScore = (a: Target, b: Target): number =>
+      b.score - a.score || a.cost - b.cost;
+    done.sort(byScore);
+    for (;;) {
+      const t = done[0];
+      if (t?.battle === undefined || t.fight?.sure === true) break;
+      const est = this.oracle.estimate(state, this.battlesOf(state, t));
+      if (est?.sure === false) {
+        // No budget left today: only what the guess says he can pay.
+        return done.filter((x) => this.affordable(hero, x, rejected));
       }
-      left -= left * Math.min(1, 0.45 / (ratio * ratio));
-      xp += m.count * getCreature(m.creature).hp;
+      if (!rate(t, est)) done.shift();
+      done.sort(byScore);
     }
-    const lossFv = own - left;
-    return {
-      ...first,
-      lossFv,
-      lossShare: own <= 0 ? 1 : lossFv / own,
-      xp,
-    };
+    return done;
+  }
+
+  /** Whether the guess about a fight not yet looked at is within the limit. */
+  private affordable(hero: HeroState, t: Target, rejected?: string[]): boolean {
+    const est = t.fight;
+    if (est === undefined || est.sure) return true;
+    if (est.win && est.lossShare <= this.dearest(t)) return true;
+    this.noteRefusal(hero, t, est, rejected);
+    return false;
   }
 
   /**
-   * A rival hero beaten in its own town is only the first half (RULES_V2
-   * 5.5): the garrison fights next, against what is left of the army (bead
-   * bzc.324.1: a main hero with 31,000 went for a hero of 12,000 in a town
-   * that held 24,000 more, and kept 1,800).
+   * Weighs a target's fight: false when it costs too much, else the target
+   * keeps the estimate and gets its score. A guess only sorts and can be
+   * wrong either way, so a fight it holds too dear by up to GUESS_SLACK stays
+   * in the running, at the dearest price the hero would pay, until the quick
+   * battle is asked (bead bzc.324.3).
    */
-  private thenGarrison(
-    state: GameState,
+  private rateFight(
+    turn: Turn,
     hero: HeroState,
-    first: FightEstimate,
-    townId: string,
-  ): FightEstimate {
-    const town = state.towns[townId];
-    if (town === undefined || armyFv(town.garrison) <= 0) return first;
+    t: Target,
+    est: FightEstimate | null,
+    rejected?: string[],
+  ): boolean {
+    const limit = this.dearest(t);
+    if (
+      est === null ||
+      (est.sure && !est.win) ||
+      est.lossShare > (est.sure ? limit : limit + GUESS_SLACK) ||
+      est.ratio < (t.minRatio ?? 0)
+    ) {
+      this.noteRefusal(hero, t, est, rejected);
+      return false;
+    }
     const own = armyFv(hero.army);
-    const left = 1 - first.lossShare;
-    const tired: HeroState = {
-      ...hero,
-      army: hero.army.map((s) => {
-        const count = s === null ? 0 : Math.round(s.count * left);
-        return s === null || count <= 0 ? null : { ...s, count };
-      }),
-    };
-    const next = this.oracle.estimate(
-      {
-        ...state,
-        heroes: state.heroes.map((h) => (h.id === hero.id ? tired : h)),
-      },
-      { kind: "town", objectId: townId, heroId: hero.id },
+    const xp = est.xp * XP_VALUE * (hero === turn.main ? 1 : 0.5);
+    const net = (lossFv: number): number =>
+      t.value + xp - lossFv * turn.lossCost;
+    let gain = net(Math.min(est.lossFv, own * limit));
+    if (gain <= 0 && !est.sure) gain = net(est.lossFv / 3);
+    if (gain <= 0) {
+      this.noteRefusal(hero, t, est, rejected, ": not worth it");
+      return false;
+    }
+    t.fight = est;
+    t.score = (t.bound * gain) / t.value;
+    return true;
+  }
+
+  /** Tells the day log and `explain` of a fight turned down. */
+  private noteRefusal(
+    hero: HeroState,
+    t: Target,
+    est: FightEstimate | null,
+    rejected?: string[],
+    why = "",
+  ): void {
+    this.note?.({
+      type: "refused",
+      hero: hero.id,
+      key: t.key,
+      value: t.value,
+      ratio: est?.ratio ?? 0,
+      win: est?.win ?? false,
+      loss: est?.lossShare ?? 1,
+      waiting: est?.sure === false,
+    });
+    rejected?.push(
+      `${t.key} value ${Math.round(t.value)} cost ${t.cost} ratio ${est?.ratio.toFixed(2)} win ${est?.win} loss ${est?.lossShare.toFixed(2)}${why}`,
     );
-    if (next === null) return first;
-    if (!next.win) return { ...next, lossFv: own, lossShare: 1 };
-    const lossFv = first.lossFv + next.lossFv;
-    return {
-      ...next,
-      lossFv,
-      lossShare: own <= 0 ? 1 : Math.min(1, lossFv / own),
-      ratio: Math.min(first.ratio, next.ratio),
-      xp: first.xp + next.xp,
-    };
+  }
+
+  /** The highest loss share the hero accepts for this target's fight. */
+  private dearest(t: Target): number {
+    return Math.min(0.95, (t.maxLoss ?? 0.3) * this.params.lossScale);
+  }
+
+  /**
+   * Every battle a target means, in the order they are fought: the stack or
+   * hero itself; the stacks whose zones cover the cell the hero attacks from
+   * and the guards of the place whose door it is; the garrison behind a hero beaten in its own town (RULES_V2 5.5).
+   */
+  private battlesOf(state: GameState, t: Target): PendingBattle[] {
+    const first = t.battle;
+    if (first === undefined) return [];
+    const { heroId, townId } = first;
+    const out = [first];
+    for (const id of t.chained ?? []) {
+      const kind = state.monsters[id] === undefined ? "site" : "monster";
+      out.push({ kind, objectId: id, heroId });
+    }
+    const town = townId === undefined ? undefined : state.towns[townId];
+    if (town !== undefined && armyFv(town.garrison) > 0) {
+      out.push({ kind: "town", objectId: town.id, heroId });
+    }
+    return out;
   }
 
   /**
@@ -4199,18 +4504,46 @@ export class AdventureAi implements PlayerController {
     return s < 0.6 ? 1 : Math.max(0.5, 1.6 - s);
   }
 
-  /** Unexplored cells within `r` of (x, y). */
-  private newCells(turn: Turn, x: number, y: number, r: number): number {
-    const { map } = turn.state;
-    let n = 0;
-    for (let dy = -r; dy <= r; dy++) {
-      for (let dx = -r; dx <= r; dx++) {
-        if (!inSight(dx, dy, r)) continue;
-        const cx = x + dx;
-        const cy = y + dy;
-        if (cx < 0 || cy < 0 || cx >= map.width || cy >= map.height) continue;
-        if (turn.explored[cy * map.width + cx] !== true) n++;
+  /**
+   * Running counts of unexplored cells, row by row (width + 1 a row), once a
+   * decision: whatever looks for new ground around many cells subtracts two
+   * of them instead of looking at every cell (bead bzc.324.3).
+   */
+  private unseenOf(turn: Turn): Int32Array {
+    if (turn.unseen !== undefined) return turn.unseen;
+    const { width, height } = turn.state.map;
+    const sums = new Int32Array((width + 1) * height);
+    for (let y = 0; y < height; y++) {
+      const row = y * (width + 1);
+      for (let x = 0; x < width; x++) {
+        const hidden = turn.explored[y * width + x] !== true ? 1 : 0;
+        sums[row + x + 1] = (sums[row + x] ?? 0) + hidden;
       }
+    }
+    turn.unseen = sums;
+    return sums;
+  }
+
+  /** Unexplored cells of row y from x - reach to x + reach. */
+  private unseenInRow(turn: Turn, x: number, y: number, reach: number): number {
+    const { width, height } = turn.state.map;
+    if (y < 0 || y >= height) return 0;
+    const sums = this.unseenOf(turn);
+    const row = y * (width + 1);
+    return (
+      (sums[row + Math.min(width, x + reach + 1)] ?? 0) -
+      (sums[row + Math.max(0, x - reach)] ?? 0)
+    );
+  }
+
+  /** Unexplored cells within sight `r` (inSight) of (x, y). */
+  private newCells(turn: Turn, x: number, y: number, r: number): number {
+    let n = 0;
+    let reach = r;
+    for (let dy = 0; dy <= r; dy++) {
+      while (!inSight(reach, dy, r)) reach--;
+      n += this.unseenInRow(turn, x, y + dy, reach);
+      if (dy > 0) n += this.unseenInRow(turn, x, y - dy, reach);
     }
     return n;
   }
@@ -4226,25 +4559,17 @@ export class AdventureAi implements PlayerController {
     const { map } = turn.state;
     const w = map.width;
     const r = sightRadius(hero);
-    // Cells next to unexplored ground (within 2) and out of any zone.
+    // Cells next to unexplored ground (within 2) where nothing attacks.
     const frontier: Array<{ i: number; cost: number }> = [];
     for (const [i, cost] of dist) {
-      if (cost === 0 || guarded(i)) continue;
+      if (cost === 0) continue;
       const x = i % w;
       const y = (i - x) / w;
       let near = false;
       for (let dy = -2; dy <= 2 && !near; dy++) {
-        for (let dx = -2; dx <= 2; dx++) {
-          const cx = x + dx;
-          const cy = y + dy;
-          if (cx < 0 || cy < 0 || cx >= w || cy >= map.height) continue;
-          if (turn.explored[cy * w + cx] !== true) {
-            near = true;
-            break;
-          }
-        }
+        near = this.unseenInRow(turn, x, y + dy, 2) > 0;
       }
-      if (near) frontier.push({ i, cost });
+      if (near && !guarded(i)) frontier.push({ i, cost });
     }
     const scored: Array<{ i: number; cost: number; value: number }> = [];
     // Hard knows where its rivals' towns are (iteration 4): ground toward

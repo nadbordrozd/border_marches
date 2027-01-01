@@ -265,10 +265,15 @@ describe("AdventureAi decisions", () => {
 
   it("estimates a close fight by simulating it", () => {
     const ai = new AdventureAi({ resolver: createBattleResolver() });
-    const s = game([monster("m", 4, 2, "goblin", 30)]);
-    ai.decide(s, 0);
+    // A purse behind the stack makes the fight worth having.
+    const s = game([
+      monster("m", 4, 2, "goblin", 30),
+      pickup("gold", 5, 2, { resource: "gold", amount: 3000 }),
+    ]);
     // The hero's start army (about 2000 fight value) against 30 goblins
-    // (about 1600) is a close call: it is fought on a copy.
+    // (about 1600) is a close call: it is fought on a copy, once nothing
+    // else is worth more (bead bzc.324.3: the guess alone sorts before).
+    turnActions(s, ai, createBattleResolver());
     const lines = ai.explain(s, 0).join("\n");
     expect(lines).toContain("mon:m");
     expect(ai.simulations).toBeGreaterThan(0);

@@ -12,11 +12,7 @@ import {
   chooseBuild,
 } from "../../../src/core/ai/index.ts";
 import { OPENINGS } from "../../../src/core/ai/economy.ts";
-import {
-  FightOracle,
-  inferFromFamily,
-  scaleLoss,
-} from "../../../src/core/ai/strength.ts";
+import { FightOracle } from "../../../src/core/ai/strength.ts";
 import { unlocksPage } from "../../../src/core/ai/adventure-ai.ts";
 import {
   aiStep,
@@ -105,84 +101,46 @@ function solo(
 }
 
 describe("fight families (strength.ts)", () => {
-  it("predicts a loss at or below a ratio that lost", () => {
-    const obs = [{ ratio: 2.5, win: false, lossShare: 1 }];
-    expect(inferFromFamily(obs, 2.4)?.win).toBe(false);
-    expect(inferFromFamily(obs, 3)).toBeNull();
-  });
-
-  it("scales a win's losses by the square of the ratio", () => {
-    const obs = [{ ratio: 2, win: true, lossShare: 0.2 }];
-    const guess = inferFromFamily(obs, 4);
-    expect(guess?.win).toBe(true);
-    expect(guess?.lossShare).toBeCloseTo(scaleLoss(0.2, 2, 4));
-    expect(guess?.lossShare).toBeCloseTo(0.05);
-    // Far below the win it says nothing; just below, it pads the losses.
-    expect(inferFromFamily(obs, 1.5)).toBeNull();
-    expect(inferFromFamily(obs, 1.9)?.lossShare).toBeGreaterThan(0.2);
-  });
-
-  it("does not guess across a loss seen above a win", () => {
-    const obs = [
-      { ratio: 2, win: true, lossShare: 0.2 },
-      { ratio: 3, win: false, lossShare: 1 },
-    ];
-    expect(inferFromFamily(obs, 2.9)?.win).toBe(false);
-    expect(inferFromFamily(obs, 3.5)).toBeNull();
-  });
-
-  it("reuses a guard type's result after the army grows", () => {
-    // Two goblin stacks of different size: the second fight, with a
-    // different army, is predicted from the first instead of simulated.
-    let sims = 0;
-    const counting: BattleResolver = (setup) => {
-      sims++;
-      return winSome(setup);
-    };
-    const s0 = allSeen(
-      solo([
+  it("corrects a guess by an earlier fight against such a guard", () => {
+    // Two goblin stacks: what the first fight really cost shifts the guess
+    // about the second, half way (bead bzc.324.3; it replaced the result
+    // before, and one guess in twenty was off by over 15 points).
+    const s = allSeen({
+      ...solo([
         heroStart(1, 2, 0),
-        monster("m1", 6, 0, "goblin", 30),
-        monster("m2", 12, 4, "goblin", 40),
+        monster("m1", 6, 0, "goblin", 60),
+        monster("m2", 12, 4, "goblin", 70),
       ]),
-    );
-    const hero = s0.heroes[0]!;
-    const s1: GameState = {
-      ...s0,
-      heroes: [{ ...hero, army: army(["squire", 40]) }],
-    };
-    const oracle = new FightOracle(counting);
-    const first = oracle.estimate(s1, {
-      kind: "monster",
-      objectId: "m1",
-      heroId: hero.id,
     });
-    expect(first?.simulated).toBe(true);
-    // One simulation decides a fight with neutrals (bead bzc.324.1).
-    expect(sims).toBe(1);
-    const s2: GameState = {
-      ...s0,
-      heroes: [{ ...hero, army: army(["squire", 60]) }],
+    const hero = { ...s.heroes[0]!, army: army(["squire", 60]) };
+    const state: GameState = { ...s, heroes: [hero] };
+    const at = (id: string) =>
+      ({ kind: "monster", objectId: id, heroId: hero.id }) as const;
+    const costs =
+      (keep: number): BattleResolver =>
+      (setup) => ({
+        winner: "attacker",
+        attacker: setup.attacker.stacks.map((x) => Math.ceil(x.count * keep)),
+        defender: setup.defender.stacks.map(() => 0),
+      });
+    const after = (keep: number, families: boolean): number => {
+      const oracle = new FightOracle(costs(keep), { families });
+      expect(oracle.estimate(state, at("m1"))?.simulated).toBe(true);
+      expect(oracle.simulations).toBe(1);
+      const guess = oracle.guess(state, at("m2"))!;
+      expect(guess).toMatchObject({ simulated: false, sure: false });
+      return guess.lossShare;
     };
-    const second = oracle.estimate(s2, {
-      kind: "monster",
-      objectId: "m2",
-      heroId: hero.id,
-    });
-    expect(second?.win).toBe(true);
-    expect(sims).toBe(1);
-    expect(oracle.inferred).toBe(1);
-    // Without families it is simulated again.
-    const plain = new FightOracle(counting, { families: false });
-    plain.estimate(s1, { kind: "monster", objectId: "m1", heroId: hero.id });
-    plain.estimate(s2, { kind: "monster", objectId: "m2", heroId: hero.id });
-    expect(sims).toBe(3);
+    const plain = after(1, false);
+    expect(after(0.4, false)).toBe(plain);
+    expect(after(1, true)).toBeLessThan(plain);
+    expect(after(0.4, true)).toBeGreaterThan(plain);
   });
 
   it("charges the turn budget by the cost model it is given", () => {
     const oracle = new FightOracle(winSome, { costOf: () => 7 });
     const s = allSeen(
-      solo([heroStart(1, 2, 0), monster("m1", 6, 0, "goblin", 30)]),
+      solo([heroStart(1, 2, 0), monster("m1", 6, 0, "goblin", 50)]),
     );
     const hero = s.heroes[0]!;
     oracle.estimate(

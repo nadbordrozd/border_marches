@@ -62,7 +62,7 @@ import type {
   Path,
   PlayerController,
 } from "../core/game/index.ts";
-import { AdventureAi } from "../core/ai/index.ts";
+import { AdventureAi, rehearseTurn } from "../core/ai/index.ts";
 import { createBattleResolver } from "../core/battle/resolver.ts";
 import type { MapObject, MapObjectKind } from "../core/map/types.ts";
 import { CHEST, MINES, RESOURCE_IDS, RESOURCE_NAMES } from "../data/economy.ts";
@@ -238,6 +238,8 @@ const AREA_MARK_MS = 7000;
 
 /** How long after the map stands the own heroes' paintings are fetched. */
 const PORTRAITS_AFTER_MS = 2000;
+/** The pause between two steps of the rehearsed computer turn. */
+const REHEARSE_GAP_MS = 100;
 
 /** The page hook the scripted browser check drives (window.__bmGame). */
 export interface GameHook {
@@ -569,6 +571,7 @@ class GameScreen {
         ...bookPictures(factions),
       ]);
     }, PORTRAITS_AFTER_MS);
+    this.rehearse();
     // The computer players before the human's seat move first; their banner
     // stands where the toast would.
     if (this.state.currentPlayer === this.human)
@@ -2748,6 +2751,27 @@ class GameScreen {
       playSound("new-day");
       dayBanner(dateLabel(this.state.day), "A new day", "day");
     }
+  }
+
+  /**
+   * After a saved game is loaded, runs the next computer turn once ahead in
+   * idle moments, so that the browser has its code ready when the player ends
+   * the turn (src/core/ai/rehearse.ts). A new game's first turns are short.
+   */
+  private rehearse(): void {
+    if (this.state.day === 1) return;
+    const ahead = rehearseTurn(this.state, createBattleResolver());
+    const next = (): void => {
+      if (this.finished || this.aiRunning) return;
+      if (ahead.next().done !== true) window.setTimeout(later, REHEARSE_GAP_MS);
+    };
+    // Safari has no requestIdleCallback.
+    const later = (): void => {
+      if (typeof window.requestIdleCallback === "function")
+        window.requestIdleCallback(next);
+      else next();
+    };
+    window.setTimeout(later, PORTRAITS_AFTER_MS);
   }
 
   /** Plays AI turns until it is the human's turn again (or the game ends). */

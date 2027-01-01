@@ -18,8 +18,9 @@ value, routes beside pointless stops, errands, Easy and Hard measured)
 after it, and [Iteration 5](#iteration-5-bead-bzc3241) (the day log, no
 one-way trips, threats by the walk, one army, the limit on a turn's work)
 and [Iteration 6](#iteration-6-bead-bzc3242) (coming back after a lost army,
-holding towns, spending gold) come last and supersede all of them where they
-differ.
+holding towns, spending gold) after it, and
+[Iteration 7](#iteration-7-bead-bzc3243) (fights by the quick battle, troops
+before buildings) comes last and supersedes all of them where they differ.
 
 ## Design
 
@@ -2135,6 +2136,168 @@ XL game was 1,440 to 1,855 ms over four runs.
 3. Saving 10,000 to 25,000 gold for the dearest dwelling while thousands of
    recruits wait and the main hero stays away from home (M 22, days 36-48).
 
+## Iteration 7 (bead bzc.324.3)
+
+The three habits iteration 6 left: fights guessed wrong, buildings before
+troops in week two, gold waiting for the dearest dwelling.
+
+### What changed
+
+**Fights** (`strength.ts`)
+
+- The guess only sorts. The quick battle (`battlesAhead` + `fightPrice`, fast
+  mode) is asked about the first target on a hero's list, then about the next
+  if that one falls, and has the last word before any army marches into a
+  fight today, even when the turn's budget for simulating is spent (as long as
+  the whole turn's limit is not). Without a battle only what is lost anyway
+  (strength ratio under 0.7) or cheap anyway (from 3 against a guard, from 6
+  against a hero or walls) is decided.
+- **All of the fights** a target means are fought in turn, with losses and
+  mana carried: the stack, the stacks whose zones cover the cell it is attacked
+  from, the guards of the place whose door that cell is, the garrison behind a
+  beaten hero. The one army lost in a first pass of 20 games was of that kind: 12,400 beat 29 Gumshoes as predicted and fell to the Gingerbread
+  Cottage it stood before.
+- **The guess** is a curve fitted to 600 single quick battles:
+  `loss = s(-0.5 - 3.8 ln(ratio) - 0.85 (mana and pages) + 0.8 (share of
+shooters))`, with `s` the logistic curve; 60% or more counts as lost. An
+  earlier fight against the same kind of guard shifts it by half of what it
+  was off, where it used to replace it. A guess up to 20 points above what a
+  hero accepts still earns a look.
+- **Look before you strike**: an army stops before a step whose surroundings
+  it has not seen, then decides again. It no longer counts stacks the fog
+  hides (the pathfinding still avoids their zones, as before).
+- No hero steps into a guarded town for the view or to hide.
+
+| 200 fights not used for the fit | Old guess | New guess |
+| ------------------------------- | --------- | --------- |
+| Points of the army off, mean    | 40.9      | 10.3      |
+| Wrong winner                    | 78        | 7         |
+
+Nearly all wrong winners of the old one were fights under a ratio of 1.2 that
+it wrote off: at 0.9 to 1.2 the attacker won 98 of 100. Guards at 0.35 to 1.5
+of the army's value, a third of the armies worn down, a third out of mana.
+
+**Week two** (`troopsFirst`)
+
+- With a hero in town a building of 1,500 gold or more waits when the gold
+  left would not hire the troops on offer, and with none there when it would
+  not by the end of the week. Halls and gold income go first as before.
+- On the last two days of a week, after the first, the guard of a mine our
+  next building waits for may cost 20% of the army, not 30%.
+
+**The dearest dwelling**: gold is kept from the recruits only when the
+building saved for is at most two days away (`soon`). Before, 25,000 gold for
+a tier 6 dwelling held every recruit back until the sixth day of each week.
+
+`tests/core/ai/adventure-ai-iteration7.test.ts` holds each of these on small
+states; each fails without its change.
+
+### Before and after
+
+The final AI against the one before, two players on Normal, 42 days, S seeds
+41-60 and M 61-65, each seed with the seats swapped. Fight values in
+thousands, means; the difference is new minus old with its standard error over
+the seeds:
+
+|                                     | S, 40 games: before | after | Difference | M, 10 games: before | after | Difference |
+| ----------------------------------- | ------------------- | ----- | ---------- | ------------------- | ----- | ---------- |
+| Army day 14                         | 8.7                 | 8.7   | +0.1 ± 0.3 | 8.7                 | 8.7   | -0.1 ± 0.3 |
+| Army day 28                         | 13.4                | 14.0  | +0.6 ± 1.7 | 13.7                | 15.2  | +1.6 ± 1.5 |
+| Army day 42                         | 24.1                | 22.1  | -2.1 ± 4.7 | 27.2                | 26.5  | -0.7 ± 4.3 |
+| Ahead in army on day 42             | 25                  | 15    |            | 5                   | 5     |            |
+| Players out                         | 7                   | 5     |            | 0                   | 0     |            |
+| Troops on offer left unhired, a day | 0.39                | 0.17  |            | 0.46                | 0.06  |            |
+
+Both sizes together: a won guard fight cost 3.2 points more or less than
+predicted (before 4.8); 34 of 1,006 were off by more than 15 (49 of 962). No
+army of 1,000 or more was lost to a guard or a town (before one, of 2,600 at a
+town with 8,100 in it); one of 1,800 fell to a rival.
+
+**Better**: the fights go as predicted, troops do not lie unhired. **Not
+shown**: that it plays stronger. It is ahead at the end in 20 of 50 games, 15
+of 40 on S, the wrong side of a coin toss; the armies differ by less than the
+noise on every day. The seat and its faction decide more than either AI.
+
+**The same seeds were played before the last changes** (the mine rule
+narrowed from day 4 at 15% to the last two days at 20%, no hero fleeing into a
+guarded town, cheaper planning). Final against that version, by the same
+seeds and seats: army on day 14 -0.03 ± 0.02, day 28 +0.3 ± 0.6, day 42
++0.1 ± 1.8 on S; 16 of the 50 games changed at all. Nothing had to be taken out.
+
+**The income loss on day 14 was no habit.** The first reading of those games
+said 12% less gold a day (1,731 for 1,956) and blamed the mine rule. It
+counted two players who were already out on day 14 (S 41 and S 59) as earning
+nothing. Where both still play it is 1,822 for 1,875 (-50 ± 60), the same
+with either mine rule; the mines are 1.9 for 2.1 (-0.25 ± 0.20). What costs
+is the early defeat: the new AI is out by day 14 in 2 of 40 games, the old one
+in none. On S 59 the two exchanged capitals and the smaller army lost.
+
+### Thinking time
+
+Simulated battles were charged a quarter of what they take since the battle AI
+grew: now 0.15 ms per round and stack squared, up to 0.39 with the heroes'
+spells (`fastSpentMs`; median 90 ms a battle, one in twenty over 295).
+Planning was charged twice what it takes. The budgets for simulating are 200,
+500 and 650 ms in the new count; the turn's limit stays 1,400. The oracle
+fights less, because only the top of a list is fought out; the map's obelisks
+and sanctuaries are looked up once, and new ground is counted by running sums.
+
+CPU milliseconds per turn, both AIs on the same positions or in the same
+games, at a load of 20 to 50:
+
+| Turns                                        | Before: mean / most | After: mean / most |
+| -------------------------------------------- | ------------------- | ------------------ |
+| XL, 4 players, Hard, built positions, day 15 | 1,085 / 2,144       | 836 / 1,412        |
+| the same, day 36                             | 827 / 1,285         | 634 / 1,228        |
+| the same, day 50                             | 837 / 1,336         | 643 / 1,273        |
+| S games, 1,590 turns each                    | 231 / 1,491         | 214 / 1,455        |
+| M games, 420 turns each                      | 285 / 1,625         | 267 / 1,282        |
+
+`node tests/sim/run.mjs ./tests/sim/ai-turns.ts` builds such positions and
+times one turn of each player; sixteen turns a row, after a warm-up. No whole
+XL game was played.
+
+**The first turn after loading** a saved game ran on code the browser had not
+compiled yet and took up to 2,420 ms. Three things changed:
+
+- One function of 650 lines kept the compiler busy for a fifth of that turn:
+  it is one method per list of targets now. Objects and towns are looked up in
+  tables, and the fixed part of a map is worked out once. No decision changes.
+- A controller whose first turn is after day 1 may simulate 400 ms instead of
+  650 and work 1,100 instead of 1,400 (`COLD_SIM_MS`, `COLD_TURN_LIMIT_MS`),
+  counted like the rest. A game played from day 1 never meets that: three
+  games replayed with it have the same day logs to the letter.
+- **The page rehearses.** Two seconds after a saved game stands on the screen
+  it plays the next computer turn once, a step at a time in idle moments, on
+  copies nobody keeps (`src/core/ai/rehearse.ts`). The real turn is played by
+  another controller and decides the same with or without it. In headless
+  Chrome on an XL map: 28 steps of at most 28 ms.
+
+The slowest of 17 fresh processes with the rehearsal took **1,138 ms**
+(`--cold <player> --rehearsed`, one process each, the heaviest of the
+positions above). Who ends the turn within some five seconds of loading goes
+without it. The same three turns side by side: 1,864 to 2,411 ms before, 1,474
+to 1,634 without the rehearsal, 879 to 988 with it. The computer itself was up
+to 1.6 times as slow at other times; then a turn without the rehearsal took up
+to 2,690 ms (3,505 before), so only the rehearsed one is safely under two
+seconds.
+
+### Next
+
+Sizes from the 40 S games, days 8 to 42 of the new AI's 1,291 player-days:
+
+1. The main hero stands idle on 24% of its days, a quarter of them with a
+   garrison half its own size or more waiting at home; on S 46 the rival beat
+   the two in turn.
+2. 5,000 gold or more and nothing built or left to hire on 23% of the days,
+   mostly saving for a tier 5 dwelling (built on day 32 to 36). A second town
+   would use it: on average there are 1.25 towns on day 21.
+3. An army lost early ends the game: out by day 21 in 3 of 40 games (S 41 and both seats of S 59). On S 41 no hero was hired to lead a garrison of 5,300, with 5,750 gold in hand, while the rival was near.
+
+Also seen: on S 58 an army of 1,800 (13 Squires, 6 Longbowmen) fell to a hero
+with one Ghoul and 22 mana. From six times the strength on a rival counts as
+beaten without a battle (`EASY_RIVAL_RATIO`), whatever he can cast.
+
 ## What a fight will cost (bead bzc.321.28)
 
 Player review 3 found "an even fight" that cost anything from nobody to the
@@ -2159,10 +2322,9 @@ const price = ahead === null ? null : fightPrice(ahead, resolver);
   45, 20 and 20 against 34 Riggers lost 17, 5 and 10 both ways). It runs in a
   worker (`src/ui/fight-prices.ts`), is kept until something changes, and what
   the player looks at now goes first. UI_V2.md has the words and their limits.
-- **The computer player** is unchanged by this bead; bead bzc.324.3 wires it
-  in. It should ask with `createBattleResolver()` (fast mode) and, as in
-  `FightOracle.simulate`, a derived seed, so that it does not foresee the
-  field.
+- **The computer player** asks with the fast mode and a derived seed, so that
+  it does not foresee the field
+  ([Iteration 7](#iteration-7-bead-bzc3243)).
 
 Measured with `node tests/sim/run.mjs ./tests/sim/fight-price.ts` on single
 battles: every hero class, armies from the start to week 6, random map guards

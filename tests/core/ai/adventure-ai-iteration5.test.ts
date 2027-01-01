@@ -5,7 +5,8 @@
  * work. Whole matches belong to the simulation tier (tools/sim/match.ts).
  */
 import { describe, expect, it } from "vitest";
-import { AdventureAi, DIFFICULTY } from "../../../src/core/ai/index.ts";
+import { AdventureAi, rehearseTurn } from "../../../src/core/ai/index.ts";
+import { TURN_LIMIT_MS } from "../../../src/core/ai/adventure-ai.ts";
 import { reachFor } from "../../../src/core/ai/reach.ts";
 import {
   armyFv,
@@ -378,13 +379,13 @@ describe("a guess about a fight", () => {
     const s = two();
     const oracle = new FightOracle(uneven);
     oracle.estimate(s, battle(s, "m1"));
-    const guess = oracle.estimate(s, battle(s, "m2"));
+    const guess = oracle.guess(s, battle(s, "m2"));
     expect(guess?.simulated).toBe(false);
     expect(guess!.lossShare).toBeLessThan(0.3);
     expect(oracle.confirm(s, battle(s, "m2"))?.lossShare).toBeCloseTo(0.8, 1);
-    // From then on the estimate is the fight itself; nothing more to learn.
-    expect(oracle.estimate(s, battle(s, "m2"))?.simulated).toBe(true);
-    expect(oracle.confirm(s, battle(s, "m2"))).toBeNull();
+    // From then on the guess is the fight itself; nothing is fought twice.
+    expect(oracle.guess(s, battle(s, "m2"))?.simulated).toBe(true);
+    expect(oracle.simulations).toBe(2);
   });
 
   it("keeps the main hero from marching into the bad one", () => {
@@ -423,14 +424,14 @@ describe("a guess about a fight", () => {
     expect(fights(ai, 30)).toBe(false);
   });
 
-  it("stands when the turn's budget is spent", () => {
+  it("is still checked before a march when the turn's budget is spent", () => {
+    // Bead bzc.324.3: it stood before, and an army marched on a guess.
     const s = two();
     const oracle = new FightOracle(uneven);
-    oracle.estimate(s, battle(s, "m1"));
-    oracle.estimate(s, battle(s, "m2"));
     oracle.budget = 0;
-    expect(oracle.confirm(s, battle(s, "m2"))).toBeNull();
-    expect(oracle.estimate(s, battle(s, "m2"))?.win).toBe(true);
+    expect(oracle.estimate(s, battle(s, "m2"))?.sure).toBe(false);
+    expect(oracle.simulations).toBe(0);
+    expect(oracle.confirm(s, battle(s, "m2"))?.simulated).toBe(true);
   });
 });
 
@@ -506,7 +507,7 @@ describe("a vow against some creatures", () => {
 
 describe("thinking time is counted work", () => {
   /** Five stacks a side that fight to the last allowed round. */
-  const crowd = (goblins = 60): GameState => {
+  const crowd = (goblins = 150): GameState => {
     const guards = Array.from({ length: 24 }, (_, i) =>
       monster(
         `m${i}`,
@@ -552,7 +553,7 @@ describe("thinking time is counted work", () => {
     expect(spend(15)).toBeCloseTo(3 * fastPredictedMs(setup), 5);
   });
 
-  it("a turn stops simulating at its budget, whatever the battles cost", () => {
+  it("a turn stops simulating at its limit, whatever the battles cost", () => {
     for (const level of ["easy", "normal", "hard"] as const) {
       let spent = 0;
       let longest = 0;
@@ -569,9 +570,50 @@ describe("thinking time is counted work", () => {
       });
       turnActions(crowd(), ai);
       expect(spent).toBeGreaterThan(0);
-      // At most one battle past the budget, never more.
-      expect(spent).toBeLessThanOrEqual(DIFFICULTY[level].turnSimMs + longest);
+      // At most one battle past the limit, never more. (The budget alone
+      // bounded it until bead bzc.324.3: an army that marches is checked
+      // even when that is spent.)
+      expect(spent).toBeLessThanOrEqual(TURN_LIMIT_MS + longest);
     }
+  });
+
+  it("the first turn after a saved game is loaded simulates less", () => {
+    /** Counted cost of the battles in a turn that would like three of 200. */
+    const simulated = (day: number, played = false): number => {
+      const ai = new AdventureAi({
+        resolver: winSome,
+        difficulty: "hard",
+        families: false,
+        simCost: () => 200,
+      });
+      if (played) turnActions({ ...crowd(70), day: day - 1 }, ai);
+      const before = ai.simCost;
+      turnActions({ ...crowd(70), day }, ai);
+      return ai.simCost - before;
+    };
+    // The browser has not compiled the code yet (bead bzc.324.3).
+    expect(simulated(2)).toBe(400);
+    // A game played from its start on keeps the usual budget.
+    expect(simulated(1)).toBe(600);
+    expect(simulated(2, true)).toBe(600);
+  });
+
+  it("a rehearsed turn runs a step at a time and changes nothing", () => {
+    const s = { ...crowd(12), day: 2 };
+    const saved = JSON.stringify(s);
+    const plain = turnActions(s, new AdventureAi({ resolver: winSome }));
+    let fought = 0;
+    const counted: BattleResolver = (x) => {
+      fought++;
+      return winSome(x);
+    };
+    const steps = [...rehearseTurn(s, counted)].length;
+    // It plays the turn, battles included, and leaves the game as it was.
+    expect(steps).toBeGreaterThan(3);
+    expect(fought).toBeGreaterThan(0);
+    expect(JSON.stringify(s)).toBe(saved);
+    const after = turnActions(s, new AdventureAi({ resolver: winSome }));
+    expect(after.actions).toEqual(plain.actions);
   });
 
   it("a turn stops at its limit of work; the towns are still run", () => {

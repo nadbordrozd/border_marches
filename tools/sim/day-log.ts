@@ -228,7 +228,7 @@ export class DayLog {
     }
     for (const n of refused.values()) {
       if (n.value < 1200) continue;
-      const line = `turns down ${this.target(before, n.key)}: worth ${Math.round(n.value)}, strength x${n.ratio.toFixed(1)}, ${n.waiting ? "put off" : n.win ? `loses ${pct(n.loss)}` : "would lose"}`;
+      const line = `turns down ${this.target(before, n.key)}: worth ${Math.round(n.value)}, strength x${n.ratio.toFixed(1)}, ${n.win ? `loses ${pct(n.loss)}` : "would lose"}${n.waiting ? " by the guess" : ""}`;
       const l = this.hero.get(n.hero) ?? [];
       const same = `turns down ${this.target(before, n.key)}`;
       if (!l.some((x) => x.startsWith(same))) this.say(this.hero, n.hero, line);

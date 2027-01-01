@@ -161,7 +161,18 @@ export function besidePickup(obj: MapObject, x: number, y: number): boolean {
 
 /** A hero standing on a Sanctuary's entrance cannot be attacked. */
 export function inSanctuary(state: GameState, x: number, y: number): boolean {
-  return state.map.objects.some(
-    (o) => o.x === x && o.y === y && o.data["type"] === "sanctuary",
-  );
+  return sanctuariesOf(state).some((o) => o.x === x && o.y === y);
+}
+
+/** A map's sanctuaries: every state of a game shares its map (cloneState). */
+const sanctuaries = new WeakMap<readonly MapObject[], readonly MapObject[]>();
+
+function sanctuariesOf(state: GameState): readonly MapObject[] {
+  const { objects } = state.map;
+  let found = sanctuaries.get(objects);
+  if (found === undefined) {
+    found = objects.filter((o) => o.data["type"] === "sanctuary");
+    sanctuaries.set(objects, found);
+  }
+  return found;
 }

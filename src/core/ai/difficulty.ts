@@ -9,7 +9,7 @@
  *
  * | Parameter                         | Easy | Normal | Hard |
  * | --------------------------------- | ---- | ------ | ---- |
- * | Simulation budget per turn (ms)   | 150  | 400    | 550  |
+ * | Simulation budget per turn (ms)   | 200  | 500    | 650  |
  * | Simulated battles per turn        | 6    | 16     | 24   |
  * | Loss share accepted (x)           | 1.3  | 1      | 1    |
  * | Edge wanted against a player (+)  | 0.3  | 0      | -0.1 |
@@ -39,7 +39,10 @@ export type Difficulty = "easy" | "normal" | "hard";
 export const DIFFICULTIES: readonly Difficulty[] = ["easy", "normal", "hard"];
 
 export interface DifficultyParams {
-  /** Predicted milliseconds of simulated battles per turn (fast mode). */
+  /**
+   * Counted milliseconds of simulated battles per turn (fast mode), in the
+   * CPU time they really take since bead bzc.324.3 (strength.ts).
+   */
   turnSimMs: number;
   /** Simulated battles per turn. */
   simsPerTurn: number;
@@ -78,7 +81,7 @@ export interface DifficultyParams {
 
 export const DIFFICULTY: Readonly<Record<Difficulty, DifficultyParams>> = {
   easy: {
-    turnSimMs: 150,
+    turnSimMs: 200,
     simsPerTurn: 6,
     simsPerDecision: 2,
     lossScale: 1.3,
@@ -92,7 +95,7 @@ export const DIFFICULTY: Readonly<Record<Difficulty, DifficultyParams>> = {
     scentTowns: false,
   },
   normal: {
-    turnSimMs: 400,
+    turnSimMs: 500,
     simsPerTurn: 16,
     simsPerDecision: 4,
     lossScale: 1,
@@ -106,7 +109,7 @@ export const DIFFICULTY: Readonly<Record<Difficulty, DifficultyParams>> = {
     scentTowns: false,
   },
   hard: {
-    turnSimMs: 550,
+    turnSimMs: 650,
     simsPerTurn: 24,
     simsPerDecision: 6,
     lossScale: 1,

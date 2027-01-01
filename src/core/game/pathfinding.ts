@@ -81,6 +81,7 @@ import { fightValue } from "./progression.ts";
 import {
   DIRECTIONS_8,
   type GameMap,
+  type MapObject,
   type Terrain,
   inBounds,
   isPassable,
@@ -438,6 +439,39 @@ export function pathFight(
   return null;
 }
 
+/** What of a map's objects no turn changes. */
+interface Ground {
+  /** Cells the objects themselves cover. */
+  blocked: ReadonlySet<number>;
+  objects: ReadonlyArray<{ obj: MapObject; entrance: number; pickup: boolean }>;
+}
+
+const grounds = new WeakMap<readonly MapObject[], Ground>();
+
+/**
+ * Worked out once for each map: every hero's search starts from it,
+ * dozens of times in a computer player's turn (bead bzc.324.3).
+ */
+function groundOf(map: GameMap): Ground {
+  let ground = grounds.get(map.objects);
+  if (ground === undefined) {
+    const blocked = new Set<number>();
+    for (const obj of map.objects) {
+      for (const [x, y] of obj.blocked) blocked.add(y * map.width + x);
+    }
+    ground = {
+      blocked,
+      objects: map.objects.map((obj) => ({
+        obj,
+        entrance: obj.y * map.width + obj.x,
+        pickup: isPickup(obj),
+      })),
+    };
+    grounds.set(map.objects, ground);
+  }
+  return ground;
+}
+
 /** Builds the movement context for a hero. */
 export function moveContext(
   state: GameState,
@@ -445,7 +479,8 @@ export function moveContext(
   options: PathOptions = {},
 ): MoveContext {
   const { map } = state;
-  const objectBlocked = new Set<number>();
+  const ground = groundOf(map);
+  const objectBlocked = new Set(ground.blocked);
   const monsterAt = new Map<number, string>();
   const guards = new Map<number, string[]>();
   const stops = new Set<number>();
@@ -464,10 +499,8 @@ export function moveContext(
       : null;
   // Naval maps: zones of control cover only their own element (2.7).
   const sea = isNavalMap(map) ? seaMask(map) : null;
-  for (const obj of map.objects) {
-    for (const [x, y] of obj.blocked) objectBlocked.add(y * map.width + x);
-    const entrance = obj.y * map.width + obj.x;
-    if (isPickup(obj)) {
+  for (const { obj, entrance, pickup } of ground.objects) {
+    if (pickup) {
       if (!collected.has(obj.id)) {
         objectBlocked.add(entrance);
         pickupAt.set(entrance, obj.id);

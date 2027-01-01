@@ -9,6 +9,7 @@ export {
   type AdventureAiOptions,
   type AiNote,
 } from "./adventure-ai.ts";
+export { rehearseTurn } from "./rehearse.ts";
 export {
   armyFv,
   FightOracle,

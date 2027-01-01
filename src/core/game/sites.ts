@@ -2391,14 +2391,26 @@ function freePrisoner(
 // ---------------------------------------------------------------------------
 // Obelisks and the puzzle
 
+/** A map's obelisks: every state of a game shares its map (cloneState). */
+const obelisks = new WeakMap<readonly MapObject[], readonly MapObject[]>();
+
+function obelisksOf(state: GameState): readonly MapObject[] {
+  const { objects } = state.map;
+  let found = obelisks.get(objects);
+  if (found === undefined) {
+    found = objects.filter((o) => o.data["type"] === "obelisk");
+    obelisks.set(objects, found);
+  }
+  return found;
+}
+
 export function obeliskCount(state: GameState): number {
-  return state.map.objects.filter((o) => o.data["type"] === "obelisk").length;
+  return obelisksOf(state).length;
 }
 
 export function obelisksVisited(state: GameState, player: number): number {
-  return state.map.objects.filter(
-    (o) => o.data["type"] === "obelisk" && playerListed(state, o.id, player),
-  ).length;
+  return obelisksOf(state).filter((o) => playerListed(state, o.id, player))
+    .length;
 }
 
 /**
