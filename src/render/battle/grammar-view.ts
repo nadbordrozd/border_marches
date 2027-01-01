@@ -12,6 +12,7 @@
  */
 
 import {
+  appointmentOf,
   conditionIconId,
   conditionKind,
   getStack,
@@ -54,6 +55,9 @@ export interface ConditionPip {
   readonly size?: number;
 }
 
+/** The condition icon that marks an Appointment's stack. */
+export const APPOINTMENT_ICON = "reckoning";
+
 /** Condition kinds whose badge shows their size (Steam's 1 to 10). */
 export const SIZED_BADGES: ReadonlySet<string> = new Set(["steam"]);
 
@@ -83,8 +87,24 @@ export function pipOf(c: {
   };
 }
 
+/**
+ * A stack's badges: its conditions, and the mark of an Appointment it has to
+ * keep, in the picture of Deadline's Reckoning: damage that falls due.
+ */
 export function conditionPips(state: BattleState, id: StackId): ConditionPip[] {
-  return getStack(state, id).conditions.map(pipOf);
+  return [
+    ...getStack(state, id).conditions.map(pipOf),
+    ...state.scheduled
+      .filter((e) => appointmentOf(e)?.stackId === id)
+      .map((e) => ({
+        uid: -e.id,
+        kind: APPOINTMENT_ICON,
+        color: SCHOOL_COLORS.clock,
+        bane: true,
+        hold: false,
+        linked: false,
+      })),
+  ];
 }
 
 /** Plates in one row at most; with more conditions the last says "+N". */

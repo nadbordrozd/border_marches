@@ -295,7 +295,8 @@ round: stack turns and scheduled events.
 | Schedule   | Create a visible event: `{ due: round start or round end of round n, effect, source, side }`. The effect is any list of verbs. It is drawn on the timeline bar from the moment it is made. At most 12 may be pending |
 | Cancel     | Remove a scheduled event (only by a rule that says so)                                                                                                                                                               |
 
-Wait and Defend are unchanged from the MVP.
+Wait and Defend are unchanged from the MVP. A stack that waited is not
+first any more this round, Hastened or not (bead bzc.321.32).
 
 ### 1.7 Verbs and actions
 
@@ -505,7 +506,9 @@ cannot show; a keyword whose rule is longer than one sentence.
   hero is defending inside a town or the hero's player owns no town. The
   battle ends as a loss; the army is lost; XP earned so far by the other
   side is kept; the hero keeps its artifacts and goes to its owner's
-  tavern (5.4). There is no surrender in v0.2.
+  tavern (5.4). There is no surrender in v0.2. The white flag on the
+  battle's rail (R) is this rule, asked once; mana and scrolls already used
+  stay used, and the computer's heroes never retreat (bead bzc.321.32).
 - **After the battle.** Summoned stacks vanish. Conditions, ground and
   clocks are discarded. Pages, Fuel, the Command and once-per-battle uses
   are restored; mana spent stays spent. Survivors keep their losses and
@@ -705,6 +708,8 @@ Creature casters use neither.
 - The hero may Echo and Fuel with a scroll.
 - Adventure spells exist as scrolls too (2.8), used from the map.
 - Condition tools exist as scrolls.
+- Quick combat and Auto leave a player's scrolls in the case unless the
+  fight is lost without them (bead bzc.321.32).
 
 ### 2.6 Creature casters
 
@@ -1202,12 +1207,13 @@ Adventure-map actions are legal only for the player whose turn it is.
   to fight it may still think better of it in the window before the battle:
   it stands on the cell it came from (a hero that was already beside the
   stack stays where it is), the movement stays spent, and nothing else is
-  lost. Coming again finds the same battlefield. There is no way back when
-  it would be a way past a guard or out of someone else's attack: from a
-  rival hero, a town or a bank; from a stack that caught the hero on its way
-  elsewhere or guards the thing it reached for; from the next stack after a
-  fight; after boarding or landing, on lily pads, or out of a wood walked on
-  a Green Road. There Retreat (1.12) stays the way out.
+  lost. Coming again finds the same battlefield. The same holds for a stack
+  that catches the hero on its way or guards the treasure it reaches for:
+  the treasure stays where it is (bead bzc.321.32). There is no way back
+  when it would be a way past a guard or out of someone else's attack: from
+  a rival hero, a town or a bank; from the next stack after a fight; after
+  boarding or landing, on lily pads, or out of a wood walked on a Green
+  Road. There Retreat (1.12) stays the way out.
 - If the human is involved, the human plays their side (or takes quick
   battle). A battle between two AI players, or an AI and neutrals, is
   resolved by the engine with the stack AI and hero AI on both sides.

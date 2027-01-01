@@ -341,6 +341,7 @@ describe("action bar labels (UI2-05)", () => {
     const bar = actionBar(s, {
       playerTurn: true,
       canUndo: false,
+      noRetreat: null,
       heartenSpend: true,
     });
     for (const a of bar) expect(a.short, a.key).toBeTruthy();

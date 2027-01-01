@@ -46,6 +46,7 @@ import type {
   BattleState,
   StrikeContext,
 } from "../../core/battle/index.ts";
+import { appointmentsOf } from "./due.ts";
 import { conditionTooltip, groundTooltip } from "./grammar.ts";
 import { creatureName } from "./preview.ts";
 
@@ -301,6 +302,8 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
     const a = abilityDef(id);
     statuses.push(`${a.name}: ${lowerFirst(a.description)}`);
   }
+  for (const due of appointmentsOf(state, stack.id))
+    statuses.push(`${due.name}: ${lowerFirst(due.text)}`);
   if (stack.missesTurn === true) statuses.push("Misses its next turn");
   if (stack.wary > 0)
     statuses.push(

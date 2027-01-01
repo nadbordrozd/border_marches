@@ -51,6 +51,32 @@
   color: var(--gm-good);
 }
 
+/* The mana and the scrolls a fight uses up (spent.ts). */
+.gm-spent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50px;
+}
+
+.gm-spent-picture {
+  display: grid;
+  place-items: center;
+  height: 48px;
+}
+
+.gm-spent-count {
+  margin-top: 1px;
+  color: #b9d4ff;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A word under the picture, not a number: kept clear of its neighbour. */
+.gm-spent.gm-spent-word .gm-spent-count {
+  font-size: 12px;
+}
+
 /* In the window before battle: centred under the two armies. */
 .gm-battle-armies .gm-fight {
   margin: 8px 0 4px;

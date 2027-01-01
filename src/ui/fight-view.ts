@@ -10,6 +10,7 @@ import { aboutLost, oddsWord, priceOdds } from "./fight-odds.ts";
 import type { FightOdds } from "./fight-odds.ts";
 import { creatureCount, listWords } from "./format.ts";
 import type { ArmyLike } from "./hints.ts";
+import { spentNothing, spentTiles, spentWords } from "./spent.ts";
 import type { FightPrice } from "../core/game/index.ts";
 import "./fight.css";
 
@@ -20,7 +21,8 @@ function priceRow(
   if (!price.win)
     return el("div.gm-fight-line.gm-fight-lost", "Your whole army would fall.");
   const lost = aboutLost(price, army);
-  if (lost.length === 0)
+  const free = lost.length === 0;
+  if (free && spentNothing(price))
     return el("div.gm-fight-line.gm-fight-free", "No losses.");
   const row = el(
     "div.gm-fight-row",
@@ -31,13 +33,23 @@ function priceRow(
         el("b.gm-fight-count", String(s.count)),
       ),
     ),
+    ...spentTiles(price),
   );
   row.setAttribute("role", "img");
   row.setAttribute(
     "aria-label",
-    listWords(lost.map((s) => creatureCount(s.creature, s.count))),
+    listWords([
+      ...lost.map((s) => creatureCount(s.creature, s.count)),
+      ...spentWords(price),
+    ]),
   );
-  return el("div.gm-fight-cost", el("div.gm-card-label", "Costs about"), row);
+  return el(
+    "div.gm-fight-cost",
+    free
+      ? el("div.gm-fight-line.gm-fight-free", "No losses. It uses about")
+      : el("div.gm-card-label", "Costs about"),
+    row,
+  );
 }
 
 function parts(

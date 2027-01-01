@@ -35,6 +35,9 @@ export interface FightPrice {
   readonly lossFv: number;
   /** That as a share of the army's, 0 to 1. */
   readonly lossShare: number;
+  /** The hero's mana and scrolls the battles use up, kept ones left out. */
+  readonly mana: number;
+  readonly scrolls: readonly string[];
   /** Rounds fought (what the answer cost to work out). */
   readonly rounds: number;
 }
@@ -84,6 +87,8 @@ export function fightPrice(
   let hero = ahead[0]?.attacker.hero ?? null;
   let win = true;
   let rounds = 0;
+  let mana = 0;
+  const scrolls: string[] = [];
   for (const setup of ahead) {
     const slots = [...alive.keys()].filter((i) => (alive[i] ?? 0) > 0);
     const now: BattleSetup = {
@@ -99,6 +104,9 @@ export function fightPrice(
     };
     const result = resolver(now);
     rounds += result.rounds ?? 0;
+    const spent = result.magic?.attacker;
+    mana += spent?.manaSpent ?? 0;
+    scrolls.push(...(spent?.scrollsUsed ?? []));
     win = result.winner === "attacker" && result.retreat !== "attacker";
     if (!win) {
       alive.fill(0);
@@ -112,7 +120,6 @@ export function fightPrice(
     slots.forEach((i, k) => {
       alive[i] = (left[k] ?? 0) + (back[k] ?? 0);
     });
-    const spent = result.magic?.attacker;
     if (spent !== undefined && hero?.profile !== undefined)
       hero = {
         ...hero,
@@ -140,6 +147,8 @@ export function fightPrice(
       .filter((s) => s.count > 0),
     lossFv,
     lossShare: own <= 0 ? 1 : lossFv / own,
+    mana,
+    scrolls,
     rounds,
   };
 }

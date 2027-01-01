@@ -20,6 +20,7 @@ import type {
 import { MARKER_ICONS } from "../../assets/icons.ts";
 import { assetUrl } from "../../assets/manifest.ts";
 import {
+  APPOINTMENT_ICON,
   badgeOrder,
   isPassingWall,
   pipOf,
@@ -27,6 +28,7 @@ import {
 import { el } from "../dom.ts";
 import { iconElement } from "../icons.ts";
 import { highlightKeywords, lookUpSign } from "../keywords.ts";
+import { appointmentsOf } from "./due.ts";
 import { conditionParts, groundTooltip } from "./grammar.ts";
 import { creatureName } from "./preview.ts";
 
@@ -88,6 +90,26 @@ export function conditionCard(
       row.dataset["condition"] = c.kind;
       rows.push(row);
     }
+    for (const due of appointmentsOf(state, stack.id)) {
+      const icon = iconElement("condition", APPOINTMENT_ICON, {
+        framed: false,
+      });
+      icon.removeAttribute("title");
+      const row = el(
+        "div.bm-cond-row",
+        icon,
+        el(
+          "div.bm-cond-body",
+          el(
+            "div.bm-cond-head",
+            el("span.bm-cond-name.bm-cond-bane", due.name),
+          ),
+          el("div.bm-cond-text", due.text),
+        ),
+      );
+      row.dataset["condition"] = "appointment";
+      rows.push(row);
+    }
     if (stack.wary > 0)
       rows.push(
         el(
@@ -126,7 +148,7 @@ export function conditionCard(
       ),
     );
   if (rows.length === 0) return null;
-  const brief = (stack?.conditions.length ?? 0) === 0;
+  const brief = !rows.some((r) => r.dataset["condition"] !== undefined);
   const card = el(`div.bm-cond-card${brief ? ".bm-cond-brief" : ""}`, ...rows);
   // The names are keywords; the meta line ("size 3") is skipped.
   if (highlightKeywords(card).length > 0) card.append(lookUpSign());

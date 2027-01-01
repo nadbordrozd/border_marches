@@ -440,6 +440,17 @@ button.br-loss:focus-visible .br-creature {
     sans-serif;
 }
 
+/* The mana and the scrolls used stand in the same row (spent.ts). */
+.br-losses .gm-spent-count {
+  font:
+    bold 15px Verdana,
+    sans-serif;
+}
+
+.br-losses .gm-spent-word .gm-spent-count {
+  font-size: 12px;
+}
+
 /* What the enemy lost is no bad news. */
 .br-side-enemy .br-loss {
   color: var(--gm-parchment);

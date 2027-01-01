@@ -453,6 +453,8 @@ export const BATTLE_RAIL = {
   book: battle("book", 64, 64),
   catapult: battle("catapult", 64, 64),
   undo: battle("undo", 32, 32),
+  /** The white flag of Retreat. */
+  retreat: battle("retreat", 32, 32),
   auto: battle("auto", 32, 32),
   speed: battle("speed", 32, 32),
   log: battle("log", 32, 32),

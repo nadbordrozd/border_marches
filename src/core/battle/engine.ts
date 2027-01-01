@@ -835,7 +835,7 @@ function startRound(d: Draft, fx: Resolver, round: number): void {
 /**
  * The next stack to act (1.6): queue then waiting stacks, by timeline
  * class read live (a stack gaining Delayed moves to the back, Hastened to
- * the front).
+ * the front, unless it has waited).
  */
 function pickNext(d: Draft): StackId | null {
   return orderOf(d.queue, d.waiting, (id) => d.get(id))[0] ?? null;

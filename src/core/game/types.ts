@@ -315,11 +315,11 @@ export interface PendingBattle {
    */
   pickupId?: string;
   /**
-   * The hero came for this neutral stack and may still think better of it
-   * (stepBack, bead bzc.321.27): the cell it goes back to, its own when it
-   * walked no step. Absent when there is no way back: a rival, a town or a
-   * bank, a guard that caught the hero on its way or comes after a fight, a
-   * last step on or off a ship.
+   * The hero met this neutral stack on a walk and may still think better of
+   * it (stepBack, beads bzc.321.27, bzc.321.32): the cell it goes back to,
+   * its own when it walked no step. A thing the stack guards stays where it
+   * is. Absent when there is no way back: a rival, a town or a bank, a guard
+   * that comes after a fight, a last step on or off a ship.
    */
   back?: { x: number; y: number };
 }

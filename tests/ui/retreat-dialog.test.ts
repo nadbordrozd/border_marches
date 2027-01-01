@@ -86,6 +86,22 @@ describe("retreat warning", () => {
     expect(m.consequence).toMatch(/common pool, where any player may hire/);
   });
 
+  it("in the middle of a battle names what still stands (bead bzc.321.32)", () => {
+    const s = neutralFight();
+    const setup = battleSetup(s)!;
+    const m = retreatModel(s, setup, "attacker", [
+      { creature: "goblin", count: 3 },
+      { creature: "troll", count: 0 },
+      { creature: "goblin", count: 1 },
+    ]);
+    expect(m.lost[0]).toBe(
+      `All that is left of your army: 4 ${getCreature("goblin").plural}.`,
+    );
+    expect(m.sentence).not.toMatch(/without a fight/);
+    expect(m.kept).toEqual(retreatModel(s, setup, "attacker").kept);
+    expect(m.kept[0]).toMatch(/artifacts/);
+  });
+
   it("warns that readied potions and blessings are spent", () => {
     const s = cloneState(neutralFight());
     s.heroes.find((h) => h.owner === 0)!.buffs = ["oasis"];

@@ -82,6 +82,7 @@ const turn = (intent: { kind: "none" }): StatusMode => ({
 const ctx: BarContext = {
   playerTurn: true,
   canUndo: false,
+  noRetreat: null,
   heartenSpend: true,
 };
 

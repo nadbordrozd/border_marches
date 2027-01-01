@@ -113,6 +113,7 @@ import { setViewerDrills } from "./info-tips.ts";
 import { setSpellReader } from "./spell-card.ts";
 import { playerDrills } from "../core/game/state.ts";
 import {
+  awaitPointer,
   button,
   el,
   img,
@@ -2715,8 +2716,11 @@ class GameScreen {
           playerSides: [humanSide],
           sideColours: sideColoursOf(this.state, setup),
           onResult: tell,
+          askRetreat: (left, side) =>
+            retreatDialog(retreatModel(this.state, setup, side, left)),
         });
         this.screenOpen = false;
+        if (!isTouch()) awaitPointer(this.side);
       }
       const applied = applyBattleResult(this.state, result);
       if (!applied.ok) {

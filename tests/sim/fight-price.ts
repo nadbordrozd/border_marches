@@ -258,6 +258,8 @@ export function main(args: readonly string[]): number {
       lossShare: r.full.loss,
       lost: [],
       lossFv: 0,
+      mana: 0,
+      scrolls: [],
       rounds: 0,
     }),
   );

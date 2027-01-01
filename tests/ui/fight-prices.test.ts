@@ -38,6 +38,8 @@ const price = (over: Partial<FightPrice> = {}): FightPrice => ({
   ],
   lossFv: 900,
   lossShare: 0.3,
+  mana: 0,
+  scrolls: [],
   rounds: 5,
   ...over,
 });
@@ -118,6 +120,13 @@ describe("words and numbers", () => {
     expect(cost.one("gm-card-portrait")).toBeDefined();
     expect(view(price({ lost: [], lossShare: 0 })).textContent).toBe(
       "Easy victory for WatNo losses.",
+    );
+    // The mana and the scrolls it uses stand beside them (bzc.321.32).
+    expect(view(price({ mana: 12, scrolls: ["nettle"] })).textContent).toBe(
+      "An even fight for WatCosts about20312scroll",
+    );
+    expect(view(price({ lost: [], lossShare: 0, mana: 7 })).textContent).toBe(
+      "Easy victory for WatNo losses. It uses about7",
     );
     expect(view(price({ win: false, lossShare: 1 })).textContent).toBe(
       "Deadly for WatYour whole army would fall.",

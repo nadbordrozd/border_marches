@@ -7,11 +7,14 @@ import {
   DOUBLE_CLICK_MS,
   isDoubleClick,
   ownHeroClick,
+  targetName,
   townClickAction,
   type TownClick,
 } from "../../src/ui/map-clicks.ts";
 import { pathLine, pathSummary } from "../../src/ui/hints.ts";
-import { field, gameOn } from "../core/game/helpers.ts";
+import { guardedWords } from "../../src/ui/format.ts";
+import { withThe } from "../../src/data/artifacts.ts";
+import { field, gameOn, pickup } from "../core/game/helpers.ts";
 
 const base: TownClick = {
   own: true,
@@ -115,5 +118,35 @@ describe("ownHeroClick", () => {
     }
     const cut = ownHeroClick(s, a, b, null);
     expect(cut).toEqual({ action: "select", path: null });
+  });
+});
+
+describe("names with a The of their own, and the same thing twice (bzc.321.32)", () => {
+  it("says the once, and counts what is there twice", () => {
+    expect(withThe("The Thirteenth Chime")).toBe("the Thirteenth Chime");
+    expect(withThe("Galoshes")).toBe("the Galoshes");
+    expect(withThe("the marked guard")).toBe("the marked guard");
+    expect(guardedWords(["Resource Pile", "Resource Pile"])).toBe(
+      "2 Resource Piles",
+    );
+    expect(guardedWords(["Sawmill", "Resource Pile", "Resource Pile"])).toBe(
+      "the Sawmill and 2 Resource Piles",
+    );
+    const s = gameOn(
+      field(5, 1),
+      [
+        {
+          ...pickup("bell", 3, 0, {
+            type: "loose-artifact",
+            artifact: "the-thirteenth-chime",
+          }),
+          kind: "artifact" as const,
+        },
+      ],
+      0,
+      0,
+    );
+    const obj = s.map.objects.find((o) => o.id === "bell")!;
+    expect(targetName(s, obj)).toBe("the Thirteenth Chime");
   });
 });

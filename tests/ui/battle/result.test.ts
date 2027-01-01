@@ -124,6 +124,41 @@ function after(
 
 const mine = (s: GameState) => s.heroes.find((h) => h.owner === 0)!;
 
+describe("what the battle used up (bead bzc.321.32)", () => {
+  const magic = {
+    attacker: {
+      manaLeft: 3,
+      manaSpent: 12,
+      spent: [],
+      scrolls: ["jolt"],
+      scrollsUsed: ["nettle"],
+    },
+    defender: null,
+  } as unknown as NonNullable<BattleResult["magic"]>;
+  const book = (s: GameState): void => {
+    mine(s).scrolls = ["nettle", "jolt"];
+  };
+
+  it("stands beside the losses, in a battle won and in one fled", () => {
+    const won = after(pending("monster", book), "attacker", { magic });
+    expect(won.model.spent).toEqual({ mana: 12, scrolls: ["nettle"] });
+    const box = fake(resultBox(won.model).box);
+    expect(box.all("gm-spent").map((n) => n.textContent)).toEqual([
+      "−12",
+      "scroll",
+    ]);
+    expect(box.textContent).toContain("No creatures, only");
+    const fled = after(pending("monster", book), "defender", {
+      magic,
+      retreat: "attacker",
+      attacker: [3, 0, 1],
+    });
+    expect(fled.model.spent.mana).toBe(12);
+    // The scroll that was read is used up, not taken by anybody.
+    expect(fled.model.items).toEqual([]);
+  });
+});
+
 describe("the experience bar", () => {
   it("runs within a level, and level by level when one is gained", () => {
     const at = (xp: number, level: number) => ({ xp, level });

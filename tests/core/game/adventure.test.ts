@@ -167,6 +167,8 @@ describe("moveHeroAlong", () => {
       objectId: "m",
       heroId: "hero-0",
       pickupId: "ore",
+      // The way back (bead bzc.321.32).
+      back: { x: 2, y: 1 },
     });
     expect(state.collected).toEqual([]);
   });

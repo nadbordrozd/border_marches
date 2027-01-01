@@ -7,10 +7,10 @@
  *   a shot at a hex (Bomb), its creature pages, and the Extra turn switch.
  * - The hero: the spellbook, the Command (with C and whether it is used)
  *   and item acts.
- * - The turn: Wait, Defend and Undo.
+ * - The turn: Wait, Defend, Undo and Retreat.
  *
  * Hotkeys: digits 1 to 9 in bar order for the stack's and items' actions,
- * C for the Command, H for the extra turn, B, W, D and U as before.
+ * C for the Command, H for the extra turn, B, W, D, U and R as before.
  */
 
 import {
@@ -69,7 +69,7 @@ export type ActionState =
   | "blocked";
 
 export interface BarAction {
-  /** Unique: "ability:hurl", "page:mend", "shoot-hex:bomb", "command:swear-in", "item:<act>", "spells", "hearten", "wait", "defend", "undo". */
+  /** Unique: "ability:hurl", "page:mend", "shoot-hex:bomb", "command:swear-in", "item:<act>", "spells", "hearten", "wait", "defend", "undo", "retreat". */
   readonly key: string;
   readonly group: ActionGroup;
   /** The full name (the hover card's title). */
@@ -110,6 +110,8 @@ export interface BarContext {
   readonly canUndo: boolean;
   /** The Extra turn switch: end Heartened for one after this action. */
   readonly heartenSpend: boolean;
+  /** Why this side's hero cannot leave the battle, or null when it can. */
+  readonly noRetreat: string | null;
   /** The hero's name, for tooltips. */
   readonly heroName?: string;
   /**
@@ -535,6 +537,18 @@ function turnActions(
         : ctx.canUndo
           ? null
           : "Nothing to take back this round",
+      badge: null,
+    },
+    {
+      key: "retreat",
+      group: "turn",
+      label: "Retreat",
+      hotkey: "R",
+      icon: { drawn: "retreat" },
+      rule: "The hero leaves the army behind and waits in your tavern, artifacts and all.",
+      usage: "Ends the battle as lost. You are asked first.",
+      state: ctx.playerTurn && ctx.noRetreat === null ? "ready" : "blocked",
+      reason: ctx.noRetreat ?? (ctx.playerTurn ? null : not),
       badge: null,
     },
   ];

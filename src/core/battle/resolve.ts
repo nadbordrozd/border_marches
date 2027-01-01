@@ -237,16 +237,21 @@ export function compareTurnOrder(a: BattleStack, b: BattleStack): number {
   return a.slot - b.slot;
 }
 
-/** The stacks still to act this round, by timeline class read live. */
+/**
+ * The stacks still to act this round, by timeline class read live. One that
+ * has waited keeps its later place: Hastened does not move it up again.
+ */
 export function orderOf(
   queue: readonly StackId[],
   waiting: readonly StackId[],
   get: (id: StackId) => BattleStack,
 ): StackId[] {
   const out: StackId[] = [];
-  for (const cls of [0, 1, 2] as const) {
+  const placeOf = (id: StackId): number =>
+    Math.max(timelineClass(get(id)), waiting.includes(id) ? 1 : 0);
+  for (const cls of [0, 1, 2]) {
     for (const id of [...queue, ...waiting]) {
-      if (timelineClass(get(id)) === cls && !out.includes(id)) out.push(id);
+      if (placeOf(id) === cls && !out.includes(id)) out.push(id);
     }
   }
   return out;

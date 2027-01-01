@@ -870,6 +870,27 @@
    32,
    32
   ],
+  "output": "public/assets/ui/battle/retreat.webp",
+  "pieces": {
+   "p": {
+    "from": "battle-rail/retreat-a#0"
+   }
+  },
+  "layers": [
+   {
+    "piece": "p",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   32,
+   32
+  ],
   "output": "public/assets/ui/battle/auto.webp",
   "pieces": {
    "p": {

@@ -45,7 +45,7 @@ const MEANT: Readonly<Record<string, RegExp>> = {
   page: /(?:\b[Aa]|\bno|\bNo|\d|this|that|your|Your|own|one|another|Which|new|battle|casts?|Starting|Bloom|Accord|Clock|Hush|Storm) ‹pages?›(?! (?:torn|of paper))|^‹pages› up to tier|abilities, ‹pages›,/,
   raise: /‹[Rr]ais\w+› (?:\d+ [A-Z]|Shades|Skeletons)/,
   remains:
-    /(?:leaves|\bon|\bof|up|from|Pick|[Cc]hoose|\b[Nn]o|other|its|[Tt]he|stack's|your) ‹remains›|(?:^|\. )‹Remains› (?:of|there)|their ‹bones› are not used up|(?:\ba|such) ‹wreck›|on ‹sweets›/,
+    /(?:leaves|\bon|\bof|up|from|Pick|[Cc]hoose|\b[Nn]o|other|its|[Tt]he|stack's|your) ‹remains›|(?:^|\. )‹Remains› (?:of|there)|their ‹bones› are not used up|their ‹remains› are still there|(?:\ba|such) ‹wreck›|on ‹sweets›/,
   sea: /‹sea hex/,
   size: /(?:\bof|\bat|\bno|its|'s|Quickened|bad) ‹size›|^‹size› \d/,
   touch: /spell ‹touches›|‹touched›/,

@@ -22,6 +22,7 @@
 import {
   CURSE_LIFT_SITE_COST,
   findArtifact,
+  withThe,
   getArtifact,
   isCursed,
   KEYSTONE,
@@ -379,7 +380,7 @@ export function grantPrize(
 export function questText(state: GameState, player: number, q: Quest): string {
   switch (q.kind) {
     case "artifact":
-      return `Bring the ${findArtifact(q.artifact)?.name ?? q.artifact}`;
+      return `Bring ${withThe(findArtifact(q.artifact)?.name ?? q.artifact)}`;
     case "creatures": {
       const d = isCreatureId(q.creature) ? getCreature(q.creature) : null;
       return `Bring ${q.count} ${d?.plural ?? q.creature}`;
@@ -394,14 +395,14 @@ export function questText(state: GameState, player: number, q: Quest): string {
       const name =
         m !== undefined ? getCreature(m.creature).plural : "the marked guard";
       const at = obj === undefined ? "" : ` ${whereIs(state, player, obj)}`;
-      return `Defeat the ${name}${at}`;
+      return `Defeat ${withThe(name)}${at}`;
     }
     case "visit": {
       const obj = findObject(state.map, q.object);
       const t = obj === undefined ? null : objectTypeOf(obj);
       const name = t === null ? "the named site" : OBJECT_TYPES[t].name;
       const at = obj === undefined ? "" : ` ${whereIs(state, player, obj)}`;
-      return `Visit the ${name}${at}, and come back`;
+      return `Visit ${withThe(name)}${at}, and come back`;
     }
   }
 }

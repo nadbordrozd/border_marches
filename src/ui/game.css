@@ -48,7 +48,8 @@
     box-shadow 80ms;
 }
 
-.gm-btn:hover:not(:disabled) {
+/* Not under a mouse that only rests where a battle stood (awaitPointer). */
+.gm-btn:hover:not(:disabled, .gm-unpointed *) {
   color: #fff;
   filter: brightness(1.18);
   box-shadow:
@@ -82,7 +83,7 @@
   font-weight: bold;
 }
 
-.gm-btn.gm-primary:hover:not(:disabled) {
+.gm-btn.gm-primary:hover:not(:disabled, .gm-unpointed *) {
   box-shadow:
     inset 0 1px 0 #ffe09a,
     inset 0 -1px 0 #3a2a0d,

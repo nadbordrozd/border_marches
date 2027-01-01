@@ -45,6 +45,7 @@ import {
 import type { ResourceAmounts } from "../data/types.ts";
 import { creatureAsset } from "../render/map/scene.ts";
 import { totalsByCreature } from "./battle/losses.ts";
+import type { CreatureCount } from "./battle/losses.ts";
 import { townCrest, type CrestOf } from "./crest.ts";
 import { dialog } from "./dialog.ts";
 import type { DialogButton, DialogChoice, DialogOptions } from "./dialog.ts";
@@ -190,8 +191,7 @@ export function preBattleModel(
     title =
       creature === undefined
         ? "Monsters attack!"
-        : attacker !== undefined &&
-            (pending.back !== undefined || pending.objectId === cameFor)
+        : attacker !== undefined && pending.objectId === cameFor
           ? `${attacker.name} attacks ${creatureCount(creature, count)}!`
           : `${creatureCount(creature, count)} ${count === 1 ? "attacks" : "attack"}!`;
     enemyLabel = "Neutral";
@@ -256,7 +256,11 @@ export function preBattleModel(
       ownSide.hero === null
         ? "If the garrison falls, the town is lost."
         : canStepBack
-          ? "If your army falls, the hero leaves the map. Stepping back costs only the walk."
+          ? `If your army falls, the hero leaves the map. Stepping back costs only the walk${
+              pending.kind === "monster" && pending.pickupId !== undefined
+                ? "; the treasure stays where it is"
+                : ""
+            }.`
           : canRetreat
             ? "A retreating hero loses its army and waits in your tavern."
             : "If your army falls, the hero leaves the map.",
@@ -363,23 +367,27 @@ function tavernStay(refreshes: number): string {
   return `for the rest of this week and the next ${refreshes - 1} weeks`;
 }
 
-/** The retreat warning's model for the player's `side` of the battle. */
+/**
+ * The retreat warning's model for the player's `side` of the battle; `left`
+ * is what still stands when the hero leaves in the middle of it.
+ */
 export function retreatModel(
   state: GameState,
   setup: BattleSetup,
   side: "attacker" | "defender",
+  left: readonly CreatureCount[] | null = null,
 ): RetreatModel {
   const own = setup[side];
   const enemy = setup[side === "attacker" ? "defender" : "attacker"];
   const hero = state.heroes.find((h) => h.id === own.hero?.id);
   const name = hero?.name ?? own.hero?.name ?? "Your hero";
-  const army = totalsByCreature(own.stacks).map((s) =>
+  const army = totalsByCreature(left ?? own.stacks).map((s) =>
     creatureCount(s.creature, s.count),
   );
   const lost: string[] = [
     army.length === 0
       ? "Your whole army."
-      : `Your whole army: ${listWords(army)}.`,
+      : `${left === null ? "Your whole army" : "All that is left of your army"}: ${listWords(army)}.`,
     `${name}, who leaves the map at once.`,
   ];
   if (
@@ -398,7 +406,10 @@ export function retreatModel(
       hero === undefined
         ? null
         : heroPicture(hero.defId, "face", hero.heroClass).key,
-    sentence: `${name} flees without a fight, and the battle is lost.`,
+    sentence:
+      left === null
+        ? `${name} flees without a fight, and the battle is lost.`
+        : `${name} flees, and the battle is lost.`,
     lost,
     kept,
     consequence:

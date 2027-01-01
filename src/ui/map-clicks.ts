@@ -38,7 +38,7 @@ import { objectName } from "../core/game/sites.ts";
 import { isPickup, mineName } from "../core/game/site-state.ts";
 import { propAt, type MapObject } from "../core/map/types.ts";
 import { adventureSpell } from "../core/magic/index.ts";
-import { findArtifact } from "../data/artifacts.ts";
+import { findArtifact, withThe } from "../data/artifacts.ts";
 import { decorationKind } from "../data/decorations.ts";
 import { CHEST, RESOURCE_NAMES } from "../data/economy.ts";
 import { aimHint } from "./adventure-targets.ts";
@@ -277,11 +277,11 @@ export function targetName(state: GameState, obj: MapObject): string {
     case "pickup": {
       const info = pickupInfo(obj);
       if (info.type === "chest")
-        return `the ${artifactName(obj) ?? CHEST.name.toLowerCase()}`;
+        return withThe(artifactName(obj) ?? CHEST.name.toLowerCase());
       return `${info.amount} ${RESOURCE_NAMES[info.resource].toLowerCase()}`;
     }
     default:
-      return `the ${artifactName(obj) ?? objectName(state, obj)}`;
+      return withThe(artifactName(obj) ?? objectName(state, obj));
   }
 }
 

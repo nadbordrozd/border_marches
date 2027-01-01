@@ -31,6 +31,7 @@ import { iconElement } from "../icons.ts";
 import { creatureTip } from "../info-tips.ts";
 import { inspectTiles } from "../inspect.ts";
 import { reducedMotion } from "../motion.ts";
+import { NOTHING_SPENT, spentTiles, type Spent } from "../spent.ts";
 import { townPanoramaView } from "../town-panorama.ts";
 import { setInspect, setTip } from "../tooltip.ts";
 import { NO_LOSSES, type LossRow } from "./losses.ts";
@@ -82,13 +83,18 @@ function lossColumn(
   head: string,
   rows: readonly LossRow[],
   enemy: boolean,
+  spent: Spent = NOTHING_SPENT,
 ): HTMLElement {
+  const used = spentTiles(spent, "−");
   return el(
     `div.br-side.br-side-${enemy ? "enemy" : "own"}`,
     el("div.br-side-head", head),
     rows.length === 0
-      ? el("div.br-none", NO_LOSSES)
-      : el("div.br-losses", ...rows.map((r) => lossTile(r, enemy))),
+      ? el("div.br-none", used.length === 0 ? NO_LOSSES : "No creatures, only")
+      : null,
+    rows.length + used.length === 0
+      ? null
+      : el("div.br-losses", ...rows.map((r) => lossTile(r, enemy)), ...used),
   );
 }
 
@@ -228,10 +234,10 @@ function foeFace(hero: ResultHero): HTMLElement | null {
  * Both sides' losses: over the painting, or on the earth under it when an
  * enemy hero and the spoils already fill the picture.
  */
-function lossesView({ losses }: ResultModel): HTMLElement {
+function lossesView({ losses, spent }: ResultModel): HTMLElement {
   return el(
     "div.br-sides",
-    lossColumn("You lost", losses.own, false),
+    lossColumn("You lost", losses.own, false, spent),
     lossColumn("The enemy lost", losses.enemy, true),
   );
 }

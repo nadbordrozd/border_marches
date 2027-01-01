@@ -112,6 +112,16 @@ export function castable(p: BookPage): boolean {
   return p.usable !== null && p.usable.reason === null;
 }
 
+/** The tab the book opens on: spells for battle when there are no others. */
+export function openingTab(pages: {
+  readonly adventure: readonly BookPage[];
+  readonly battle: readonly BookPage[];
+}): BookContext {
+  return pages.adventure.length === 0 && pages.battle.length > 0
+    ? "combat"
+    : "adventure";
+}
+
 /**
  * The hero's pages and scrolls on each tab: adventure ones with the
  * castable first (then by school and tier), battle ones by school.
@@ -418,7 +428,7 @@ export function openAdventureBook(
         (p) => () => spellTip(p.id, { hero, scroll: p.scroll }),
       ),
       ranks: m.schoolRanks,
-      context: "adventure",
+      context: openingTab(pages),
       tabCount: (t, list) =>
         t === "adventure" && list.length > 0
           ? `${list.filter((c) => c.reason === null).length} of ${list.length} ready`

@@ -805,6 +805,10 @@ export function registerAct(def: ActDef): void {
 export function registerEffect(id: string, fn: EffectFn): void {
   put(effects, "effect", id, fn);
 }
+/** Every effect there is, scheduled or not (a check of the words). */
+export function effectIds(): readonly string[] {
+  return [...effects.keys()];
+}
 
 for (const k of STANDARD_CONDITION_KINDS) registerConditionKind(k);
 for (const g of STANDARD_GROUND_KINDS) registerGroundKind(g);

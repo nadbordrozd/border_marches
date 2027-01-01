@@ -9,6 +9,7 @@ import { BATTLE_RAIL, STAT_EMBLEMS } from "../../assets/painted-ui.ts";
 const PICTURES = {
   wait: BATTLE_RAIL.wait,
   undo: BATTLE_RAIL.undo,
+  retreat: BATTLE_RAIL.retreat,
   catapult: BATTLE_RAIL.catapult,
   book: BATTLE_RAIL.book,
   shield: STAT_EMBLEMS.defense,

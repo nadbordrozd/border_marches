@@ -143,7 +143,7 @@ describe("pre-battle dialog", () => {
       "m",
     );
     const values = (state: GameState) => {
-      const m = preBattleModel(state, battleSetup(state)!, 0);
+      const m = preBattleModel(state, battleSetup(state)!, 0, "m");
       const { buttons, cancel } = preBattleOptions(m);
       return { m, values: buttons.map((b) => b.value), cancel };
     };
@@ -158,7 +158,17 @@ describe("pre-battle dialog", () => {
     expect(came.values).toEqual(["fight", "auto", "back"]);
     expect(came.cancel).toBe("back");
     expect(came.m.title).toMatch(/ attacks 10 Goblins!$/);
-    expect(came.m.consequence).toMatch(/Stepping back costs only the walk/);
+    expect(came.m.consequence).toMatch(/Stepping back costs only the walk\.$/);
+    // Beside a treasure it says that the treasure is not lost (bzc.321.32).
+    const reached = values({
+      ...s,
+      pendingBattle: {
+        ...s.pendingBattle!,
+        back: { x: 1, y: 1 },
+        pickupId: "ore",
+      },
+    });
+    expect(reached.m.consequence).toMatch(/the treasure stays where it is\.$/);
   });
 
   it("joins a list the plain way", () => {

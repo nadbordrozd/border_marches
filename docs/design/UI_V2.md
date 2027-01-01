@@ -294,7 +294,9 @@ module (`src/ui/fight-view.ts`).
 
 - It is what Quick combat would bring with the army and hero as they are now;
   a player who plays well does better. Numbers above 12 are rounded, because
-  they say "about".
+  they say "about". The mana and the scrolls it uses stand beside them, before
+  and after the battle; scrolls are used only where they turn a defeat
+  (bead bzc.321.32).
 - The word follows from the price, as a share of the army's fight value:
 
   | Word           | Costs               |

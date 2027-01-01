@@ -26,6 +26,7 @@ const HERO = { attack: 0, defense: 0 };
 const MY_TURN: BarContext = {
   playerTurn: true,
   canUndo: false,
+  noRetreat: null,
   heartenSpend: true,
 };
 const byKey = (bar: readonly BarAction[], key: string): BarAction => {
@@ -74,6 +75,7 @@ describe("the action bar", () => {
       ["wait", "turn", "W"],
       ["defend", "turn", "D"],
       ["undo", "turn", "U"],
+      ["retreat", "turn", "R"],
     ]);
     const hurl = byKey(bar, "ability:hurl");
     expect(hurl).toMatchObject({

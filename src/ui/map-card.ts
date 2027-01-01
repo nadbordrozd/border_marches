@@ -78,6 +78,7 @@ import {
   describeCell,
   monsterSpellLine,
   objectAt,
+  guardedWords,
 } from "./format.ts";
 import { guildCardLine, siteLearningLine } from "./guild-learning.ts";
 import { buildableTowns } from "./hints.ts";
@@ -713,7 +714,7 @@ function monsterCard(
       .map((id) => state.map.objects.find((o) => o.id === id))
       .filter((o): o is MapObject => o !== undefined)
       .map((o) => describeSite(state, player, o)?.name ?? targetWord(state, o));
-    lines.push({ kind: "text", text: `Guards the ${names.join(", the ")}.` });
+    lines.push({ kind: "text", text: `Guards ${guardedWords(names)}.` });
   } else if (mobj?.data["pass"] === true) {
     lines.push({ kind: "text", text: "Guards a pass." });
   }

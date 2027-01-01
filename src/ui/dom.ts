@@ -181,3 +181,18 @@ export function clearMapMessages(): void {
 export function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
+
+/**
+ * No button in `node` looks pointed at until the mouse moves (bead
+ * bzc.321.32): a battle closed over it, and the one now under the resting
+ * pointer looked chosen.
+ */
+export function awaitPointer(node: HTMLElement): void {
+  node.classList.add("gm-unpointed");
+  const moved = (e: PointerEvent): void => {
+    if (e.movementX === 0 && e.movementY === 0) return;
+    node.classList.remove("gm-unpointed");
+    window.removeEventListener("pointermove", moved, true);
+  };
+  window.addEventListener("pointermove", moved, true);
+}

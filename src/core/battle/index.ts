@@ -27,6 +27,7 @@ export {
   registerAbility,
   registerAct,
   registerConditionKind,
+  effectIds,
   registerEffect,
   registerGroundKind,
 } from "./registry.ts";
@@ -209,6 +210,8 @@ export {
   DEFAULT_MAX_ROUNDS,
   autoPlay,
   battleResult,
+  autoPlayTurns,
+  holdsScrolls,
   runAutoBattle,
 } from "./auto.ts";
 export type {

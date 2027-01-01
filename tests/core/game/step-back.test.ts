@@ -74,9 +74,9 @@ describe("a step back from a neutral guard", () => {
     expect(state.heroes[0]).toMatchObject({ x: 1, y: 0, mp: 1500 });
     expect(state.pendingBattle).toBeNull();
   });
-});
 
-describe("no step back", () => {
+  // Re-pinned (bead bzc.321.32, was "no step back"): the game never takes
+  // an army the player did not stake.
   it("from a guard that catches the hero on its way", () => {
     const s = gameOn(field(7, 3), [monster("m", 3, 1)], 0, 1);
     // Past the stack, not to it.
@@ -87,20 +87,31 @@ describe("no step back", () => {
       ]),
     ).state;
     expect(at.pendingBattle?.objectId).toBe("m");
-    expect(back(at)).toBeUndefined();
-    expect(errorOf(stepBack(at))).toBe("no-battle");
+    const { state } = ok(stepBack(at));
+    expect(state.heroes[0]).toMatchObject({ x: 1, y: 1 });
+    expect(state.pendingBattle).toBeNull();
+    // No way past it: the same step meets the same guard.
+    expect(walk(state, 2, 1).pendingBattle?.objectId).toBe("m");
   });
 
-  it("from the guard of a thing the hero reaches for", () => {
+  it("from the guard of a thing the hero reaches for, which stays", () => {
     const things: MapObject[] = [
       pickup("ore", 3, 1, { resource: "ore", amount: 4 }),
       monster("m", 4, 1),
     ];
-    const at = walk(gameOn(field(7, 3), things, 0, 1), 3, 1);
+    const start = gameOn(field(7, 3), things, 0, 1);
+    const at = walk(start, 3, 1);
     expect(at.pendingBattle?.pickupId).toBe("ore");
-    expect(back(at)).toBeUndefined();
+    const { state } = ok(stepBack(at));
+    expect(state.pendingBattle).toBeNull();
+    expect(state.collected).not.toContain("ore");
+    expect(state.players[0]!.resources).toEqual(start.players[0]!.resources);
+    expect(state.monsters["m"]).toEqual(start.monsters["m"]);
+    expect(walk(state, 3, 1).pendingBattle?.objectId).toBe("m");
   });
+});
 
+describe("no step back", () => {
   it("from the next stack after a fight", () => {
     const s = gameOn(
       field(5, 3),

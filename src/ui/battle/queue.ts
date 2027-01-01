@@ -17,6 +17,7 @@ import type {
   Hex,
   StackId,
 } from "../../core/battle/index.ts";
+import type { DueEvent } from "./due.ts";
 import { timelineEntries } from "./grammar.ts";
 import { creatureName } from "./preview.ts";
 
@@ -68,6 +69,8 @@ export type QueueEntry =
        * round boundary, like a shell, as it fires before any stack acts.
        */
       readonly deckGun?: { readonly round: number; readonly harm: number };
+      /** An Appointment, a stack that gets up: words and picture. */
+      readonly due?: DueEvent;
     }
   | { readonly kind: "divider"; readonly key: string; readonly round: number };
 
@@ -171,9 +174,7 @@ function tilesForAll(state: BattleState): number {
   const landing = all.slice(all.findIndex((e) => e.kind === "divider") + 1);
   return next
     ? tiles
-    : tiles +
-        landing.filter((e) => e.kind === "event" && (e.shell ?? e.deckGun))
-          .length;
+    : tiles + landing.filter((e) => e.kind === "event").length;
 }
 
 /** The queue, cut to `slots` tiles. */
@@ -186,11 +187,12 @@ function cutQueue(state: BattleState, slots: number): QueueEntry[] {
   // Shells land at the start of the next round: they wait for the divider,
   // and keep their tiles however long this round is (one slot stays for
   // the active stack).
-  // Deck guns (NAVAL.md 3.3) fire at the next round's start too.
+  // Deck guns (NAVAL.md 3.3) fire, and Appointments fall due, then too.
   const boundary = (t: (typeof timeline)[number]): boolean =>
     t.kind === "event" &&
     (t.shell !== undefined ||
-      (t.deckGun !== undefined && t.deckGun.round === round + 1));
+      (t.deckGun !== undefined && t.deckGun.round === round + 1) ||
+      t.due?.opens === round + 1);
   const landing: QueueEntry[] = over
     ? []
     : timeline.flatMap((t) =>
@@ -204,6 +206,7 @@ function cutQueue(state: BattleState, slots: number): QueueEntry[] {
                 note: t.note,
                 ...(t.shell !== undefined ? { shell: t.shell } : {}),
                 ...(t.deckGun !== undefined ? { deckGun: t.deckGun } : {}),
+                ...(t.due !== undefined ? { due: t.due } : {}),
               },
             ]
           : [],
@@ -220,6 +223,7 @@ function cutQueue(state: BattleState, slots: number): QueueEntry[] {
         label: t.label,
         note: t.note,
         ...(t.deckGun !== undefined ? { deckGun: t.deckGun } : {}),
+        ...(t.due !== undefined ? { due: t.due } : {}),
       });
       tiles++;
       return;

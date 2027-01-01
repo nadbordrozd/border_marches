@@ -23,6 +23,7 @@ import {
   TOWNLESS_DAYS_LIMIT,
 } from "../../data/players.ts";
 import { SPENT_MP } from "../hints.ts";
+import type { Spent } from "../spent.ts";
 import type { VisitIcon } from "../visit-results.ts";
 import {
   aftermathLines,
@@ -115,6 +116,8 @@ export interface ResultModel {
     readonly own: readonly LossRow[];
     readonly enemy: readonly LossRow[];
   };
+  /** The mana and the scrolls the player's hero used up in it. */
+  readonly spent: Spent;
   /** Artifacts and scrolls won, or lost with the hero. */
   readonly items: readonly VisitIcon[];
   /** Creatures back, Skeletons, gold. */
@@ -280,6 +283,11 @@ export function resultModel(input: ResultInput): ResultModel {
   const before = game?.before.heroes.find((h) => h.id === heroId);
   const after = game?.after.heroes.find((h) => h.id === heroId);
   const events = game?.events ?? [];
+  const magic = result.magic?.[side];
+  const spent: Spent = {
+    mana: magic?.manaSpent ?? 0,
+    scrolls: magic?.scrollsUsed ?? [],
+  };
   const hero = setupHero(setup, side, game?.after);
 
   let xp: ResultXp | null = null;
@@ -311,7 +319,8 @@ export function resultModel(input: ResultInput): ResultModel {
     } else
       items = icons(
         missingFrom(heroArtifacts(before), heroArtifacts(after)),
-        missingFrom(before.scrolls, after.scrolls),
+        // The ones cast in the battle are not lost with the hero.
+        missingFrom(missingFrom(before.scrolls, spent.scrolls), after.scrolls),
       );
   }
   const foe =
@@ -344,6 +353,7 @@ export function resultModel(input: ResultInput): ResultModel {
     town: game === null ? null : resultTown(input, won),
     xp,
     losses: { own: losses[side], enemy: losses[other] },
+    spent,
     items,
     gains,
     fate: won || game === null ? [] : fateLines(after, game.after, game.player),

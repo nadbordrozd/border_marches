@@ -72,6 +72,7 @@ function withHp(s: BattleState, id: SiegePieceId, hp: number): BattleState {
 const TURN: BarContext = {
   playerTurn: true,
   canUndo: false,
+  noRetreat: null,
   heartenSpend: true,
 };
 

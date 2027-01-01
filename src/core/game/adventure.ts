@@ -352,6 +352,8 @@ export function moveHeroAlong(
           objectId: guard,
           heroId,
           pickupId,
+          // The hero stands beside the thing already: no step to take back.
+          back: { x: hero.x, y: hero.y },
         };
         stop = "guarded";
       } else stop = "pickup";
@@ -433,8 +435,8 @@ export function moveHeroAlong(
         kind: "monster",
         objectId: attacker,
         heroId,
-        // Come for this very stack: the hero may still step back.
-        ...(attacker === targetMonster && back !== null ? { back } : {}),
+        // Met, not sought: the hero may still step back (bzc.321.32).
+        ...(back !== null ? { back } : {}),
       };
       stop = "guarded";
       break;
@@ -491,8 +493,8 @@ export function setHeroGoal(
 }
 
 /**
- * The hero thinks better of the fight it walked up to (bead bzc.321.27):
- * back to the cell before (PendingBattle.back), its ship with it, both
+ * The hero thinks better of the fight it walked into (beads bzc.321.27,
+ * bzc.321.32): back to the cell before (PendingBattle.back), its ship with it, both
  * armies untouched. The movement stays spent and the battle's seed is not
  * used up, so coming again finds the same field.
  */

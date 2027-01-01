@@ -64,6 +64,7 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["Enter", "Use what is chosen; cast on the pointed target"],
   ["Backspace", "Back one target"],
   ["Esc", "Cancel the chosen spell or act; close a panel"],
+  ["R", "Retreat: the army is lost, the hero waits in your tavern"],
   ["A", "Auto-combat on or off"],
   ["S", "Animation speed"],
   ["L", "What happened: the last blows and spells"],
@@ -104,6 +105,7 @@ export const BATTLE_TOUCH_BUTTONS: ReadonlyArray<readonly [string, string]> = [
     "+30% Defense until the stack's next turn; a Deepforge native also Stokes: Steam +1, at most 3",
   ],
   ["Undo", "Take back the last action this round"],
+  ["White flag", "Retreat: the army is lost, the hero waits in your tavern"],
   [
     "Catapult",
     "In a siege: aim it at a wall piece or the gate, or leave it on automatic",

@@ -1509,6 +1509,11 @@ export const ARTIFACTS: Readonly<Record<string, ArtifactDef>> =
 
 export const ARTIFACT_LIST: readonly ArtifactDef[] = ROWS;
 
+/** "the Galoshes", "the Keystone": a name that has its own The keeps one. */
+export function withThe(name: string): string {
+  return `the ${name.replace(/^the /i, "")}`;
+}
+
 export function findArtifact(id: string): ArtifactDef | undefined {
   return Object.hasOwn(ARTIFACTS, id) ? ARTIFACTS[id] : undefined;
 }

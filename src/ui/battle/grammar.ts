@@ -38,6 +38,8 @@ import type {
   StackId,
 } from "../../core/battle/index.ts";
 import type { IntentBadge, IntentMark } from "../../render/battle/scene.ts";
+import { dueEvent } from "./due.ts";
+import type { DueEvent } from "./due.ts";
 import { conjugate, creatureName } from "./preview.ts";
 
 export {
@@ -161,6 +163,8 @@ export interface TimelineEntry {
    * and its Harm, at the side's strongest enemy stack.
    */
   readonly deckGun?: { readonly round: number; readonly harm: number };
+  /** Any other event: its words, its picture, and the round it opens. */
+  readonly due?: DueEvent & { readonly opens: number | null };
 }
 
 /**
@@ -197,8 +201,9 @@ export function timelineEntries(state: BattleState): TimelineEntry[] {
     if (state.waiting.includes(id)) notes.push("waiting");
     for (const c of s.conditions) {
       const t = conditionKind(c.kind).timelineClass;
-      if (t === "last") notes.push(conditionKind(c.kind).name);
-      if (t === "first") notes.push(conditionKind(c.kind).name);
+      // Having waited, it is not first any more (resolve.ts orderOf).
+      if (t === "last" || (t === "first" && !state.waiting.includes(id)))
+        notes.push(conditionKind(c.kind).name);
     }
     out.push({
       kind: "stack",
@@ -233,7 +238,7 @@ export function timelineEntries(state: BattleState): TimelineEntry[] {
         id: `e${e.id}`,
         label: `${who}' shell`,
         side: e.side,
-        note: e.source,
+        note: "",
         shell: { hex: shell.hex, round: shell.round, stackId: shell.stackId },
       });
       continue;
@@ -246,17 +251,20 @@ export function timelineEntries(state: BattleState): TimelineEntry[] {
         id: `e${e.id}`,
         label: "Deck gun",
         side: e.side,
-        note: e.source,
+        note: "",
         deckGun: { round: e.round, harm },
       });
       continue;
     }
+    const due = dueEvent(state, e);
+    if (due === null) continue;
     out.push({
       kind: "event",
       id: `e${e.id}`,
-      label: `${e.effect.id} (round ${e.round} ${e.phase})`,
+      label: due.name,
       side: e.side,
-      note: e.source,
+      note: due.text,
+      due: { ...due, opens: e.phase === "start" ? e.round : null },
     });
   }
   return out;

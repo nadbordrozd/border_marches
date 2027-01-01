@@ -18,11 +18,13 @@ import {
   battleResult,
   DECK_GUN_EFFECT,
   LAYOUT_NAMES,
+  autoPlayTurns,
   chooseAiAction,
   createBattle,
   deployingSides,
   enemyIntents,
   enemySide,
+  holdsScrolls,
   engineSetupFromGame,
   gameResultFromEngine,
   getStack,
@@ -122,6 +124,7 @@ import { hoverIntent, indexLegalActions, pointAtField } from "./intent.ts";
 import type { HoverIntent, LegalIndex } from "./intent.ts";
 import { conjugate, creatureName, summarizePreview } from "./preview.ts";
 import { effectLogLine } from "./effect-log.ts";
+import type { CreatureCount } from "./losses.ts";
 import { showResult } from "./result-window.ts";
 import { resultModel, type TimeUp } from "./result.ts";
 import {
@@ -350,6 +353,14 @@ export interface BattleScreenOptions {
    * instead of a fresh battle. Debug views and tests.
    */
   readonly startState?: BattleState;
+  /**
+   * Asks whether to retreat, naming what is left of the army (bead
+   * bzc.321.32); without it Retreat ends the battle at once (debug views).
+   */
+  readonly askRetreat?: (
+    left: readonly CreatureCount[],
+    side: BattleSide,
+  ) => Promise<boolean>;
   /** Called once the art is loaded and the field is on screen. */
   readonly onReady?: () => void;
   /**
@@ -580,7 +591,12 @@ class BattleScreen {
   private pressSkips = false;
   /** When a click last skipped an animation. */
   private skippedAt = -Infinity;
-  private pendingAction: ((a: BattleAction | "undo") => void) | null = null;
+  private pendingAction: ((a: BattleAction | "undo" | "auto") => void) | null =
+    null;
+  /** The fight as the computer plays it out for the player (Auto). */
+  private script: BattleAction[] | null = null;
+  /** The question whether to retreat is open. */
+  private asking = false;
   private infoFor: StackId | null = null;
   /** The stack whose queue portrait is under the pointer (UI2-03). */
   private queueHover: StackId | null = null;
@@ -992,6 +1008,8 @@ class BattleScreen {
         break;
       }
       const action = await this.nextAction();
+      // The computer takes over, or hands back: whose turn it is now.
+      if (action === "auto") continue;
       if (action === "undo") {
         const i = this.takeBackPoint();
         const entry = i === null ? undefined : this.history[i];
@@ -1094,13 +1112,13 @@ class BattleScreen {
     this.pendingAction("undo");
   }
 
-  private async nextAction(): Promise<BattleAction | "undo"> {
+  private async nextAction(): Promise<BattleAction | "undo" | "auto"> {
     if (!this.isPlayerTurn()) {
       this.refreshHud();
       if (this.animator.speed !== Infinity) {
         await delay(220 / this.animator.speed);
       }
-      return chooseAiAction(this.state);
+      return this.computerAction();
     }
     this.legal = indexLegalActions(legalActions(this.state));
     this.tapConfirm.reset();
@@ -1108,7 +1126,7 @@ class BattleScreen {
       this.state,
       enemyIntents(this.state, this.playerSide()),
     );
-    const action = new Promise<BattleAction | "undo">((resolve) => {
+    const action = new Promise<BattleAction | "undo" | "auto">((resolve) => {
       this.pendingAction = (a) => {
         this.pendingAction = null;
         resolve(a);
@@ -1119,7 +1137,37 @@ class BattleScreen {
     return action;
   }
 
-  private commit(action: BattleAction): void {
+  /**
+   * What the computer does now. Playing for the player (Quick combat, Auto)
+   * it leaves their scrolls alone unless the fight is lost without them:
+   * it thinks the fight through once and then plays it as thought.
+   */
+  private async computerAction(): Promise<BattleAction | "auto"> {
+    // Handed back in the meantime: the player's own turn again.
+    if (this.isPlayerTurn()) return "auto";
+    if (!this.auto) return chooseAiAction(this.state);
+    const side = this.playerSide();
+    if (this.script === null && holdsScrolls(this.state, side)) {
+      const turns = autoPlayTurns(this.state, { thrifty: side });
+      let awake = performance.now();
+      for (;;) {
+        const turn = turns.next();
+        if (turn.done === true) {
+          this.script = [...turn.value.actions];
+          break;
+        }
+        // The page breathes while a long siege is thought through, and the
+        // player may take the battle back.
+        if (performance.now() - awake < 40) continue;
+        await delay(0);
+        if (!this.auto) return "auto";
+        awake = performance.now();
+      }
+    }
+    return this.script?.shift() ?? chooseAiAction(this.state);
+  }
+
+  private commit(action: BattleAction | "auto"): void {
     this.tapConfirm.reset();
     // A finger is not resting there: its tap's preview goes with the action.
     if (isTouch()) this.pointer = null;
@@ -1396,6 +1444,8 @@ class BattleScreen {
 
   private onKey(e: KeyboardEvent): void {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // The question over the field has the keyboard.
+    if (this.asking) return;
     if (e.key === "?") {
       this.toggleHelp();
       return;
@@ -1460,6 +1510,7 @@ class BattleScreen {
     else if (e.key === "a" || e.key === "A") this.toggleAuto();
     else if (e.key === "s" || e.key === "S") this.cycleSpeed();
     else if (e.key === "u" || e.key === "U") this.takeBack();
+    else if (e.key === "r" || e.key === "R") void this.retreat();
   }
 
   private playerSimple(type: "wait" | "defend"): void {
@@ -1470,11 +1521,45 @@ class BattleScreen {
     this.commitPlayer({ type, stackId: id });
   }
 
+  /** Retreat (RULES_V2 1.12): asked once, then the battle is lost. */
+  private async retreat(): Promise<void> {
+    if (!this.pendingAction || this.animating || this.asking) return;
+    const a = activeStack(this.state);
+    if (a === null || this.whyNoRetreat(a.side) !== null) return;
+    this.cancelAim();
+    this.cancelAfter();
+    this.cancelCatapult();
+    this.cancelCast();
+    this.closeBook();
+    const army = this.setup[a.side].stacks;
+    const prefix = a.side === "attacker" ? "a" : "d";
+    const left = army.map((s, i) => ({
+      creature: s.creature,
+      count:
+        this.state.stacks.find((x) => x.id === `${prefix}${i}`)?.count ?? 0,
+    }));
+    this.asking = true;
+    const go = (await this.options.askRetreat?.(left, a.side)) ?? true;
+    this.asking = false;
+    if (go) this.commit({ type: "retreat", stackId: a.id });
+  }
+
+  /** Why this side's hero cannot leave, or null when it can. */
+  private whyNoRetreat(side: BattleSide): string | null {
+    const s = this.state.sides[side];
+    if (s.hero === null) return "No hero leads this army";
+    if (s.canRetreat) return null;
+    const { battle } = this.setup;
+    return side === "defender" &&
+      (battle.kind === "town" || battle.townId !== undefined)
+      ? "The hero is inside the besieged town"
+      : "You own no town to go back to";
+  }
+
   private toggleAuto(): void {
     this.auto = !this.auto;
-    if (this.auto && this.pendingAction) {
-      this.commit(chooseAiAction(this.state));
-    }
+    this.script = null;
+    if (this.auto && this.pendingAction) this.commit("auto");
     this.refreshHud();
     this.updateHover();
   }
@@ -2127,6 +2212,7 @@ class BattleScreen {
       playerTurn,
       notTurnReason,
       canUndo: this.takeBackPoint() !== null,
+      noRetreat: this.whyNoRetreat(side),
       heartenSpend: this.heartenSpend,
       ...(heroName ? { heroName } : {}),
     };
@@ -2194,6 +2280,9 @@ class BattleScreen {
         return;
       case "undo":
         this.takeBack();
+        return;
+      case "retreat":
+        void this.retreat();
         return;
       case "hearten":
         this.heartenSpend = !this.heartenSpend;
@@ -3019,10 +3108,33 @@ class BattleScreen {
           ),
         );
       } else {
-        t.append(drawnIcon("wait"));
-        setTip(t, () =>
-          tipCard("Scheduled", [e.label, e.note ? `Set by ${e.note}.` : null]),
-        );
+        // An Appointment, a stack that gets up (due.ts).
+        const due = e.due;
+        const picture = due?.picture ?? null;
+        if (picture?.kind === "creature") {
+          const img = el("img", "bm-q-img");
+          img.src = creaturePortraitUrl(picture.id);
+          img.alt = "";
+          img.draggable = false;
+          t.append(img);
+        } else
+          t.append(
+            picture === null
+              ? drawnIcon("wait")
+              : iconElement("spell", picture.id, { framed: false }),
+          );
+        t.setAttribute("aria-label", due?.text ?? e.label);
+        setTip(t, () => tipCard(e.label, [due?.text ?? null]));
+        const on = due?.stackId ?? null;
+        if (on !== null) {
+          t.addEventListener("pointerenter", () => {
+            this.queueHover = on;
+          });
+          t.addEventListener("pointerleave", () => {
+            if (this.queueHover === on) this.queueHover = null;
+          });
+          t.addEventListener("click", () => this.flashStack(on));
+        }
       }
       return t;
     }

@@ -345,7 +345,7 @@ whole window; two things lie over it.
 | The rail at the foot, a general's carved parapet | everything a player can order |
 | A face in a gilded frame at each end | the two heroes, the attacker's at the left; a crystal with the mana left; the frame in the light belongs to the side that acts. An army without a hero hangs its banner there |
 | Brass discs | what every turn has: the spellbook, the Command, Wait, Defend |
-| Gold-lined compartments, two deep | the stack's abilities and pages, item acts, the catapult, the extra turn, Undo; at the right Auto, Speed, what happened (the scroll), help |
+| Gold-lined compartments, two deep | the stack's abilities and pages, item acts, the catapult, the extra turn, Undo, Retreat (a white flag); at the right Auto, Speed, what happened (the scroll), help |
 | The niche in the middle | the stack whose turn it is: face, health of the creature in front, count, shots, effects with the rounds they last; a press opens its full card |
 | The dark plaque | the status line: what a click does now, and under it the last thing that happened |
 | Parchment over the commands | a spell or an act being aimed: what it does, its choices, Echo and Fuel, the way back and the red way out |

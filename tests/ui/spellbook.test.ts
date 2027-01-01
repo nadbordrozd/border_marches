@@ -14,6 +14,7 @@ import { ICON_FRAMES } from "../../src/assets/icons.ts";
 import {
   bookPages,
   castable,
+  openingTab,
   pickKind,
   shortReason,
 } from "../../src/ui/spellbook.ts";
@@ -67,6 +68,17 @@ describe("the battle pages of the map's book", () => {
 });
 
 describe("the adventure book", () => {
+  it("opens on the spells there are (bead bzc.321.32)", () => {
+    const tab = (pages: string[], scrolls: string[] = []) => {
+      const s = learn(pages, scrolls);
+      return openingTab(bookPages(s, hero(s)));
+    };
+    expect(tab(["nettle"])).toBe("combat");
+    expect(tab([], ["jolt"])).toBe("combat");
+    expect(tab(["saved-hour", "nettle"])).toBe("adventure");
+    expect(tab([])).toBe("adventure");
+  });
+
   it("puts castable adventure pages first, then the greyed ones", () => {
     // Parley has no neutral stack in reach; Saved Hour can always save.
     const s = learn(["parley", "saved-hour", "nettle", "jolt"], []);

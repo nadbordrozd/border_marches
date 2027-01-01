@@ -2,6 +2,7 @@
  * Pure text helpers for the game screens: dates, costs, stack descriptions
  * and hover descriptions of map cells. No DOM here (unit-tested).
  */
+import { withThe } from "../data/artifacts.ts";
 import { currentAt, isSeaCell } from "../core/game/naval.ts";
 import { diagonalCost } from "../core/game/pathfinding.ts";
 import { CURRENT_STEP_COST, SEA_STEP_COST } from "../data/naval.ts";
@@ -98,6 +99,18 @@ export function creatureCount(creature: string, count: number): string {
 export function listWords(parts: readonly string[]): string {
   if (parts.length <= 1) return parts.join("");
   return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
+/** "the Sawmill and 2 Resource Piles": each name once. */
+export function guardedWords(names: readonly string[]): string {
+  return listWords(
+    [...new Set(names)].map((name) => {
+      const n = names.filter((x) => x === name).length;
+      return n === 1
+        ? withThe(name)
+        : `${n} ${name}${/s$/.test(name) ? "" : "s"}`;
+    }),
+  );
 }
 
 /** "a pack of 12 Goblins", "23 Goblins", "a lone Troll". */
@@ -231,7 +244,7 @@ export function describeCell(
         .map((id) => map.objects.find((o) => o.id === id))
         .filter((o): o is MapObject => o !== undefined)
         .map((o) => objectName(state, o));
-      lines.push(`Guards: ${names.join(", ")}.`);
+      lines.push(`Guards ${guardedWords(names)}.`);
     } else if (mobj?.data["pass"] === true) {
       lines.push("Guards a pass.");
     }

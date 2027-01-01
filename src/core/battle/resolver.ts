@@ -11,8 +11,9 @@
  *
  * Round limit (RULES_V2 1.12): the engine ends a battle after round 30 and
  * **the defender wins**; the attacker's (the hero's) stacks are reported as
- * 0 survivors: the hero failed to break the defence. A retreat is a loss
- * and the retreating army is lost (0 survivors).
+ * 0 survivors: the hero failed to break the defence. A retreat is a loss:
+ * `retreat` names the side, whose army the game then takes and whose hero it
+ * sends to the tavern (applyBattleResult); the counts say what had fallen.
  */
 
 import { creatureAbilities, getCreature } from "../../data/creatures.ts";
@@ -197,6 +198,7 @@ function armyFromGame(
       ? { magic: magicFromProfile(profile) }
       : {}),
     defenseBonus: side.defenseBonus,
+    ...(side.canRetreat === true ? { canRetreat: true } : {}),
     ...(profile !== undefined || morale !== 0
       ? {
           morale: Math.max(-3, Math.min(3, morale)),
@@ -312,7 +314,14 @@ export function gameResultFromEngine(
       defender,
     });
   }
-  if (result.reason === "retreat" || result.reason === "roundLimit") {
+  if (result.reason === "retreat")
+    return withMagic({
+      winner: result.winner,
+      attacker,
+      defender,
+      retreat: result.winner === "attacker" ? "defender" : "attacker",
+    });
+  if (result.reason === "roundLimit") {
     return withMagic(
       result.winner === "defender"
         ? { winner: "defender", attacker: attacker.map(() => 0), defender }

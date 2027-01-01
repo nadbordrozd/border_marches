@@ -7,8 +7,10 @@ import type { AiMode, AiOptions } from "./ai.ts";
 import { autoDeploy } from "./deploy.ts";
 import { applyAction } from "./engine.ts";
 import { ROUND_LIMIT } from "./resolve.ts";
+import { hasRule, ruleUsed } from "./rules.ts";
 import { createBattle } from "./setup.ts";
 import type {
+  BattleAction,
   BattleEvent,
   BattleSetup,
   BattleSide,
@@ -36,6 +38,11 @@ export interface AutoBattleOptions {
    * picks "fast" for the battles no human watches).
    */
   readonly ai?: AiMode;
+  /**
+   * A player's side, whose scrolls are theirs to spend (bead bzc.321.32):
+   * the AI casts none of them unless they turn a lost fight.
+   */
+  readonly thrifty?: BattleSide;
 }
 
 export interface StackOutcome {
@@ -130,35 +137,107 @@ export interface AutoPlayResult {
   readonly state: BattleState;
   readonly events: readonly BattleEvent[];
   readonly result: BattleResult;
+  /** What was done, in order: applied to the start it gives the same end. */
+  readonly actions: readonly BattleAction[];
+}
+
+/** Whether casting a scroll now would cost `side` the scroll. */
+function spendsScrolls(state: BattleState, side: BattleSide): boolean {
+  const scrolls = state.sides[side].magic?.scrolls ?? [];
+  return (
+    scrolls.length > 0 &&
+    !hasRule(state, side, "scrolls-kept") &&
+    (!hasRule(state, side, "first-scroll-kept") ||
+      ruleUsed(state, side, "first-scroll-kept"))
+  );
+}
+
+/** The board as the AI sees it while `side` leaves its scrolls in the case. */
+function scrollsAside(state: BattleState, side: BattleSide): BattleState {
+  const mine = state.sides[side];
+  if (mine.magic === null || !spendsScrolls(state, side)) return state;
+  return {
+    ...state,
+    sides: {
+      ...state.sides,
+      [side]: { ...mine, magic: { ...mine.magic, scrolls: [] } },
+    },
+  };
 }
 
 /**
  * Plays both sides with the AI from any state until a side is eliminated or
  * `maxRounds` full rounds have been played. Same state in, same result out.
+ * With a `thrifty` side it is fought without that side's scrolls first, and
+ * with them only where they turn a defeat: one battle, seldom two.
  */
 export function autoPlay(
   state: BattleState,
   options: AutoBattleOptions = {},
 ): AutoPlayResult {
+  const turns = autoPlayTurns(state, options);
+  for (;;) {
+    const turn = turns.next();
+    if (turn.done === true) return turn.value;
+  }
+}
+
+/** {@link autoPlay}, an action at a time: a page that plays it stays awake. */
+export function* autoPlayTurns(
+  state: BattleState,
+  options: AutoBattleOptions = {},
+): Generator<undefined, AutoPlayResult> {
+  const { thrifty } = options;
+  if (thrifty !== undefined && holdsScrolls(state, thrifty)) {
+    const kept = yield* playOut(state, options, thrifty);
+    if (kept.result.winner === thrifty) return kept;
+    // Scrolls are spent to win, not to lose a little better.
+    const used = yield* playOut(state, options, null);
+    return used.result.winner === thrifty ? used : kept;
+  }
+  return yield* playOut(state, options, null);
+}
+
+/** Whether `side` has scrolls in its case. */
+export function holdsScrolls(state: BattleState, side: BattleSide): boolean {
+  return (state.sides[side].magic?.scrolls.length ?? 0) > 0;
+}
+
+function* playOut(
+  state: BattleState,
+  options: AutoBattleOptions,
+  aside: BattleSide | null,
+): Generator<undefined, AutoPlayResult> {
   const maxRounds = options.maxRounds ?? ROUND_LIMIT;
   // The fast mode reuses strike rates across the battle's decisions.
   const mode = options.ai ?? "full";
   const ai: AiOptions =
     mode === "fast" ? { mode, memo: createAiMemo() } : { mode };
   const events: BattleEvent[] = [];
+  const actions: BattleAction[] = [];
   let cur = state;
   while (cur.winner === null) {
     if (cur.round > maxRounds) {
-      return { state: cur, events, result: battleResult(cur, "roundLimit") };
+      return {
+        state: cur,
+        events,
+        result: battleResult(cur, "roundLimit"),
+        actions,
+      };
     }
-    const step = applyAction(cur, chooseAiAction(cur, ai));
+    const seen = aside === null ? cur : scrollsAside(cur, aside);
+    const action = chooseAiAction(seen, ai);
+    actions.push(action);
+    const step = applyAction(cur, action);
     events.push(...step.events);
     cur = step.state;
+    yield;
   }
   return {
     state: cur,
     events,
     result: battleResult(cur, cur.endReason ?? "eliminated"),
+    actions,
   };
 }
 

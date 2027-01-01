@@ -663,5 +663,107 @@
         "height": 72
       }
     ]
+  },
+  "retreat-a": {
+    "id": "retreat-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c872b276-e51a-4a5c-99c9-423b395ab084",
+    "submittedAt": "2027-01-01T17:46:27.244Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One big plain white flag of surrender waving from a short brown wooden pole, the pole at the left, the cloth blowing to the right with two soft folds. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32691,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One big plain white flag of surrender waving from a short brown wooden pole, the pole at the left, the cloth blowing to the right with two soft folds. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T17:46:27.248Z",
+    "candidates": [
+      {
+        "file": "retreat-a-0.png",
+        "sha256": "daad1dbf566eee95bc27cd78b6e89bc9961d602751833a93c9b0fc97d66adcdf",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "retreat-b": {
+    "id": "retreat-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d3b12ac2-78b7-4efe-8311-39e61cb4dddb",
+    "submittedAt": "2027-01-01T17:46:32.168Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One big plain white flag of surrender waving from a short brown wooden pole, the pole at the left, the cloth blowing to the right with two soft folds. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32692,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One big plain white flag of surrender waving from a short brown wooden pole, the pole at the left, the cloth blowing to the right with two soft folds. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T17:46:32.170Z",
+    "candidates": [
+      {
+        "file": "retreat-b-0.png",
+        "sha256": "26e87501fe6aaa543f498fb64292864a316a93fc01a57e335524f0db101b66d1",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "retreat-c": {
+    "id": "retreat-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f36fda90-4e2d-463a-9c45-a35fea69271f",
+    "submittedAt": "2027-01-01T17:46:36.258Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One torn plain white cloth tied to a slanted brown stick, a flag of surrender, the cloth large and bright. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32693,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One torn plain white cloth tied to a slanted brown stick, a flag of surrender, the cloth large and bright. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T17:46:36.260Z",
+    "candidates": [
+      {
+        "file": "retreat-c-0.png",
+        "sha256": "293c8c67840be1553cefa18c709bbc507eafb638b1f6f5d898ad0d3913234229",
+        "width": 32,
+        "height": 32
+      }
+    ]
   }
 }
