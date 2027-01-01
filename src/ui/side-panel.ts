@@ -102,11 +102,10 @@ export function townRow(
 // ------------------------------------------------------------ town picture
 
 /**
- * The town tile's picture box (bead bzc.94): three tiles to a row in the
- * 320-340 px panel, 3:2 like the town sprites. The tile may come out a
- * few pixels wider; the sprite stays centred in it.
+ * The town tile's picture box (bead bzc.94): three to a row in the
+ * 320 px panel, inside a gold line.
  */
-export const TOWN_THUMB = { w: 92, h: 54 } as const;
+export const TOWN_THUMB = { w: 88, h: 50 } as const;
 
 /** Where the town sprite sits in the picture box, in CSS pixels. */
 export interface ThumbPlacement {
@@ -147,106 +146,11 @@ export function townThumbPlacement(
   };
 }
 
+/** The commands of the panel, as src/assets/painted-ui.ts names them. */
+export type SideCommand =
+  "next" | "kingdom" | "spells" | "dig" | "log" | "menu";
+
 // ------------------------------------------------------------ glyphs
-
-/** The side panel's button glyphs. */
-export type SideGlyph =
-  "next" | "kingdom" | "spells" | "dig" | "log" | "menu" | "sheet" | "end";
-
-/**
- * 8x8 pixel glyphs, drawn in code in the button's text colour ('#' is a
- * pixel). Shown at 2x, so every pixel stays a crisp 2x2 block.
- */
-export const GLYPHS: Readonly<Record<SideGlyph, readonly string[]>> = {
-  // Two arrowheads: on to the next hero.
-  next: [
-    "........",
-    "#...#...",
-    "##..##..",
-    "###.###.",
-    "########",
-    "###.###.",
-    "##..##..",
-    "#...#...",
-  ],
-  // A crown.
-  kingdom: [
-    "........",
-    "#..##..#",
-    "##.##.##",
-    "########",
-    "########",
-    ".######.",
-    "........",
-    ".######.",
-  ],
-  // An open book.
-  spells: [
-    "........",
-    "###..###",
-    "#..##..#",
-    "#..##..#",
-    "#..##..#",
-    "#..##..#",
-    "###..###",
-    "...##...",
-  ],
-  // A spade, blade down-left.
-  dig: [
-    "......##",
-    ".....###",
-    "....##..",
-    "...##...",
-    ".###....",
-    "#####...",
-    "####....",
-    ".##.....",
-  ],
-  // A rolled scroll with lines.
-  log: [
-    ".######.",
-    "#.#....#",
-    ".#.###.#",
-    "..#....#",
-    "..#.##.#",
-    "..#....#",
-    "..######",
-    "........",
-  ],
-  // Three bars.
-  menu: [
-    "........",
-    "########",
-    "........",
-    "########",
-    "........",
-    "########",
-    "........",
-    "........",
-  ],
-  // A bust: the hero sheet.
-  sheet: [
-    "..####..",
-    ".######.",
-    ".######.",
-    "..####..",
-    "........",
-    ".######.",
-    "########",
-    "########",
-  ],
-  // An hourglass: end the day.
-  end: [
-    "########",
-    ".#....#.",
-    "..#..#..",
-    "...##...",
-    "..#..#..",
-    ".#.##.#.",
-    "########",
-    "........",
-  ],
-};
 
 /** Horizontal pixel runs of a glyph: [x, y, length]. */
 export function glyphRuns(
@@ -269,11 +173,6 @@ export function glyphRuns(
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-
-/** A glyph as an inline SVG at `scale` px per pixel, in currentColor. */
-export function glyph(name: SideGlyph, scale = 2): SVGSVGElement {
-  return pixelGlyph(GLYPHS[name], scale);
-}
 
 /** Square pixel rows ('#' is a pixel) as an inline SVG, in currentColor. */
 export function pixelGlyph(rows: readonly string[], scale = 2): SVGSVGElement {

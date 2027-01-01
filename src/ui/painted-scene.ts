@@ -141,6 +141,54 @@ export function flicker(
   };
 }
 
+/**
+ * Lays a picture behind `node`, or round it as a frame of any size; how it
+ * repeats and how wide its slices are is the stylesheet's. Set on the
+ * element, as a stylesheet's url() is relative to the stylesheet.
+ */
+export function dressed<T extends HTMLElement>(
+  node: T,
+  picture: PaintedPicture,
+  how: "behind" | "round" = "behind",
+): T {
+  const url = `url("${paintedUrl(picture, import.meta.env.BASE_URL)}")`;
+  if (how === "behind") node.style.backgroundImage = url;
+  else node.style.borderImageSource = url;
+  return node;
+}
+
+/**
+ * Calls `then` at the player's first real move on a window that just opened:
+ * the pointer moved, pressed, or a key. Cards given to its parts only then do
+ * not open by themselves over whatever happens to lie under a resting mouse.
+ */
+export function atFirstMove(box: HTMLElement, then: () => void): void {
+  let at: { x: number; y: number } | null = null;
+  const stop = new AbortController();
+  const on = (e: Event): void => {
+    if (e.type === "pointermove" && e instanceof PointerEvent) {
+      const here = { x: e.clientX, y: e.clientY };
+      // A window that opens under the pointer sends a move that is none.
+      const still = at === null || (at.x === here.x && at.y === here.y);
+      at ??= here;
+      if (still) return;
+    }
+    stop.abort();
+    then();
+    // What the pointer is on by now has been entered without its card.
+    if (e.type === "pointermove" && e instanceof PointerEvent)
+      e.target?.dispatchEvent(new PointerEvent("pointerover", e));
+  };
+  const how = { capture: true, signal: stop.signal };
+  for (const type of ["pointermove", "pointerdown", "keydown"])
+    window.addEventListener(type, on, how);
+  new MutationObserver((_, watch) => {
+    if (box.isConnected) return;
+    stop.abort();
+    watch.disconnect();
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
 /** The faction's room, as wide as the window. */
 function roomOf(faction: string): HTMLElement {
   const { wall, left, right } = sceneRoom(faction);

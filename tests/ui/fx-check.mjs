@@ -390,6 +390,10 @@ async function mapAndUi() {
       void game(`click(${t.x}, ${t.y})`);
       const clip = pos ? { x: 0, y: 0, width: W, height: H } : undefined;
       await burstShots("map-pickup", 10, 70, clip);
+      // A chest asks what to take from it.
+      await evaluate(
+        "document.querySelector('.gm-modal-buttons .gm-primary')?.click()",
+      );
       await idle();
       await shot("map-pickup-after");
     } else note("  no pickup in reach today");
@@ -496,7 +500,7 @@ async function mapAndUi() {
       "const h = s.heroes.find((x) => x.owner === 0 && x.alive); h.pendingLevelUps = 1; h.levelUpStep = 'skill';",
     );
     await continueSaved();
-    await waitFor("document.querySelector('.hs-card')", "draft");
+    await waitFor("document.querySelector('.lu-card')", "draft");
     for (const t of [0, 120, 240, 360, 520])
       await frameAt(`map-levelup-cards-${t}ms`, t);
   }

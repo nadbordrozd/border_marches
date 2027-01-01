@@ -371,6 +371,54 @@ export const BUILDER_PICTURES: readonly PaintedPicture[] = [
   WAR_TABLE.start,
 ];
 
+// ------------------------------------------------------------ the level-up
+
+function level(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/level-up/${name}.webp`, w, h };
+}
+
+/** A new level: the hero's side of the cabinet, and its three arches. */
+export const LEVEL_UP = {
+  cabinet: level("cabinet", 936, 594),
+  skill: level("card-skill", 224, 520),
+  feat: level("card-feat", 224, 520),
+  vow: level("card-vow", 224, 520),
+} as const;
+
+export const LEVEL_UP_PICTURES: readonly PaintedPicture[] = [
+  ...Object.values(LEVEL_UP),
+  TAVERN.frame,
+  ...Object.values(STAT_EMBLEMS),
+];
+
+// ------------------------------------------- the adventure map's side panel
+
+function realm(name: string, w: number, h: number): PaintedPicture {
+  return { path: `assets/ui/side-panel/${name}.webp`, w, h };
+}
+
+/** The carved piece round the adventure map: the panel and the bar. */
+export const SIDE_PANEL = {
+  /** Oak boards behind a gilded post, repeating downwards. */
+  wood: realm("wood", 320, 346),
+  rail: realm("rail", 320, 14),
+  /** The bar under the map, repeating sideways. */
+  bar: realm("bar", 520, 44),
+  crown: realm("crown", 320, 60),
+  /** A dark field in a gold line; a frame of any size (border-image 5). */
+  cell: realm("cell", 42, 41),
+  /** A place with no hero in it, and one with no town. */
+  door: realm("door", 66, 50),
+  shutters: realm("shutters", 90, 52),
+  end: realm("end", 296, 72),
+  next: realm("next", 32, 32),
+  kingdom: realm("kingdom", 32, 32),
+  spells: realm("spells", 32, 32),
+  dig: realm("dig", 32, 32),
+  log: realm("log", 32, 32),
+  menu: realm("menu", 32, 32),
+} as const;
+
 /** The treasure map of the obelisks (src/ui/treasure-map.ts). */
 export const TREASURE_MAP = {
   sheet: { path: "assets/ui/treasure-map/sheet.webp", w: 960, h: 645 },
@@ -428,6 +476,8 @@ export const PAINTED_PICTURES: readonly PaintedPicture[] = [
   ...Object.values(MARKET_GOODS),
   ...TOWN_ART_FACTIONS.map(marketAwning),
   ...Object.values(BUILDER),
+  ...Object.values(LEVEL_UP),
+  ...Object.values(SIDE_PANEL),
 ];
 
 export function paintedUrl(picture: PaintedPicture, base: string): string {

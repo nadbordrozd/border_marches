@@ -26,7 +26,6 @@ import {
   artifactTipCard,
   fitNote,
   itemCard,
-  offerCard,
   paintSlotFits,
   skillTipCard,
   slotFits,
@@ -344,27 +343,5 @@ describe("every reward and offer dialog carries its inspect cards", () => {
     );
     expect(next.gained).toEqual([buys[0]!.item]);
     expect(m.gained).toEqual([]);
-  });
-
-  it("level-up: each skill option shows every rank and a details card", () => {
-    const h = wearer();
-    h.skills = [{ id: "bulwark", rank: 1 }] as HeroState["skills"];
-    const up = node(
-      offerCard({ kind: "upgrade", skill: "bulwark", rank: 2 }, h),
-    );
-    expect(up.dataset["offer"]).toBe("skill:bulwark");
-    const ranks = findSkill("bulwark")!.ranks;
-    expect(up.one("hs-card-ranks")!.children.length).toBe(ranks.length);
-    for (const r of ranks) expect(up.textContent).toContain(r.text);
-    expect(up.textContent).toContain("You hold Basic now.");
-    const details = up.one("hs-card-details")!;
-    expect(details.dataset["inspect"]).toBe("details");
-    expect(details.hasAttribute("data-tip")).toBe(true);
-    const fresh = node(offerCard({ kind: "new", skill: "riposte" }, h));
-    expect(fresh.one("hs-card-ranks")!.children.length).toBe(
-      findSkill("riposte")!.ranks.length,
-    );
-    const stat = node(offerCard({ kind: "stat", stat: "power" }, h));
-    expect(stat.one("hs-card-details")).toBeDefined();
   });
 });

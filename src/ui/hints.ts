@@ -386,8 +386,8 @@ export function nextActionHint(
         h.alive && h.owner === player && h.id !== hero.id && h.mp >= SPENT_MP,
     );
     return others
-      ? `${hero.name} is tired. H selects the next hero; E ends the turn.`
+      ? "Tired for today. H selects the next hero; E ends the turn."
       : "Every hero has moved. Press E to end the turn.";
   }
-  return `Click the map to plan ${hero.name}'s path; hover anything for details.`;
+  return "Click to plan a path; hover for details.";
 }

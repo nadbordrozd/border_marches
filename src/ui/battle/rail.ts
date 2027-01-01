@@ -10,8 +10,7 @@
  */
 import { conditionIconId, conditionKind } from "../../core/battle/index.ts";
 import type { BattleSide, BattleStack } from "../../core/battle/index.ts";
-import { BATTLE_RAIL, paintedUrl } from "../../assets/painted-ui.ts";
-import type { PaintedPicture } from "../../assets/painted-ui.ts";
+import { BATTLE_RAIL } from "../../assets/painted-ui.ts";
 import { fitZoom } from "../../render/battle/geometry.ts";
 import { badgeOrder, pipOf } from "../../render/battle/grammar-view.ts";
 import { creaturePortraitUrl } from "../../render/battle/assets.ts";
@@ -19,9 +18,12 @@ import { heroPicture } from "../../assets/unit-art.ts";
 import { el } from "../dom.ts";
 import { heroFace, heroStory, specialLine } from "../hero-portrait.ts";
 import { iconElement } from "../icons.ts";
+import { dressed as dress } from "../painted-scene.ts";
 import { setTip, tipCard } from "../tooltip.ts";
 import { creatureName } from "./preview.ts";
 import "./rail.css";
+
+export { dress };
 
 /** What the rail covers of the window, in its own pixels. */
 const RAIL_H = 110;
@@ -65,22 +67,6 @@ export function railFit(w: number, h: number, dpr = 1): RailFit {
     if (fitZoom(w, h - fit.height, dpr) === field) return fit;
   }
   return plain;
-}
-
-/**
- * Puts a picture of the rail behind an element, or round it as its frame;
- * the size or the slices are the stylesheet's. Inline: a stylesheet's url()
- * is relative to the stylesheet (dom.ts paintBehind).
- */
-export function dress<T extends HTMLElement>(
-  node: T,
-  picture: PaintedPicture,
-  how: "behind" | "round" = "behind",
-): T {
-  const url = `url("${paintedUrl(picture, import.meta.env.BASE_URL)}")`;
-  if (how === "behind") node.style.backgroundImage = url;
-  else node.style.borderImageSource = url;
-  return node;
 }
 
 /** Who leads a side, for its end of the rail. */

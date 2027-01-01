@@ -438,3 +438,69 @@ state.
 colours, chooses every building at every level (no word may leave its tile, the
 scroll, the plaque or the price) and measures the contrast of every word with
 the picture under it (at least 4.5).
+
+## The level-up
+
+`src/ui/level-up.ts`, set `art/sets/level-up`, layout `art/ui/level-up.json`:
+the hero's side of the travelling cabinet, 936x594 over the dimmed map, and
+three arches of 224x520.
+
+| Thing | Means |
+| --- | --- |
+| The portrait, its name on brass | who; the life is in the card |
+| Six small cells | the skills held; the cell that the arch under the pointer fills or raises is lit |
+| Four discs | the stats; what grew with this level is lit, with its `+1` |
+| A blue arch, a green one, a plum one | a skill (or a stat), a feat, a vow |
+| The studs | the rank after the choice, the newest one in the light |
+| The sheet | what the hero gains **now**; a vow also what it forbids, in red |
+
+- **The arch is the button.** One press takes it: 1, 2, 3, or the arrows and
+  Enter. Enter alone takes nothing: a level is for good.
+- The sentence is `skillGain`, `featGain` and `vowPrice` in
+  `src/data/gains.ts`: one sentence of at most 14 words (a vow's price 10),
+  no ranks by name, no pattern. A new skill needs three lines there; a new
+  feat needs one when its rule is longer than that (`level-up.test.ts` says
+  so). The whole rule, with the other ranks, is the card on hover.
+- No card opens by itself under a resting mouse: the parts get theirs at the
+  first real move (`atFirstMove` in `painted-scene.ts`).
+- The upper right corner of the velvet is free, for a mark such as "this
+  brings a mighty feat nearer".
+
+`node tests/ui/realm-check.mjs --only=level` opens it, takes an arch by mouse
+and keys, and puts every skill, rank, feat and vow on an arch: no word may
+leave its sheet, and every word has a contrast of at least 4.5
+(`tests/ui/contrast.mjs`).
+
+## The adventure map's side panel and bar
+
+`buildSide` and the `render...` methods of `src/ui/game.ts`, styles
+`src/ui/side-panel.css`, set `art/sets/side-panel` (nine small pictures),
+layout `art/ui/side-panel.json`. One carved piece of the battle rail's woods
+round two sides of the map. It is always in view: dark oak, thin gold, and
+one loud thing, the plaque.
+
+| From the top | Means |
+| --- | --- |
+| The crown (from 960 px of height) | the realm's name and colour |
+| The framed map | takes what height is left, 122 to 292 px |
+| Eight places for heroes | a face between moves (green) and mana (blue); gold light: chosen; grey: tired; a green `+`: a level waits; a shut door: room for another |
+| Six places for towns (nine in a tall window from the seventh town) | the town as it stands, how many wait to be hired, `Build`, the name; shutters: room for more |
+| The portrait | a press opens the hero's own screen; the player's colour round it |
+| Beside and under it | name, class, the thin gold way to the next level, four stats, moves and mana, the army |
+| Six pictures, the treasure map as the seventh | the commands; name, key and use in the card |
+| The red plaque | End turn; on another player's turn it rests and says whose |
+
+- **Fixed places.** Every row has its place whether it is full or not, so
+  nothing below ever moves; the panel does not scroll from 690 px of height.
+- **The panel is 320 px wide at every size** and the bar 44 px high: the map
+  has 22 px more than before.
+- A gold line round a dark field (`cell`) frames everything, at any size, as a
+  `border-image` of 5 px; `dressed` in `painted-scene.ts` lays it on.
+- Names stand whole: every named hero's fits its box, on two lines if it must,
+  and the bar's own lines name no hero. The check tries them all.
+- A frame belongs to the bar, not to what stands in it: a town's header shows
+  the same resources without one.
+
+`node tests/ui/realm-check.mjs --only=side` looks at the first day, six heroes
+with six towns, another player's turn and a player without a town: no cut
+word, no scrolling, every command by its picture, its card, and contrast.

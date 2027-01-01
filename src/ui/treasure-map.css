@@ -192,29 +192,3 @@
   min-height: 34px;
   white-space: nowrap;
 }
-
-/* ------------------------------------------------- the side panel's button */
-
-.gm-end-row {
-  display: flex;
-  gap: 6px;
-}
-
-.gm-end-row > .gm-end-turn {
-  flex: 1;
-}
-
-.gm-treasure-btn {
-  position: relative;
-  flex: none;
-  width: 64px;
-  padding: 0 4px;
-}
-
-.gm-treasure-btn[hidden] {
-  display: none;
-}
-
-.gm-treasure-icon {
-  flex: none;
-}

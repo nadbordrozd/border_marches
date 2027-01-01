@@ -1,0 +1,308 @@
+{
+  "next-a": {
+    "id": "next-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b7e45813-3f9b-4814-b55d-7848e141cd17",
+    "submittedAt": "2027-01-01T15:42:09.050Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One brown galloping riding horse with a red saddle blanket and no rider, seen from the side, running to the right. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32721,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One brown galloping riding horse with a red saddle blanket and no rider, seen from the side, running to the right. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:09.052Z",
+    "candidates": [
+      {
+        "file": "next-a-0.png",
+        "sha256": "689cdd35ac36add1dd41322a6702c68541133a37addd5f98aba1c819cefc48bc",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "kingdom-a": {
+    "id": "kingdom-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-fb92433b-805f-451d-9f13-e967c81b7b34",
+    "submittedAt": "2027-01-01T15:42:14.265Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One big golden royal crown with red velvet inside and three round jewels, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32722,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One big golden royal crown with red velvet inside and three round jewels, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:14.266Z",
+    "candidates": [
+      {
+        "file": "kingdom-a-0.png",
+        "sha256": "a78725243d7d9b533713338bcec713c59a001f6c3f5d59394ff6016d00379911",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "spells-a": {
+    "id": "spells-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-53f95375-6457-4672-883e-61d24b25ed85",
+    "submittedAt": "2027-01-01T15:42:18.877Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One thick closed purple leather spellbook with gold corners, a gold clasp and a big gold star on its cover, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32723,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One thick closed purple leather spellbook with gold corners, a gold clasp and a big gold star on its cover, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:18.878Z",
+    "candidates": [
+      {
+        "file": "spells-a-0.png",
+        "sha256": "8d31666737256e2b6933fc9e86c56086263c470bdda1ab118a12391c9fc38b33",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "dig-a": {
+    "id": "dig-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-49bea7aa-e804-4751-b4b2-79961d3f0034",
+    "submittedAt": "2027-01-01T15:42:22.836Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One sturdy spade with a wooden handle and a steel blade, stuck upright in a small heap of brown earth. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32724,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One sturdy spade with a wooden handle and a steel blade, stuck upright in a small heap of brown earth. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:22.837Z",
+    "candidates": [
+      {
+        "file": "dig-a-0.png",
+        "sha256": "32a7850f51e4b0ac9c97e02ca7e7fef9683ec0d611f9142f57d5a3a51740c20d",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "log-a": {
+    "id": "log-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-138fede5-e7a0-4706-999c-729bc657dec5",
+    "submittedAt": "2027-01-01T15:42:27.410Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One small rolled-open cream parchment scroll with curled ends and a white feather quill lying across it. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32725,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One small rolled-open cream parchment scroll with curled ends and a white feather quill lying across it. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:27.412Z",
+    "candidates": [
+      {
+        "file": "log-a-0.png",
+        "sha256": "e94da37189b5a03a2a24d20191e4e1795e47d5e75b88df6029d3c14ab9367ec3",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "menu-a": {
+    "id": "menu-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-018c20b0-49e1-4b1f-a147-6e11ccfd2cf1",
+    "submittedAt": "2027-01-01T15:42:32.187Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One big round brass cogwheel with eight thick teeth and a round hole in its middle, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32726,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One big round brass cogwheel with eight thick teeth and a round hole in its middle, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:32.189Z",
+    "candidates": [
+      {
+        "file": "menu-a-0.png",
+        "sha256": "39b0aba4a550b7f3d134bf15c7f895cf1886a17c0e9510813df17f57d8b71e29",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "spells-b": {
+    "id": "spells-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-67587716-0753-46a6-a3a9-66ff9e4a3b01",
+    "submittedAt": "2027-01-01T15:42:55.369Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One thick closed purple leather spellbook with gold corners, a gold clasp and a big gold star on its cover, seen from the front. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32731,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One thick closed purple leather spellbook with gold corners, a gold clasp and a big gold star on its cover, seen from the front. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:55.374Z",
+    "candidates": [
+      {
+        "file": "spells-b-0.png",
+        "sha256": "138a9e5119ca9dc03f6ca054c950833307a132915533358c6ba4a07d126d8bce",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "dig-b": {
+    "id": "dig-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d08a2369-5ffa-421a-9d9a-dcc1f95ec3eb",
+    "submittedAt": "2027-01-01T15:42:59.766Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One sturdy spade with a wooden handle and a steel blade, stuck upright in a small heap of brown earth. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32732,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One sturdy spade with a wooden handle and a steel blade, stuck upright in a small heap of brown earth. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:42:59.768Z",
+    "candidates": [
+      {
+        "file": "dig-b-0.png",
+        "sha256": "9391932c9da4dcebf6aa72cd2fcb2066efa3d9cf5a37c3298a7a4ec4740604d2",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "menu-b": {
+    "id": "menu-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d4f624c3-d6bc-4bcf-95b5-3fccf204af61",
+    "submittedAt": "2027-01-01T15:43:04.124Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One big round shining golden cogwheel with eight thick teeth and a round hole in its middle, seen from the front. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 32733,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One big round shining golden cogwheel with eight thick teeth and a round hole in its middle, seen from the front. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text"
+    },
+    "at": "2027-01-01T15:43:04.126Z",
+    "candidates": [
+      {
+        "file": "menu-b-0.png",
+        "sha256": "ef43f1ef1bd878f69d5a48ddbdcdc7823533965bf79bbc20c2e1a4592b0f6f91",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  }
+}

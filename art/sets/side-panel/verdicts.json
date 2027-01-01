@@ -1,0 +1,47 @@
+{
+  "next-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a horse at a gallop: on to the next hero",
+    "at": "2027-01-01T15:44:23.585Z"
+  },
+  "kingdom-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a crown, clear at 32 px",
+    "at": "2027-01-01T15:44:23.695Z"
+  },
+  "spells-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the same purple book as on the hero screen, no glow",
+    "at": "2027-01-01T15:44:23.806Z"
+  },
+  "dig-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a spade in earth, clean outline",
+    "at": "2027-01-01T15:44:23.918Z"
+  },
+  "log-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "scroll and quill, clear",
+    "at": "2027-01-01T15:44:24.026Z"
+  },
+  "menu-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a golden cog that shows on the dark cell",
+    "at": "2027-01-01T15:44:24.154Z"
+  },
+  "spells-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a light patch behind the book",
+    "at": "2027-01-01T15:44:24.292Z"
+  },
+  "dig-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a sun that is no part of a spade",
+    "at": "2027-01-01T15:44:24.415Z"
+  },
+  "menu-a#0": {
+    "verdict": "REJECTED",
+    "notes": "too dark on the dark cell",
+    "at": "2027-01-01T15:44:24.541Z"
+  }
+}

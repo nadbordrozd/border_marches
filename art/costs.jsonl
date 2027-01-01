@@ -1970,3 +1970,17 @@
 {"at":"2026-12-31T14:00:09.730Z","set":"market-screen","id":"awning-candy-a","endpoint":"create-image-pixen","usd":0.00593121165699429}
 {"at":"2026-12-31T14:00:19.629Z","set":"market-screen","id":"awning-dwarves-a","endpoint":"create-image-pixen","usd":0.005932001564237807}
 {"at":"2026-12-31T14:00:29.645Z","set":"market-screen","id":"awning-lost-world-a","endpoint":"create-image-pixen","usd":0.005928509367836846}
+{"at":"2026-12-31T19:14:43.772Z","set":"level-up","id":"card-a","endpoint":"create-image-pixen","usd":0.005989213122261895}
+{"at":"2026-12-31T19:14:56.487Z","set":"level-up","id":"card-b","endpoint":"create-image-pixen","usd":0.006281506935755412}
+{"at":"2026-12-31T19:15:07.564Z","set":"level-up","id":"sun-a","endpoint":"create-image-pixen","usd":0.006078824228710599}
+{"at":"2026-12-31T19:19:30.726Z","set":"level-up","id":"card-green-a","endpoint":"create-image-pixen","usd":0.0060635186301337355}
+{"at":"2026-12-31T19:19:42.613Z","set":"level-up","id":"card-plum-a","endpoint":"create-image-pixen","usd":0.006159662140740289}
+{"at":"2027-01-01T15:42:09.053Z","set":"side-panel","id":"next-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:42:14.266Z","set":"side-panel","id":"kingdom-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:42:18.878Z","set":"side-panel","id":"spells-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:42:22.837Z","set":"side-panel","id":"dig-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:42:27.412Z","set":"side-panel","id":"log-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:42:32.189Z","set":"side-panel","id":"menu-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:42:55.375Z","set":"side-panel","id":"spells-b","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:42:59.769Z","set":"side-panel","id":"dig-b","endpoint":"create-image-pixen","usd":null}
+{"at":"2027-01-01T15:43:04.126Z","set":"side-panel","id":"menu-b","endpoint":"create-image-pixen","usd":null}

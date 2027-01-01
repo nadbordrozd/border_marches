@@ -74,6 +74,8 @@ const GATE = [
   // A guarded thing says so, and a find is shown, worn, swapped or kept.
   ["discovery", "discovery-check", "--size=1280x800,1024x768t"],
   ["fight-price", "fight-price-check", "--size=1280x800,1024x768t"],
+  // The level-up, and the map's side panel on the first day and with six of all.
+  ["realm", "realm-check", "--size=1440x900,1024x768t"],
   // The torn map with one, half and all its pieces, and a rumour's ring.
   ["treasure", "treasure-check", "--size=1280x800,1920x1080,1024x768t"],
   // After a battle: the level, the spoils, where a beaten hero is, what next.

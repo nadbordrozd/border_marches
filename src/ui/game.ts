@@ -13,7 +13,9 @@ import {
   BATTLE_RAIL,
   bookPictures,
   heroScenePictures,
+  LEVEL_UP_PICTURES,
   PARCHMENT,
+  SIDE_PANEL,
   TREASURE_MAP,
 } from "../assets/painted-ui.ts";
 import {
@@ -115,7 +117,6 @@ import {
   el,
   img,
   kbd,
-  keyButton,
   modal,
   modalOpen,
   onModalChange,
@@ -175,17 +176,14 @@ import {
   type VisitResult,
 } from "./visit-results.ts";
 import { heroArt, heroPicture } from "../assets/unit-art.ts";
-import {
-  levelUpDialog,
-  openHeroScreen,
-  type HeroScreenHost,
-} from "./hero-screen.ts";
+import { openHeroScreen, type HeroScreenHost } from "./hero-screen.ts";
+import { levelUpDialog } from "./level-up.ts";
 import {
   heroFace,
   heroPortraitFrame,
   preloadHeroPortraits,
 } from "./hero-portrait.ts";
-import { preloadPainted } from "./painted-scene.ts";
+import { dressed, painted, preloadPainted } from "./painted-scene.ts";
 import { openMeeting } from "./meeting.ts";
 import {
   heroCard,
@@ -195,7 +193,8 @@ import {
   townCard,
 } from "./map-card.ts";
 import { Minimap } from "./minimap.ts";
-import { glyph, heroRow, townRow, type SideGlyph } from "./side-panel.ts";
+import { heroRow, townRow, type SideCommand } from "./side-panel.ts";
+import "./side-panel.css";
 import { iconElement } from "./icons.ts";
 import { PRIMARY_STATS, STAT_NAMES } from "../data/effects.ts";
 import { browserStorage, deleteSave, readSave, saveGame } from "./save.ts";
@@ -399,6 +398,7 @@ class GameScreen {
   private readonly bar = el("div.gm-bar");
   private readonly side = el("aside.gm-side");
   private readonly turnPanel = el("div.gm-turn");
+  private readonly endButton = el("button.gm-end-turn");
   private readonly heroList = el("div.gm-hero-list");
   private readonly heroPanel = el("div.gm-hero-panel");
   private readonly townPanel = el("div.gm-town-panel");
@@ -421,11 +421,10 @@ class GameScreen {
     if (!this.finished && !this.busy) this.showPlan();
   });
   private objectsSig = "";
-  private readonly treasureButton = keyButton(
+  private readonly treasureButton = button(
     "",
-    "P",
     () => void this.treasureMap(),
-    "gm-btn gm-treasure-btn",
+    "gm-treasure-btn",
   );
   /** The planned destination and its path. */
   private plan: { x: number; y: number; path: Path } | null = null;
@@ -573,6 +572,7 @@ class GameScreen {
         TREASURE_MAP.sheet,
         TREASURE_MAP.cross,
         PARCHMENT,
+        ...LEVEL_UP_PICTURES,
         ...heroScenePictures(factions),
         ...bookPictures(factions),
         ...Object.values(BATTLE_RAIL),
@@ -769,96 +769,110 @@ class GameScreen {
 
   // ------------------------------------------------------------ layout
 
+  /**
+   * The carved piece beside the map (bead bzc.322.7, side-panel.css): the
+   * minimap, the heroes, the towns, the hero chosen, and the commands as
+   * pictures, with their names and keys in the cards.
+   */
   private buildSide(): void {
-    const tips: Array<[string, string, () => void, string, SideGlyph]> = [
+    const commands: Array<[SideCommand, string, string, () => void, string]> = [
       [
-        "Next",
+        "next",
+        "Next hero",
         "H",
         () => this.nextHero(),
-        "Select the next hero with movement left (H).",
-        "next",
+        "The next hero with movement left.",
       ],
       [
+        "kingdom",
         "Kingdom",
         "K",
         () => void this.kingdom(),
-        "Kingdom overview: towns, heroes, mines, income and rivals (K).",
-        "kingdom",
+        "Towns, heroes, mines, income and rivals.",
       ],
       [
+        "spells",
         "Spells",
         "M",
         () => void this.spellbook(),
-        "The selected hero's spellbook: cast adventure spells (M).",
-        "spells",
+        "The chosen hero's spellbook: cast spells on the map.",
       ],
       [
+        "dig",
         "Dig",
         "G",
         () => void this.dig(),
-        "Dig for buried treasure on the hero's cell (G).",
-        "dig",
+        "Dig for buried treasure where the hero stands.",
       ],
       [
+        "log",
         "Log",
         "L",
         () => void this.showLog(),
-        "What happened recently, the other players' turns included (L).",
-        "log",
+        "What happened lately, the other players' turns too.",
       ],
       [
+        "menu",
         "Menu",
         "O",
         () => void this.gameMenu(),
-        "Save, load, sound settings and quit (O).",
-        "menu",
+        "Save, load, sound and quit.",
       ],
     ];
     const buttons = el("div.gm-side-buttons");
-    for (const [label, key, run, tip, icon] of tips) {
-      const b = keyButton(label, key, run);
-      b.prepend(glyph(icon));
-      buttons.append(setTip(b, tip));
+    for (const [id, label, key, run, tip] of commands) {
+      const b = button("", run, "gm-side-command");
+      b.append(painted(SIDE_PANEL[id]));
+      b.dataset["command"] = id;
+      b.setAttribute("aria-label", label);
+      b.setAttribute("aria-keyshortcuts", key);
+      dressed(b, SIDE_PANEL.cell, "round");
+      buttons.append(setTip(b, () => tipCard(`${label} (${key})`, [tip])));
     }
-    const endTurnButton = keyButton(
-      "End turn",
-      "E",
-      () => void this.endTurn(),
-      "gm-btn gm-primary gm-end-turn",
-    );
-    endTurnButton.prepend(glyph("end"));
     // The treasure map, from the first piece on (bead bzc.325.2).
     this.treasureButton.append(treasureIcon());
     this.treasureButton.hidden = true;
+    this.treasureButton.setAttribute("aria-label", "Treasure map");
+    this.treasureButton.setAttribute("aria-keyshortcuts", "P");
+    dressed(this.treasureButton, SIDE_PANEL.cell, "round");
     setTip(this.treasureButton, () => {
       const map = treasureModel(this.state, this.human);
       return tipCard("Treasure map (P)", [map?.heading ?? ""]);
     });
-    setTip(endTurnButton, () => {
+    buttons.append(this.treasureButton);
+    const end = dressed(this.endButton, SIDE_PANEL.end);
+    end.type = "button";
+    end.setAttribute("aria-keyshortcuts", "E");
+    end.addEventListener("click", () => void this.endTurn());
+    setTip(end, () => {
       const warnings = endTurnWarnings(
         this.state,
         this.human,
         this.plannedPaths(),
       );
       return tipCard(
-        "End turn",
+        "End turn (E)",
         warnings.length === 0
           ? ["Everything is done for today."]
           : warnings.map((w) => w.text),
         { subtitle: "The other players move, then a new day starts." },
       );
     });
+    dressed(this.side, SIDE_PANEL.wood);
+    dressed(this.turnPanel, SIDE_PANEL.crown);
+    dressed(this.bar, SIDE_PANEL.bar);
+    dressed(this.hint, SIDE_PANEL.cell, "round");
     this.side.append(
       this.turnPanel,
-      this.minimap.canvas,
+      dressed(
+        el("div.gm-minimap-frame", this.minimap.canvas),
+        SIDE_PANEL.cell,
+        "round",
+      ),
       this.heroList,
       this.townPanel,
       this.heroPanel,
-      el(
-        "div.gm-side-foot",
-        buttons,
-        el("div.gm-end-row", this.treasureButton, endTurnButton),
-      ),
+      el("div.gm-side-foot", buttons, end),
     );
   }
 
@@ -964,12 +978,16 @@ class GameScreen {
   }
 
   private renderBar(): void {
-    // "Month 1 · Week 1 · Day 1", the day emphasised (UI2-07).
+    // The day, and under it the week it is in.
     const c = calendar(this.state.day);
-    const date = el(
-      "div.gm-date",
-      el("span.gm-date-month", `Month ${c.month} · Week ${c.week} · `),
-      el("span.gm-date-day", `Day ${c.dayOfWeek}`),
+    const date = dressed(
+      el(
+        "div.gm-date",
+        el("span.gm-date-day", `Day ${c.dayOfWeek}`),
+        el("span.gm-date-month", `Week ${c.week}, month ${c.month}`),
+      ),
+      SIDE_PANEL.cell,
+      "round",
     );
     setTip(date, () => {
       const c = calendar(this.state.day);
@@ -981,7 +999,9 @@ class GameScreen {
       ]);
     });
     this.renderHint();
-    this.bar.replaceChildren(this.resourceBar(), this.hint, date);
+    // The same resources stand on a town's header, without the frame.
+    const goods = dressed(this.resourceBar(), SIDE_PANEL.cell, "round");
+    this.bar.replaceChildren(goods, this.hint, date);
   }
 
   private renderTurn(): void {
@@ -995,13 +1015,14 @@ class GameScreen {
     );
     this.turnPanel.replaceChildren(
       chip,
-      el(
-        "span.gm-turn-text",
-        mine ? "Your turn" : `${colour.name} is thinking...`,
-      ),
       el("span.gm-turn-faction", faction?.name ?? ""),
     );
-    this.turnPanel.classList.toggle("gm-turn-ai", !mine);
+    // The plaque says whose turn it is: a press ends only one's own.
+    this.endButton.replaceChildren(
+      el("span.gm-end-label", mine ? "End turn" : `${colour.name} is moving`),
+      ...(mine ? [kbd("E")] : []),
+    );
+    this.endButton.classList.toggle("gm-turn-ai", !mine);
     this.banner.replaceChildren();
     this.banner.style.display = this.aiRunning ? "flex" : "none";
     if (this.aiRunning) {
@@ -1033,12 +1054,16 @@ class GameScreen {
     // hover card, the label and the selected hero's card below.
     for (const h of own) {
       const row = heroRow(h);
-      const item = el(
-        "button.gm-hero-row",
-        bar("mp", row.mpPct),
-        el("span.gm-hero-row-frame", heroFace(h, 48, "gm-hero-row-portrait")),
-        bar("mana", row.manaPct),
-        el("span.gm-hero-row-name", h.name),
+      const item = dressed(
+        el(
+          "button.gm-hero-row",
+          bar("mp", row.mpPct),
+          heroFace(h, 48, "gm-hero-row-portrait"),
+          bar("mana", row.manaPct),
+          el("span.gm-hero-row-name", h.name),
+        ),
+        SIDE_PANEL.cell,
+        "round",
       );
       item.type = "button";
       item.setAttribute(
@@ -1053,26 +1078,58 @@ class GameScreen {
       item.addEventListener("dblclick", () => void this.heroScreen(h.id));
       rows.append(item);
     }
-    this.heroList.append(
-      el("div.gm-side-label", `Heroes ${own.length} / ${MAX_HEROES}`),
-      own.length === 0
-        ? el("div.gm-dim", "No heroes: hire one in a town's tavern.")
-        : rows,
-    );
+    // A shut door for each hero there is room for.
+    for (let i = own.length; i < MAX_HEROES; i++) {
+      const door = dressed(el("span.gm-hero-door"), SIDE_PANEL.cell, "round");
+      door.append(painted(SIDE_PANEL.door));
+      setTip(door, () =>
+        tipCard("Room for another hero", [
+          `You have ${own.length} of ${MAX_HEROES}. Heroes are for hire in the tavern of a town.`,
+        ]),
+      );
+      rows.append(door);
+    }
+    this.heroList.append(rows);
   }
 
   private renderHeroPanel(): void {
     const hero = this.hero();
     this.heroPanel.replaceChildren();
     this.mpMeter = null;
-    if (hero === undefined) return;
+    if (hero === undefined) {
+      if (heroesOf(this.state, this.human).length === 0)
+        this.heroPanel.append(
+          dressed(
+            el("p.gm-hero-none", "No heroes: hire one in a town's tavern."),
+            SIDE_PANEL.cell,
+            "round",
+          ),
+        );
+      return;
+    }
     const cls = getHeroClass(hero.heroClass);
-    const portrait = heroFace(hero, 96, "gm-hero-portrait");
-    setTip(portrait, "Centre the map on the hero. Double-click: hero sheet.");
+    // The portrait is the door to the hero's own screen.
+    const portrait = dressed(
+      button("", () => void this.heroScreen(hero.id), "gm-hero-sheet"),
+      SIDE_PANEL.cell,
+      "round",
+    );
+    portrait.append(heroFace(hero, 96, "gm-hero-portrait"));
+    portrait.style.setProperty("--crest", playerColour(hero.owner).hex);
+    portrait.setAttribute("aria-label", `${hero.name}: hero sheet`);
+    portrait.setAttribute("aria-keyshortcuts", "I");
+    if (hero.pendingLevelUps > 0) {
+      portrait.classList.add("gm-attention");
+      portrait.append(el("span.gm-hero-row-up", "+"));
+    }
+    setTip(portrait, () =>
+      tipCard("Hero sheet (I)", [
+        "Skills, feats, artifacts and spells.",
+        hero.pendingLevelUps > 0 ? "A new level waits to be chosen." : null,
+      ]),
+    );
     // Right-click: the hero's own card, as in the hero list (UI2-18).
     setPinTip(portrait, () => this.heroTip(hero));
-    portrait.addEventListener("click", () => this.selectHero(hero.id));
-    portrait.addEventListener("dblclick", () => void this.heroScreen(hero.id));
     const nextXp = xpForLevel(hero.level + 1);
     const prevXp = xpForLevel(hero.level);
     const pct = (n: number, d: number): number =>
@@ -1092,15 +1149,8 @@ class GameScreen {
       setTip(cell, `${STAT_NAMES[stat]} ${st[stat]}`);
       statLine.append(cell);
     }
-    const sheet = keyButton(
-      "Hero sheet",
-      "I",
-      () => void this.heroScreen(hero.id),
-      "gm-btn gm-hero-sheet",
-    );
-    sheet.prepend(glyph("sheet"));
-    if (hero.pendingLevelUps > 0) sheet.classList.add("gm-attention");
-    // Moves, mana and XP as three bars in one row, the numbers inside.
+    // Moves and mana as bars with their numbers inside; the way to the next
+    // level as a thin one under the class.
     const meter = (
       kind: string,
       fillPct: number,
@@ -1111,12 +1161,23 @@ class GameScreen {
       bar.style.setProperty("--fill", `${fillPct}%`);
       return setTip(bar, tip);
     };
-    const head = el(
-      "div.gm-hero-stats",
-      el("div.gm-hero-name", hero.name),
-      el("div.gm-hero-class", `Level ${hero.level} ${cls.name}`),
-      sheet,
-      statLine,
+    const xp = meter(
+      "xp",
+      pct(hero.xp - prevXp, nextXp - prevXp),
+      "",
+      `Experience ${hero.xp} of ${nextXp} for level ${hero.level + 1}.`,
+    );
+    xp.setAttribute("aria-label", `Experience ${hero.xp} of ${nextXp}`);
+    const facts = dressed(
+      el(
+        "div.gm-hero-stats",
+        el("div.gm-hero-name", hero.name),
+        el("div.gm-hero-class", `Level ${hero.level} ${cls.name}`),
+        xp,
+        statLine,
+      ),
+      SIDE_PANEL.cell,
+      "round",
     );
     this.mpMeter = meter(
       "mp",
@@ -1124,8 +1185,11 @@ class GameScreen {
       `Moves ${hero.mp} / ${hero.maxMp}`,
       "Movement left today. Roads are cheaper; forest, swamp and rough ground cost more. A planned walk shows today's share in gold.",
     );
+    const army = armyRow(hero.army, { small: true });
+    for (const slot of army.children)
+      dressed(slot as HTMLElement, SIDE_PANEL.cell, "round");
     this.heroPanel.append(
-      el("div.gm-hero-top", portrait, head),
+      el("div.gm-hero-top", portrait, facts),
       el(
         "div.gm-hero-meters",
         this.mpMeter,
@@ -1135,14 +1199,8 @@ class GameScreen {
           `Mana ${hero.mana} / ${maxMana(hero)}`,
           "Mana for spells. It returns each day; Lore raises the maximum.",
         ),
-        meter(
-          "xp",
-          pct(hero.xp - prevXp, nextXp - prevXp),
-          `XP ${hero.xp} / ${nextXp}`,
-          `Experience to level ${hero.level + 1}.`,
-        ),
       ),
-      armyRow(hero.army, { small: true }),
+      army,
     );
     this.heroPanel.classList.add("gm-selected");
     this.renderPlanMeter();
@@ -1191,15 +1249,17 @@ class GameScreen {
     const towns = this.ownTowns();
     const buildable = new Set(buildableTowns(this.state, this.human));
     const list = el("div.gm-town-list");
-    // Two rows of three show whole (bead bzc.289).
-    if (towns.length > 3) list.classList.add("gm-town-list-many");
     towns.forEach((id, i) => {
       const row = townRow(this.state, id, buildable.has(id));
       if (row === null) return;
-      const b = button("", () => void this.openTown(id), "gm-town-item");
+      const b = dressed(
+        button("", () => void this.openTown(id), "gm-town-item"),
+        SIDE_PANEL.cell,
+        "round",
+      );
       // Bead bzc.94: the town's picture (its map sprite on the faction's
-      // backdrop) in a frame, a band in the owner's colour on top, the
-      // name under it; the growth flag and BUILD badge on the picture.
+      // backdrop), a band in the owner's colour on top, the name at its
+      // foot; the recruits waiting and the hammer of a day's building on it.
       b.style.setProperty("--crest", row.colour);
       const pic = el("span.gm-town-pic");
       if (row.backdrop !== null) paintBehind(pic, row.backdrop);
@@ -1221,9 +1281,10 @@ class GameScreen {
           ),
         );
       }
-      if (row.build) pic.append(el("span.gm-town-build", "build"));
-      if (i === 0) pic.append(kbd("T"));
-      b.append(pic, el("span.gm-town-item-name", row.name));
+      if (row.build) pic.append(el("span.gm-town-build", "Build"));
+      if (i === 0) b.setAttribute("aria-keyshortcuts", "T");
+      pic.append(el("span.gm-town-item-name", row.name));
+      b.append(pic);
       b.setAttribute(
         "aria-label",
         [
@@ -1247,16 +1308,30 @@ class GameScreen {
       list.scrollTop = scrolled;
       markMore();
     });
+    // Shutters where there is room for a town, so that nothing below moves.
+    const places = towns.length > 6 ? 9 : 6;
+    if (places > 6) list.classList.add("gm-town-list-many");
+    for (let i = towns.length; i < places; i++)
+      list.append(
+        dressed(
+          el("span.gm-town-shut", painted(SIDE_PANEL.shutters)),
+          SIDE_PANEL.cell,
+          "round",
+        ),
+      );
+    this.townPanel.append(list);
     const player = this.player();
-    this.townPanel.append(
-      el("div.gm-side-label", `Towns ${towns.length}`),
-      towns.length === 0 && player !== undefined
-        ? el(
-            "div.gm-warn",
+    if (towns.length === 0 && player !== undefined)
+      this.townPanel.append(
+        dressed(
+          el(
+            "div.gm-town-none",
             `No town! Out of the game in ${7 - player.townlessDays} days.`,
-          )
-        : list,
-    );
+          ),
+          SIDE_PANEL.cell,
+          "round",
+        ),
+      );
   }
 
   /** Owner flags on towns, mines and flagged dwellings (bead bzc.146). */

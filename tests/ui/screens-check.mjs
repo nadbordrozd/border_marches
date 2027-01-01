@@ -1634,7 +1634,7 @@ async function kingdomChecks() {
  * action is clicked, so the game state is unchanged.
  */
 async function menuDev() {
-  if (!(await clickText(".gm-side button", "Menu"))) {
+  if (!(await clickFirst('[data-command="menu"]'))) {
     skip("menu-dev", "no Menu button");
     return;
   }
@@ -1701,7 +1701,7 @@ async function heroDialogs() {
   await adventureAim();
   await pinScreens();
   if (want("menu-dialog")) {
-    if (await clickText(".gm-side button", "Menu")) {
+    if (await clickFirst('[data-command="menu"]')) {
       await sleep(300);
       await shot("menu-dialog");
       await escape();
@@ -2211,10 +2211,10 @@ async function laterScreens() {
       "const h = s.heroes.find((x) => x.owner === 0 && x.alive); h.pendingLevelUps = 1; h.levelUpStep = 'skill';",
     );
     await continueSaved();
-    await waitFor("document.querySelector('.hs-draft-dialog')", "draft");
+    await waitFor("document.querySelector('.lu-dialog')", "draft");
     await sleep(600);
     if (want("levelup")) await shot("levelup");
-    await hoverShot("levelup-hover", ".hs-card", 40, 30);
+    await hoverShot("levelup-hover", ".lu-card", 40, 30);
   }
   for (const status of ["won", "lost"]) {
     if (!want(`end-${status}`)) continue;

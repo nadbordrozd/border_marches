@@ -337,7 +337,7 @@ async function scene(c) {
     await press(`${WINDOW} .gm-modal-buttons button`);
     await closed();
     if (look.level !== null)
-      await waitFor(has(".hs-draft-dialog"), "the choice of a skill");
+      await waitFor(has(".lu-dialog"), "the choice of a skill");
     else await idle();
     const after = await state(
       `const h = s.heroes.find((x) => x.id === '${set.hero}'); return { xp: h.xp, level: h.level, army: h.army.filter(Boolean).reduce((n, a) => n + a.count, 0), pack: h.backpack, pending: h.pendingLevelUps, towns: Object.values(s.towns).filter((t) => t.owner === 0).map((t) => t.name) };`,
@@ -354,7 +354,7 @@ async function scene(c) {
       (look.level === null) === (after.level === before.level) &&
         (look.level === null ||
           (look.level === `Level ${after.level}!` &&
-            (await seen(".hs-draft-dialog")))),
+            (await seen(".lu-dialog")))),
       `${label}: ${look.level ?? "no new level"}, as the game has it`,
     );
     if (c.name === "hero") {

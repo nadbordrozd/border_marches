@@ -1,0 +1,544 @@
+[
+  {
+    "size": [
+      320,
+      346
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/wood.webp",
+    "pieces": {
+      "plank": {
+        "from": "tavern-screen/booth-a#0",
+        "cols": [
+          [
+            40,
+            290,
+            306
+          ]
+        ],
+        "rows": [
+          [327, 366, 346]
+        ],
+        "tone": [
+          0.8,
+          0.76,
+          0.82
+        ]
+      },
+      "post": {
+        "from": "hero-screen/left-a#0",
+        "cols": [
+          [
+            0,
+            14
+          ]
+        ],
+        "rows": [
+          [
+            90,
+            95,
+            346
+          ]
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "plank",
+        "at": [
+          14,
+          0
+        ]
+      },
+      {
+        "piece": "post",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      320,
+      14
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/rail.webp",
+    "pieces": {
+      "it": {
+        "from": "hero-screen/left-a#0",
+        "cols": [
+          [
+            20,
+            120
+          ],
+          [
+            120,
+            340
+          ]
+        ],
+        "rows": [
+          [
+            291,
+            305
+          ]
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      520,
+      44
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/bar.webp",
+    "pieces": {
+      "top": {
+        "from": "hero-screen/left-a#0",
+        "cols": [
+          [
+            190,
+            310,
+            520
+          ]
+        ],
+        "rows": [
+          [
+            291,
+            303
+          ]
+        ]
+      },
+      "wood": {
+        "from": "hero-screen/left-a#0",
+        "cols": [
+          [
+            190,
+            310,
+            520
+          ]
+        ],
+        "rows": [
+          [
+            3,
+            13,
+            32
+          ]
+        ],
+        "tone": [
+          0.72,
+          0.68,
+          0.74
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "wood",
+        "at": [
+          0,
+          12
+        ]
+      },
+      {
+        "piece": "top",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      42,
+      41
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/cell.webp",
+    "pieces": {
+      "it": {
+        "from": "hero-screen/drawers-a#0",
+        "cols": [
+          [
+            239,
+            260
+          ],
+          [
+            257,
+            278
+          ]
+        ],
+        "rows": [
+          [
+            12,
+            53
+          ]
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      66,
+      50
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/door.webp",
+    "pieces": {
+      "it": {
+        "from": "hero-screen/door-a#0",
+        "cols": [
+          [
+            4,
+            20
+          ],
+          [
+            20,
+            30,
+            13
+          ],
+          [
+            30,
+            64
+          ]
+        ],
+        "rows": [
+          [
+            4,
+            24
+          ],
+          [
+            34,
+            64
+          ]
+        ],
+        "tone": [
+          0.72,
+          0.62,
+          0.68
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      90,
+      52
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/shutters.webp",
+    "pieces": {
+      "it": {
+        "from": "hero-screen/door-a#0",
+        "cols": [
+          [
+            4,
+            20
+          ],
+          [
+            20,
+            30,
+            37
+          ],
+          [
+            30,
+            64
+          ]
+        ],
+        "rows": [
+          [
+            4,
+            24
+          ],
+          [
+            32,
+            64
+          ]
+        ],
+        "tone": [
+          0.72,
+          0.62,
+          0.68
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      296,
+      72
+    ],
+    "shades": 8,
+    "output": "public/assets/ui/side-panel/end.webp",
+    "pieces": {
+      "it": {
+        "from": "war-table/start-a#0",
+        "cols": [
+          [
+            0,
+            100
+          ],
+          [
+            100,
+            160,
+            84
+          ],
+          [
+            160,
+            272
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            42
+          ],
+          [
+            58,
+            88
+          ]
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      320,
+      60
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/crown.webp",
+    "pieces": {
+      "c": {
+        "from": "hero-screen/cornice-a#0",
+        "cols": [
+          [
+            40,
+            106
+          ],
+          [
+            238,
+            300
+          ],
+          [
+            300,
+            362,
+            64
+          ],
+          [
+            452,
+            514
+          ],
+          [
+            660,
+            726
+          ]
+        ],
+        "rows": [
+          [
+            4,
+            10
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            30,
+            74
+          ]
+        ]
+      }
+    },
+    "layers": [
+      {
+        "piece": "c",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      32,
+      32
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/next.webp",
+    "pieces": {
+      "it": {
+        "from": "side-panel/next-a#0"
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      32,
+      32
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/kingdom.webp",
+    "pieces": {
+      "it": {
+        "from": "side-panel/kingdom-a#0"
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      32,
+      32
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/spells.webp",
+    "pieces": {
+      "it": {
+        "from": "side-panel/spells-b#0"
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      32,
+      32
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/dig.webp",
+    "pieces": {
+      "it": {
+        "from": "side-panel/dig-b#0"
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      32,
+      32
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/log.webp",
+    "pieces": {
+      "it": {
+        "from": "side-panel/log-a#0"
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "size": [
+      32,
+      32
+    ],
+    "shades": 4,
+    "output": "public/assets/ui/side-panel/menu.webp",
+    "pieces": {
+      "it": {
+        "from": "side-panel/menu-b#0"
+      }
+    },
+    "layers": [
+      {
+        "piece": "it",
+        "at": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]

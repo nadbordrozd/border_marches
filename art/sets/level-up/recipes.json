@@ -1,0 +1,62 @@
+{
+  "set": "level-up",
+  "bead": "border_marches-bzc.322.7",
+  "class": "ui",
+  "exploration": false,
+  "_doc": "The level-up: the hero's portrait and three arched cards to choose from. Class contract: docs/art/classes/ui.md. Drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted"
+  },
+  "outputs": [],
+  "recipes": [
+    {
+      "id": "card-a",
+      "concept": "A CARD: one of the three things to choose, whole",
+      "width": 224,
+      "height": 464,
+      "seed": 32701,
+      "subject": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep blue velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "card-b",
+      "concept": "A CARD: one of the three things to choose, whole",
+      "width": 224,
+      "height": 464,
+      "seed": 32702,
+      "subject": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep blue velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "sun-a",
+      "concept": "THE SUN behind what is gained",
+      "width": 168,
+      "height": 168,
+      "seed": 32703,
+      "subject": "One large round golden sunburst ornament, a gilded ring with many short and long pointed golden rays all around it, its round middle a flat empty dark disc, seen straight from the front, centred, whole. Around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "card-green-a",
+      "concept": "THE CARD of a feat",
+      "width": 224,
+      "height": 464,
+      "seed": 32701,
+      "subject": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep green velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    {
+      "id": "card-plum-a",
+      "concept": "THE CARD of a vow",
+      "width": 224,
+      "height": 464,
+      "seed": 32701,
+      "subject": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, dark plum purple velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    }
+  ]
+}

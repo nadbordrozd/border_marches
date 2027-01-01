@@ -352,7 +352,7 @@ async function dayOne(touch) {
   check(start.inGate, "the first hero stands in the gate");
   check(
     (await evaluate(
-      "getComputedStyle(document.querySelector('.gm-town-item')).borderTopColor",
+      "getComputedStyle(document.querySelector('.gm-town-pic')).borderTopColor",
     )) === "rgb(216, 64, 47)",
     "the town's tile has a red band",
   );

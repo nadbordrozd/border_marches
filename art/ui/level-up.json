@@ -1,0 +1,613 @@
+[
+ {
+  "size": [
+   936,
+   594
+  ],
+  "shades": 4,
+  "output": "public/assets/ui/level-up/cabinet.webp",
+  "pieces": {
+   "cornice": {
+    "from": "hero-screen/cornice-a#0",
+    "cols": [
+     [
+      18,
+      300
+     ],
+     [
+      300,
+      362,
+      268
+     ],
+     [
+      362,
+      748
+     ]
+    ],
+    "rows": [
+     [
+      4,
+      10
+     ],
+     [
+      16,
+      26
+     ],
+     [
+      30,
+      74
+     ]
+    ],
+    "clear": [
+     "#2d1f2c",
+     "#2a1c2d"
+    ],
+    "within": [
+     [
+      0,
+      0,
+      30,
+      60
+     ],
+     [
+      906,
+      0,
+      30,
+      60
+     ]
+    ]
+   },
+   "postL": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      0,
+      14
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      16
+     ],
+     [
+      16,
+      90
+     ],
+     [
+      90,
+      95,
+      253
+     ],
+     [
+      404,
+      510
+     ],
+     [
+      439,
+      510
+     ]
+    ]
+   },
+   "rail": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      20,
+      120
+     ],
+     [
+      120,
+      380,
+      822
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      16
+     ]
+    ]
+   },
+   "plank": {
+    "from": "tavern-screen/booth-a#0",
+    "cols": [
+     [
+      40,
+      290
+     ]
+    ],
+    "rows": [
+     [
+      232,
+      405,
+      504
+     ]
+    ],
+    "tone": [
+     0.9,
+     0.86,
+     0.9
+    ]
+   },
+   "cell": {
+    "from": "hero-screen/drawers-a#0",
+    "cols": [
+     [
+      239,
+      260
+     ],
+     [
+      257,
+      278
+     ]
+    ],
+    "rows": [
+     [
+      12,
+      53
+     ]
+    ]
+   },
+   "ledge": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      20,
+      120
+     ],
+     [
+      120,
+      380,
+      150
+     ]
+    ],
+    "rows": [
+     [
+      0,
+      10
+     ]
+    ]
+   },
+   "base": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      20,
+      120
+     ],
+     [
+      120,
+      380,
+      836
+     ]
+    ],
+    "rows": [
+     [
+      291,
+      305
+     ]
+    ]
+   },
+   "disc": {
+    "from": "hero-screen/left-a#0",
+    "cols": [
+     [
+      208,
+      292
+     ]
+    ],
+    "rows": [
+     [
+      43,
+      127
+     ]
+    ],
+    "round": true
+   }
+  },
+  "layers": [
+   {
+    "piece": "plank",
+    "at": [
+     14,
+     76
+    ]
+   },
+   {
+    "piece": "rail",
+    "at": [
+     14,
+     60
+    ]
+   },
+   {
+    "piece": "ledge",
+    "at": [
+     14,
+     334
+    ]
+   },
+   {
+    "piece": "cell",
+    "at": [
+     13,
+     344
+    ],
+    "grid": [
+     6,
+     1,
+     42,
+     0
+    ]
+   },
+   {
+    "piece": "disc",
+    "at": [
+     38,
+     396
+    ],
+    "grid": [
+     2,
+     2,
+     118,
+     92
+    ]
+   },
+   {
+    "piece": "postL",
+    "at": [
+     0,
+     60
+    ]
+   },
+   {
+    "piece": "base",
+    "at": [
+     0,
+     580
+    ]
+   },
+   {
+    "piece": "cornice",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   224,
+   520
+  ],
+  "shades": 4,
+  "output": "public/assets/ui/level-up/card-skill.webp",
+  "pieces": {
+   "wall": {
+    "from": "level-up/card-a#0",
+    "rows": [
+     [
+      0,
+      206
+     ],
+     [
+      206,
+      404
+     ],
+     [
+      348,
+      404,
+      56
+     ],
+     [
+      404,
+      464
+     ]
+    ]
+   },
+   "sheet": {
+    "from": "level-up/card-a#0",
+    "cols": [
+     [
+      49,
+      73
+     ],
+     [
+      73,
+      151,
+      122
+     ],
+     [
+      151,
+      175
+     ]
+    ],
+    "rows": [
+     [
+      233,
+      263
+     ],
+     [
+      263,
+      370,
+      80
+     ],
+     [
+      370,
+      400
+     ]
+    ]
+   },
+   "velvet": {
+    "from": "level-up/card-a#0",
+    "cols": [
+     [
+      60,
+      61,
+      164
+     ]
+    ],
+    "rows": [
+     [
+      222,
+      223,
+      254
+     ]
+    ],
+    "fade": [
+     0,
+     24,
+     0,
+     0
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "wall",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "velvet",
+    "at": [
+     30,
+     206
+    ]
+   },
+   {
+    "piece": "sheet",
+    "at": [
+     27,
+     314
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   224,
+   520
+  ],
+  "shades": 4,
+  "output": "public/assets/ui/level-up/card-feat.webp",
+  "pieces": {
+   "wall": {
+    "from": "level-up/card-green-a#0",
+    "rows": [
+     [
+      0,
+      212
+     ],
+     [
+      212,
+      410
+     ],
+     [
+      354,
+      410,
+      56
+     ],
+     [
+      410,
+      464
+     ]
+    ]
+   },
+   "sheet": {
+    "from": "level-up/card-green-a#0",
+    "cols": [
+     [
+      49,
+      73
+     ],
+     [
+      73,
+      151,
+      122
+     ],
+     [
+      151,
+      175
+     ]
+    ],
+    "rows": [
+     [
+      238,
+      268
+     ],
+     [
+      268,
+      376,
+      80
+     ],
+     [
+      376,
+      406
+     ]
+    ]
+   },
+   "velvet": {
+    "from": "level-up/card-green-a#0",
+    "cols": [
+     [
+      60,
+      61,
+      164
+     ]
+    ],
+    "rows": [
+     [
+      222,
+      223,
+      254
+     ]
+    ],
+    "fade": [
+     0,
+     24,
+     0,
+     0
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "wall",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "velvet",
+    "at": [
+     30,
+     212
+    ]
+   },
+   {
+    "piece": "sheet",
+    "at": [
+     27,
+     314
+    ]
+   }
+  ]
+ },
+ {
+  "size": [
+   224,
+   520
+  ],
+  "shades": 4,
+  "output": "public/assets/ui/level-up/card-vow.webp",
+  "pieces": {
+   "wall": {
+    "from": "level-up/card-plum-a#0",
+    "rows": [
+     [
+      0,
+      206
+     ],
+     [
+      206,
+      403
+     ],
+     [
+      347,
+      403,
+      56
+     ],
+     [
+      403,
+      464
+     ]
+    ]
+   },
+   "sheet": {
+    "from": "level-up/card-plum-a#0",
+    "cols": [
+     [
+      49,
+      73
+     ],
+     [
+      73,
+      151,
+      122
+     ],
+     [
+      151,
+      175
+     ]
+    ],
+    "rows": [
+     [
+      232,
+      262
+     ],
+     [
+      262,
+      369,
+      80
+     ],
+     [
+      369,
+      399
+     ]
+    ]
+   },
+   "velvet": {
+    "from": "level-up/card-plum-a#0",
+    "cols": [
+     [
+      60,
+      61,
+      164
+     ]
+    ],
+    "rows": [
+     [
+      222,
+      223,
+      253
+     ]
+    ],
+    "fade": [
+     0,
+     24,
+     0,
+     0
+    ]
+   }
+  },
+  "layers": [
+   {
+    "piece": "wall",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "piece": "velvet",
+    "at": [
+     30,
+     206
+    ]
+   },
+   {
+    "piece": "sheet",
+    "at": [
+     27,
+     314
+    ]
+   }
+  ]
+ }
+]

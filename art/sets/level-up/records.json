@@ -1,0 +1,177 @@
+{
+  "card-a": {
+    "id": "card-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-9de9df01-f4ec-45cd-8016-39251d426f21",
+    "submittedAt": "2026-12-31T19:14:43.767Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep blue velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 224,
+        "height": 464
+      },
+      "no_background": false,
+      "seed": 32701,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep blue velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T19:14:43.771Z",
+    "usageUsd": 0.005989213122261895,
+    "candidates": [
+      {
+        "file": "card-a-0.png",
+        "sha256": "09ad160332a0c09e78768c2e27c0fd59145f2992edabfcd85fc9fbf10bcc2b17",
+        "width": 224,
+        "height": 464
+      }
+    ]
+  },
+  "card-b": {
+    "id": "card-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b5022341-5187-458c-9ec9-b4367520cc56",
+    "submittedAt": "2026-12-31T19:14:56.483Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep blue velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 224,
+        "height": 464
+      },
+      "no_background": false,
+      "seed": 32702,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep blue velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T19:14:56.486Z",
+    "usageUsd": 0.006281506935755412,
+    "candidates": [
+      {
+        "file": "card-b-0.png",
+        "sha256": "83658415e9cf7ff945056c72492ab46381f143de8f89be2c52b685c869e41411",
+        "width": 224,
+        "height": 464
+      }
+    ]
+  },
+  "sun-a": {
+    "id": "sun-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2dc027ea-4e2a-4d30-b20c-5ca569787f6e",
+    "submittedAt": "2026-12-31T19:15:07.561Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One large round golden sunburst ornament, a gilded ring with many short and long pointed golden rays all around it, its round middle a flat empty dark disc, seen straight from the front, centred, whole. Around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 168,
+        "height": 168
+      },
+      "no_background": false,
+      "seed": 32703,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One large round golden sunburst ornament, a gilded ring with many short and long pointed golden rays all around it, its round middle a flat empty dark disc, seen straight from the front, centred, whole. Around it there is nothing at all but one single flat plain colour, bright magenta #ff00ff, in every corner of the picture, no shadow. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T19:15:07.563Z",
+    "usageUsd": 0.006078824228710599,
+    "candidates": [
+      {
+        "file": "sun-a-0.png",
+        "sha256": "36c8ba45c6f662b2c6b2768632c5b61f4b1264529652b1725c83967b147ac92f",
+        "width": 168,
+        "height": 168
+      }
+    ]
+  },
+  "card-green-a": {
+    "id": "card-green-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-899ef81a-01ca-46f3-959b-e97efe8d306e",
+    "submittedAt": "2026-12-31T19:19:30.722Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep green velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 224,
+        "height": 464
+      },
+      "no_background": false,
+      "seed": 32701,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, deep green velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T19:19:30.726Z",
+    "usageUsd": 0.0060635186301337355,
+    "candidates": [
+      {
+        "file": "card-green-a-0.png",
+        "sha256": "8bb55ccab380275be66c92d1541a485fb1a213485070a0e374442800eb828107",
+        "width": 224,
+        "height": 464
+      }
+    ]
+  },
+  "card-plum-a": {
+    "id": "card-plum-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-e8e91a94-a951-4723-833b-74bb56df5670",
+    "submittedAt": "2026-12-31T19:19:42.610Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, dark plum purple velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+        }
+      ],
+      "image_size": {
+        "width": 224,
+        "height": 464
+      },
+      "no_background": false,
+      "seed": 32701,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "description": "One tall narrow arched alcove of a carved red-brown oak cabinet, seen straight from the front, filling the whole picture edge to edge: a round arch with gilded carving along its top, slim gilded oak columns at the left and right edges, dark plum purple velvet inside. On the velvet in the upper half hangs one large round golden sunburst with many rays and a completely empty dark round middle. In the lower half hangs one large blank sheet of cream parchment, completely bare. Warm light from the upper left. Classic 1990s fantasy strategy game screen, richly detailed painterly pixel art, many tones, no people, no text"
+    },
+    "at": "2026-12-31T19:19:42.613Z",
+    "usageUsd": 0.006159662140740289,
+    "candidates": [
+      {
+        "file": "card-plum-a-0.png",
+        "sha256": "c6ad501b419240ac33de01ec9e95b3196d7d5a99e13866775c0e7eca13b1c659",
+        "width": 224,
+        "height": 464
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "card-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "arch, sun and blank sheet in one light; same arch as its sisters",
+    "at": "2026-12-31T19:20:04.140Z"
+  },
+  "card-green-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "arch, sun and blank sheet in one light; same arch as its sisters",
+    "at": "2026-12-31T19:20:04.483Z"
+  },
+  "card-plum-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "arch, sun and blank sheet in one light; same arch as its sisters",
+    "at": "2026-12-31T19:20:04.626Z"
+  },
+  "card-b#0": {
+    "verdict": "REJECTED",
+    "notes": "scratched velvet, the sun sits off the middle",
+    "at": "2026-12-31T19:20:04.808Z"
+  },
+  "sun-a#0": {
+    "verdict": "REJECTED",
+    "notes": "dark sheet behind it; the card brings its own sun",
+    "at": "2026-12-31T19:20:04.988Z"
+  }
+}

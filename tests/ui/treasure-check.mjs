@@ -221,7 +221,8 @@ await run("treasure-check", async (sizes) => {
       await idle();
       digs++;
       await shot(`hunt-${digs}-before`);
-      if (TOUCH) await clickText(".gm-side button", "Dig");
+      if (TOUCH)
+        await evaluate("document.querySelector('[data-command=dig]').click()");
       else await key("g");
       await new Promise((r) => setTimeout(r, 350));
       const said = await words(".gm-float");

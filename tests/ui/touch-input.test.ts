@@ -184,12 +184,8 @@ describe("touchWords", () => {
       touchWords("Not a valid target: click a glowing cell, or Esc."),
     ).toBe("Not a valid target: tap a glowing cell, or Esc.");
     expect(touchWords("Double-click to open")).toBe("Double-tap to open");
-    expect(
-      touchWords(
-        "Click the map to plan Abbess Wilhelmina's path; hover anything for details.",
-      ),
-    ).toBe(
-      "Tap the map to plan Abbess Wilhelmina's path; long-press anything for details.",
+    expect(touchWords("Click to plan a path; hover for details.")).toBe(
+      "Tap to plan a path; long-press for details.",
     );
     // A tablet has no Space key.
     expect(
@@ -229,8 +225,8 @@ describe("withoutKeys (bead bzc.286)", () => {
       "Every hero has moved. Tap End turn.",
     ],
     [
-      "Ada is tired. H selects the next hero; E ends the turn.",
-      "Ada is tired. Pick another hero or end the turn.",
+      "Tired for today. H selects the next hero; E ends the turn.",
+      "Tired for today. Pick another hero or end the turn.",
     ],
     ["; D stokes: Steam 1 to 2", "; Defend stokes: Steam 1 to 2"],
     [

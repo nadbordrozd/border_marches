@@ -10,7 +10,7 @@
  * spellbook, the army on the faction's land, and the magic wheel. Words are
  * in the hover cards (a tap on a tablet).
  *
- * Also the level-up draft dialog, and the pieces the meeting of heroes
+ * Also the pieces the meeting of heroes
  * (meeting.ts) and the town share: the army band, slots and item icons.
  */
 import {
@@ -30,7 +30,6 @@ import {
   manaRegen,
   maxMana,
   movementBreakdown,
-  levelStats,
   MAGIC_SECOND_STAT_TO,
   pendingLevel,
   SCHOOL_RANK_POWER,
@@ -51,8 +50,6 @@ import {
   type CommandResult,
   type GameState,
   type HeroState,
-  type LevelUpOffer,
-  type SkillOffer,
   type SlotRef,
 } from "../core/game/index.ts";
 import type { ArmySlots } from "../core/game/types.ts";
@@ -119,7 +116,6 @@ import {
   heroPortraitFrame,
   heroStory,
   heroStoryCard,
-  specialCard,
 } from "./hero-portrait.ts";
 import { enterScene, painted } from "./painted-scene.ts";
 import "./hero.css";
@@ -439,8 +435,7 @@ function tileIcon(kind: IconKind, id: string): HTMLElement | null {
 
 /**
  * Every rank's rule of a skill, one line each ("Advanced: ..."), rank
- * `rank` bright and the others dim: the hero sheet's skill card and the
- * level-up cards (bead bzc.108) share them.
+ * `rank` bright and the others dim: a skill's card.
  */
 export function skillRankLines(id: string, rank: number): HTMLElement[] {
   const def = findSkill(id);
@@ -1935,189 +1930,4 @@ export function unspentButton(
     });
   });
   return b;
-}
-
-// ------------------------------------------------------------------ level-up
-
-function offerTitle(o: SkillOffer, hero: HeroState): string {
-  if (o.kind === "stat") {
-    return `+1 ${STAT_NAMES[o.stat]} (${heroStats(hero)[o.stat] + 1})`;
-  }
-  const name = findSkill(o.skill)?.name ?? o.skill;
-  return o.kind === "new" ? `${name} 1` : `${name} ${o.rank}`;
-}
-
-/**
- * A level-up card's details button (bead bzc.108): the same card the hero
- * sheet shows, on hover, focus, click or tap; the click does not pick.
- */
-function detailsButton(name: string, card: () => TipBody): HTMLElement {
-  const b = el("button.hs-card-details", "i");
-  b.setAttribute("type", "button");
-  b.setAttribute("aria-label", `Details of ${name}`);
-  return setInspect(b, card, "details");
-}
-
-/**
- * One level-up skill card (bead bzc.108: every option's full effect is
- * read before choosing): the offered rank's rule bright, with the skill's
- * other ranks dim under it, what the hero holds now, and a details button
- * for the hero sheet's card.
- */
-export function offerCard(o: SkillOffer, hero: HeroState): HTMLElement {
-  const card = el("div.hs-card");
-  if (o.kind === "stat") {
-    card.append(
-      detailsButton(STAT_NAMES[o.stat], () => statTipCard(o.stat)),
-      el("div.hs-card-kind", "Primary stat"),
-      ...cardIcon("stat", o.stat),
-      el("div.hs-card-name", `+1 ${STAT_NAMES[o.stat]}`),
-      el("div.hs-card-text", STAT_TEXT[o.stat]),
-    );
-    card.dataset["offer"] = `stat:${o.stat}`;
-    return card;
-  }
-  const def = findSkill(o.skill);
-  const rank = o.kind === "new" ? 1 : o.rank;
-  const held = hero.skills.find((s) => s.id === o.skill)?.rank ?? 0;
-  card.append(
-    detailsButton(def?.name ?? o.skill, () => skillTipCard(o.skill, rank)),
-    el("div.hs-card-kind", o.kind === "new" ? "New skill" : "Upgrade"),
-    ...cardIcon("skill", o.skill),
-    el("div.hs-card-name", `${def?.name ?? o.skill}`),
-    el("div.hs-card-rank", RANK_WORDS[rank - 1] ?? ""),
-    // The whole ladder, the offered rank bright.
-    el("div.hs-card-text.hs-card-ranks", ...skillRankLines(o.skill, rank)),
-  );
-  if (held > 0)
-    card.append(
-      el("div.hs-card-held", `You hold ${RANK_WORDS[held - 1] ?? ""} now.`),
-    );
-  if (def?.family !== undefined) card.classList.add(`hs-family-${def.family}`);
-  if (o.kind === "new" && hero.skills.length >= MAX_SKILLS - 1) {
-    card.append(el("div.hs-card-warn", "Fills your last skill slot."));
-  }
-  card.dataset["offer"] = `skill:${o.skill}`;
-  return card;
-}
-
-/** The big icon of a level-up card (2x), or nothing when it has none. */
-function cardIcon(kind: IconKind, id: string): HTMLElement[] {
-  if (iconFor(kind, id).fallback) {
-    artMissing(`${kind} ${id}`);
-    return [];
-  }
-  const icon = iconElement(kind, id, { scale: 2 });
-  icon.removeAttribute("title");
-  return [el("div.hs-card-icon", icon)];
-}
-
-function featCard(id: string): HTMLElement {
-  const def = findFeat(id);
-  const vowed = def?.restriction !== undefined;
-  const card = el(
-    "div.hs-card",
-    detailsButton(def?.name ?? id, () => featTipCard(id)),
-    el("div.hs-card-kind", vowed ? "Vow" : "Feat"),
-    ...cardIcon(vowed ? "vow" : "feat", id),
-    el("div.hs-card-name", def?.name ?? id),
-    el("div.hs-card-text", def?.text ?? ""),
-  );
-  if (def?.restrictionText !== undefined) {
-    card.classList.add("hs-vow");
-    card.append(
-      el("div.hs-restriction", `Restriction: ${def.restrictionText}`),
-    );
-  }
-  return card;
-}
-
-/** "+1 Power and +1 Attack", "+2 Attack": what a level gives. */
-export function gainWords(stats: readonly PrimaryStat[]): string {
-  return [...new Set(stats)]
-    .map((s) => `+${stats.filter((x) => x === s).length} ${STAT_NAMES[s]}`)
-    .join(" and ");
-}
-
-/**
- * The level-up draft (RULES_V2 3.3, 3.5): three cards; click one (or its
- * button). Resolves with the chosen index.
- */
-export function levelUpDialog(
-  state: GameState,
-  hero: HeroState,
-  offer: LevelUpOffer,
-): Promise<number> {
-  const cls = getHeroClass(hero.heroClass);
-  const cards =
-    offer.step === "skill"
-      ? offer.offers.map((o) => offerCard(o, hero))
-      : offer.offers.map((id) => featCard(id));
-  const stats = heroStats(hero);
-  const intro =
-    offer.step === "skill"
-      ? `${hero.name} reached level ${offer.level}: ${gainWords(levelStats(cls, offer.level))} from the ${cls.name}'s pattern. Choose a skill.`
-      : `Every third level brings a feat. Choose one; a vow binds the hero for good.`;
-  const story = heroStory(hero.defId);
-  // Who levels up at the left: the portrait, the special and the numbers.
-  const who = el(
-    "div.hs-draft-who",
-    heroPortraitFrame(hero.defId, hero.heroClass),
-    el(
-      "div.hs-draft-facts",
-      el("div.hs-class", `Level ${offer.level} ${cls.name}`),
-      story === null
-        ? null
-        : setTip(el("div.hs-draft-special", story.special), () =>
-            specialCard(story),
-          ),
-      el(
-        "div.hs-draft-stats",
-        ...PRIMARY_STATS.map((s) => {
-          const cell = el(
-            "span.gm-stat",
-            statIcon(s),
-            el("span.gm-stat-value", String(stats[s])),
-          );
-          cell.setAttribute("aria-label", `${STAT_NAMES[s]} ${stats[s]}`);
-          return setTip(cell, `${STAT_NAMES[s]} ${stats[s]}`);
-        }),
-      ),
-      el("div.gm-dim", `Skills ${hero.skills.length} / ${MAX_SKILLS}`),
-    ),
-  );
-  const body = el(
-    "div.hs-draft",
-    who,
-    el("p.hs-draft-intro", intro),
-    el("div.hs-cards", ...cards),
-  );
-  void state;
-  return modal<number>({
-    title:
-      offer.step === "skill"
-        ? `${hero.name}: level ${offer.level}!`
-        : `${hero.name}: a feat`,
-    className: "hs-draft-dialog",
-    body,
-    buttons: offer.offers.map((o, i) => ({
-      label:
-        offer.step === "skill"
-          ? offerTitle(o as SkillOffer, hero)
-          : (findFeat(o as string)?.name ?? String(o)),
-      value: i,
-      primary: i === 0,
-    })),
-    onOpen: (buttons) => {
-      cards.forEach((card, i) => {
-        card.addEventListener("click", () => buttons[i]?.click());
-        card.addEventListener("mouseenter", () =>
-          buttons[i]?.classList.add("hs-hot"),
-        );
-        card.addEventListener("mouseleave", () =>
-          buttons[i]?.classList.remove("hs-hot"),
-        );
-      });
-    },
-  });
 }

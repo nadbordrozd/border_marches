@@ -219,15 +219,11 @@ async function main() {
 
   // 6. Level-up.
   // The skill draft (RULES_V2 3.3): take the first card (the guarantee).
-  await waitFor("document.querySelector('.hs-draft-dialog')", "level-up draft");
+  await waitFor("document.querySelector('.lu-dialog')", "level-up draft");
   await sleep(600);
   await shot("levelup");
-  while (
-    await evaluate("Boolean(document.querySelector('.hs-draft-dialog'))")
-  ) {
-    await evaluate(
-      "document.querySelector('.hs-draft-dialog .hs-card').click()",
-    );
+  while (await evaluate("Boolean(document.querySelector('.lu-dialog'))")) {
+    await evaluate("document.querySelector('.lu-card').click()");
     await sleep(400);
   }
   await idle();

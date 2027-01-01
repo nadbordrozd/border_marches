@@ -1,5 +1,5 @@
 // The adventure side panel (UI2-06, bead bzc.57): hero row and town row
-// models, the button glyphs and the minimap's border inset, on small
+// models and the minimap's border inset, on small
 // hand-built states.
 import { describe, expect, it } from "vitest";
 import { maxMana, newGame } from "../../src/core/game/index.ts";
@@ -10,7 +10,6 @@ import { PLAYER_COLOURS } from "../../src/data/players.ts";
 import { SPENT_MP } from "../../src/ui/hints.ts";
 import { minimapCell, minimapLayout } from "../../src/ui/minimap.ts";
 import {
-  GLYPHS,
   glyphRuns,
   heroRow,
   readyToHire,
@@ -159,23 +158,13 @@ describe("town pictures (bead bzc.94)", () => {
   });
 });
 
-describe("button glyphs", () => {
-  it("are 8x8 and their runs cover exactly the lit pixels", () => {
-    for (const [name, rows] of Object.entries(GLYPHS)) {
-      expect(rows, name).toHaveLength(8);
-      for (const row of rows) expect(row, name).toMatch(/^[.#]{8}$/);
-      const lit = new Set<string>();
-      rows.forEach((row, y) =>
-        [...row].forEach((c, x) => c === "#" && lit.add(`${x},${y}`)),
-      );
-      const covered = new Set<string>();
-      for (const [x, y, w] of glyphRuns(rows)) {
-        expect(w).toBeGreaterThan(0);
-        for (let i = 0; i < w; i++) covered.add(`${x + i},${y}`);
-      }
-      expect(covered, name).toEqual(lit);
-      expect(lit.size, name).toBeGreaterThan(8);
-    }
+describe("pixel pictures", () => {
+  it("runs cover exactly the lit pixels", () => {
+    expect(glyphRuns(["##.#", "....", ".###"])).toEqual([
+      [0, 0, 2],
+      [3, 0, 1],
+      [1, 2, 3],
+    ]);
   });
 });
 

@@ -564,7 +564,7 @@ async function lastBattle() {
   // Click through the battle result until a draft or the end screen shows.
   let first = null;
   for (let i = 0; i < 300 && first === null; i++) {
-    if (await evaluate("Boolean(document.querySelector('.hs-draft-dialog'))"))
+    if (await evaluate("Boolean(document.querySelector('.lu-dialog'))"))
       first = "level-up";
     else if (await evaluate("Boolean(document.querySelector('.gm-end'))"))
       first = "victory";
@@ -584,7 +584,7 @@ async function lastBattle() {
   );
   if (first === "level-up") {
     await evaluate(
-      "document.querySelector('.hs-draft-dialog .gm-primary, .hs-draft-dialog .hs-card')?.click()",
+      "document.querySelector('.lu-dialog .gm-primary, .lu-dialog .lu-card')?.click()",
     );
     await waitFor("document.querySelector('.gm-end')", "victory screen", 15000);
     await sleep(400);

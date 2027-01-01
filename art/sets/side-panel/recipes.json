@@ -1,0 +1,103 @@
+{
+  "set": "side-panel",
+  "bead": "border_marches-bzc.322.7",
+  "class": "ui",
+  "exploration": false,
+  "_doc": "The adventure map's side panel: the small pictures of its commands. Class contract: docs/art/classes/ui.md. Drawn 1:1. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted"
+  },
+  "outputs": [],
+  "recipes": [
+    {
+      "id": "next-a",
+      "concept": "SMALL Next hero",
+      "width": 32,
+      "height": 32,
+      "seed": 32721,
+      "subject": "One brown galloping riding horse with a red saddle blanket and no rider, seen from the side, running to the right. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "kingdom-a",
+      "concept": "SMALL Kingdom",
+      "width": 32,
+      "height": 32,
+      "seed": 32722,
+      "subject": "One big golden royal crown with red velvet inside and three round jewels, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "spells-a",
+      "concept": "SMALL Spellbook",
+      "width": 32,
+      "height": 32,
+      "seed": 32723,
+      "subject": "One thick closed purple leather spellbook with gold corners, a gold clasp and a big gold star on its cover, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "dig-a",
+      "concept": "SMALL Dig",
+      "width": 32,
+      "height": 32,
+      "seed": 32724,
+      "subject": "One sturdy spade with a wooden handle and a steel blade, stuck upright in a small heap of brown earth. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "log-a",
+      "concept": "SMALL What happened",
+      "width": 32,
+      "height": 32,
+      "seed": 32725,
+      "subject": "One small rolled-open cream parchment scroll with curled ends and a white feather quill lying across it. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "menu-a",
+      "concept": "SMALL Menu",
+      "width": 32,
+      "height": 32,
+      "seed": 32726,
+      "subject": "One big round brass cogwheel with eight thick teeth and a round hole in its middle, seen from the front. It fills the whole picture, big simple shape, dark outline, warm light from the upper left. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "spells-b",
+      "concept": "SMALL Spellbook",
+      "width": 32,
+      "height": 32,
+      "seed": 32731,
+      "subject": "One thick closed purple leather spellbook with gold corners, a gold clasp and a big gold star on its cover, seen from the front. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "dig-b",
+      "concept": "SMALL Dig",
+      "width": 32,
+      "height": 32,
+      "seed": 32732,
+      "subject": "One sturdy spade with a wooden handle and a steel blade, stuck upright in a small heap of brown earth. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    },
+    {
+      "id": "menu-b",
+      "concept": "SMALL Menu",
+      "width": 32,
+      "height": 32,
+      "seed": 32733,
+      "subject": "One big round shining golden cogwheel with eight thick teeth and a round hole in its middle, seen from the front. It fills the whole picture, big simple shape, dark outline. Classic 1990s fantasy strategy game icon, detailed painterly pixel art, no text",
+      "noBackground": true
+    }
+  ]
+}

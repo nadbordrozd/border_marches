@@ -840,7 +840,12 @@ async function mapScreen(size) {
   // Last on this page: a real key brings the badges back.
   check((await badges()).length === 0, "still no badges on the map");
   await realKey("z");
-  check((await badges()).length >= 8, "a real key brings the map's badges");
+  // The commands are pictures, their keys in their cards (bead bzc.322.7): the
+  // one badge in view is the plaque's.
+  check(
+    (await badges()).join() === "E",
+    `a real key brings the plaque's badge: ${(await badges()).join()}`,
+  );
   await scriptKey("?");
   await sleep(500);
   check(
@@ -1300,7 +1305,7 @@ async function storyScreens() {
     const whole = ${WHOLE};
     const heroes = await ${TALKERS};
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    const { levelUpDialog } = await import('/src/ui/hero-screen.ts');
+    const { levelUpDialog } = await import('/src/ui/level-up.ts');
     const { levelUpOffer } = await import('/src/core/game/index.ts');
     const out = new Set();
     for (const [i, d] of heroes.slice(0, 5).entries()) {
@@ -1311,11 +1316,11 @@ async function storyScreens() {
       if (offer === null) continue;
       void levelUpDialog(s, h, offer);
       await wait(1100);
-      const box = document.querySelector('.hs-draft-dialog');
+      const box = document.querySelector('.lu-dialog');
       if (!box) return ['no level-up window'];
-      for (const why of whole(box, '.hs-draft-facts, .hs-draft-intro, .gm-stat, .gm-btn', '.hp-frame, .hs-draft-facts, .hs-draft-intro, .hs-card, .gm-btn')) out.add(d.id + ': ' + why);
+      for (const why of whole(box, '.lu-who, .lu-name, .lu-gain, .lu-more, .lu-stat', '.lu-frame, .lu-name, .lu-gain, .lu-stat, .lu-cell')) out.add(d.id + ': ' + why);
       if (i < 4) {
-        box.querySelector('.gm-modal-buttons .gm-btn').click();
+        box.querySelector('.lu-card').click();
         await wait(250);
       }
     }
@@ -1351,7 +1356,7 @@ async function aimCancel(size) {
     const spells = async () => {
       if (how === "M") return scriptKey("m");
       const b = await evaluate(`(() => {
-        const n = [...document.querySelectorAll('.gm-side-buttons .gm-btn')].find((x) => x.textContent.includes('Spells'));
+        const n = document.querySelector('[data-command="spells"]');
         const r = n.getBoundingClientRect();
         return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
       })()`);
