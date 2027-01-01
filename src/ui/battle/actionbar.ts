@@ -12,7 +12,7 @@ import { rulesText } from "../keywords.ts";
 import { painted } from "../painted-scene.ts";
 import { setTip, tipCard } from "../tooltip.ts";
 import { BATTLE_RAIL, SCENE_CLOSE } from "../../assets/painted-ui.ts";
-import { fromLongPress, keysShown, words } from "../touch.ts";
+import { keysShown, words } from "../touch.ts";
 import { actionTooltip } from "./actions.ts";
 import { drawnIcon } from "./bar-icons.ts";
 import { dress } from "./rail.ts";
@@ -75,8 +75,6 @@ function badgeOf(a: BarAction): string | null {
 
 export interface BarHandlers {
   onPress(a: BarAction): void;
-  /** The pointer is on a button (null: left the bar). */
-  onHover(a: BarAction | null, button: HTMLElement | null): void;
 }
 
 /**
@@ -122,57 +120,28 @@ export function renderActionBar(
     // a wrapper so the tooltip still explains why.
     const wrap = el("span", "bm-act-wrap");
     wrap.append(b);
-    // A finger has no hover (bead bzc.223): its long press shows the
-    // card, and its next press anywhere closes it (screen.ts).
-    wrap.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "touch") h.onHover(a, wrap);
-    });
-    wrap.addEventListener("pointerleave", (e) => {
-      if (e.pointerType !== "touch") h.onHover(null, null);
-    });
-    wrap.addEventListener("contextmenu", (e) => {
-      if (fromLongPress(e)) h.onHover(a, wrap);
-    });
-    // By keyboard: the card of the button that Tab reached.
-    b.addEventListener("focus", () => {
-      if (b.matches(":focus-visible")) h.onHover(a, wrap);
-    });
-    b.addEventListener("blur", () => h.onHover(null, null));
+    setTip(wrap, () => actionCard(a));
     (picture === null ? cells : ending ? turn : hero).append(wrap);
   }
   for (const group of [hero, cells, turn])
     if (group.childElementCount > 0) box.append(group);
 }
 
-/** Fills the tooltip box for an action and places it above `anchor`. */
-export function showActionTip(
-  tip: HTMLElement,
-  a: BarAction,
-  anchor: HTMLElement,
-  container: HTMLElement,
-): void {
+/** An action's card: its name and key, the rule, why it cannot be used. */
+export function actionCard(a: BarAction): HTMLElement {
   const t = actionTooltip(a);
-  tip.replaceChildren();
-  const head = el("div", "bm-act-tip-head");
-  head.append(
-    actionIcon(a.icon),
-    el("span", "bm-act-tip-title", keysShown() ? t.title : a.label),
+  const [rule, ...more] = t.lines;
+  return tipCard(
+    keysShown() ? t.title : a.label,
+    [
+      rule,
+      ...more.map((line) => el("div", "gm-tip-line gm-tip-dim", line)),
+      t.reason
+        ? el("div", "gm-tip-line gm-tip-bad", `Unavailable: ${t.reason}`)
+        : null,
+    ],
+    { icon: actionIcon(a.icon) },
   );
-  tip.append(head);
-  for (const line of t.lines)
-    tip.append(rulesText(line, { tag: "div", className: "bm-act-tip-line" }));
-  if (t.reason)
-    tip.append(el("div", "bm-act-tip-why", `Unavailable: ${t.reason}`));
-  tip.hidden = false;
-  const r = anchor.getBoundingClientRect();
-  const c = container.getBoundingClientRect();
-  const w = tip.offsetWidth;
-  const left = Math.min(
-    Math.max(4, r.left - c.left + r.width / 2 - w / 2),
-    c.width - w - 4,
-  );
-  tip.style.left = `${Math.round(left)}px`;
-  tip.style.top = `${Math.round(r.top - c.top - tip.offsetHeight - 8)}px`;
 }
 
 export interface ActPanelModel {

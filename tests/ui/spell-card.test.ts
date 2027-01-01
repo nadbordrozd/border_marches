@@ -10,11 +10,7 @@ import {
   BATTLE_SPELLS,
   spellDef,
 } from "../../src/core/magic/index.ts";
-import {
-  cardEffects,
-  effectText,
-  keywordIds,
-} from "../../src/data/keywords.ts";
+import { effectText, findEffects } from "../../src/data/keywords.ts";
 import {
   castAction,
   echoOptions,
@@ -29,7 +25,6 @@ import {
   switchPlan,
   switchRule,
 } from "../../src/ui/battle/switches.ts";
-import { withKeywordBoxes } from "../../src/ui/keywords.ts";
 import { NO_HERO, setSpellReader, spellTip } from "../../src/ui/spell-card.ts";
 import {
   S,
@@ -56,27 +51,28 @@ const JARGON =
   /\b(?:Fuel|Echo|[Cc]onditions?|'s size|Harm|Holds?|[Gg]ate|[Bb]anes?|[Bb]oons?|debt|bears|[Aa]llied|[Oo]pposed|[Tt]ier)\b/;
 
 describe("a spell's card", () => {
-  it("Treacle: name, level, mana, the sentence, the details, one box", () => {
+  it("Treacle: name, level, mana, the sentence, the details, one word", () => {
     const card = spellTip("treacle", { hero: null }) as HTMLElement;
     expect(text(card)).toBe(
       "TreacleLevel 2 · Clock · 7 mana" +
         "Every enemy stack on a hex and the 6 around it moves 2 hexes less for 3 rounds." +
         "They are Slowed 2. Your own stacks are spared.",
     );
-    expect(node(card).dataset["kwBoxes"]).toBe("slowed:2");
+    const marked = node(card).all("gm-kw");
+    expect(marked.map((w) => [w.dataset["kw"], w.dataset["kwEffect"]])).toEqual(
+      [["slowed", "2"]],
+    );
     expect(effectText("slowed", 2)).toBe(
       "Moves 2 hexes less, but always at least 1.",
     );
   });
 
-  it("no spell's card or box uses jargon, and none has more than two boxes", () => {
+  it("no spell's card, nor the box of a word on it, uses jargon", () => {
     for (const s of [...BATTLE_SPELLS, ...ADVENTURE_SPELLS]) {
       const card = text(spellTip(s.id, { hero: null }));
       // "Hold the Line" is a name.
       expect(card.replace(s.name, ""), s.id).not.toMatch(JARGON);
-      const boxes = cardEffects([s.text(1), s.more?.(1) ?? ""]);
-      expect(boxes.length, s.id).toBeLessThanOrEqual(2);
-      for (const b of boxes) {
+      for (const b of findEffects(`${s.text(1)} ${s.more?.(1) ?? ""}`)) {
         const said = effectText(b.id, b.size);
         expect(said, `${s.id} ${b.id}`).not.toMatch(JARGON);
         expect(said, `${s.id} ${b.id}`).not.toMatch(/[{}[\]]|null/);
@@ -115,11 +111,6 @@ describe("a spell's card", () => {
     expect(card).toContain("Level 2 · Clock · 7 mana");
     expect(card).toContain(e.text);
     expect(card).not.toMatch(JARGON);
-  });
-
-  it("other cards keep the glossary's full boxes", () => {
-    expect(keywordIds("Fuel and Echo")).toEqual(["fuel", "echo"]);
-    expect(withKeywordBoxes).toBeTypeOf("function");
   });
 });
 

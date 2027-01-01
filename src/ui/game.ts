@@ -139,6 +139,7 @@ import type { ResourceId } from "../core/map/types.ts";
 import {
   closeTips,
   hideTip,
+  mouseRests,
   pinTipAt,
   setPinTip,
   setTip,
@@ -535,8 +536,9 @@ class GameScreen {
         Math.abs(e.clientX - this.pointer.x) +
           Math.abs(e.clientY - this.pointer.y) >
         2;
+      if (!moved) return;
       this.pointer = { x: e.clientX, y: e.clientY };
-      if (moved && this.hovered !== null) this.showMapTip();
+      if (this.hovered !== null) this.showMapTip();
     });
     this.canvas.addEventListener("pointerleave", (e) => {
       // A lifted finger leaves the canvas: its tap's card and status stay.
@@ -1416,7 +1418,8 @@ class GameScreen {
     }
     this.hovered = cell;
     this.renderHint();
-    this.showMapTip();
+    // A window closed over a mouse at rest: nobody points at the map yet.
+    if (!mouseRests()) this.showMapTip();
   }
 
   /**
@@ -1452,13 +1455,50 @@ class GameScreen {
       e.clientY - rect.top,
     );
     if (cell === null) return;
-    pinTipAt(e.clientX, e.clientY, () => this.cellTip(cell), this.canvas);
+    pinTipAt(
+      e.clientX,
+      e.clientY,
+      () => this.cellTip(cell),
+      this.canvas,
+      this.cellBox(cell),
+    );
   }
 
   private showMapTip(): void {
     const cell = this.hovered;
     if (cell === null || this.inputBlocked()) return;
-    showTipAt(this.pointer.x, this.pointer.y, () => this.cellTip(cell));
+    showTipAt(
+      this.pointer.x,
+      this.pointer.y,
+      () => this.cellTip(cell),
+      this.cellBox(cell),
+    );
+  }
+
+  /** What stands on a cell, in page pixels: its card goes beside it. */
+  private cellBox(cell: { x: number; y: number }): DOMRect {
+    const on = this.state.map.objects.find(
+      (o) =>
+        (o.x === cell.x && o.y === cell.y) ||
+        o.blocked.some(([x, y]) => x === cell.x && y === cell.y),
+    );
+    const cells = [
+      [cell.x, cell.y] as const,
+      ...(on === undefined ? [] : [[on.x, on.y] as const, ...on.blocked]),
+    ];
+    const at = cells.map(([x, y]) => this.view.cellToScreen(x, y));
+    const left = Math.min(...at.map((p) => p.x));
+    const top = Math.min(...at.map((p) => p.y));
+    const size = this.view.getZoom() * CELL_PX;
+    const { left: x0, top: y0 } = this.canvas.getBoundingClientRect();
+    // Figures are taller than their cell.
+    const head = size / 2;
+    return new DOMRect(
+      x0 + left - size / 2,
+      y0 + top - size / 2 - head,
+      Math.max(...at.map((p) => p.x)) - left + size,
+      Math.max(...at.map((p) => p.y)) - top + size + head,
+    );
   }
 
   /**

@@ -1,23 +1,20 @@
 /**
- * Keywords in rules text, Slay the Spire style (bead border_marches-bzc.46):
- * the words of the glossary (src/data/keywords.ts) are highlighted wherever
- * rules text is shown, and a tooltip that mentions any lists their
- * definitions in boxes beside it, with the keywords those definitions use
- * one level down.
+ * Keywords in rules text (bead border_marches-bzc.46): the words of the
+ * glossary (src/data/keywords.ts) are coloured wherever rules text is shown.
+ * What a word means is told only when asked, one word at a time (bead
+ * bzc.321.33; tooltip.ts has the rule):
  *
- *   - `rulesText(text)` builds a span with the keywords highlighted; with
- *     `hover` each keyword shows its own box on hover (panels that are not
- *     themselves tooltips: the battle info panel, the book, the cast strip);
- *   - `highlightKeywords(node)` highlights the text already inside a node;
- *   - `withKeywordBoxes(card)` highlights a tooltip card and returns it with
- *     the column of boxes beside it. The shared tooltip (tooltip.ts) does
- *     this for every card it shows, so every hover card in the game gets it.
+ *   - `rulesText(text)` builds a span with the keywords coloured; with
+ *     `hover` each keyword shows its own box when pointed at or tapped
+ *     (panels that are not themselves tooltips: the battle info panel, the
+ *     book, the cast strip);
+ *   - `highlightKeywords(node)` colours the text already inside a node;
+ *   - `markKeywords(card)` does it for a card of the shared tooltip, and
+ *     `lookUpSign` is the card's last line: how its words are looked up.
  */
 import { iconFor } from "../assets/icons.ts";
 import {
-  cardEffects,
   effectText,
-  explainKeywords,
   findEffects,
   findKeywords,
   keyword,
@@ -26,7 +23,7 @@ import {
 import { el } from "./dom.ts";
 import { iconElement } from "./icons.ts";
 import { SCHOOL_BRIGHT } from "../assets/school-colours.ts";
-import { words } from "./touch.ts";
+import { isTouch, words } from "./touch.ts";
 import "./keywords.css";
 
 export const SCHOOL_TONE: Readonly<Record<string, string>> = {
@@ -40,9 +37,6 @@ export const SCHOOL_TONE: Readonly<Record<string, string>> = {
 /** Text inside these is never highlighted: titles, names, keywords. */
 const SKIP =
   ".gm-tip-head, .gm-tip-ability, .gm-kw, .gm-kw-box, [data-kw-skip]";
-
-/** Boxes shown beside one card at most. */
-export const MAX_BOXES = 6;
 
 function keywordSpan(id: string, word: string, hover: boolean): HTMLElement {
   const def = keyword(id);
@@ -149,7 +143,7 @@ export function keywordBox(def: KeywordDef, plain?: string): HTMLElement {
 
 // ------------------------------------------------ spell cards (bzc.313)
 
-/** Marks a card whose words are explained as {@link spellText} marked them. */
+/** Marks a card whose words are those {@link spellText} marked, no others. */
 export const SPELL_CARD = "gm-spell-card";
 
 /**
@@ -195,58 +189,42 @@ export function keywordTip(span: HTMLElement): HTMLElement {
     : el("div.gm-kw-col", effectBox(id, size));
 }
 
-/** Makes `card` a spell's: its boxes are the effects its `lines` name. */
-export function markSpellCard(
-  card: HTMLElement,
-  lines: readonly string[],
-): HTMLElement {
+/** Makes `card` a spell's: only the effects it names are keywords. */
+export function markSpellCard(card: HTMLElement): HTMLElement {
   card.classList.add(SPELL_CARD);
-  card.dataset["kwBoxes"] = cardEffects(lines.map(words))
-    .map((e) => `${e.id}:${e.size ?? ""}`)
-    .join(" ");
   return card;
 }
 
-/** The one or two boxes beside a spell's card, or null. */
-export function spellBoxes(card: HTMLElement): HTMLElement | null {
-  const marks = (card.dataset["kwBoxes"] ?? "").split(" ").filter(Boolean);
-  if (marks.length === 0) return null;
-  return el(
-    "div.gm-kw-col",
-    ...marks.map((m) => {
-      const [id = "", size = ""] = m.split(":");
-      return effectBox(id, size);
-    }),
-  );
-}
-
-/** The column of boxes for keywords `ids` and, one level down, theirs. */
-export function keywordColumn(
-  ids: readonly string[],
-  max = MAX_BOXES,
-): HTMLElement | null {
-  const defs = explainKeywords(ids, max);
-  if (defs.length === 0) return null;
-  return el("div.gm-kw-col", ...defs.map((d) => keywordBox(d)));
-}
-
-/** What a hovered keyword shows: its box, then those it uses. */
+/** What a keyword shows when asked: its one box. */
 export function keywordCard(id: string): HTMLElement {
-  return keywordColumn([id]) ?? el("div");
+  return el("div.gm-kw-col", keywordBox(keyword(id)));
 }
 
 /**
- * Highlights a tooltip card's keywords and returns it with their boxes
- * beside it (or the card alone when it mentions none, or is marked
- * `gm-tip-plain`: a short card beside things it must not cover).
+ * Colours the keywords of a card and says whether it has any. A spell's card
+ * has its own; one marked `gm-tip-plain` has none (a short card beside
+ * things it must not cover).
  */
-export function withKeywordBoxes(card: Node): Node {
-  if (!(card instanceof HTMLElement)) return card;
-  if (card.classList.contains("gm-kw-col")) return card;
-  if (card.classList.contains("gm-tip-plain")) return card;
-  const col = card.classList.contains(SPELL_CARD)
-    ? spellBoxes(card)
-    : keywordColumn(highlightKeywords(card));
-  if (col === null) return card;
-  return el("div.gm-kw-wrap", el("div.gm-kw-main", card), col);
+export function markKeywords(card: Node): boolean {
+  if (!(card instanceof HTMLElement)) return false;
+  if (card.classList.contains("gm-tip-plain")) return false;
+  const own =
+    card.classList.contains(SPELL_CARD) || card.classList.contains("gm-kw-col");
+  if (!own) highlightKeywords(card);
+  return card.querySelector(".gm-kw") !== null;
+}
+
+/**
+ * The last line of a card with keywords: how to look them up. Before the
+ * card is kept (`kept`), how to keep it.
+ */
+export function lookUpSign(kept = false): HTMLElement {
+  const sample = (text: string): HTMLElement =>
+    el("span.gm-tip-look-word", text);
+  const line = !kept
+    ? [words("Right-click to look up "), sample("words")]
+    : [isTouch() ? "Tap a " : "Point at a ", sample("coloured word")];
+  const sign = el("div.gm-tip-look", ...line);
+  sign.dataset["kwSkip"] = "";
+  return sign;
 }

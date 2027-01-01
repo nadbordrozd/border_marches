@@ -125,11 +125,6 @@
     0 1px 0 var(--gm-ink, #0b0805);
 }
 
-/* The keyword boxes toggle closes the row, on the right. */
-.gx-kw-toggle {
-  margin-left: auto;
-}
-
 .gx-body {
   flex: 1;
   min-height: 0;
@@ -235,29 +230,6 @@
   align-self: end;
 }
 
-/*
- * An icon card's keyword boxes run under both columns, the id last: rows
- * text, note, (art's end), boxes, id.
- */
-.gx-card.gx-row.gx-has-kw {
-  grid-template-rows: auto auto auto auto 1fr;
-}
-
-.gx-row.gx-has-kw > .gx-art {
-  grid-row: 1 / 4;
-}
-
-.gx-row > .gx-kws {
-  grid-row: 4;
-  grid-column: 1 / -1;
-  margin-top: 4px;
-}
-
-.gx-row.gx-has-kw > .gx-id {
-  grid-row: 5;
-  grid-column: 1 / -1;
-}
-
 .gx-row > .gx-art .gx-pics {
   flex-direction: column;
   align-items: center;
@@ -310,30 +282,6 @@
 /* A hero's life story (bead bzc.297). */
 .gx-text .hp-bio {
   margin: 6px 0;
-}
-
-/*
- * A card's keyword boxes (bead bzc.67): the in-game boxes (keywords.css),
- * laid flat in a grid across the card under its text. The header toggle
- * hides them (.gx-no-kw) to skim the art.
- */
-.gx-card > .gx-kws {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  align-items: start;
-  gap: 4px;
-  flex: none;
-  width: auto;
-}
-
-.gx-kws .gm-kw-box {
-  box-shadow:
-    0 0 0 1px var(--gm-ink, #120c06),
-    inset 0 0 0 1px rgb(201 154 60 / 45%);
-}
-
-.gx-no-kw .gx-kws {
-  display: none;
 }
 
 /* The art row already shows the picture the hover card leads with. */

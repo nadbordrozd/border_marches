@@ -117,7 +117,7 @@ import { drawnIcon } from "./bar-icons.ts";
 import { dress, heroEnd, railFit, renderActive } from "./rail.ts";
 import type { HeroEnd, RailFit } from "./rail.ts";
 import type { QueueEntry } from "./queue.ts";
-import { setTip, tipCard } from "../tooltip.ts";
+import { mouseRests, pinTipAt, setTip, tipCard } from "../tooltip.ts";
 import { hoverIntent, indexLegalActions, pointAtField } from "./intent.ts";
 import type { HoverIntent, LegalIndex } from "./intent.ts";
 import { conjugate, creatureName, summarizePreview } from "./preview.ts";
@@ -209,7 +209,6 @@ import type { ActionIcon, BarAction, BarContext } from "./actions.ts";
 import {
   renderActPanel,
   renderActionBar,
-  showActionTip,
   slipButton,
   slipIcon,
 } from "./actionbar.ts";
@@ -494,7 +493,6 @@ class BattleScreen {
   /** The bar row: hero portraits at its ends, the actions, the cluster. */
   private readonly barRow = el("div", "bm-actionbar");
   private readonly actionBarEl = el("div", "bm-actbar-main");
-  private readonly actTip = el("div", "bm-act-tip");
   private readonly book = el("div", "bm-book");
   private readonly castBox = el("div", "bm-cast");
   /** The stack whose turn it is, on the rail. */
@@ -522,7 +520,6 @@ class BattleScreen {
   /** The action bar as last computed, and what it was computed for. */
   private bar: BarAction[] = [];
   private barFor: { state: BattleState; ctx: string } | null = null;
-  private barHover: { key: string; anchor: HTMLElement } | null = null;
   private barLook = "";
   private aiming: Aiming | null = null;
   /**
@@ -698,7 +695,6 @@ class BattleScreen {
     this.info.hidden = true;
     this.book.hidden = true;
     this.castBox.hidden = true;
-    this.actTip.hidden = true;
     this.help.hidden = true;
     this.logBox.hidden = true;
     this.stageWrap.append(this.book);
@@ -709,7 +705,6 @@ class BattleScreen {
       this.info,
       this.logBox,
       this.help,
-      this.actTip,
     );
     this.container.append(root);
 
@@ -762,14 +757,6 @@ class BattleScreen {
       if (e.pointerType === "touch") return;
       this.pointer = null;
       this.updateHover();
-    });
-    // A finger pressing anywhere closes a bar button's card that a long
-    // press opened (a mouse closes it by leaving the button).
-    this.on<PointerEvent>(window, "pointerdown", (e) => {
-      if (e.pointerType === "touch" && this.barHover !== null) {
-        this.barHover = null;
-        this.placeBarTip();
-      }
     });
     this.on<MouseEvent>(this.canvas, "click", (e) => this.onClick(e));
     this.on<PointerEvent>(this.canvas, "pointerdown", (e) =>
@@ -1238,6 +1225,8 @@ class BattleScreen {
   // --------------------------------------------------------------- input
 
   private onPointerMove(e: PointerEvent): void {
+    // The field opened under a mouse at rest: nobody points at it yet.
+    if (this.pointer === null && mouseRests() && !isTouch(e)) return;
     this.pointer = this.toStage(e);
     this.updateHover();
   }
@@ -1397,7 +1386,12 @@ class BattleScreen {
             (s) => isAlive(s) && s.hex.col === h.col && s.hex.row === h.row,
           );
     if (stack) this.openInfo(stack.id);
-    else this.closeInfo();
+    else {
+      this.closeInfo();
+      // The card of the ground stays, for its words.
+      if (h !== null)
+        pinTipAt(e.clientX, e.clientY, () => this.hexCard(h, null));
+    }
   }
 
   private onKey(e: KeyboardEvent): void {
@@ -2012,8 +2006,8 @@ class BattleScreen {
   }
 
   /**
-   * Hover card: a stack's conditions with their icons and keyword boxes
-   * (pointing at its body or its badges), or the ground under the pointer.
+   * Hover card: a stack's conditions with their icons (pointing at its body
+   * or its badges), or the ground under the pointer.
    */
   private placeInfoTip(): void {
     this.tip.hidden = true;
@@ -2028,7 +2022,31 @@ class BattleScreen {
       badge !== null
         ? getStack(this.state, badge).hex
         : this.pointAt(this.pointer).hex;
-    if (h === null) return;
+    const card = h === null ? null : this.hexCard(h, badge);
+    if (h === null || card === null) return;
+    const frame = el("div", "gm-kw-main");
+    frame.append(card);
+    this.tip.replaceChildren(frame);
+    this.tip.classList.add("bm-tip-kw");
+    this.tip.hidden = false;
+    // Beside the stack (right, else left), level with its body and kept
+    // inside the stage, so the stack and its badges stay in view.
+    this.tip.classList.remove("bm-below");
+    const c = hexToStage(h);
+    const w = this.tip.offsetWidth;
+    const tall = this.tip.offsetHeight;
+    const right = this.toWrap({ x: c.x + 34, y: c.y - 16 });
+    const left = this.toWrap({ x: c.x - 34, y: c.y - 16 });
+    const roomW = this.stageWrap.clientWidth;
+    const roomH = this.fieldRoom();
+    const x = right.x + w <= roomW - 4 || left.x - w < 4 ? right.x : left.x - w;
+    const y = Math.min(Math.max(4, right.y - tall / 2), roomH - tall - 4);
+    this.tip.style.left = `${Math.round(Math.max(4, x))}px`;
+    this.tip.style.top = `${Math.round(Math.max(4, y))}px`;
+  }
+
+  /** The card of hex `h`; `badge` when a stack's badges are pointed at. */
+  private hexCard(h: Hex, badge: StackId | null): HTMLElement | null {
     const stack =
       this.state.stacks.find((s) => isAlive(s) && sameHex(s.hex, h)) ?? null;
     const ground =
@@ -2048,25 +2066,7 @@ class BattleScreen {
     ];
     const plan = stack === null ? null : this.planOf(stack.id);
     if (plan !== null) siege.push(plan);
-    const card = conditionCard(this.state, stack, g, h, siege);
-    if (card === null) return;
-    this.tip.replaceChildren(card);
-    this.tip.classList.add("bm-tip-kw");
-    this.tip.hidden = false;
-    // Beside the stack (right, else left), level with its body and kept
-    // inside the stage, so the stack and its badges stay in view.
-    this.tip.classList.remove("bm-below");
-    const c = hexToStage(h);
-    const w = this.tip.offsetWidth;
-    const tall = this.tip.offsetHeight;
-    const right = this.toWrap({ x: c.x + 34, y: c.y - 16 });
-    const left = this.toWrap({ x: c.x - 34, y: c.y - 16 });
-    const roomW = this.stageWrap.clientWidth;
-    const roomH = this.fieldRoom();
-    const x = right.x + w <= roomW - 4 || left.x - w < 4 ? right.x : left.x - w;
-    const y = Math.min(Math.max(4, right.y - tall / 2), roomH - tall - 4);
-    this.tip.style.left = `${Math.round(Math.max(4, x))}px`;
-    this.tip.style.top = `${Math.round(Math.max(4, y))}px`;
+    return conditionCard(this.state, stack, g, h, siege);
   }
 
   // ----------------------------------------------------------------- HUD
@@ -2174,31 +2174,9 @@ class BattleScreen {
       on,
       {
         onPress: (a) => this.onBarPress(a),
-        onHover: (a, anchor) => {
-          this.barHover = a && anchor ? { key: a.key, anchor } : null;
-          this.placeBarTip();
-        },
       },
       this.rail.wide,
     );
-    // The buttons were rebuilt: re-anchor an open tooltip.
-    if (this.barHover) {
-      const wrap = this.actionBarEl.querySelector(
-        `[data-key="${CSS.escape(this.barHover.key)}"]`,
-      )?.parentElement;
-      this.barHover = wrap ? { key: this.barHover.key, anchor: wrap } : null;
-    }
-    this.placeBarTip();
-  }
-
-  private placeBarTip(): void {
-    const h = this.barHover;
-    const a = h ? this.bar.find((x) => x.key === h.key) : undefined;
-    if (!h || !a) {
-      this.actTip.hidden = true;
-      return;
-    }
-    showActionTip(this.actTip, a, h.anchor, this.root);
   }
 
   private onBarPress(a: BarAction): void {
@@ -4099,6 +4077,7 @@ class BattleScreen {
     const box = this.info;
     box.replaceChildren();
     box.className = `bm-info bm-${info.side}`;
+    box.dataset["tipCard"] = "";
     const head = el("div", "bm-info-head");
     const img = el("img", "bm-portrait");
     img.src = creaturePortraitUrl(stack.creature.id);

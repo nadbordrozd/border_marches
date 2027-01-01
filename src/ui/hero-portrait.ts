@@ -140,7 +140,7 @@ export function specialPicture(spec: Specialty): HTMLElement {
   }
 }
 
-/** The special's hover card, with the boxes of the keywords in its rule. */
+/** The special's hover card. */
 export function specialCard(story: HeroStory): TipBody {
   return tipCard(story.special, [story.rule], {
     icon: untitled(specialPicture(story.spec)),

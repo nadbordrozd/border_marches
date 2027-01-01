@@ -10,9 +10,9 @@
  * Each tab has a search box over names and card text, and the creature,
  * spell and artifact tabs have filter chips (bead bzc.67: faction and tier,
  * school and tier, slot and rarity) under the tabs in the fixed header. The
- * cards' rules text uses the keyword renderer (bzc.46): keywords are
- * highlighted and their boxes follow the card, as beside an in-game
- * hover card, so the gallery doubles as the glossary. The tab, each tab's
+ * cards' rules text uses the keyword renderer (bzc.46): pointing at a
+ * coloured word (or tapping it) shows its box, as everywhere in the game, so
+ * the gallery doubles as the glossary. The tab, each tab's
  * search, chips and scroll position are kept for the session. Esc or Back
  * returns to the menu.
  */
@@ -57,14 +57,7 @@ import { bioText, heroStory, specialLine } from "./hero-portrait.ts";
 import { itemTooltip } from "./hero-screen.ts";
 import { iconElement } from "./icons.ts";
 import { iconFor } from "../assets/icons.ts";
-import { explainKeywords, type KeywordDef } from "../data/keywords.ts";
-import {
-  MAX_BOXES,
-  SPELL_CARD,
-  highlightKeywords,
-  keywordBox,
-  spellBoxes,
-} from "./keywords.ts";
+import { markKeywords } from "./keywords.ts";
 import { spellTip } from "./spell-card.ts";
 import { abilityText, buildingTip, creatureTip } from "./info-tips.ts";
 import { hideTip, tipCard, titleCard, type TipBody } from "./tooltip.ts";
@@ -80,8 +73,6 @@ let lastTab: GalleryTabId = "creatures";
 const queries = new Map<GalleryTabId, string>();
 const scrolls = new Map<GalleryTabId, number>();
 const chosen = new Map<GalleryTabId, Map<string, Set<string>>>();
-/** Whether the cards show their keyword boxes (a header toggle). */
-let showKeywords = true;
 
 /** A tab's chosen chips (created empty on first use). */
 function chipsOf(tab: GalleryTabId): Map<string, Set<string>> {
@@ -539,21 +530,6 @@ export function entryCard(entry: GalleryEntry): TipBody {
   }
 }
 
-/**
- * The keyword boxes of a card (bead bzc.67): the keywords its rules text
- * uses (`ids`) and those their definitions use, chosen as for an in-game
- * hover card (explainKeywords, at most MAX_BOXES), less the entry's own
- * term (a condition's card already is its definition).
- */
-export function entryKeywords(
-  entry: GalleryEntry,
-  ids: readonly string[],
-): KeywordDef[] {
-  return explainKeywords(ids, MAX_BOXES + 1)
-    .filter((def) => def.term !== entry.name)
-    .slice(0, MAX_BOXES);
-}
-
 function entryNode(entry: GalleryEntry, sectionTitle: string): HTMLElement {
   const card = entryCard(entry);
   const main =
@@ -561,28 +537,18 @@ function entryNode(entry: GalleryEntry, sectionTitle: string): HTMLElement {
       ? el("div.gm-tip-card", el("div.gm-tip-title", card))
       : card;
   const text = el("div.gx-text", main);
-  // Keywords in the card's rules text explain themselves on hover, and
-  // their boxes follow the card as they stand beside an in-game hover card.
-  // A spell's card has its own one or two (bead bzc.313).
-  const spell =
-    main instanceof HTMLElement && main.classList.contains(SPELL_CARD);
-  const defs = spell ? [] : entryKeywords(entry, highlightKeywords(text, true));
-  const boxes = spell
-    ? spellBoxes(main)
-    : defs.length === 0
-      ? null
-      : el("div.gm-kw-col", ...defs.map((d) => keywordBox(d)));
-  boxes?.classList.add("gx-kws");
+  // The words of the card's rules text explain themselves when pointed at.
+  markKeywords(main);
+  for (const kw of text.querySelectorAll<HTMLElement>(".gm-kw"))
+    kw.dataset["kwTip"] = "";
   const figures = entry.art.map(figure);
   const node = el(
     "article.gx-card.gm-inset",
     figures.length === 0 ? null : el("div.gx-art", ...figures),
     text,
-    boxes,
     entry.artNote === null ? null : el("div.gx-note", entry.artNote),
     el("div.gx-id", `${entry.kind} · ${entry.id}`),
   );
-  if (boxes !== null) node.classList.add("gx-has-kw");
   if (figures.some((f) => f.classList.contains("gx-fig-wide")))
     node.classList.add("gx-wide");
   // Icons sit beside their card; sprites stand above it.
@@ -720,23 +686,6 @@ export function openGallery(
     };
     const back = button("Back", close, "gm-btn gx-back");
     back.append(kbd("Esc"));
-    // Keyword boxes on or off: on to read the rules, off to skim the art.
-    const kwToggle = button(
-      "Keyword boxes",
-      () => {
-        showKeywords = !showKeywords;
-        syncKeywords();
-      },
-      "gm-btn gx-chip gx-kw-toggle",
-    );
-    kwToggle.title = "Show or hide the keyword definitions under each card";
-    const syncKeywords = (): void => {
-      kwToggle.classList.toggle("gm-selected", showKeywords);
-      kwToggle.setAttribute("aria-pressed", String(showKeywords));
-      root.classList.toggle("gx-no-kw", !showKeywords);
-    };
-    syncKeywords();
-
     const tabButtons = GALLERY_TAB_IDS.map((id) => {
       const b = button(galleryTabLabel(id), () => show(id), "gm-btn gx-tab");
       b.setAttribute("role", "tab");
@@ -806,7 +755,6 @@ export function openGallery(
       };
       filters.replaceChildren(
         ...filterBar(data.filters, tabEntries(data), chipsOf(id), filter),
-        kwToggle,
       );
       body.replaceChildren(
         ...data.sections.map((s) => {

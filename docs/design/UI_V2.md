@@ -52,7 +52,7 @@ dialog still lacks a current screenshot (UI2-01 fixes the step).
 | ------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | bzc.44 | Roads drawn along the grid                                         | Nothing here touches roads or path markers.                                     |
 | bzc.45 | Hero sheet army as full sprites, no captions; sheet fits 1280x800  | Its army band becomes the one army row reused by town, meeting and pre-battle.  |
-| bzc.46 | Keyword registry, highlighted keywords, plain spell texts          | Condition badges, hover cards and the gallery use its icons and keyword boxes.  |
+| bzc.46 | Keyword registry, highlighted keywords, plain spell texts          | Condition badges, hover cards and the gallery use its icons and its words.      |
 | bzc.47 | Spell targeting: disabled spells with reasons, highlighted targets | The battle status line and the adventure spellbook layout follow it.            |
 | bzc.48 | Decoration art                                                     | None; the gallery's new entries get the same card.                              |
 | bzc.49 | Pick up from the next cell; step onto buildings only               | The map status line and cursors use its "Pick up" action.                       |
@@ -269,6 +269,21 @@ Changes:
 2. P2 Right-click pins the card (it stays until Escape or a click), the same
    gesture as the battle's info panel; left-click keeps planning paths.
    (UI2-18)
+
+Since bead bzc.321.33 **one card at a time**, by one rule on the map and in
+towns, books, sheets, battle and the gallery:
+
+- Pointing at a thing shows its own card and nothing else. The game's terms
+  in it are coloured; its last line says how to look one up.
+- A right-click (a long press by touch) keeps the card. Then pointing at a
+  coloured word, tapping it or pressing Tab opens that word's box beside the
+  card, one at a time. Escape or a click elsewhere closes both.
+- Coloured words written on a screen itself (a guild's slip, the gallery, a
+  stack's details in battle) open their box when pointed at or tapped.
+- The card stands beside its thing and inside the window. None opens because
+  a window opened or changed under a mouse that lies still.
+- A word is coloured only where it means the game's term
+  (`tests/ui/everyday-words.test.ts` reads every text).
 
 Since bead bzc.321.28 a guard's threat word comes with **what the fight will
 cost**, as small creature pictures with numbers: "An even fight · Costs about
@@ -510,7 +525,7 @@ Changes:
    moves to the Keys help.
 4. P2 Condition badges (UI2-04, after bzc.46): the registry's icons instead
    of letters, at most two plates beside the count: two icons, or the first
-   and "+N"; hover lists them with keyword boxes. Link lines appear only for
+   and "+N"; hover lists them in one card. Link lines appear only for
    the active or hovered stack.
 5. P2 Action bar (UI2-05): icon plus a short label that never truncates; the
    full name and effect on hover; Auto and Speed as a small cluster at the
@@ -820,7 +835,7 @@ auto-resolved.
   `tests/ui/setup.test.ts` still green; named map choice hides the size and
   player rows.
 - **UI2-17** (`ui`): filter chips narrow the grid; the search still works;
-  keyword boxes appear on gallery cards.
+  a card's coloured words open their box when pointed at.
 - **UI2-18** (`ui`): right-click opens a pinned card on map objects, heroes
   in the side list, army slots, building tiles and spell icons; Escape or a
   click closes it; the browser menu never appears on game screens.

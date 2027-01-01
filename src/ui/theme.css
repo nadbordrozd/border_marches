@@ -114,8 +114,8 @@ button:disabled .gm-kbd {
 }
 
 /*
- * A card pinned by right-click (UI2-18) takes the pointer, so its keywords
- * can be hovered; hover cards show above it. A light rim marks it as held.
+ * A card pinned by right-click (UI2-18) takes the pointer, so its words can
+ * be pointed at; a word's box shows above it. A light rim marks it as held.
  */
 .gm-tip.gm-tip-pin {
   z-index: 999;
@@ -123,15 +123,8 @@ button:disabled .gm-kbd {
   pointer-events: auto;
 }
 
-.gm-tip-pin:not(.gm-tip-kw),
-.gm-tip-pin .gm-kw-main {
+.gm-tip-pin:not(.gm-tip-kw) {
   outline: 1px solid var(--gm-trim-light);
-  outline-offset: 1px;
-}
-
-/* The box of the keyword pointed at in a pinned card lights up. */
-.gm-tip-pin .gm-kw-box.gm-kw-lit {
-  outline: 2px solid #ffd65c;
   outline-offset: 1px;
 }
 

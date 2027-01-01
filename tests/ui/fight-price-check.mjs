@@ -1,4 +1,4 @@
-/* global performance */
+/* global performance, setTimeout */
 // What a fight will cost, as the player meets it (bead
 // border_marches-bzc.321.28), on hand-built states and without fighting:
 //
@@ -8,7 +8,9 @@
 //  - the card: the threat word with the losses as creature pictures;
 //  - the status line and the path say the same word;
 //  - the window before battle says the same as the card, and a fight that
-//    would be lost says so.
+//    would be lost says so;
+//  - that window opens under a mouse at rest without a card, and a stack
+//    pointed at shows one card and no other (bead border_marches-bzc.321.33).
 //
 //   node tests/ui/fight-price-check.mjs [--url=...] [--out=...] [--size=...]
 import {
@@ -97,6 +99,55 @@ async function point(at) {
       y: p.y,
     });
 }
+/** The cards on the page, and the boxes of words in them. */
+const shown = () =>
+  evaluate(
+    "({ cards: document.querySelectorAll('.gm-tip.gm-tip-on').length, boxes: document.querySelectorAll('.gm-tip.gm-tip-on .gm-kw-box').length })",
+  );
+const mouseTo = (x, y) =>
+  send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+/** Longer than a card waits before it opens. */
+const pause = () => new Promise((done) => setTimeout(done, 600));
+
+/** The window of one guard, opened under a mouse that lies still. */
+async function oneCard(at) {
+  const open = async () => {
+    await evaluate(`(() => {
+      const p = ${JSON.stringify(at)};
+      window.__bmGame.click(p.x, p.y);
+      if (window.__bmGame.planned()) window.__bmGame.click(p.x, p.y);
+    })()`);
+    await waitFor(has(".gm-battle-confirm .gm-fight"), "the window", 60000);
+    await pause();
+  };
+  const back = async () => {
+    await evaluate(
+      `[...document.querySelectorAll('.gm-battle-confirm button')].find((b) => /Step back/.test(b.textContent)).click()`,
+    );
+    await idle();
+  };
+  await open();
+  const stack = await evaluate(`(() => {
+    const all = [...document.querySelectorAll('.gm-battle-confirm [data-tip]')];
+    const r = all.filter((n) => n.getBoundingClientRect().height > 60).pop().getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  })()`);
+  await back();
+  await mouseTo(stack.x, stack.y);
+  await pause();
+  await open();
+  const rest = await shown();
+  check(rest.cards === 0, `no card under a mouse at rest: ${rest.cards}`);
+  await mouseTo(stack.x + 8, stack.y + 4);
+  await pause();
+  const hover = await shown();
+  check(
+    hover.cards === 1 && hover.boxes === 0,
+    `a stack pointed at shows its one card: ${JSON.stringify(hover)}`,
+  );
+  await shot("one-card");
+  await back();
+}
 const settled = (at) =>
   waitFor(
     `${has(CARD.split(", ")[0])} && !${has("#gm-tip.gm-tip-on .gm-fight-waiting")}`,
@@ -184,5 +235,7 @@ await run("fight-price-check", async (sizes) => {
       );
       await idle();
     }
+    if (TOUCH) skip("a mouse at rest", "a finger does not rest");
+    else await oneCard(at["rigger"]);
   }
 });

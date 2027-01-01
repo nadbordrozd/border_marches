@@ -2,8 +2,7 @@
  * The one spell card (bead bzc.313): what every screen that shows a spell
  * says of it, for a player who has never seen the grammar. Name, level,
  * school and cost; the sentence with the numbers of the hero looking; the
- * details line; and beside the card at most two boxes for the effects those
- * lines name. Fuel and Echo are not here: they are explained on their own
+ * details line, whose effect words open their box when asked. Fuel and Echo are not here: they are explained on their own
  * buttons in battle (battle/switches.ts).
  *
  * `spellTip` is the hover card of guilds, shrines, scrolls, tomes, Read the
@@ -69,7 +68,7 @@ export function spellMeta(v: SpellView): string {
 /**
  * The sentence, then the details line if there is one. `classes` name the
  * two lines' styles; with `hover` an effect word shows its box when pointed
- * at (the books' panes, which have no boxes beside them).
+ * at (the books' panes, which are no hover cards).
  */
 export function spellLines(
   v: SpellView,
@@ -102,7 +101,7 @@ export function spellCard(
       subtitle: spellMeta(v),
     },
   );
-  return markSpellCard(card, [v.text, v.more ?? ""]);
+  return markSpellCard(card);
 }
 
 export interface SpellTipOptions {

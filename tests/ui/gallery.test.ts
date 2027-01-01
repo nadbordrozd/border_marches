@@ -36,9 +36,6 @@ import {
   type GalleryEntry,
   type GalleryTabId,
 } from "../../src/ui/gallery-data.ts";
-import { entryKeywords } from "../../src/ui/gallery.ts";
-import { explainKeywords, keyword } from "../../src/data/keywords.ts";
-import { MAX_BOXES } from "../../src/ui/keywords.ts";
 import { abilityText } from "../../src/ui/info-tips.ts";
 
 const count = (id: GalleryTabId): number => tabEntries(galleryTab(id)).length;
@@ -334,29 +331,5 @@ describe("gallery filters", () => {
       matchesFilters(goblin3, sel({ tier: ["3"], faction: ["goblins"] })),
     ).toBe(true);
     expect(matchesFilters(e(), sel({ tier: ["3"] }))).toBe(false);
-  });
-});
-
-describe("gallery keyword boxes", () => {
-  it("lists what an in-game card lists, less the entry's own term", () => {
-    const venomed: GalleryEntry = {
-      kind: "condition",
-      id: "venomed",
-      name: keyword("venomed").term,
-      art: [],
-      artNote: null,
-    };
-    // "Size" mentions Venomed one level down: still left out.
-    const ids = entryKeywords(venomed, ["venomed", "size", "bane"]).map(
-      (d) => d.id,
-    );
-    expect(ids).not.toContain("venomed");
-    expect(ids.slice(0, 2)).toEqual(["size", "bane"]);
-    expect(ids.length).toBeLessThanOrEqual(MAX_BOXES);
-    const spell = tabEntries(galleryTab("spells"))[0];
-    if (spell === undefined) throw new Error("no spells");
-    expect(entryKeywords(spell, ["venomed", "size"])).toEqual(
-      explainKeywords(["venomed", "size"]),
-    );
   });
 });

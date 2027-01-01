@@ -45,7 +45,13 @@ import { assetByKey } from "../assets/manifest.ts";
 import { buildingDef } from "../data/factions.ts";
 import { el, img } from "./dom.ts";
 import { reducedMotion } from "./motion.ts";
-import { hideTip, moveTip, showTipAt, type TipContent } from "./tooltip.ts";
+import {
+  hideTip,
+  mouseRests,
+  moveTip,
+  showTipAt,
+  type TipContent,
+} from "./tooltip.ts";
 import { imagePixels, startTownLife, type LifeCanvas } from "./town-life.ts";
 
 /** Whether a plot's building can be built today, and if not, why. */
@@ -648,11 +654,15 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
       return;
     }
     clearTimeout(rest);
+    // The town opened under a mouse at rest: nobody points at it yet.
+    if (mouseRests()) return;
     rest = setTimeout(() => {
       if (hot !== t || !view.isConnected) return;
       carded = true;
       plate.hidden = true;
-      showTipAt(clientX, clientY, t.plot?.tip ?? opts.tip(t.building));
+      const tip = t.plot?.tip ?? opts.tip(t.building);
+      const box = (t.ghost ?? t).node.getBoundingClientRect();
+      showTipAt(clientX, clientY, tip, box);
     }, CARD_MS);
   });
   view.addEventListener("pointerleave", () => point(null));

@@ -1,7 +1,9 @@
 /**
  * The one tooltip of the game screens (bead bzc.25): a single floating
  * panel, quick to appear, kept inside the viewport, in the game's frame
- * style. Every hover text goes through it:
+ * style. One rule everywhere (bead bzc.321.33): pointing at a thing shows one
+ * card, its own, beside it; its coloured words are explained only when asked,
+ * one at a time. Every hover text goes through it:
  *
  *   - `setTip(node, content)` gives an element rich content (a string, a
  *     node, or a function called on each hover, so the text is never stale);
@@ -15,9 +17,11 @@
  * it. `tipCard` builds the standard layout: a title, optional icon and
  * subtitle, then lines.
  *
- * Right-click inspects (UI2-18, bead bzc.68): right-clicking anything with
- * a tip pins its card in a second panel that takes the pointer, so the card
- * can be read and the keywords in it hovered for their boxes. It stays until
+ * Right-click keeps a card (UI2-18, bead bzc.68): right-clicking anything
+ * with a tip pins its card in a second panel that takes the pointer, so its
+ * coloured words can be pointed at (or clicked, or reached with Tab). The
+ * word's box opens beside the card and stays until another word is asked
+ * for, so the words in the box can be pointed at too. The card stays until
  * Escape or a click elsewhere; that closing click does nothing else (it
  * never plans a path or presses a button behind the card). While a card is
  * pinned, hovers outside it show nothing. `setPinTip` gives an element a
@@ -26,12 +30,23 @@
  * browser's own menu never opens on game screens (text fields keep it).
  *
  * Touch (bead bzc.223): a finger shows no hover card; a long press sends
- * the right-click's contextmenu (touch.ts), so it pins the same card, and
- * a tap elsewhere closes it.
+ * the right-click's contextmenu (touch.ts), so it pins the same card, a tap
+ * on a coloured word explains it, and a tap elsewhere closes the card.
+ *
+ * No card opens under a mouse at rest when a window opens or changes, nor
+ * for the button a new window puts the focus on.
  */
 import { el } from "./dom.ts";
-import { keywordTip, withKeywordBoxes } from "./keywords.ts";
-import { fromLongPress, installTouch } from "./touch.ts";
+import { keywordTip, lookUpSign, markKeywords } from "./keywords.ts";
+import {
+  MARGIN,
+  MouseRest,
+  placeBeside,
+  placeCard,
+  placeTip,
+  type Box,
+} from "./tip-rules.ts";
+import { fromLongPress, installTouch, isTouch } from "./touch.ts";
 import "./theme.css";
 
 export type TipBody = string | Node;
@@ -40,8 +55,12 @@ export type TipContent = TipBody | (() => TipBody | null);
 /** Delay before a tip shows; while one was just visible, tips show at once. */
 export const TIP_DELAY_MS = 120;
 const SKIM_MS = 400;
+/** A word must be pointed at this long: the mouse crosses others on its way. */
+const WORD_MS = 150;
+/** The focus moved by a key this recently: its card shows. */
+const KEY_MS = 250;
+/** Air between a card and what it stands beside (setTipBeside). */
 const GAP = 14;
-const MARGIN = 6;
 
 const tips = new WeakMap<Element, TipContent>();
 /** Cards shown on right-click only (no hover). */
@@ -55,9 +74,17 @@ let pinAnchor: Element | null = null;
 let swallowUntil = 0;
 /** How long after the closing press its release and click are eaten. */
 const SWALLOW_MS = 1500;
-/** The gap between a pinned card and a keyword box shown beside it. */
-const BESIDE = 6;
 let current: Element | null = null;
+/** What a press or Escape hid the card of: it stays hidden until left. */
+let dismissed: Element | null = null;
+/** The visible card has no place of its own: it follows the pointer. */
+let follows = false;
+/** The word of the pinned card whose box is open, as `id:size`. */
+let word: string | null = null;
+/** The word the mouse is on, its box about to open. */
+let waiting: HTMLElement | null = null;
+let navigatedAt = -Infinity;
+const mouse = new MouseRest();
 let showTimer = 0;
 let lastHidden = 0;
 let installed = false;
@@ -148,28 +175,6 @@ export function titleCard(text: string): TipBody {
   return tipCard(head, rest);
 }
 
-/**
- * Where a box of size (w, h) goes for a pointer at (x, y) in a viewport of
- * (vw, vh): below-right of the pointer, flipped left or above when it
- * would leave the viewport, and clamped inside the margin.
- */
-export function placeTip(
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  vw: number,
-  vh: number,
-): { left: number; top: number } {
-  let left = x + GAP;
-  let top = y + GAP + 4;
-  if (left + w > vw - MARGIN) left = x - GAP - w;
-  if (top + h > vh - MARGIN) top = y - GAP - h;
-  left = Math.max(MARGIN, Math.min(left, vw - MARGIN - w));
-  top = Math.max(MARGIN, Math.min(top, vh - MARGIN - h));
-  return { left: Math.round(left), top: Math.round(top) };
-}
-
 function ensurePanel(): HTMLDivElement {
   if (panel !== null && panel.isConnected) return panel;
   panel = el("div.gm-tip");
@@ -199,21 +204,36 @@ export function setPinTip<T extends Element>(node: T, content: TipContent): T {
 function fill(
   body: TipBody,
   p: HTMLDivElement = ensurePanel(),
+  sign = true,
 ): HTMLDivElement {
-  // Cards get their keywords highlighted and explained beside them.
-  const node =
-    typeof body === "string"
-      ? el("div.gm-tip-text", body)
-      : withKeywordBoxes(body);
-  p.classList.toggle(
-    "gm-tip-kw",
-    node instanceof Element &&
-      (node.classList.contains("gm-kw-wrap") ||
-        node.classList.contains("gm-kw-col")),
-  );
+  const pinned = p === pinPanel;
+  let node: Node;
+  let framed = false;
+  if (typeof body === "string") node = el("div.gm-tip-text", body);
+  else {
+    node = body;
+    if (node instanceof Element) {
+      // A word's own box brings its frame.
+      framed = node.classList.contains("gm-kw-col");
+      // The sign of an earlier showing (a card that is kept, a copy of it).
+      for (const old of node.querySelectorAll(".gm-tip-look")) old.remove();
+      if (markKeywords(node) && sign)
+        (framed ? (node.lastElementChild ?? node) : node).append(
+          lookUpSign(pinned),
+        );
+    }
+  }
+  p.classList.toggle("gm-tip-kw", framed);
   p.replaceChildren(node);
   p.classList.add("gm-tip-on");
+  if (pinned) wakeWords(p);
   return p;
+}
+
+/** Every coloured word in `p` may be pointed at, tapped or clicked. */
+function wakeWords(p: HTMLElement): void {
+  for (const kw of p.querySelectorAll<HTMLElement>(".gm-kw[data-kw]"))
+    kw.dataset["kwTip"] = "";
 }
 
 /** What a node's card stands to the left of, or under. */
@@ -230,45 +250,96 @@ export function setTipBeside<T extends Element>(node: T, anchor: Element): T {
   return node;
 }
 
+/** The part of `node` under (x, y): a word may run over two lines. */
+function boxOf(node: Element, x: number, y: number): Box {
+  for (const r of node.getClientRects())
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return r;
+  return node.getBoundingClientRect();
+}
+
+/** Whether `node` stands in a row of things (a stack of an army, a word). */
+function inRow(node: Element): boolean {
+  let at: Element | null = node;
+  for (let n = 0; n < 3 && at !== null; n++, at = at.parentElement) {
+    if (at.classList.contains("gm-kw")) return true;
+    const beside = at.nextElementSibling ?? at.previousElementSibling;
+    if (beside === null) continue;
+    const a = at.getBoundingClientRect();
+    const b = beside.getBoundingClientRect();
+    return (
+      Math.abs(a.top - b.top) < 8 &&
+      (b.left >= a.right - 1 || b.right <= a.left + 1)
+    );
+  }
+  return false;
+}
+
+/**
+ * Puts a card beside its thing: `box`, else `node`; at the pointer when it
+ * has neither or there is no room beside it. Returns whether the card is at
+ * the pointer.
+ */
 function position(
   p: HTMLElement,
   x: number,
   y: number,
   node: Element | null = null,
-): void {
+  box: Box | null = null,
+): boolean {
   const r = p.getBoundingClientRect();
+  const { innerWidth: vw, innerHeight: vh } = window;
+  const put = (left: number, top: number): void => {
+    p.style.left = `${Math.round(left)}px`;
+    p.style.top = `${Math.round(top)}px`;
+  };
   const anchor = node === null ? undefined : besides.get(node);
   if (anchor !== undefined) {
     const at = anchor.getBoundingClientRect();
     const left = at.left - GAP - r.width;
     if (left >= MARGIN) {
-      const lowest = window.innerHeight - MARGIN - r.height;
-      p.style.left = `${Math.round(left)}px`;
-      p.style.top = `${Math.round(Math.max(MARGIN, Math.min(at.top, lowest)))}px`;
-      return;
+      const lowest = vh - MARGIN - r.height;
+      put(left, Math.max(MARGIN, Math.min(at.top, lowest)));
+      return false;
     }
     const under = at.bottom + MARGIN;
-    if (under + r.height <= window.innerHeight - MARGIN) {
-      const right = window.innerWidth - MARGIN - r.width;
-      p.style.left = `${Math.round(Math.max(MARGIN, Math.min(x - r.width / 2, right)))}px`;
-      p.style.top = `${Math.round(under)}px`;
-      return;
+    if (under + r.height <= vh - MARGIN) {
+      const right = vw - MARGIN - r.width;
+      put(Math.max(MARGIN, Math.min(x - r.width / 2, right)), under);
+      return false;
     }
   }
-  const { left, top } = placeTip(
-    x,
-    y,
-    r.width,
-    r.height,
-    window.innerWidth,
-    window.innerHeight,
-  );
-  p.style.left = `${left}px`;
-  p.style.top = `${top}px`;
+  const thing = box ?? (node === null ? null : boxOf(node, x, y));
+  // A word of a card that is no tip (a stack's, in battle): beside that card.
+  const card = node?.closest("[data-tip-card]")?.getBoundingClientRect();
+  if (card !== undefined && thing !== null) {
+    const { left, right } = card;
+    const at = { left, right, top: thing.top, bottom: thing.bottom };
+    const spot = placeBeside(at, r.width, r.height, vw, vh);
+    put(spot.left, spot.top);
+    return false;
+  }
+  const beside =
+    thing === null || thing.right <= thing.left
+      ? null
+      : placeCard(thing, r.width, r.height, vw, vh, {
+          row: box === null && node !== null && inRow(node),
+          x,
+        });
+  const spot = beside ?? placeTip(x, y, r.width, r.height, vw, vh);
+  put(spot.left, spot.top);
+  return beside === null;
 }
 
-/** Shows `content` at page point (x, y) until hideTip (map canvas, hexes). */
-export function showTipAt(x: number, y: number, content: TipContent): void {
+/**
+ * Shows `content` until hideTip (map canvas, a town's picture): beside `box`,
+ * the thing it is about, else at page point (x, y).
+ */
+export function showTipAt(
+  x: number,
+  y: number,
+  content: TipContent,
+  box: Box | null = null,
+): void {
   window.clearTimeout(showTimer);
   // A pinned card has the stage: no hover card beside it.
   if (tipPinned()) return;
@@ -279,21 +350,30 @@ export function showTipAt(x: number, y: number, content: TipContent): void {
   }
   manual = true;
   current = null;
-  position(fill(body), x, y);
+  follows = position(fill(body), x, y, null, box);
 }
 
-/** Moves a visible tip to follow the pointer. */
+/**
+ * Whether something changed under a mouse that lies still: a canvas that
+ * shows its own cards opens none until the hand moves it.
+ */
+export function mouseRests(): boolean {
+  return mouse.resting();
+}
+
+/** Moves a visible tip that has no place of its own with the pointer. */
 export function moveTip(x: number, y: number): void {
-  if (panel?.classList.contains("gm-tip-on") === true)
-    position(panel, x, y, current);
+  if (follows && panel?.classList.contains("gm-tip-on") === true)
+    follows = position(panel, x, y, current);
 }
 
 export function hideTip(): void {
   window.clearTimeout(showTimer);
   if (panel?.classList.contains("gm-tip-on") === true) lastHidden = Date.now();
-  panel?.classList.remove("gm-tip-on");
+  panel?.classList.remove("gm-tip-on", "gm-tip-word");
   current = null;
   manual = false;
+  word = null;
 }
 
 /**
@@ -348,15 +428,17 @@ function ensurePinPanel(): HTMLDivElement {
 }
 
 /**
- * Pins `content` at page point (x, y) until Escape or a click elsewhere;
- * `anchor` is what it belongs to (it closes when that leaves the page).
- * Returns whether a card was pinned (false when the content is empty).
+ * Pins `content` beside `box`, else beside `anchor`, else at page point
+ * (x, y), until Escape or a click elsewhere; `anchor` is what it belongs to
+ * (it closes when that leaves the page). Returns whether a card was pinned
+ * (false when the content is empty).
  */
 export function pinTipAt(
   x: number,
   y: number,
   content: TipContent,
   anchor: Element | null = null,
+  box: Box | null = null,
 ): boolean {
   hideTip();
   // A static node may be showing in the hover panel too: pin a copy.
@@ -366,11 +448,7 @@ export function pinTipAt(
     unpinTip();
     return false;
   }
-  const p = fill(body, ensurePinPanel());
-  // Every keyword in the card (and in its boxes) shows its box on hover.
-  for (const kw of p.querySelectorAll<HTMLElement>(".gm-kw[data-kw]"))
-    kw.dataset["kwTip"] = "";
-  position(p, x, y, anchor);
+  position(fill(body, ensurePinPanel()), x, y, anchor, box);
   pinAnchor = anchor;
   return true;
 }
@@ -395,10 +473,89 @@ export function closeTips(): void {
   unpinTip();
 }
 
+/** In the pinned card, or in the box of its word. */
 function inPin(target: EventTarget | null): boolean {
-  return (
-    target instanceof Node && pinPanel !== null && pinPanel.contains(target)
+  if (!(target instanceof Node)) return false;
+  if (pinPanel?.contains(target) === true) return true;
+  return word !== null && panel?.contains(target) === true;
+}
+
+// ------------------------------------------------- the words of a card
+
+const wordAt = (target: EventTarget | null): HTMLElement | null =>
+  target instanceof Element
+    ? target.closest<HTMLElement>(".gm-kw[data-kw-tip]")
+    : null;
+
+/** Opens the box of `span`, a word of the pinned card or of a word's box. */
+function showWord(span: HTMLElement): void {
+  window.clearTimeout(showTimer);
+  if (pinPanel === null || !tipPinned() || !span.isConnected) return;
+  const key = `${span.dataset["kw"] ?? ""}:${span.dataset["kwEffect"] ?? ""}`;
+  if (key === word) return;
+  for (const lit of pinPanel.querySelectorAll(".gm-kw-lit"))
+    lit.classList.remove("gm-kw-lit");
+  span.classList.add("gm-kw-lit");
+  const p = fill(keywordTip(span), ensurePanel(), false);
+  wakeWords(p);
+  p.classList.add("gm-tip-word");
+  const r = p.getBoundingClientRect();
+  const { left, top } = placeBeside(
+    pinPanel.getBoundingClientRect(),
+    r.width,
+    r.height,
+    window.innerWidth,
+    window.innerHeight,
   );
+  p.style.left = `${left}px`;
+  p.style.top = `${top}px`;
+  current = null;
+  manual = true;
+  follows = false;
+  word = key;
+}
+
+/** The mouse is over `target` in the pinned card: a word opens its box. */
+function pointWord(target: EventTarget | null, moved: boolean): void {
+  const span = wordAt(target);
+  if (span === waiting) return;
+  window.clearTimeout(showTimer);
+  waiting = moved ? span : null;
+  if (span === null || !moved) return;
+  showTimer = window.setTimeout(() => showWord(span), WORD_MS);
+}
+/** Tab goes from word to word of the pinned card. */
+function nextWord(back: boolean): boolean {
+  const all = [
+    ...(pinPanel?.querySelectorAll<HTMLElement>(".gm-kw[data-kw-tip]") ?? []),
+  ];
+  if (all.length === 0) return false;
+  const at = all.findIndex((w) => w.classList.contains("gm-kw-lit"));
+  const step = back ? -1 : 1;
+  const next = all[at < 0 ? 0 : (at + step + all.length) % all.length];
+  if (next !== undefined) showWord(next);
+  return true;
+}
+
+/**
+ * A click on a word of the pinned card, or a finger's tap on a word written
+ * on a screen (the mouse points at those): its box. A word on a button is
+ * part of the button.
+ */
+function onWordClick(e: MouseEvent): void {
+  const span = wordAt(e.target);
+  if (span === null) return;
+  const mine = inPin(span);
+  if (
+    !mine &&
+    (!isTouch(e) ||
+      span.closest("button, a, label, [role=button], [role=radio]") !== null)
+  )
+    return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if (mine) showWord(span);
+  else pinTipAt(e.clientX, e.clientY, () => keywordTip(span), span);
 }
 
 /** Text fields keep the browser's menu (paste, spelling). */
@@ -465,8 +622,10 @@ function onContextMenu(e: MouseEvent): void {
 }
 
 function onPress(e: PointerEvent): void {
-  hideTip();
   swallowUntil = 0;
+  if (tipPinned() && inPin(e.target)) return;
+  dismissed = tipTarget(e.target);
+  hideTip();
   const what = pinPress(tipPinned(), inPin(e.target), e.button);
   if (what === "none") return;
   unpinTip();
@@ -529,48 +688,6 @@ function contentOf(node: Element): TipContent | null {
   return tips.get(node) ?? null;
 }
 
-/**
- * Where a box of size (w, h) goes beside a pinned card `at` in a viewport
- * of (vw, vh): to its right, else its left, else below (or above) it, and
- * clamped inside the margin, so it never covers the card.
- */
-export function placeBeside(
-  at: { left: number; top: number; right: number; bottom: number },
-  w: number,
-  h: number,
-  vw: number,
-  vh: number,
-): { left: number; top: number } {
-  const clampX = (v: number): number =>
-    Math.max(MARGIN, Math.min(v, vw - MARGIN - w));
-  const clampY = (v: number): number =>
-    Math.max(MARGIN, Math.min(v, vh - MARGIN - h));
-  let left: number;
-  let top = at.top;
-  if (at.right + BESIDE + w <= vw - MARGIN) left = at.right + BESIDE;
-  else if (at.left - BESIDE - w >= MARGIN) left = at.left - BESIDE - w;
-  else {
-    left = at.left;
-    top =
-      at.bottom + BESIDE + h <= vh - MARGIN
-        ? at.bottom + BESIDE
-        : at.top - BESIDE - h;
-  }
-  return { left: Math.round(clampX(left)), top: Math.round(clampY(top)) };
-}
-
-/** Lights the box of keyword `id` in the pinned card; false when none. */
-function lightBox(id: string | null): boolean {
-  if (pinPanel === null) return false;
-  let found = false;
-  for (const box of pinPanel.querySelectorAll<HTMLElement>("[data-kw-box]")) {
-    const on = id !== null && box.dataset["kwBox"] === id;
-    box.classList.toggle("gm-kw-lit", on);
-    found ||= on;
-  }
-  return found;
-}
-
 function showFor(node: Element, x: number, y: number, now: boolean): void {
   window.clearTimeout(showTimer);
   const content = contentOf(node);
@@ -581,20 +698,7 @@ function showFor(node: Element, x: number, y: number, now: boolean): void {
     const body = resolve(content);
     if (body === null) return;
     manual = false;
-    const p = fill(body);
-    // A keyword in a pinned card: its box goes beside the card.
-    if (pinPanel !== null && inPin(node)) {
-      const r = p.getBoundingClientRect();
-      const { left, top } = placeBeside(
-        pinPanel.getBoundingClientRect(),
-        r.width,
-        r.height,
-        window.innerWidth,
-        window.innerHeight,
-      );
-      p.style.left = `${left}px`;
-      p.style.top = `${top}px`;
-    } else position(p, x, y, node);
+    follows = position(fill(body), x, y, node);
   };
   if (now || Date.now() - lastHidden < SKIM_MS || tipVisible()) go();
   else showTimer = window.setTimeout(go, TIP_DELAY_MS);
@@ -609,47 +713,27 @@ export function installTooltips(): void {
   installed = true;
   // Touch first: its long press and eaten releases come before the tips'.
   installTouch();
-  document.addEventListener(
-    "pointerover",
-    (e) => {
-      // While a card is pinned, only what is in it shows a hover card.
-      if (tipPinned() && !inPin(e.target)) {
-        lightBox(null);
-        if (!manual && current !== null) hideTip();
-        return;
-      }
-      // A keyword whose box the pinned card already shows: light that box.
-      if (tipPinned()) {
-        const kw =
-          e.target instanceof Element
-            ? e.target.closest<HTMLElement>(".gm-kw[data-kw]")
-            : null;
-        if (lightBox(kw?.dataset["kw"] ?? null)) {
-          if (current !== null) hideTip();
-          return;
-        }
-      }
-      // A finger has no hover: its cards open on a long press (touch.ts
-      // sends the right-click's contextmenu), never in passing on a tap.
-      if (e.pointerType === "touch") return;
-      const node = tipTarget(e.target);
-      if (node === null) {
-        if (!manual && current !== null) hideTip();
-        return;
-      }
-      if (node !== current) showFor(node, e.clientX, e.clientY, false);
-    },
-    true,
-  );
-  document.addEventListener(
-    "pointermove",
-    (e) => {
-      // A box beside a pinned card stays put.
-      if (!manual && current !== null && !inPin(current))
-        moveTip(e.clientX, e.clientY);
-    },
-    { capture: true, passive: true },
-  );
+  // A finger has no hover: its cards open on a long press (touch.ts sends
+  // the right-click's contextmenu), never in passing on a tap.
+  const onPoint = (e: PointerEvent): void => {
+    if (e.pointerType === "touch") return;
+    const moved = mouse.event(e.clientX, e.clientY, e.timeStamp);
+    // While a card is pinned, only the words in it open anything.
+    if (tipPinned()) {
+      pointWord(inPin(e.target) ? e.target : null, moved);
+      return;
+    }
+    const node = tipTarget(e.target);
+    if (node !== dismissed) dismissed = null;
+    if (node !== null && node === current) {
+      if (!manual) moveTip(e.clientX, e.clientY);
+    } else if (node === null || !moved || node === dismissed) {
+      if (!manual && current !== null) hideTip();
+    } else showFor(node, e.clientX, e.clientY, false);
+  };
+  // On the window, ahead of every screen's own listeners.
+  for (const type of ["pointerover", "pointermove"] as const)
+    window.addEventListener(type, onPoint, { capture: true, passive: true });
   document.addEventListener(
     "pointerout",
     (e) => {
@@ -661,16 +745,18 @@ export function installTooltips(): void {
     },
     true,
   );
-  // On the window, ahead of every screen's own listeners.
   window.addEventListener("pointerdown", onPress, true);
   for (const type of ["pointerup", "mousedown", "mouseup", "click", "dblclick"])
     window.addEventListener(type, eatRest, true);
+  window.addEventListener("click", onWordClick, true);
   window.addEventListener("contextmenu", onContextMenu, true);
   document.addEventListener(
     "focusin",
     (e) => {
       if (!(e.target instanceof HTMLElement)) return;
       if (!e.target.matches(":focus-visible")) return;
+      // A window that opens puts the focus somewhere: nobody asked yet.
+      if (performance.now() - navigatedAt > KEY_MS) return;
       const node = tipTarget(e.target);
       if (node === null) return;
       const r = node.getBoundingClientRect();
@@ -684,6 +770,13 @@ export function installTooltips(): void {
   window.addEventListener(
     "keydown",
     (e) => {
+      if (/^(?:Tab|Arrow|Home|End|Page)/.test(e.key))
+        navigatedAt = performance.now();
+      if (e.key === "Tab" && tipPinned() && nextWord(e.shiftKey)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
       if (e.key !== "Escape") return;
       // Escape closes the pinned card and nothing else (not the screen).
       if (tipPinned()) {
@@ -692,6 +785,7 @@ export function installTooltips(): void {
         unpinTip();
         return;
       }
+      dismissed = current;
       hideTip();
     },
     true,

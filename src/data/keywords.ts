@@ -3,13 +3,17 @@
  * player meets in rules text (spells, creature abilities, artifacts,
  * skills, feats, conditions, ground, map objects), each with a one-to-two
  * sentence definition, in the manner of Slay the Spire's keywords. The
- * interface highlights these words wherever rules text is shown and lists
- * their definitions beside the tooltip (src/ui/keywords.ts).
+ * interface colours these words wherever rules text is shown and tells what
+ * one means when asked (src/ui/keywords.ts).
  *
  * Matching is by word: each keyword lists the surface forms it answers to
  * as regular-expression sources, matched case-sensitively and only as
  * whole words. Case carries meaning: "Clock" is the school, "clock" a
- * condition's rounds left; "Hold" is the keyword, "holds" plain English.
+ * condition's rounds left. A word with an everyday meaning too ("raise",
+ * "gate", "Holds an artifact") answers only beside words that make it the
+ * game's term, or is listed with its everyday neighbours in `EVERYDAY` (bead
+ * bzc.321.33). `tests/ui/everyday-words.test.ts` reads every text of the game
+ * and stops at a use nobody has looked at.
  *
  * Pure data and string matching: no DOM, no engine imports. A test
  * (tests/ui/keywords.test.ts) checks that every condition and ground kind
@@ -32,11 +36,6 @@ export interface KeywordDef {
   readonly icon?: { readonly kind: KeywordIconKind; readonly id: string };
   /** The colour of the highlight (schools, boons and banes). */
   readonly tone?: "boon" | "bane" | "school";
-  /**
-   * Highlighted, but its box comes last when room is short (school names
-   * and Power, which most spell cards mention in passing).
-   */
-  readonly minor?: boolean;
 }
 
 /** "word" -> "[Ww]ord": a form that may open a sentence. */
@@ -72,7 +71,6 @@ function school(id: string, term: string, text: string): KeywordDef {
     tag: "School of magic",
     icon: { kind: "school", id },
     tone: "school",
-    minor: true,
   };
 }
 
@@ -115,13 +113,18 @@ export const KEYWORDS: readonly KeywordDef[] = [
   {
     id: "gate",
     term: "Gate",
-    forms: [cap("gated?")],
+    forms: [
+      `${cap("gate")}(?= (?:\\d+ HP|tier \\d))`,
+      "(?<=with a |above its |than the )gate",
+      cap("gated"),
+    ],
     text: "An HP limit on a condition: a stack with more total HP than the gate refuses it, so big stacks need stronger spells.",
   },
   {
     id: "hold",
     term: "Hold",
-    forms: ["Holds?"],
+    // Not "Holds an artifact", not the Warlord's Hold.
+    forms: ["(?<!(?:[Tt]he|Warlord's) )Hold", "(?<=[a-z] )Holds"],
     text: "A condition that stops a stack acting or takes it over (Frozen, Asleep, Turned). It lasts at most 2 rounds, can never be lengthened, and leaves the stack Wary.",
   },
   {
@@ -194,7 +197,8 @@ export const KEYWORDS: readonly KeywordDef[] = [
   {
     id: "raise",
     term: "Raise",
-    forms: [cap("rais(?:e|es|ed|ing)")],
+    // "Raises 12 Skeletons", "raises Shades"; not walls, not a maximum.
+    forms: [`${cap("rais(?:e|es|ed|ing)")}(?= (?:\\d|[A-Z]))`],
     text: "Summon a stack on remains, using the remains up.",
   },
   {
@@ -206,14 +210,14 @@ export const KEYWORDS: readonly KeywordDef[] = [
   {
     id: "blocking",
     term: "Blocking",
-    forms: [cap("blocking"), cap("rocks?")],
+    forms: [cap("blocking"), "^[Rr]ocks?(?=$|:)", "(?<=like )rock"],
     text: "Ground that nothing can enter or pass through, such as rock.",
     icon: { kind: "ground", id: "rock" },
   },
   {
     id: "sea",
     term: "Sea",
-    forms: ["sea(?: hex(?:es)?)?"],
+    forms: ["sea hex(?:es)?", "^[Ss]ea(?=$|:)"],
     text: "Water hexes of a naval battle. Only Swimmers walk into, through and stand on them; for every other stack they are blocking.",
   },
   {
@@ -287,7 +291,6 @@ export const KEYWORDS: readonly KeywordDef[] = [
     forms: ["Power"],
     text: "The hero's spell strength: every growing number of a spell gets bigger with it.",
     icon: { kind: "stat", id: "power" },
-    minor: true,
   },
   {
     id: "lore",
@@ -311,7 +314,7 @@ export const KEYWORDS: readonly KeywordDef[] = [
   {
     id: "touch",
     term: "Touch",
-    forms: ["touch(?:es|ed)?"],
+    forms: ["(?<=spell )touches", "touched"],
     text: "A spell touches every stack it targets or catches in its area. Echo and Fuel can only use conditions on touched stacks.",
   },
   {
@@ -398,7 +401,7 @@ export const KEYWORDS: readonly KeywordDef[] = [
   {
     id: "running-start",
     term: "Running Start",
-    forms: ["Running Start", "runs?(?= (?:of|back|before))"],
+    forms: ["Running Start"],
     text: "The Lost World trait: a native's melee attack gets +2 Attack for each hex between where it began its turn and where it attacks from, at most +8. A detour adds nothing.",
   },
   {
@@ -770,24 +773,6 @@ export function findEffects(text: string): EffectMatch[] {
     });
 }
 
-/** The effects a spell card's boxes explain, at most. */
-export const MAX_SPELL_BOXES = 2;
-
-/**
- * The effects a spell's lines name, each once, in reading order, with its
- * number where some mention gives one: the boxes beside its card.
- */
-export function cardEffects(
-  lines: readonly string[],
-): { readonly id: string; readonly size: number | null }[] {
-  const sizes = new Map<string, number | null>();
-  for (const m of lines.flatMap(findEffects))
-    sizes.set(m.id, sizes.get(m.id) ?? m.size);
-  return [...sizes]
-    .slice(0, MAX_SPELL_BOXES)
-    .map(([id, size]) => ({ id, size }));
-}
-
 const BY_ID: ReadonlyMap<string, KeywordDef> = new Map(
   KEYWORDS.map((k) => [k.id, k]),
 );
@@ -845,13 +830,43 @@ export const NAMES: readonly string[] = [
   "Thunder Rock",
 ];
 
+/**
+ * A keyword's word with its everyday neighbours, as regular-expression
+ * sources: nothing in them is a keyword.
+ */
+const EVERYDAY: readonly string[] = [
+  // fire: a hearth, a pool, a flower; not burning ground.
+  "(?:by|into|to) the fire",
+  "A fire",
+  "(?:is|are|been|not) on fire",
+  "(?:chimney|goblin) fire",
+  "what the fire adds",
+  "fire (?:salamander|lily)",
+  // remains: what an old beast left.
+  "The (?:scorched )?bones",
+  "burning wreck",
+  "Three wrecks",
+  // size: how large a thing is.
+  "the size (?:of a|it started)",
+  "Map size",
+  // wait: for the picture, not a turn.
+  "Wait for",
+  // page: of paper, or of this program.
+  "(?:last|reload the) page",
+  "page torn",
+  "(?:Next|Previous) pages",
+  "o'clock",
+  "Frozen (?:lake|Shrub|Log)",
+  "Native terrain",
+];
+
 const EDGE = "A-Za-z0-9_";
 const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const NAME_ID = "";
 const MATCHERS: ReadonlyArray<{ id: string; re: RegExp }> = [
   ...KEYWORDS.map((k) => ({ id: k.id, forms: k.forms })),
   // A name answers with its plural too ("Drill Yards").
-  { id: NAME_ID, forms: NAMES.map((n) => `${escape(n)}s?`) },
+  { id: NAME_ID, forms: [...NAMES.map((n) => `${escape(n)}s?`), ...EVERYDAY] },
 ].map(({ id, forms }) => ({
   id,
   re: new RegExp(`(?<![${EDGE}])(?:${forms.join("|")})(?![${EDGE}])`, "g"),
@@ -859,8 +874,8 @@ const MATCHERS: ReadonlyArray<{ id: string; re: RegExp }> = [
 
 /**
  * Every keyword in `text`, left to right, without overlaps: where two
- * match at one place the longer wins, and a proper name (`NAMES`) hides the
- * keywords inside it.
+ * match at one place the longer wins, and a proper name (`NAMES`) or an
+ * everyday phrase (`EVERYDAY`) hides the keywords inside it.
  */
 export function findKeywords(text: string): KeywordMatch[] {
   const all: KeywordMatch[] = [];
@@ -888,24 +903,4 @@ export function findKeywords(text: string): KeywordMatch[] {
 /** The ids of the keywords in `text`, once each, in order of appearance. */
 export function keywordIds(text: string): string[] {
   return [...new Set(findKeywords(text).map((m) => m.id))];
-}
-
-/**
- * The keywords to explain for texts mentioning `direct`: those, then the
- * keywords their own definitions use (one level), then minor ones, once
- * each, at most `max` in all.
- */
-export function explainKeywords(
-  direct: readonly string[],
-  max = 6,
-): KeywordDef[] {
-  const ids = [...new Set(direct)].filter(isKeyword);
-  const major = ids.filter((id) => keyword(id).minor !== true);
-  const nested: string[] = [];
-  for (const id of major)
-    for (const n of keywordIds(keyword(id).text))
-      if (!ids.includes(n) && !nested.includes(n) && !keyword(n).minor)
-        nested.push(n);
-  const minor = ids.filter((id) => keyword(id).minor === true);
-  return [...major, ...nested, ...minor].slice(0, max).map(keyword);
 }

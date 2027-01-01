@@ -25,7 +25,7 @@ import {
   pathSummary,
   SPENT_MP,
 } from "../../src/ui/hints.ts";
-import { placeTip } from "../../src/ui/tooltip.ts";
+import { placeTip } from "../../src/ui/tip-rules.ts";
 import { getCreature } from "../../src/data/creatures.ts";
 import { STRAIT, boat, navalGame } from "../core/game/naval-helpers.ts";
 

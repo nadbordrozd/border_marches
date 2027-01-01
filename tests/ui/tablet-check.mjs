@@ -1471,7 +1471,7 @@ async function battleScreen(size) {
       await longPress(p.x, p.y, 100);
       cards.push(
         await evaluate(
-          "(() => { const t = document.querySelector('.bm-act-tip'); return t.hidden ? '' : t.innerText; })()",
+          "document.querySelector('#gm-tip-pin.gm-tip-on')?.innerText ?? ''",
         ),
       );
     }
@@ -1496,7 +1496,7 @@ async function battleScreen(size) {
     );
     await mouseMove(book.x, book.y, 400);
     const card = await evaluate(
-      "(() => { const t = document.querySelector('.bm-act-tip'); return t.hidden ? '' : t.innerText; })()",
+      "document.querySelector('#gm-tip.gm-tip-on')?.innerText ?? ''",
     );
     check(/Spells \(B\)/.test(card), `a command's card names it and its key`);
     // Desktop unchanged: a mouse click on a lit hex moves at once.

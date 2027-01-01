@@ -505,7 +505,8 @@
 
 /* Not now: the picture loses its light, the brass stays. */
 .bm-act:disabled {
-  cursor: default;
+  /* The place around it answers the pointer: its card says why. */
+  pointer-events: none;
 }
 
 .bm-act:disabled > :is(.bm-pic, .gm-icon, .bm-act-drawn) {

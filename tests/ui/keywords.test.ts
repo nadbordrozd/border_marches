@@ -3,7 +3,7 @@
 // Commands, specialties, birthrights, buildings, map objects, conditions
 // and ground) is collected here; every keyword they use must have an
 // entry, and every entry must be used, directly or inside the definition
-// of a keyword a text uses (its box is then shown one level down).
+// of a keyword a text uses (the words of its box can be asked for too).
 import { describe, expect, it } from "vitest";
 import {
   ability,
@@ -39,7 +39,6 @@ import { FEAT_LIST } from "../../src/data/feats.ts";
 import {
   KEYWORDS,
   NAMES,
-  explainKeywords,
   findKeywords,
   keyword,
   keywordIds,
@@ -245,19 +244,9 @@ describe("keyword registry", () => {
       "lucky",
     ]);
     expect(keywordIds("Hush Now, a Hush spell")).toEqual(["school-hush"]);
-    expect(keywordIds("the Border Gate's gate")).toEqual(["gate"]);
+    expect(keywordIds("the Border Gate's 20 HP")).toEqual([]);
     // A name that is the keyword itself stays one.
     expect(keywordIds("Sworn")).toEqual(["sworn"]);
-  });
-
-  it("explains nested keywords one level down, at most the cap", () => {
-    const ids = explainKeywords(["hold"]).map((k) => k.id);
-    expect(ids[0]).toBe("hold");
-    // Hold's definition names Frozen, Asleep, Turned and Wary.
-    expect(ids).toContain("wary");
-    expect(ids).toContain("frozen");
-    // Wary's own definition is not expanded again (one level only).
-    expect(explainKeywords(["hold"], 3)).toHaveLength(3);
   });
 });
 

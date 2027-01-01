@@ -749,19 +749,14 @@ async function galleryScreens() {
     if (want(name)) await shot(name);
     if (tab === "creatures") {
       // A creature card's art, then a keyword in its abilities.
-      await hoverShot(
-        "gallery-hover",
-        ".gx-card .gx-kw, .gx-card .gm-kw",
-        6,
-        6,
-      );
+      await hoverShot("gallery-hover", ".gx-card .gm-kw", 6, 6);
     }
     if (tab === "spells") {
-      // Bead bzc.67: spell cards carry their keyword boxes.
+      // Bead bzc.321.33: a card's words open one box, when pointed at.
       const boxes = await evaluate(
-        "document.querySelectorAll('.gx-card .gx-kws .gm-kw-box').length",
+        "document.querySelectorAll('.gx-card .gm-kw-box').length",
       );
-      if (!(boxes > 0)) fail("gallery-spells", "no keyword boxes on cards");
+      if (boxes > 0) fail("gallery-spells", "keyword boxes on the cards");
       await hoverShot("gallery-keyword", ".gx-card .gm-kw", 6, 6);
     }
     if (tab === "creatures" && want("gallery-filter")) {
@@ -1919,25 +1914,25 @@ async function pinScreens() {
           }
           if (!kw) skip("pin-keyword", "no keyword in a pinned card");
           else {
-            // A keyword whose box the card shows lights that box; one
-            // without (a word inside a box) shows its box beside the card.
+            // The card alone until a word of it is pointed at; then the
+            // word's one box, beside the card (bead bzc.321.33).
+            const alone = await cardsShown();
+            if (alone.panels !== 1 || alone.boxes !== 0)
+              fail("pin-keyword", `not one card: ${JSON.stringify(alone)}`);
             await mouse(kw.x, kw.y, 600);
-            const lit = await evaluate(
-              "Boolean(document.querySelector('#gm-tip-pin.gm-tip-on .gm-kw-lit, #gm-tip.gm-tip-on [data-kw-box]'))",
-            );
-            if (!lit)
-              fail("pin-keyword", "hovering a pinned keyword showed no box");
+            const asked = await cardsShown();
+            if (asked.panels !== 2 || asked.boxes !== 1)
+              fail("pin-keyword", `not one box: ${JSON.stringify(asked)}`);
             await shot("pin-keyword");
             const more = await evaluate(`(() => {
               const pin = document.querySelector('#gm-tip-pin');
-              const shown = new Set([...pin.querySelectorAll('[data-kw-box]')].map((b) => b.dataset.kwBox));
-              const k = [...pin.querySelectorAll('.gm-kw[data-kw-tip]')].find((s) => !shown.has(s.dataset.kw));
+              const k = [...pin.querySelectorAll('.gm-kw[data-kw-tip]')].find((s) => !s.classList.contains('gm-kw-lit'));
               if (!k) return false;
               k.setAttribute('data-tour-kw', '');
               return k.dataset.kw;
             })()`);
             const at = more ? await pointIn("[data-tour-kw]", 6, 6) : null;
-            if (!at) note("pin-keyword-more: every keyword's box is shown");
+            if (!at) note("pin-keyword-more: the card has one word");
             else {
               await mouse(at.x, at.y, 600);
               const beside = await evaluate(`(() => {
@@ -1984,7 +1979,9 @@ async function pinScreens() {
     ) {
       // A left click on another card closes it and selects nothing.
       const other = await evaluate(`(() => {
-        const t = [...document.querySelectorAll('.gm-build-main')].filter((x) => x.ariaPressed !== 'true')[3];
+        // Not one under the card, which stands beside its building.
+        const open = (x) => { const b = x.getBoundingClientRect(); return !document.querySelector('#gm-tip-pin').contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); };
+        const t = [...document.querySelectorAll('.gm-build-main')].filter((x) => x.ariaPressed !== 'true' && open(x))[3];
         if (!t) return null;
         const b = t.getBoundingClientRect();
         return { x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2), id: t.dataset.building };

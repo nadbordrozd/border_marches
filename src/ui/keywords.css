@@ -27,18 +27,56 @@
   text-decoration: underline dotted;
 }
 
-/* The tooltip panel holding a card and its boxes: each part is framed. */
+/* A kept card: its words answer, so they say so. */
+.gm-tip-pin .gm-kw[data-kw-tip],
+.gm-tip-word .gm-kw[data-kw-tip] {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.gm-tip-pin .gm-kw.gm-kw-lit {
+  background: rgb(255 214 92 / 22%);
+  box-shadow: 0 0 0 2px rgb(255 214 92 / 22%);
+  border-radius: 1px;
+}
+
+/* A finger needs more than the height of a letter (the lines stay put). */
+@media (hover: none) and (pointer: coarse) {
+  .gm-kw[data-kw-tip] {
+    margin: -5px -3px;
+    padding: 5px 3px;
+  }
+
+  /* A text of so many lines and no more would count the air as a line. */
+  .bm-slip-rule .gm-kw[data-kw-tip] {
+    margin-block: 0;
+    padding-block: 0;
+  }
+}
+
+/* The last line of a card with coloured words: how to look them up. */
+.gm-tip-look {
+  margin-top: 5px;
+  color: var(--gm-dim, #a89a80);
+  font-size: 10px;
+}
+
+.gm-tip-look-word {
+  color: #ffd65c;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+/* A word's box brings its own frame. */
 .gm-tip.gm-tip-kw {
-  max-width: min(600px, calc(100vw - 16px));
   padding: 0;
   background: none;
   box-shadow: none;
 }
 
-.gm-kw-wrap {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
+/* It stays beside its card: its own words can be pointed at. */
+.gm-tip.gm-tip-word {
+  pointer-events: auto;
 }
 
 .gm-kw-main,
@@ -54,17 +92,12 @@
   border-radius: 2px;
 }
 
+/* The battle's own card (condition-card.ts). */
 .gm-kw-main {
-  flex: 0 1 330px;
-  min-width: 0;
   padding: 7px 10px 8px;
 }
 
 .gm-kw-col {
-  display: flex;
-  flex: 0 0 216px;
-  flex-direction: column;
-  gap: 4px;
   width: 216px;
 }
 
@@ -95,17 +128,4 @@
 
 .gm-kw-text {
   color: #e9dcb8;
-}
-
-/* Narrow screens: the boxes go under the card. */
-@media (width <= 560px) {
-  .gm-kw-wrap {
-    flex-direction: column;
-  }
-
-  .gm-kw-main,
-  .gm-kw-col {
-    flex: 0 1 auto;
-    width: 100%;
-  }
 }
