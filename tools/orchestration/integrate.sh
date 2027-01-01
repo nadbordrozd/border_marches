@@ -18,8 +18,9 @@
 # 5 TIMEOUT: nothing but time limits failed, on every rerun (integrate again
 # when the computer is awake and not busy).
 #
-# Tests that only timed out run again, and nothing else does: a sleeping Mac
-# does that to healthy tests (rerun.mjs). A timeout never counts as a pass.
+# Tests that only timed out run again, also files whose process could not start
+# in time, and nothing else does: a sleeping Mac does that to healthy tests
+# (rerun.mjs). A timeout never counts as a pass.
 # SKIP_CHECKS=1 skips the checks (the branch was already checked on this main).
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

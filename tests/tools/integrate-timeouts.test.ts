@@ -6,6 +6,7 @@
  * vitest 5.1 and tests/ui/run.mjs print.
  */
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../timeouts.ts";
@@ -38,6 +39,21 @@ function vitest(errors: [string[], string][], more = "", failed?: number) {
     "",
   ].join("\n");
 }
+
+/** The sample's run was in /repo; its three files that never ran. */
+const ASLEEP = readFileSync(
+  join(import.meta.dirname, "fixtures/vitest-asleep.txt"),
+  "utf8",
+);
+const NEVER_RAN = [
+  "tests/core/game/heroes.test.ts",
+  "tests/core/magic/faction-goblins.test.ts",
+  "tests/render/scene.test.ts",
+];
+const SLOW = [
+  "tests/assets/manifest.test.ts",
+  "tests/render/terrain-stability.test.ts",
+];
 const slow = (...files: string[]): string =>
   vitest(
     files.map((f) => [[`tests/${f}.test.ts > maps > are valid`], TIMEOUT]),
@@ -141,6 +157,33 @@ describe("integrate.sh after timeouts", { timeout: HEAVY_TIMEOUT }, () => {
     expect(r.said).not.toMatch(/PUBLISHED|FAIL/);
   });
 
+  it("runs a file again whose process could not start in time", () => {
+    // On the rerun one of them cannot start again, and is all that is left.
+    const alone = ASLEEP.replace(/^⎯+ Failed Tests[^]*?(?=^⎯+ Unhandled)/m, "")
+      .replace(/^⎯+ Unhandled Error ⎯+\n[^]*(?=^⎯+ Unhandled Error ⎯)/m, "")
+      .replace("caught 3 unhandled errors", "caught 1 unhandled error")
+      .replace("2 failed | 278 passed (280)", "4 passed (4)")
+      .replace("4 failed | 4215 passed (4219)", "60 passed (60)")
+      .replace("3 errors", "1 error");
+    repo.put("says/unit-1", ASLEEP);
+    repo.put("says/unit-2", alone);
+    const r = repo.integrate([]);
+    expect(runs(r.ran, "unit")).toEqual([
+      "",
+      [...SLOW, ...NEVER_RAN].join(" "),
+      "tests/render/scene.test.ts",
+    ]);
+    expect(r.said).toMatch(/PUBLISHED .*\(5 files rerun after timeouts\)/);
+  });
+
+  it("never publishes a file that can never start", () => {
+    for (let n = 1; n <= 9; n++) repo.put(`says/unit-${n}`, ASLEEP);
+    const r = repo.integrate([]);
+    expect(r.code).toBe(5);
+    expect(r.said).toMatch(/TIMEOUT unit: .*tests\/render\/scene\.test\.ts/);
+    expect(r.said).not.toMatch(/PUBLISHED/);
+  });
+
   const DIED = "Page.captureScreenshot: no answer in 30000 ms (looking at map)";
   /** What the gate prints, and the logs it names. */
   const gate = (n: number, faults: Record<string, string[]>): void => {
@@ -237,6 +280,59 @@ ${error}
       "tests/a.test.ts",
     ]);
     expect(ask(both(WRONG))).toBeNull();
+  });
+
+  it("takes a process that could not start in time for a timeout", () => {
+    expect(ask(ASLEEP)).toEqual([...SLOW, ...NEVER_RAN]);
+  });
+
+  it("takes any other unhandled error for a real failure", () => {
+    const changed = (from: string | RegExp, to: string) => {
+      const text = ASLEEP.replace(from, to);
+      expect(text).not.toBe(ASLEEP);
+      return ask(text);
+    };
+    const cause =
+      "Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond\n";
+    // Another cause, none, or one more behind it.
+    expect(
+      changed(cause, "Caused by: Error: Worker exited unexpectedly\n"),
+    ).toBeNull();
+    expect(changed(cause, "")).toBeNull();
+    expect(changed(cause, `${cause}Caused by: Error: no memory\n`)).toBeNull();
+    // Another error with this cause, or beside the others.
+    expect(
+      changed(
+        /Failed to start forks worker for test files .*/,
+        "Worker forks emitted error.",
+      ),
+    ).toBeNull();
+    const other =
+      "⎯⎯⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯\nError: no such file\n ❯ src/a.ts:1:1\n\n\n";
+    expect(changed(/(?=^⎯+ Unhandled Error ⎯)/m, other)).toBeNull();
+    expect(changed(/(?=^⎯+\n\n\n Test Files)/m, other)).toBeNull();
+    // A test that failed for real beside them.
+    expect(changed(TIMEOUT, WRONG)).toBeNull();
+  });
+
+  it("stops when a file that never ran could go unseen", () => {
+    const changed = (from: string | RegExp, to: string) => {
+      const text = ASLEEP.replace(from, to);
+      expect(text).not.toBe(ASLEEP);
+      return ask(text);
+    };
+    // More or fewer are counted than are named.
+    expect(changed("Errors  3 errors", "Errors  4 errors")).toBeNull();
+    expect(changed("caught 3", "caught 4")).toBeNull();
+    expect(changed(/^ +Errors .*\n/m, "")).toBeNull();
+    expect(changed(/^⎯+ Unhandled Errors[^]*?^⎯+\n/m, "")).toBeNull();
+    // One named twice; two in one error; one of another folder; cut short.
+    expect(changed(NEVER_RAN[1] ?? "", NEVER_RAN[0] ?? "")).toBeNull();
+    expect(
+      changed("heroes.test.ts.", "heroes.test.ts, /repo/tests/b.test.ts."),
+    ).toBeNull();
+    expect(changed("files /repo/", "files /elsewhere/")).toBeNull();
+    expect(changed(/^⎯+\n\n\n Test Files[^]*/m, "")).toBeNull();
   });
 
   it("takes everything else for a real failure", () => {

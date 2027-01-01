@@ -1,0 +1,100 @@
+
+ RUN  v5.1.0 /repo
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/assets/manifest.test.ts > asset manifest > checks studio art against its studio records
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/assets/manifest.test.ts:174:3
+    172|   });
+    173|
+    174|   it("checks studio art against its studio records", () => {
+       |   ^
+    175|     const listed = new Set(ALL_ASSETS.map((asset) => asset.path));
+    176|     const imported = provenance();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/assets/manifest.test.ts > asset manifest > bakes every land ground from studio masters (bead bzc.138)
+Error: Test timed out in 120000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/assets/manifest.test.ts:227:3
+    225|   }, 60_000);
+    226|
+    227|   it("bakes every land ground from studio masters (bead bzc.138)", () …
+       |   ^
+    228|     const listed = new Set(ALL_ASSETS.map((asset) => asset.path));
+    229|     const imported = provenance();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/render/terrain-stability.test.ts > terrain stability under object changes (bead bzc.106) > keeps every terrain sprite on seed 3 S
+ FAIL  tests/render/terrain-stability.test.ts > terrain stability under object changes (bead bzc.106) > keeps every terrain sprite on seed 21 S
+Error: Test timed out in 300000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/render/terrain-stability.test.ts:137:5
+    135|
+    136|   for (const { name, each, make } of MAPS)
+    137|     it(
+       |     ^
+    138|       `keeps every terrain sprite on ${name}`,
+    139|       () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /repo/tests/core/game/heroes.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:94
+ ❯ runNextTicks node:internal/process/task_queues:65:5
+ ❯ listOnTimeout node:internal/timers:644:9
+ ❯ process.processTimers node:internal/timers:618:7
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> node_modules/vitest/dist/chunks/index.Di8au7q4.js:5429:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ process.processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /repo/tests/core/magic/faction-goblins.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:94
+ ❯ runNextTicks node:internal/process/task_queues:65:5
+ ❯ process.processTimers node:internal/timers:615:9
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> node_modules/vitest/dist/chunks/index.Di8au7q4.js:5429:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ process.processTimers node:internal/timers:618:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files /repo/tests/render/scene.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:94
+ ❯ runNextTicks node:internal/process/task_queues:65:5
+ ❯ process.processTimers node:internal/timers:615:9
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> node_modules/vitest/dist/chunks/index.Di8au7q4.js:5429:58
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ process.processTimers node:internal/timers:618:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed | 278 passed (280)
+      Tests  4 failed | 4215 passed (4219)
+     Errors  3 errors
+   Start at  04:08:20
+   Duration  33249.73s (tests 91%, import 8%, transform 1%)
+
+    Isolate  312 workers spawned · ~2.18s startup each (spawn + environment, per file)
+             at least ~111.29s faster with isolate: false — reuses workers across files instead of one per file
