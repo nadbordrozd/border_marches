@@ -46,7 +46,7 @@ export interface WheelSchool {
   readonly angle: number;
   /** "Healing, summoning and effects that grow." */
   readonly theme: string;
-  /** The school skill that gives rank in it ("Greencraft"). */
+  /** The school skill that gives rank in it ("Bloom Magic"). */
   readonly skill: string;
   /** The two neighbours, the one before first. */
   readonly allied: readonly [School, School];

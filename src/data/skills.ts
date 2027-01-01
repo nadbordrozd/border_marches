@@ -92,8 +92,12 @@ export interface SkillDef {
 export const MAX_SKILLS = 6;
 export const MAX_SKILL_RANK = 3;
 
-function schoolSkill(id: SkillId, name: string, school: School): SkillDef {
-  const label = school[0]?.toUpperCase() + school.slice(1);
+/**
+ * The skill of a magic school bears the school's name ("Bloom Magic"); each
+ * once had a second one of its own, its id (bead bzc.321.37).
+ */
+function schoolSkill(id: SkillId, school: School): SkillDef {
+  const label = `${school[0]?.toUpperCase()}${school.slice(1)}`;
   const rank = (r: number, tiers: string, power: number): SkillRank => ({
     text:
       power === 0
@@ -103,7 +107,7 @@ function schoolSkill(id: SkillId, name: string, school: School): SkillDef {
   });
   return {
     id,
-    name,
+    name: `${label} Magic`,
     family: "school",
     school,
     ranks: [rank(1, "1 and 2", 0), rank(2, "1 to 4", 2), rank(3, "1 to 5", 4)],
@@ -131,11 +135,11 @@ const LONG_SHADOW = [
 const VANGUARD = ["vanguard-1", "vanguard-2", "vanguard-3"] as const;
 
 const ROWS: SkillDef[] = [
-  schoolSkill("greencraft", "Greencraft", "bloom"),
-  schoolSkill("covenant", "Covenant", "accord"),
-  schoolSkill("horology", "Horology", "clock"),
-  schoolSkill("quietus", "Quietus", "hush"),
-  schoolSkill("stormcalling", "Stormcalling", "storm"),
+  schoolSkill("greencraft", "bloom"),
+  schoolSkill("covenant", "accord"),
+  schoolSkill("horology", "clock"),
+  schoolSkill("quietus", "hush"),
+  schoolSkill("stormcalling", "storm"),
   {
     id: "onslaught",
     name: "Onslaught",

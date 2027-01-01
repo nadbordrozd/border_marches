@@ -41,7 +41,7 @@
 //   pin-dwelling, pin-battle (right-click pinned cards, UI2-18: checks the
 //   map neither moves nor plans, Escape closes only the card, the closing
 //   click does nothing else, and the browser menu never opens),
-//   menu-dialog, menu-dev (the Dev panel, bzc.93), meeting, meeting-picked, meeting-hover, meeting-swap
+//   menu-dialog, help, help-keys, menu-dev (the Dev panel, bzc.93), meeting, meeting-picked, meeting-hover, meeting-swap
 //   (checks the swap in the state and swaps back), meeting-path,
 //   meeting-path-hover, meeting-walk (bead bzc.254: the second hero moved a few cells off and
 //   the save reloaded; a click plans the walk to meet it, a second click
@@ -1629,6 +1629,43 @@ async function kingdomChecks() {
 }
 
 /**
+ * Help (bead bzc.321.37): six steps in pictures, no words past their step
+ * or their page, and the keys behind them.
+ */
+async function helpBook() {
+  // The page's corner hangs over its edge on purpose: the words end above it.
+  const spills = `[...document.querySelectorAll('.hp-words')].filter((w) => w.scrollHeight > w.parentElement.clientHeight + 1)
+    .map((w) => w.textContent).concat([...document.querySelectorAll('.gm-help .hp-steps, .gm-help .hp-keys')].filter((n) => {
+      const r = n.getBoundingClientRect(), p = n.closest('.sb-page').getBoundingClientRect();
+      const corner = document.querySelector('.gm-help .sb-turn').getBoundingClientRect();
+      return r.width > 0 && (r.right > p.right + 1 || r.bottom > corner.top + 1);
+    }).map((n) => 'the page: ' + n.textContent.slice(0, 40)))`;
+  await key("?");
+  if (
+    !(await waitMaybe(
+      "document.querySelectorAll('.gm-help .hp-step').length === 6",
+      3000,
+    ))
+  )
+    return fail("help", "? does not open the six steps");
+  await sleep(300);
+  for (const s of await evaluate(spills)) fail("help", `does not fit: ${s}`);
+  await shot("help");
+  await key("?");
+  await sleep(700);
+  if (
+    !(await evaluate(
+      "document.querySelectorAll('.gm-help .hp-keys tr').length >= 6",
+    ))
+  )
+    fail("help", "a second ? does not turn to the keys");
+  for (const s of await evaluate(spills)) fail("help", `does not fit: ${s}`);
+  await shot("help-keys");
+  await escape();
+  await sleep(200);
+}
+
+/**
  * The Menu with the Dev panel (bead bzc.93): the "Developer tools" toggle
  * turned on, shot, and turned off again (the tour's own profile). No dev
  * action is clicked, so the game state is unchanged.
@@ -1708,6 +1745,7 @@ async function heroDialogs() {
       await sleep(200);
     } else skip("menu-dialog", "no Menu button");
   }
+  if (want("help")) await helpBook();
   if (want("menu-dev")) await menuDev();
 }
 

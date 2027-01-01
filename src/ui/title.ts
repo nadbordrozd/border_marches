@@ -284,7 +284,7 @@ export async function openTitleOptions(): Promise<void> {
     key("E", "end turn"),
     key("H", "next hero"),
     key("T", "town"),
-    key("?", "all keys"),
+    key("?", "how to play, all keys"),
   );
   const touch = touchDevice();
   if (touch) keys.classList.add("bm-keys-only");

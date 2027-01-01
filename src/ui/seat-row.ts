@@ -1,9 +1,10 @@
 /**
  * The row of players on the war table (bead bzc.292), after the player
  * icons of Heroes II: one shield per seat in its player colour with the
- * faction's crest. A click on a shield goes to the next faction, a
- * right-click or Shift-click to the one before; the badge at its foot says
- * who plays the seat, and a click on another seat's badge takes that seat.
+ * faction's crest. The first click on another player's shield takes that
+ * seat, the next ones change its faction (bead bzc.321.37); a right-click or
+ * Shift-click on any shield goes to the faction before. The badge at its
+ * foot says who plays the seat and takes it too.
  * Only the faction's name is written; the rest is in the hover cards. What a
  * map locks has a padlock and stays as it is.
  *
@@ -22,6 +23,7 @@ import {
   factionLockLine,
   kindLocked,
   kindLockLine,
+  pressShield,
   seatFactionName,
   takeSeat,
   type SeatFaction,
@@ -191,16 +193,28 @@ function factionTip(
   locks: SeatLocks,
 ): HTMLElement {
   const lock = locks[seat];
+  const mine = seat === seating.human;
+  const taken = mine || kindLocked(seating, seat, locks);
+  const fixed = lock?.faction !== undefined;
   return factionCard(
     seating.factions[seat] ?? "random",
-    `${colourName(seat)}, ${seat === seating.human ? "you" : "computer"}`,
+    `${colourName(seat)}, ${mine ? "you" : "computer"}`,
     el(
       "div.gm-tip-line.gm-tip-dim",
-      lock?.faction !== undefined
-        ? factionLockLine(seat, lock)
-        : isTouch()
-          ? "Tap: next faction."
-          : "Click: next faction. Right-click: the one before.",
+      [
+        taken
+          ? null
+          : `${isTouch() ? "Tap" : "Click"}: play ${colourName(seat)}.`,
+        fixed
+          ? factionLockLine(seat, lock)
+          : isTouch()
+            ? `Tap${taken ? "" : " again"}: next faction.`
+            : taken
+              ? "Click: next faction. Right-click: the one before."
+              : "Right-click: change its faction.",
+      ]
+        .filter((line) => line !== null)
+        .join(" "),
     ),
   );
 }
@@ -300,11 +314,11 @@ export function createSeatRow(on: SeatRowEvents, clear?: Element): SeatRow {
     node.dataset["seat"] = String(seat);
     node.style.setProperty("--seat", playerColour(seat).hex);
 
-    const turn = (step: 1 | -1, e: MouseEvent): void => {
+    const press = (next: Seating, e: MouseEvent): void => {
       on.pick(seat);
-      const next = cycleFaction(seating, seat, step, locks);
-      if (next !== seating) {
-        on.change(next);
+      const before = seating.factions[seat];
+      if (next !== seating) on.change(next);
+      if (seating.factions[seat] !== before) {
         // The new head drops in.
         head.classList.remove("seat-turned");
         void head.offsetWidth;
@@ -314,8 +328,12 @@ export function createSeatRow(on: SeatRowEvents, clear?: Element): SeatRow {
       if (e.detail === 0 && e.type === "click") retip(crest);
       else retip(crest, e.clientX, e.clientY);
     };
-    crest.addEventListener("click", (e) => turn(e.shiftKey ? -1 : 1, e));
-    setRightClick(crest, (e) => turn(-1, e));
+    const back = (e: MouseEvent): void =>
+      press(cycleFaction(seating, seat, -1, locks), e);
+    crest.addEventListener("click", (e) =>
+      e.shiftKey ? back(e) : press(pressShield(seating, seat, locks), e),
+    );
+    setRightClick(crest, back);
     setTip(crest, () => factionTip(seating, seat, locks));
     setTipBeside(crest, beside);
     badge.addEventListener("click", () => {
@@ -349,9 +367,12 @@ export function createSeatRow(on: SeatRowEvents, clear?: Element): SeatRow {
       name.textContent = full.replace(/^The /, "");
       crest.setAttribute(
         "aria-label",
-        `${colourName(seat)}, ${mine ? "you" : "computer"}: ${full}. ${fixedFaction ? "Fixed by the map" : "Change faction"}`,
+        `${colourName(seat)}, ${mine ? "you" : "computer"}: ${full}. ${!mine && !fixedKind ? `Play ${colourName(seat)}` : fixedFaction ? "Fixed by the map" : "Change faction"}`,
       );
-      crest.setAttribute("aria-disabled", String(fixedFaction));
+      crest.setAttribute(
+        "aria-disabled",
+        String(fixedFaction && (mine || fixedKind)),
+      );
       badge.setAttribute(
         "aria-label",
         mine ? `You play ${colourName(seat)}` : `Play ${colourName(seat)}`,

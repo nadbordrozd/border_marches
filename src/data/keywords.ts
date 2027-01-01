@@ -66,7 +66,8 @@ function school(id: string, term: string, text: string): KeywordDef {
   return {
     id: `school-${id}`,
     term,
-    forms: [term],
+    // Its skill too: "Bloom Magic".
+    forms: [`${term}(?: Magic)?`],
     text,
     tag: "School of magic",
     icon: { kind: "school", id },

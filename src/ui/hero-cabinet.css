@@ -451,17 +451,37 @@
   filter: brightness(1.15) drop-shadow(1px 5px 2px rgb(0 0 0 / 70%));
 }
 
-/* The words are on the card and in the tile's label. */
+/* The rank and the feats' names are on the card and in the tile's label. */
 .hs-sheet .hs-tile-name,
 .hs-sheet .hs-tile-sub {
   display: none;
 }
 
-/* The rank: one to three gold studs on the shelf's edge. */
+/* A skill's name, on the shelf under its picture (bead bzc.321.37). */
+.hs-sheet .hs-skill .hs-tile-name {
+  position: absolute;
+  left: 38px;
+  bottom: -4px;
+  display: block;
+  font:
+    11px/14px Arial,
+    Helvetica,
+    sans-serif;
+  color: #fff0c8;
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 #1a0d08,
+    1px 0 0 #1a0d08,
+    -1px 0 0 #1a0d08,
+    0 0 3px #1a0d08;
+  translate: -50% 0;
+}
+
+/* The rank: one to three gold studs over the name. */
 .hs-sheet .hs-skill::after {
   position: absolute;
-  left: 50%;
-  bottom: 0;
+  left: 38px;
+  bottom: 10px;
   width: 10px;
   height: 10px;
   background: radial-gradient(

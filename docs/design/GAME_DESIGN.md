@@ -302,7 +302,9 @@ good combos; later it is comfortable.
 
 - Hex field 15 columns x 11 rows, rows offset (odd rows shifted half a hex
   right). 0-6 obstacle hexes, chosen by the battle seed, never in the two
-  deployment columns.
+  deployment columns. A guard, a site and a town have a field of their own,
+  the same however often and whenever they are fought; two heroes meet on a
+  new one each time (bead bzc.321.37).
 - Attacker in column 0 (left), defender in column 14 (right). All units
   occupy 1 hex in the MVP.
 - Deployment rows by number of stacks:

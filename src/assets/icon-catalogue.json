@@ -1339,31 +1339,31 @@
   },
   "skill": {
     "greencraft": {
-      "name": "Greencraft",
+      "name": "Bloom Magic",
       "frame": "bloom",
       "school": "bloom",
       "group": "school"
     },
     "covenant": {
-      "name": "Covenant",
+      "name": "Accord Magic",
       "frame": "accord",
       "school": "accord",
       "group": "school"
     },
     "horology": {
-      "name": "Horology",
+      "name": "Clock Magic",
       "frame": "clock",
       "school": "clock",
       "group": "school"
     },
     "quietus": {
-      "name": "Quietus",
+      "name": "Hush Magic",
       "frame": "hush",
       "school": "hush",
       "group": "school"
     },
     "stormcalling": {
-      "name": "Stormcalling",
+      "name": "Storm Magic",
       "frame": "storm",
       "school": "storm",
       "group": "school"

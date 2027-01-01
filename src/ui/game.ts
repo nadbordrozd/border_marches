@@ -150,6 +150,9 @@ import {
   unpinTip,
 } from "./tooltip.ts";
 import { dateLabel, objectAt, stackPhrase } from "./format.ts";
+import { battleLine, builtLines } from "./log-lines.ts";
+import { openHelp } from "./help.ts";
+import { factionShowcase } from "./seat-row.ts";
 import { Facings } from "./hero-facing.ts";
 import { loadGameMapAssets } from "./hero-sprite.ts";
 import {
@@ -228,7 +231,7 @@ import {
   type MapAction,
 } from "./map-clicks.ts";
 import { cursorImage, cursorStyle } from "./cursors.ts";
-import { isTouch, keysShown, touchCapable, touchDevice } from "./touch.ts";
+import { isTouch } from "./touch.ts";
 import { TapConfirm, TOUCH_SLOP_PX } from "./touch-input.ts";
 
 const STEP_MS = 110;
@@ -331,61 +334,6 @@ export async function playGame(
     new GameScreen(initial, assets, resolve);
     onShown?.();
   });
-}
-
-/** The adventure screen's keys, for the Keys dialog (?) and the menu. */
-export const ADVENTURE_KEYS: ReadonlyArray<readonly [string, string]> = [
-  ["Click", "Plan a path; click the end again to walk"],
-  ["Space", "Walk the planned path"],
-  ["Esc", "Cancel the plan or the aimed spell"],
-  ["E", "End the turn"],
-  ["H", "Next hero with movement left"],
-  ["I", "Hero sheet"],
-  ["T", "Town (the hero's, else the first)"],
-  ["K", "Kingdom overview"],
-  ["M", "Spellbook"],
-  ["G", "Dig for treasure"],
-  ["P", "Treasure map, once an obelisk gave you a piece"],
-  ["L", "Adventure log"],
-  ["O", "Menu: save, load, sound, quit"],
-  ["Arrows", "Pan the map"],
-  ["+ / -", "Zoom"],
-  ["?", "This list"],
-];
-
-/** The touch controls (bead bzc.223), listed on a touch screen. */
-export const ADVENTURE_TOUCH: readonly (readonly [string, string])[] = [
-  ["Tap", "Show a cell: its card, the path and what a tap does"],
-  ["Tap again", "Do it: walk, attack, visit, cast"],
-  ["Long-press", "Pin the card of anything"],
-  ["Double-tap", "Open a town, a hero's sheet"],
-  ["Drag", "Pan the map"],
-  ["Pinch", "Zoom"],
-];
-
-function keysTable(): HTMLElement {
-  const table = el("table.gm-table.gm-keys-table");
-  const tablet = touchDevice();
-  for (const [key, what] of ADVENTURE_KEYS) {
-    // The touch controls say by finger what the mouse's row says.
-    if (tablet && key === "Click") continue;
-    table.append(el("tr", el("td", kbd(key)), el("td", what)));
-  }
-  if (!touchCapable()) return table;
-  const touch = el("table.gm-table.gm-keys-table");
-  for (const [key, what] of ADVENTURE_TOUCH)
-    touch.append(el("tr", el("td", el("b", key)), el("td", what)));
-  return el(
-    "div",
-    el("h3.gm-rule", "Touch"),
-    touch,
-    // A tablet lists its keys once it has some (bead bzc.286).
-    el(
-      tablet ? "div.bm-keys-only" : "div",
-      el("h3.gm-rule", "Keyboard"),
-      table,
-    ),
-  );
 }
 
 class GameScreen {
@@ -1646,7 +1594,7 @@ class GameScreen {
         void this.gameMenu();
         break;
       case "?":
-        void this.showKeys();
+        void this.help();
         break;
       case " ":
         e.preventDefault();
@@ -2733,6 +2681,7 @@ class GameScreen {
       this.state = applied.state;
       this.gather(before, applied.events);
       this.refresh();
+      this.note(battleLine(before, setup, result, humanSide), "quiet");
       this.announce(applied.events, true, true);
       // A battle that wins the game still offers its level-ups first.
       if (this.state.status === "won") await this.levelUps();
@@ -2956,7 +2905,6 @@ class GameScreen {
     this.refresh();
     this.resumePlan();
     saveGame(browserStorage(), this.state);
-    this.note(`${dateLabel(this.state.day)}: your turn`);
     this.centreOnTurnStart();
     await this.flushLearnt();
     await this.levelUps();
@@ -3059,7 +3007,13 @@ class GameScreen {
     await openTownScreen(
       {
         state: () => this.state,
-        run: (result) => this.run(result) !== null,
+        run: (result) => {
+          const before = this.state;
+          const done = this.run(result) !== null;
+          for (const line of builtLines(before, this.state, this.human))
+            this.note(line, "quiet");
+          return done;
+        },
         resourceBar: () => this.resourceBar(),
       },
       townId,
@@ -3237,24 +3191,24 @@ class GameScreen {
     });
   }
 
-  /** Every keyboard shortcut of the adventure screen (?). */
-  private async showKeys(): Promise<void> {
+  /** How to play, and the keys behind it (?). */
+  private async help(): Promise<void> {
     if (this.inputBlocked()) return;
-    await modal<undefined>({
-      title: touchCapable() ? "Controls" : "Keyboard",
-      className: "gm-keys-dialog",
-      body: keysTable(),
-      buttons: [{ label: "Close", value: undefined, primary: true }],
-      cancel: undefined,
-    });
+    const me = this.state.players.find((p) => p.id === this.human);
+    const faction = me?.faction ?? "humans";
+    const own = heroesOf(this.state, this.human);
+    await openHelp(
+      faction,
+      (this.hero() ?? own[0])?.heroClass ?? factionShowcase(faction).heroClass,
+    );
   }
 
-  /** The game menu (O): save, load, sound settings, keys, quit. */
+  /** The game menu (O): save, load, sound settings, help, quit. */
   private async gameMenu(): Promise<void> {
     if (this.inputBlocked()) return;
     const saved = readSave(browserStorage());
     const savedDay = saved.kind === "ok" ? saved.state.day : null;
-    const choice = await modal<"save" | "load" | "keys" | "quit" | "stay">({
+    const choice = await modal<"save" | "load" | "help" | "quit" | "stay">({
       title: "Menu",
       className: "gm-menu-dialog",
       body: el(
@@ -3282,7 +3236,7 @@ class GameScreen {
           value: "load",
           disabled: savedDay === null,
         },
-        { label: keysShown() ? "Keys" : "Controls", value: "keys" },
+        { label: "Help", value: "help" },
         { label: "Quit to menu", value: "quit" },
         { label: "Back", value: "stay" },
       ],
@@ -3291,8 +3245,8 @@ class GameScreen {
     if (choice === "save") {
       const ok = saveGame(browserStorage(), this.state);
       this.note(ok ? "Game saved." : "Could not save: storage is full or off.");
-    } else if (choice === "keys") {
-      await this.showKeys();
+    } else if (choice === "help") {
+      await this.help();
     } else if (choice === "load") {
       const again = readSave(browserStorage());
       if (again.kind !== "ok") return;

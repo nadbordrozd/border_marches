@@ -9,6 +9,7 @@ import {
   battlesAhead,
   fightPrice,
   priceKey,
+  voidPendingBattle,
 } from "../../../src/core/game/index.ts";
 import type {
   BattleResolver,
@@ -75,6 +76,28 @@ describe("the price of a fight", () => {
     expect(price.lost).toEqual(gone);
     expect(price.lossShare).toBeGreaterThan(0);
     expect(price.lossShare).toBeLessThan(1);
+  });
+
+  it("stays the same while the hero fights elsewhere", () => {
+    // The field is the guard's own: it used to change with every battle, and
+    // the losses foretold with it (bead bzc.321.37).
+    const before = battlesAhead(world(), [fight("a")])!;
+    const later: GameState = { ...world(), battles: 5 };
+    expect(priceKey(battlesAhead(later, [fight("a")])!)).toBe(priceKey(before));
+    // Another guard stands on another field.
+    const other = battlesAhead(world(), [fight("b")])!;
+    expect(other[0]?.seed).not.toBe(before[0]?.seed);
+    // A battle that no result could settle is not fought the same way again.
+    const stuck = voidPendingBattle(
+      { ...world(), pendingBattle: fight("a") },
+      "bad-result",
+      "x",
+    );
+    expect(stuck.ok).toBe(true);
+    if (!stuck.ok) return;
+    expect(battlesAhead(stuck.state, [fight("a")])![0]?.seed).not.toBe(
+      before[0]?.seed,
+    );
   });
 
   it("is the whole army when the fight is lost", () => {

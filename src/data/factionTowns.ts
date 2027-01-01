@@ -222,7 +222,7 @@ function harbourBuildings(names: FactionNames): BuildingDef[] {
       cost: { gold: 1500, ore: 5 },
       requires: [HARBOUR_SHIPYARD],
       harbour: "lighthouse",
-      effect: `+${TOWN_LIGHTHOUSE_SEA_MP} sea movement a day for every hero of yours afloat (one Lighthouse counts, however many you own)`,
+      effect: `+${TOWN_LIGHTHOUSE_SEA_MP} sea movement a day for every hero of yours afloat (a second one adds nothing)`,
     }),
     b({
       id: HARBOUR_ADMIRALTY,
@@ -231,7 +231,7 @@ function harbourBuildings(names: FactionNames): BuildingDef[] {
       requires: [HARBOUR_LIGHTHOUSE, "town-hall"],
       harbour: "admiralty",
       special: ADMIRALTY_SPECIAL,
-      effect: `Ships bought here cost ${ADMIRALTY_SHIP_PRICE.gold} gold and ${ADMIRALTY_SHIP_PRICE.wood} wood; your heroes' deck guns deal +${ADMIRALTY_DECK_GUN_HARM} Harm (one Admiralty counts)`,
+      effect: `Ships bought here cost ${ADMIRALTY_SHIP_PRICE.gold} gold and ${ADMIRALTY_SHIP_PRICE.wood} wood; your heroes' deck guns deal +${ADMIRALTY_DECK_GUN_HARM} Harm (a second one adds nothing)`,
     }),
   ];
 }

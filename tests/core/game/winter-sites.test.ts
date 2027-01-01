@@ -148,7 +148,7 @@ describe("Aurora Spire", () => {
     const h = hero(a.state);
     expect(h.skills).toContainEqual({ id: "horology", rank: 1 });
     expect(h.mana).toBe(maxMana(h));
-    expect(texts(a.events)[0]).toMatch(/learns Horology rank 1; mana/);
+    expect(texts(a.events)[0]).toMatch(/learns Clock Magic rank 1; mana/);
     expect(
       objectValueFor(
         a.state,
@@ -169,15 +169,15 @@ describe("Aurora Spire", () => {
     const t = gameOn(field(3, 1, "n"), [spire()]);
     hero(t).skills = [{ id: "horology", rank: 3 }];
     const b = step(t, 1, 0);
-    expect(texts(b.events)[0]).toMatch(/cannot teach Horology/);
+    expect(texts(b.events)[0]).toMatch(/cannot teach Clock Magic/);
     expect(b.state.sites["as"]?.heroes ?? []).toEqual([]);
   });
 
   it("names its skill on hover", () => {
     const s = gameOn(field(3, 1, "n"), [spire()]);
     const lines = describeObject(s, 0, s.map.objects[1]!);
-    expect(lines[0]).toBe("Aurora Spire (Horology)");
-    expect(lines[1]).toMatch(/rank of Horology/);
+    expect(lines[0]).toBe("Aurora Spire (Clock Magic)");
+    expect(lines[1]).toMatch(/rank of Clock Magic/);
   });
 });
 

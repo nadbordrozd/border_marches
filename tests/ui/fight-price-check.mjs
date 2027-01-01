@@ -192,7 +192,7 @@ await run("fight-price-check", async (sizes) => {
       const card = await words(CARD);
       note(`${creature}: ${card}`);
       check(
-        /^(Easy|Likely|An even|Risky).*(Costs about ?\d|No losses)|^Deadly.*whole army would fall/.test(
+        /^(Easy|Likely|An even|Risky).*(Quick combat costs about ?\d|No losses)|^Deadly.*whole army would fall/.test(
           card,
         ),
         `${creature}: a word and its price: ${card}`,

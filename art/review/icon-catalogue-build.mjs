@@ -34,8 +34,16 @@ const at = (lines, heading) => {
   return i;
 };
 const school = (s) => s.toLowerCase();
-/** Feats renamed since their icon and game id were made: the id stays. */
-const KEPT_IDS = { "Up in Arms": "mob-rule", "Return in Kind": "shield-wall" };
+/** Renamed since their icon and game id were made: the id stays. */
+const KEPT_IDS = {
+  "Up in Arms": "mob-rule",
+  "Return in Kind": "shield-wall",
+  "Bloom Magic": "greencraft",
+  "Accord Magic": "covenant",
+  "Clock Magic": "horology",
+  "Hush Magic": "quietus",
+  "Storm Magic": "stormcalling",
+};
 /**
  * Content with no icon of its own: the ground Iron Wall is drawn as the
  * Deepforge's wall, the condition Napping as Asleep (CONDITION_ICON_ALIASES).

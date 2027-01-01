@@ -832,13 +832,14 @@ export function otherStatViews(h: HeroState): StatTileView[] {
     {
       icon: "movement",
       label: "Movement",
-      value: `${moveSteps(h.mp)} / ${moveSteps(h.maxMp)}`,
+      // The same number as on the map (bead bzc.321.37); steps in the card.
+      value: `${h.mp} / ${h.maxMp}`,
       pct: pct(h.mp, h.maxMp),
       card: () =>
         tipCard(
-          `Movement: ${moveSteps(h.mp)} of ${moveSteps(h.maxMp)} steps`,
+          `Movement ${h.mp} / ${h.maxMp}`,
           [
-            `${h.mp} of ${h.maxMp} movement points left today: about ${moveSteps(h.mp)} steps on grass.`,
+            `Left today: about ${moveSteps(h.mp)} steps on grass.`,
             stepCosts(),
             sourceLine(
               `A day's movement: ${move.base} from the slowest creature's Speed` +

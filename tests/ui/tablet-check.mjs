@@ -23,7 +23,7 @@
 // the setup, without a save and with one (day 1 and day 100), for every
 // map, faction and number of players; no button on any of them is smaller
 // than 40 px. The setup's row of players (bead bzc.292), by touch and by
-// mouse: a shield's faction, a badge's seat, a map's locks, the starts. By
+// mouse: a shield's seat and faction, a badge, a map's locks, the starts. By
 // mouse: no rotate card in a narrow window, hover still shows the map card.
 //
 // Bead bzc.286, by touch: no screen, card or help shows a key badge or
@@ -367,7 +367,8 @@ const litStart = () =>
 
 /**
  * The row of players (bead bzc.292), by the input of the device: a press on
- * a shield changes its faction, one on another seat's badge takes the seat;
+ * another player's shield or badge takes the seat (bead bzc.321.37), one on
+ * your own shield changes its faction;
  * a map's locks hold; the start of the seat in hand is raised on the map;
  * a demo map has no row.
  */
@@ -396,8 +397,13 @@ async function seatRow(size) {
   );
   is(
     await at(1, ".seat-shield", press),
-    "humans you, candy, lost-world, undead",
-    "a press on a shield brings the next faction",
+    "humans, goblins you, lost-world, undead",
+    "the first press on another player's shield takes the seat",
+  );
+  is(
+    await at(1, ".seat-shield", press),
+    "humans, candy you, lost-world, undead",
+    "the next one brings the next faction",
   );
   check((await litStart()) === 1, "and raises that seat's start on the map");
   // The faction pictures give the seat last touched its faction.
@@ -413,7 +419,7 @@ async function seatRow(size) {
   };
   is(
     await give("dwarves"),
-    "humans you, dwarves, lost-world, undead",
+    "humans, dwarves you, lost-world, undead",
     "a press on a faction's picture gives it to that seat",
   );
   await give("candy");
@@ -457,6 +463,7 @@ async function seatRow(size) {
       "a right-click brings the faction before, and pins no card",
     );
     check((await other("left", 8)) === "undead", "and so does a Shift-click");
+    check(/you/.test((await seats())[2]), "and neither takes the seat");
     const tip = await evaluate(`(() => {
       const t = document.querySelector('#gm-tip.gm-tip-on');
       if (!t) return null;
@@ -484,7 +491,7 @@ async function seatRow(size) {
       windowsVirtualKeyCode: 13,
     });
     await sleep(300);
-    check((await seats())[3] === "goblins", "Enter on a shield works too");
+    check((await seats())[3] === "undead you", "Enter on a shield works too");
   }
   // Remembered for the next visit, on another map too.
   await open("?mute=1&seed=4242&size=M&players=3");
@@ -500,10 +507,11 @@ async function seatRow(size) {
   );
   const locked = "goblins, undead you, candy, dwarves";
   is((await seats()).join(", "), locked, "a map's locks hold from the start");
-  is(await at(0, ".seat-shield", press), locked, "a locked shield stays");
   is(await at(3, ".seat-badge", press), locked, "a locked seat stays");
-  await at(0, ".seat-shield", press);
-  is(await give("candy"), locked, "a locked seat takes no picture's faction");
+  const red = "goblins you, undead, candy, dwarves";
+  is(await at(0, ".seat-shield", press), red, "its faction may be fixed");
+  is(await at(0, ".seat-shield", press), red, "a locked faction stays");
+  is(await give("candy"), red, "a locked seat takes no picture's faction");
   check(
     (await evaluate(
       "[...document.querySelectorAll('.seat-lock, .seat-mark-lock')].filter((n) => n.getClientRects().length > 0).length",
@@ -665,7 +673,7 @@ async function mapDialogs() {
     ["k", "kingdom"],
     ["m", "spellbook"],
     ["o", "menu"],
-    ["?", "controls"],
+    ["?", "help"],
   ]) {
     await scriptKey(key);
     await sleep(600);
@@ -849,10 +857,18 @@ async function mapScreen(size) {
   await scriptKey("?");
   await sleep(500);
   check(
-    /Keyboard[\s\S]*Walk the planned path/.test(
-      await evaluate("document.querySelector('.gm-keys-dialog')?.innerText"),
+    await evaluate(
+      "document.querySelectorAll('.gm-help .hp-step').length === 6",
     ),
-    "with a keyboard the controls list the keys",
+    "help opens on the six steps",
+  );
+  await evaluate("document.querySelector('.gm-help .sb-turn').click()");
+  await sleep(600);
+  check(
+    /Keyboard[\s\S]*Walk the planned path/.test(
+      await evaluate("document.querySelector('.gm-help')?.innerText"),
+    ),
+    "with a keyboard the leaf behind lists the keys",
   );
   await shot("map-keyboard");
   await scriptKey("Escape");
@@ -1163,7 +1179,7 @@ async function heroSheetFits() {
     const all = (c) => Object.values(c);
     const skills = all(SKILLS).map((s) => s.id);
     const feats = all(FEATS).map((f) => f.id);
-    Object.assign(h, { level: 30, xp: 234567, attack: 38, defense: 36, power: 40, lore: 40, mana: 388, mp: 123400, maxMp: 123400 });
+    Object.assign(h, { level: 30, xp: 234567, attack: 38, defense: 36, power: 40, lore: 40, mana: 388, mp: 8888, maxMp: 8888 });
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const out = new Set();
     const rounds = Math.max(6, Math.ceil(Math.max(skills.length, feats.length) / 6));

@@ -23,7 +23,7 @@ function priceRow(
   const lost = aboutLost(price, army);
   const free = lost.length === 0;
   if (free && spentNothing(price))
-    return el("div.gm-fight-line.gm-fight-free", "No losses.");
+    return el("div.gm-fight-line.gm-fight-free", "No losses in quick combat.");
   const row = el(
     "div.gm-fight-row",
     ...lost.map((s) =>
@@ -46,8 +46,11 @@ function priceRow(
   return el(
     "div.gm-fight-cost",
     free
-      ? el("div.gm-fight-line.gm-fight-free", "No losses. It uses about")
-      : el("div.gm-card-label", "Costs about"),
+      ? el(
+          "div.gm-fight-line.gm-fight-free",
+          "No losses; quick combat uses about",
+        )
+      : el("div.gm-card-label", "Quick combat costs about"),
     row,
   );
 }

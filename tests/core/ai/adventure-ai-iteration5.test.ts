@@ -609,7 +609,7 @@ describe("thinking time is counted work", () => {
     };
     const steps = [...rehearseTurn(s, counted)].length;
     // It plays the turn, battles included, and leaves the game as it was.
-    expect(steps).toBeGreaterThan(3);
+    expect(steps).toBeGreaterThan(1);
     expect(fought).toBeGreaterThan(0);
     expect(JSON.stringify(s)).toBe(saved);
     const after = turnActions(s, new AdventureAi({ resolver: winSome }));

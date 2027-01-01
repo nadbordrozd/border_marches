@@ -179,7 +179,7 @@ describe("guild view", () => {
     s.map.objects.push(hut);
     s.players[0]!.explored[hut.y * s.map.width + hut.x] = true;
     expect(rankHowTo(s, s.heroes[0], ["storm"])).toMatch(
-      /Tutor's Huts \(you have seen one for Stormcalling\)/,
+      /Tutor's Huts \(you have seen one for Storm Magic\)/,
     );
   });
 });

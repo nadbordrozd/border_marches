@@ -2331,6 +2331,15 @@ const price = ahead === null ? null : fightPrice(ahead, resolver);
   45, 20 and 20 against 34 Riggers lost 17, 5 and 10 both ways). It runs in a
   worker (`src/ui/fight-prices.ts`), is kept until something changes, and what
   the player looks at now goes first. UI_V2.md has the words and their limits.
+- **It does not waver** (bead bzc.321.37). A newcomer was told "about 2
+  Cavemen" for 82 Whipping Boys, fought elsewhere, and was then told "no
+  losses" with 7 Cavemen fewer. Both were right: every battle fought moved
+  the seed, so each look was at another field. Over 24 fields the same army
+  of 40 lost 0 to 15% and the one of 33 lost 0 to 17%; 12 Divers cost 0 to 7
+  Cavemen. So the field belongs to the guard now: the price changes only with
+  the army, the hero or the guard, and it stays one number, the one Quick
+  combat brings (VISION.md, "Certain battles"). A player who fights it out
+  does better or worse; the card says whose number it is.
 - **The computer player** asks with the fast mode and a derived seed, so that
   it does not foresee the field
   ([Iteration 7](#iteration-7-bead-bzc3243)).

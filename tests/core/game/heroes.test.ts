@@ -287,7 +287,7 @@ describe("skill offers (RULES_V2 3.3)", () => {
 describe("feats and vows (RULES_V2 3.5)", () => {
   it("weighs feats by the hero's ranks in their tags", () => {
     const s = plain([{ id: "onslaught", rank: 2 }]);
-    const pile = FEATS["pile-on"]!; // Horology, Onslaught
+    const pile = FEATS["pile-on"]!; // Clock Magic, Onslaught
     const offers = new Map<string, number>();
     for (let seed = 1; seed <= 200; seed++) {
       s.seed = seed;

@@ -17,13 +17,18 @@ school skills.
 
 ### School skills (5)
 
+Each is called after its school (bead bzc.321.37: the player met two names
+for one thing). The tables below and the other design documents still use the
+ids: Greencraft (Bloom), Covenant (Accord), Horology (Clock), Quietus (Hush)
+and Stormcalling (Storm).
+
 | Skill            | School | Rank 1                                             | Rank 2                            | Rank 3                            | Might | Magic |
 | ---------------- | ------ | -------------------------------------------------- | --------------------------------- | --------------------------------- | ----- | ----- |
-| **Greencraft**   | Bloom  | Learn Bloom tiers 1-2; +0 Power for Bloom pages.   | Learn Bloom tiers 1-4; +2 Power.  | Learn Bloom tiers 1-5; +4 Power.  | 2     | 6     |
-| **Covenant**     | Accord | Learn Accord tiers 1-2; +0 Power for Accord pages. | Learn Accord tiers 1-4; +2 Power. | Learn Accord tiers 1-5; +4 Power. | 2     | 6     |
-| **Horology**     | Clock  | Learn Clock tiers 1-2; +0 Power for Clock pages.   | Learn Clock tiers 1-4; +2 Power.  | Learn Clock tiers 1-5; +4 Power.  | 2     | 6     |
-| **Quietus**      | Hush   | Learn Hush tiers 1-2; +0 Power for Hush pages.     | Learn Hush tiers 1-4; +2 Power.   | Learn Hush tiers 1-5; +4 Power.   | 2     | 6     |
-| **Stormcalling** | Storm  | Learn Storm tiers 1-2; +0 Power for Storm pages.   | Learn Storm tiers 1-4; +2 Power.  | Learn Storm tiers 1-5; +4 Power.  | 2     | 6     |
+| **Bloom Magic**  | Bloom  | Learn Bloom tiers 1-2; +0 Power for Bloom pages.   | Learn Bloom tiers 1-4; +2 Power.  | Learn Bloom tiers 1-5; +4 Power.  | 2     | 6     |
+| **Accord Magic** | Accord | Learn Accord tiers 1-2; +0 Power for Accord pages. | Learn Accord tiers 1-4; +2 Power. | Learn Accord tiers 1-5; +4 Power. | 2     | 6     |
+| **Clock Magic**  | Clock  | Learn Clock tiers 1-2; +0 Power for Clock pages.   | Learn Clock tiers 1-4; +2 Power.  | Learn Clock tiers 1-5; +4 Power.  | 2     | 6     |
+| **Hush Magic**   | Hush   | Learn Hush tiers 1-2; +0 Power for Hush pages.     | Learn Hush tiers 1-4; +2 Power.   | Learn Hush tiers 1-5; +4 Power.   | 2     | 6     |
+| **Storm Magic**  | Storm  | Learn Storm tiers 1-2; +0 Power for Storm pages.   | Learn Storm tiers 1-4; +2 Power.  | Learn Storm tiers 1-5; +4 Power.  | 2     | 6     |
 
 ### Army skills (10)
 

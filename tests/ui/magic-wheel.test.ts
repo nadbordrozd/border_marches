@@ -88,7 +88,7 @@ describe("magic wheel model: schools and links", () => {
       "learns levels 1-5, +4 Power",
     ]);
     expect(model.schools.map((s) => s.skill)).toEqual(
-      expect.arrayContaining(["Greencraft", "Stormcalling", "Quietus"]),
+      expect.arrayContaining(["Bloom Magic", "Storm Magic", "Hush Magic"]),
     );
   });
 

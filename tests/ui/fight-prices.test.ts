@@ -116,17 +116,19 @@ describe("words and numbers", () => {
         "Wat",
       ) as unknown as FakeElement;
     const cost = view(price());
-    expect(cost.textContent).toBe("An even fight for WatCosts about203");
+    expect(cost.textContent).toBe(
+      "An even fight for WatQuick combat costs about203",
+    );
     expect(cost.one("gm-card-portrait")).toBeDefined();
     expect(view(price({ lost: [], lossShare: 0 })).textContent).toBe(
-      "Easy victory for WatNo losses.",
+      "Easy victory for WatNo losses in quick combat.",
     );
     // The mana and the scrolls it uses stand beside them (bzc.321.32).
     expect(view(price({ mana: 12, scrolls: ["nettle"] })).textContent).toBe(
-      "An even fight for WatCosts about20312scroll",
+      "An even fight for WatQuick combat costs about20312scroll",
     );
     expect(view(price({ lost: [], lossShare: 0, mana: 7 })).textContent).toBe(
-      "Easy victory for WatNo losses. It uses about7",
+      "Easy victory for WatNo losses; quick combat uses about7",
     );
     expect(view(price({ win: false, lossShare: 1 })).textContent).toBe(
       "Deadly for WatYour whole army would fall.",

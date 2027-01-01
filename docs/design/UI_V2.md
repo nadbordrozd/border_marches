@@ -156,13 +156,14 @@ A colour is a seat: red, blue, green and purple are players 0 to 3, each with
 the map's own start, and move in that order. The setup shows one shield per
 seat, in its colour, with a creature of its faction for a crest.
 
-| Input                                              | Effect                                                                     |
-| -------------------------------------------------- | -------------------------------------------------------------------------- |
-| Click or tap a shield                              | The next faction, and Random after the last; right- or Shift-click go back |
-| Click or tap the badge under another seat's shield | You play that colour; the factions stay where they are                     |
-| Click or tap a faction's painting                  | The player last touched gets that faction                                  |
-| `+`, and the small cross on the last shield        | One player more or fewer (random maps)                                     |
-| Hover (long-press by touch)                        | The faction's card: army, play style, trait, magic                         |
+| Input                                              | Effect                                                                   |
+| -------------------------------------------------- | ------------------------------------------------------------------------ |
+| Click or tap another player's shield, or its badge | You play that colour; the factions stay where they are (bead bzc.321.37) |
+| Click or tap your own shield                       | The next faction, and Random after the last                              |
+| Right- or Shift-click any shield                   | The faction before, without taking the seat                              |
+| Click or tap a faction's painting                  | The player last touched gets that faction                                |
+| `+`, and the small cross on the last shield        | One player more or fewer (random maps)                                   |
+| Hover (long-press by touch)                        | The faction's card: army, play style, trait, magic                       |
 
 - The only text is the faction's name and "You"; a gold rim marks your seat.
 - Any mix goes, repeats included. Random is drawn from the game's seed when
@@ -170,7 +171,8 @@ seat, in its colour, with a creature of its faction for a crest.
 - On a named map the poster shows each start in its seat's colour, and raises
   the one whose shield is under the pointer. A random map is drawn too.
 - A map may lock seats: `NamedMapDef.locks`, one `{ faction?, kind? }` or null
-  per seat. A locked shield or badge shows a padlock, does not change, and its
+  per seat. A shield whose seat is locked changes its faction at the first
+  click. A locked shield or badge shows a padlock, does not change, and its
   card says why. No shipped map locks any.
 - A demo map has no rivals and shows no row.
 - The last seat and factions are remembered in the browser. The address takes
@@ -249,6 +251,15 @@ Changes:
    daily income under each; the date as "Month 1 · Week 1 · Day 1" with the
    day number emphasised.
 
+### Help (bead bzc.321.37)
+
+`?` or Menu, Help opens the painted book at the first evening: build,
+recruit, lead the creatures out; take a mine, weigh a fight, end the turn.
+Each step is a small picture, a name and at most 100 letters, in words that
+are on the buttons themselves ("Take all", "Town Hall"). The page corner, or
+`?` again, turns to the keys (by finger: what a finger does). A new rule goes
+on a card where it matters, not in here: six steps stay six.
+
 ### Map hover cards
 
 Heroes: right-click on anything shows a small box: picture, name, one line
@@ -286,17 +297,20 @@ towns, books, sheets, battle and the gallery:
   (`tests/ui/everyday-words.test.ts` reads every text).
 
 Since bead bzc.321.28 a guard's threat word comes with **what the fight will
-cost**, as small creature pictures with numbers: "An even fight · Costs about
-20 Squires, 3 Longbowmen", "No losses." or "Your whole army would fall." It
-stands on every card that counts a fight (the guard's own, a guarded thing's,
-a bank's, a neutral town's) and in the window before battle, drawn by one
-module (`src/ui/fight-view.ts`).
+cost**, as small creature pictures with numbers: "An even fight · Quick combat
+costs about 20 Squires, 3 Longbowmen", "No losses in quick combat." or "Your
+whole army would fall." It stands on every card that counts a fight (the
+guard's own, a guarded thing's, a bank's, a neutral town's) and in the window
+before battle, drawn by one module (`src/ui/fight-view.ts`).
 
-- It is what Quick combat would bring with the army and hero as they are now;
-  a player who plays well does better. Numbers above 12 are rounded, because
-  they say "about". The mana and the scrolls it uses stand beside them, before
-  and after the battle; scrolls are used only where they turn a defeat
-  (bead bzc.321.32).
+- It is what Quick combat would bring with the army and hero as they are now,
+  and the card says so ("Quick combat costs about"); a player who plays well
+  does better. A guard keeps its battlefield, so the number moves only with
+  the army, the hero or the guard (bead bzc.321.37). Numbers above 12 are
+  rounded, because they say "about". The mana and the scrolls it uses stand
+  beside them, before and after the battle; scrolls are used only where they
+  turn a defeat (bead bzc.321.32). With nobody lost but something used the
+  label is "No losses; quick combat uses about".
 - The word follows from the price, as a share of the army's fight value:
 
   | Word           | Costs               |
@@ -335,8 +349,10 @@ Changes:
 
 **Now (bead bzc.322.1):** one painted object, the hero's travelling cabinet
 in a room of the faction; see
-[docs/art/classes/ui.md](../art/classes/ui.md). What follows is the history
-of the sheet before it.
+[docs/art/classes/ui.md](../art/classes/ui.md). Each skill has its name on
+the shelf under its picture, and movement reads as it does on the map
+("286 / 1650"), with the steps in its card (bead bzc.321.37). What follows is
+the history of the sheet before it.
 
 Heroes: one screen, no scroll. II shows the army as five landscape cells
 with the full creature sprite standing in it (the user's "full glory");
@@ -739,8 +755,9 @@ behind the touch-first media query or a `pointerType === "touch"` check.
   neither zooms (pinch, double tap) nor bounces, nor selects text or shows
   the callout on a long press. Toasts and the status line say "tap" for
   "click" and "long-press" for "right-click".
-- The `?` help (adventure: Menu, Keys; battle: `?`) lists the touch
-  controls first on a touch screen.
+- The `?` help (adventure: Menu, Help; battle: `?`) lists the touch
+  controls first on a touch screen: on the map's Help, the leaf behind the
+  six steps.
 - Evidence: `node tests/ui/tablet-check.mjs` (muted headless Chrome with
   touch emulation at 1024x768, 768x1024, 1180x820, 820x1180 and a desktop
   1280x800; screenshots in `.orchestration/tablet/`).

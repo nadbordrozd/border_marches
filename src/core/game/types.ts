@@ -364,8 +364,10 @@ export interface GameState {
   /** Live neutral stacks keyed by monster map object id. */
   monsters: Record<string, MonsterState>;
   pendingBattle: PendingBattle | null;
-  /** Number of battles resolved so far (feeds battle seeds). */
+  /** Number of battles resolved so far (seeds the fields of two heroes). */
   battles: number;
+  /** Of them, the ones no result could settle; none when absent. */
+  voidBattles?: number;
   /** Map object memory (visits, flags, stock, bank guards), by object id. */
   sites: Record<string, SiteState>;
   /**

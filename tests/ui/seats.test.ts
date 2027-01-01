@@ -20,6 +20,7 @@ import {
   kindLockLine,
   locksFromAddress,
   openSeats,
+  pressShield,
   readSeats,
   resizeSeating,
   seatChoices,
@@ -34,6 +35,26 @@ const four: Seating = {
   human: 0,
   factions: ["humans", "undead", "goblins", "candy"],
 };
+
+describe("a press on a shield", () => {
+  it("takes another player's seat first, then changes its faction", () => {
+    const taken = pressShield(four, 2);
+    expect(taken).toEqual({ human: 2, factions: four.factions });
+    const turned = pressShield(taken, 2);
+    expect(turned).toEqual(cycleFaction(taken, 2, 1));
+    expect(turned.factions[2]).not.toBe("goblins");
+    expect(turned.human).toBe(2);
+  });
+
+  it("changes the faction at once where the seat cannot be taken", () => {
+    const locks = [null, { kind: "ai" }, { faction: "goblins" }] as const;
+    expect(pressShield(four, 1, locks)).toEqual(cycleFaction(four, 1, 1));
+    // A seat with a fixed faction may still be played.
+    const taken = pressShield(four, 2, locks);
+    expect(taken.human).toBe(2);
+    expect(pressShield(taken, 2, locks)).toBe(taken);
+  });
+});
 
 describe("the seats before anything is picked", () => {
   it("seats a named map's factions, the human's swapped into its seat", () => {

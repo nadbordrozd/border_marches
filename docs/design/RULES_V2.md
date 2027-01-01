@@ -486,7 +486,7 @@ cannot show; a keyword whose rule is longer than one sentence.
   reaches its garrison battle (5.5), and a garrison that wins keeps the
   town; nothing changes hands (mines, towns). A battle result the game
   cannot apply (an engine or interface bug) never leaves the game
-  waiting: the battle is void, nothing changes but the battle count, and
+  waiting: the battle is void, nothing changes but the battle counts, and
   the error is shown.
 - **Round limit.** If nobody has lost at the end of round 15, the side
   with more **fight value left** wins; a tie goes to the defender. Fight

@@ -20,6 +20,17 @@ describe("tipSpot", () => {
     expect(p.y + TIP.h).toBe(s.body.y - 6);
   });
 
+  it("keeps clear of the banners over the field's first row", () => {
+    // The stack stands just under them: no room above it.
+    for (const x of [60, 500, 960]) {
+      const s = stack(x, 150);
+      const p = tipSpot(TIP, { ...VIEW, top: 80 }, s.body, [s]);
+      expect(p.y).toBeGreaterThanOrEqual(80);
+      expect(cross({ ...p, ...TIP }, s.head)).toBe(false);
+      expect(cross({ ...p, ...TIP }, s.body)).toBe(false);
+    }
+  });
+
   it("leaves every head of a crowd in view and stays in the window", () => {
     const crowd = [];
     for (let row = 0; row < 4; row++)

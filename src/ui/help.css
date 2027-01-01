@@ -1,0 +1,173 @@
+/*
+ * Help (src/ui/help.ts, bead bzc.321.37): the open book of spellbook.css
+ * with six small paintings in it, each 148 x 106 picture pixels of the
+ * faction's land with the game's own figures standing on it.
+ */
+.gm-help.ps-stage > .gm-modal-buttons {
+  top: 0;
+  right: 0;
+}
+
+/* The book says it; the words are for a screen reader. */
+.gm-help.ps-stage > .gm-modal-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.hp-book .sb-open {
+  top: 4px;
+}
+
+.hp-heading {
+  margin: 0 0 12px;
+  font:
+    bold 21px/26px Georgia,
+    "Times New Roman",
+    serif;
+  color: #5a1f66;
+  text-align: center;
+}
+
+.hp-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-step {
+  display: flex;
+  gap: 14px;
+  height: 108px;
+}
+
+.hp-land {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 4px;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 148px;
+  padding-bottom: 6px;
+  height: 108px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  border: 1px solid #3a2410;
+  box-shadow:
+    0 0 0 2px #e9d6ab,
+    0 0 0 3px #7d5b35;
+  image-rendering: pixelated;
+}
+
+/* Every figure stands on the same ground, at its own size. */
+.hp-land img {
+  display: block;
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* On a dark plate, as the map's cards and counts are. */
+.hp-count,
+.hp-word,
+.hp-pays {
+  position: absolute;
+  padding: 1px 6px;
+  font:
+    bold 13px/17px Verdana,
+    Geneva,
+    sans-serif;
+  white-space: nowrap;
+  background: #1d120b;
+  border: 1px solid #b38a3e;
+}
+
+.hp-count,
+.hp-pays {
+  color: #fff4d0;
+}
+
+.hp-guard {
+  position: relative;
+}
+
+.hp-count {
+  bottom: -2px;
+  left: 50%;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 13px;
+  translate: -50% 0;
+}
+
+.hp-word {
+  top: 8px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.hp-pays {
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.hp-words {
+  min-width: 0;
+}
+
+.hp-name {
+  margin: -1px 0 3px;
+  font:
+    bold 17px/21px Georgia,
+    "Times New Roman",
+    serif;
+  color: #3a2410;
+}
+
+.hp-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.hp-turn {
+  font-size: 15px;
+}
+
+.hp-chart {
+  margin: 90px auto 0;
+}
+
+/* The leaf behind: keys, or what a finger does. */
+.hp-keys {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hp-keys td {
+  padding: 6px 0;
+  vertical-align: middle;
+  border-bottom: 1px solid rgb(125 91 53 / 30%);
+}
+
+.hp-keys td:first-child {
+  width: 96px;
+  white-space: nowrap;
+}
+
+.hp-keys .gm-kbd {
+  margin-left: 0;
+  background: #2b1a0d;
+}

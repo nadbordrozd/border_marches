@@ -320,6 +320,24 @@ function ownsTown(state: GameState, player: number): boolean {
   return townsOf(state, player).length > 0;
 }
 
+/**
+ * What lays the field and aims a siege's catapult. It belongs to the thing
+ * fought over, so a guard's price stays what it was while the hero fights
+ * elsewhere (bead bzc.321.37; it used to change with every battle). Two
+ * heroes meet on a new field each time. A battle that was void gives way to
+ * another field ({@link voidPendingBattle}).
+ */
+function fieldSeed(state: GameState, battle: PendingBattle): number {
+  return battle.kind === "hero"
+    ? deriveSeed(state.seed, "battle", state.battles)
+    : deriveSeed(
+        state.seed,
+        "battle",
+        `${battle.kind}:${battle.objectId}`,
+        state.voidBattles ?? 0,
+      );
+}
+
 function buildSetup(state: GameState): SetupWithSlots | null {
   const battle = state.pendingBattle;
   if (battle === null) return null;
@@ -421,7 +439,7 @@ function buildSetup(state: GameState): SetupWithSlots | null {
   }
   return {
     setup: {
-      seed: deriveSeed(state.seed, "battle", state.battles),
+      seed: fieldSeed(state, battle),
       terrain: naval?.terrain ?? cell?.terrain ?? "grass",
       ...(naval !== null
         ? {
@@ -902,7 +920,7 @@ export function applyBattleResult(
 /**
  * The guard against a stalled game: settles a pending battle whose result
  * could not be applied (a resolver bug) as void. Nothing changes but the
- * battle count (so a new fight gets a new seed); the hero stays where the
+ * counts of battles (so a new fight gets a new seed); the hero stays where the
  * fight started. Emits a "battle-error" event with the refusal, so the
  * error is surfaced rather than leaving the game waiting on the battle.
  */
@@ -918,6 +936,7 @@ export function voidPendingBattle(
   const battle = must(next.pendingBattle, "battle");
   next.pendingBattle = null;
   next.battles++;
+  next.voidBattles = (next.voidBattles ?? 0) + 1;
   return success(next, [{ type: "battle-error", battle, error, message }]);
 }
 

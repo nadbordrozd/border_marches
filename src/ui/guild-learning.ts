@@ -132,7 +132,7 @@ export function guildStateTone(st: GuildSpellState): "good" | "bad" | "dim" {
   return "bad";
 }
 
-/** The school skill that gives a school's rank (Greencraft for Bloom ...). */
+/** The school skill that gives a school's rank (Bloom Magic for Bloom ...). */
 export function schoolSkill(school: School): SkillDef | undefined {
   return Object.values(SKILLS).find(
     (s) => s?.family === "school" && s.school === school,

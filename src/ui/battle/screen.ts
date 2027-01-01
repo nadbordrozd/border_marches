@@ -915,6 +915,14 @@ class BattleScreen {
     return this.stageWrap.clientHeight - this.footHeight();
   }
 
+  /** Where the banners of the turn order end, over the field (px). */
+  private bannerFoot(): number {
+    return (
+      this.top.getBoundingClientRect().bottom -
+      this.stageWrap.getBoundingClientRect().top
+    );
+  }
+
   /** CSS pixel position of a stage point, relative to the stage wrapper. */
   private toWrap(p: Point): Point {
     const rect = this.canvas.getBoundingClientRect();
@@ -1758,7 +1766,7 @@ class BattleScreen {
       const half = this.tip.offsetWidth / 2;
       const room = this.stageWrap.clientWidth;
       const x = Math.max(half + 4, Math.min(above.x, room - half - 4));
-      const under = above.y - this.tip.offsetHeight < 2;
+      const under = above.y - this.tip.offsetHeight < this.bannerFoot();
       this.tip.classList.toggle("bm-below", under);
       this.tip.style.left = `${Math.round(x)}px`;
       this.tip.style.top = `${Math.round(under ? below.y : above.y)}px`;
@@ -1839,7 +1847,11 @@ class BattleScreen {
     const stacks = this.standing();
     const p = tipSpot(
       { w: this.tip.offsetWidth, h: this.tip.offsetHeight },
-      { w: this.stageWrap.clientWidth, h: this.fieldRoom() },
+      {
+        w: this.stageWrap.clientWidth,
+        h: this.fieldRoom(),
+        top: this.bannerFoot(),
+      },
       stacks.find((x) => x.id === target.id)?.body ?? {
         ...this.toWrap(hexToStage(target.hex)),
         w: 0,
@@ -2125,7 +2137,8 @@ class BattleScreen {
     const roomW = this.stageWrap.clientWidth;
     const roomH = this.fieldRoom();
     const x = right.x + w <= roomW - 4 || left.x - w < 4 ? right.x : left.x - w;
-    const y = Math.min(Math.max(4, right.y - tall / 2), roomH - tall - 4);
+    const top = this.bannerFoot() + 4; // clear of the turn order, if it fits
+    const y = Math.min(Math.max(top, right.y - tall / 2), roomH - tall - 4);
     this.tip.style.left = `${Math.round(Math.max(4, x))}px`;
     this.tip.style.top = `${Math.round(Math.max(4, y))}px`;
   }

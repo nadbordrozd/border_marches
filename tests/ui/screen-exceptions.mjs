@@ -8,7 +8,7 @@ export const EXCEPTIONS = [
   {
     kind: "overlap",
     selector: ".seat",
-    why: "A seat's badge lies on the foot of its shield (bead bzc.292): the shield changes the faction, the badge takes the seat; tablet-check.mjs presses both.",
+    why: "A seat's badge lies on the foot of its shield (bead bzc.292): a press on either takes the seat, one on your own shield changes its faction; tablet-check.mjs presses both.",
   },
   {
     kind: "scale",

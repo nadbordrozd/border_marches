@@ -191,8 +191,8 @@ export function shortReason(reason: string): string {
   if (/no effect/i.test(reason)) return "no effect";
   if (/mana/i.test(reason)) return "no mana";
   if (/today/i.test(reason)) return "cast today";
-  // "Needs Greencraft 1": a rank of the school's skill.
-  if (/^needs [A-Z]\w+ \d$/i.test(reason)) return "needs rank";
+  // "Needs Bloom Magic 1": a rank of the school's skill.
+  if (/^needs [A-Z]\w+ Magic \d$/i.test(reason)) return "needs rank";
   if (/not on this map/i.test(reason)) return "not here";
   if (/pylon/i.test(reason)) return "needs pylon";
   if (/movement/i.test(reason)) return "no movement";

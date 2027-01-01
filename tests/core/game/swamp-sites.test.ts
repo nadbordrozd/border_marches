@@ -156,7 +156,7 @@ describe("the Witch's Hut", () => {
     const s = gameOn(field(4, 3), [hut()], 0, 2);
     const lines = describeObject(s, 0, objOf(s, "hut")).join(" ");
     expect(lines).toMatch(/Witch's Hut/);
-    expect(lines).toMatch(/Greencraft or Onslaught/);
+    expect(lines).toMatch(/Bloom Magic or Onslaught/);
     expect(lines).toMatch(/1500 gold, 2 essence/);
   });
 });

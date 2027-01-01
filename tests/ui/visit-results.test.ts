@@ -93,7 +93,7 @@ describe("plain prizes", () => {
     expect(
       visitShow("Windmill", "Windmill: already collected this week."),
     ).toBe("dialog");
-    expect(visitShow("Tutor's Hut", "Tutor's Hut: learns Greencraft.")).toBe(
+    expect(visitShow("Tutor's Hut", "Tutor's Hut: learns Bloom Magic.")).toBe(
       "dialog",
     );
     expect(visitShow("Mana Well", "Mana Well: mana restored.")).toBe("dialog");

@@ -105,16 +105,17 @@ describe("hero sheet other numbers", () => {
     expect(otherStatViews(h).map((v) => v.icon)).not.toContain("specialty");
   });
 
-  it("shows movement as steps on grass, the points in the card", () => {
+  it("shows movement in the map's own numbers, the steps in the card", () => {
     const { h } = game();
     h.mp = 1450;
     h.maxMp = 1500;
     expect(moveSteps(1450)).toBe(14);
     const move = otherStatViews(h).find((v) => v.icon === "movement");
-    expect(move?.value).toBe("14 / 15");
+    expect(move?.value).toBe("1450 / 1500");
     expect(move?.pct).toBeCloseTo((1450 / 1500) * 100);
     const text = cardText(move?.card());
-    expect(text).toContain("1450 of 1500 movement points");
+    expect(text).toContain("Movement 1450 / 1500");
+    expect(text).toContain("about 14 steps on grass");
     expect(text).toContain("on a road");
     const tile = node(statTile(move!));
     expect(tile.one("hs-bar-movement")).toBeDefined();

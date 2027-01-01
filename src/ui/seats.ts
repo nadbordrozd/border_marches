@@ -148,6 +148,20 @@ export function takeSeat(
     : seating;
 }
 
+/**
+ * A press on a seat's shield (bead bzc.321.37): on another player's it takes
+ * the seat, on one's own (or one that cannot be taken) the faction changes.
+ */
+export function pressShield(
+  seating: Seating,
+  seat: number,
+  locks: SeatLocks = [],
+): Seating {
+  return seat === seating.human || kindLocked(seating, seat, locks)
+    ? cycleFaction(seating, seat, 1, locks)
+    : takeSeat(seating, seat, locks);
+}
+
 /** Whether the map keeps the seat's kind as it is. */
 export function kindLocked(
   seating: Seating,

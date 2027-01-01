@@ -251,11 +251,15 @@ layout of its own.
 
 ## The open book
 
-One book in three places (bead `border_marches-bzc.322.3`): the map's
+One book in four places (bead `border_marches-bzc.322.3`): the map's
 spellbook and the Magic Guild, on a lectern of the hero's or the town's
 faction, and the battle spellbook, the same book low at the foot of the
 field. `src/ui/painted-book.ts` draws it; layout `art/ui/spellbook.json`, set
-`art/sets/spellbook-screen` (19 calls, US$0.118).
+`art/sets/spellbook-screen` (19 calls, US$0.118). The fourth is Help
+(`src/ui/help.ts`, bead `border_marches-bzc.321.37`): the book alone over the
+dimmed map, six steps with a 148 x 108 picture each, the keys on the leaf
+behind. Its pictures are made from what the game has: the faction's `land`
+strip with its own town, hero and creatures standing on it at their own size.
 
 | File in `public/assets/ui/spellbook/` | Size | What |
 | --- | --- | --- |

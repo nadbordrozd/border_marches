@@ -30,11 +30,12 @@ const FAR = 12;
 /**
  * The top left corner of a `size` tooltip about the stack in `target`:
  * tried above it, below it and at its sides, close first and then further
- * out, never outside the view.
+ * out, never outside the view nor over its first `top` pixels (the banners
+ * of the turn order, bead bzc.321.37).
  */
 export function tipSpot(
   size: { readonly w: number; readonly h: number },
-  view: { readonly w: number; readonly h: number },
+  view: { readonly w: number; readonly h: number; readonly top?: number },
   target: TipBox,
   stacks: readonly { readonly head: TipBox; readonly body: TipBox }[],
 ): { readonly x: number; readonly y: number } {
@@ -43,8 +44,8 @@ export function tipSpot(
   const midY = target.y + target.h / 2 - h / 2;
   let best = { x: midX, y: target.y - GAP - h };
   let least = Infinity;
-  const inside = (v: number, most: number): number =>
-    Math.max(EDGE, Math.min(v, Math.max(EDGE, most - EDGE)));
+  const inside = (v: number, most: number, from = 0): number =>
+    Math.max(from + EDGE, Math.min(v, Math.max(EDGE, most - EDGE)));
   for (let far = 0; far <= 6; far++) {
     const d = GAP + far * 32;
     const near = [
@@ -59,7 +60,7 @@ export function tipSpot(
     ] as const;
     near.forEach(([x0, y0], i) => {
       const x = inside(x0, view.w - w);
-      const y = inside(y0, view.h - h);
+      const y = inside(y0, view.h - h, view.top);
       const box = { x, y, w, h };
       // The order of the list breaks near ties; a clamped spot that slid
       // back over its own stack pays for it as for any other.
