@@ -3,7 +3,9 @@
  * docs/design/MAP_COMPOSITION.md section 20): by every start the same small
  * guards, in sight of its gate, each over one good thing. The first is one
  * a starting army barely wins; the next ask for the town's first recruits.
- * They are extra: every other guard keeps its strength.
+ * They are extra: every other guard keeps its strength. What they are placed
+ * at is the strength for a start nobody plays; a new game sizes them to each
+ * player's faction (first-fight-size.ts).
  *
  * A step of the furnishing (gen/litter.ts), once the bottlenecks have
  * their guards. A fight stands in a nook: the guard's zone of control covers
@@ -22,6 +24,7 @@ import { recruitWeek } from "../../../data/guardClasses.ts";
 import type { Rng } from "../../rng.ts";
 import { HERO_SIGHT } from "../../../data/hero.ts";
 import { DAY_MP, travelCosts } from "../fairness.ts";
+import { FIRST_OF, type FirstOf } from "../first-fight-size.ts";
 import { FIRST_FIGHT } from "../guard-roll.ts";
 import type { GameMap, MapObject, Obstacle } from "../types.ts";
 import type { FirstPrize, GenConfig } from "./config.ts";
@@ -420,7 +423,7 @@ export function placeFirstFights<P extends { data: Record<string, unknown> }>(
   };
 
   // The fights, rolled once for every start.
-  const fights = cfg.litter.firstFights.flatMap((fight) => {
+  const fights = cfg.litter.firstFights.flatMap((fight, rank) => {
     const tier = rng.pick(fight.tiers);
     const reward = prize(rng, fight.holds);
     if (reward === undefined) return [];
@@ -433,7 +436,9 @@ export function placeFirstFights<P extends { data: Record<string, unknown> }>(
       1,
       Math.round((fight.weeks * recruitWeek()) / stand.fightValue),
     );
-    return [{ from: fight.from, holds: fight.holds, reward, stand, count }];
+    return [
+      { rank, from: fight.from, holds: fight.holds, reward, stand, count },
+    ];
   });
   // Reached without another fight first (a first fight may lie on the way).
   const held = new Set<number>();
@@ -515,6 +520,7 @@ export function placeFirstFights<P extends { data: Record<string, unknown> }>(
           value: Number(o.data["value"]),
           guards: [o.id],
           [FIRST_FIGHT]: true,
+          [FIRST_OF]: { start: t.id, rank: fight.rank } satisfies FirstOf,
         }),
       );
       mine.push(s.guard);

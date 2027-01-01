@@ -1376,9 +1376,10 @@ player looks: from the gate there is always a next thing to fight for.
 | Second |           0.9 |        3120 | 2 or 3 | a treasure chest            | the first recruits      |
 | Third  |           1.1 |        3810 | 1 or 3 | a trinket (another a start) | the first recruits      |
 
-- **The same for every start:** strength and prize, and the creature where
-  it can be. No other guard changed its strength. The chest gives the first
-  level; the trinket is something to wear.
+- **The same for every start:** the prize, and the creature where it can be.
+  The table's strength is the one a map is made with; a game sizes the guards
+  to the faction at each start (20.8). No other guard changed its strength.
+  The chest gives the first level; the trinket is something to wear.
 - **Creatures:** "gentle" ones, tame creatures that walk up and trade blows
   (no shots, spells or first strike, Speed 6 or less), drawn with the map's
   other guards.
@@ -1433,7 +1434,8 @@ casters below tier 4.
 node tests/sim/run.mjs ./tests/sim/first-fights.ts --by class      # or --by creature, --chain 1
 ```
 
-Single battles by the engine and the battle AI of Quick combat: each of the 12
+At the strengths a map is made with; what a player meets is in 20.8. Single
+battles by the engine and the battle AI of Quick combat: each of the 12
 hero classes against every creature a first fight may be, in its stacks, on two
 battlefields (2448 battles). Each cell: battles won, share of the army's fight
 value lost in a win (mean), and the worst class's mean loss.
@@ -1488,8 +1490,61 @@ seeds, M six, L three, XL two, for 2, 3 and 4 players (L and XL 2 and 4):
 ### 20.7 Cost
 
 Bead bzc.321.5 added about a quarter to the generator's processor time; bead
-bzc.325.4 adds nothing that shows beside the noise of a busy machine.
+bzc.325.4 adds nothing that shows beside the noise of a busy machine, and bead
+bzc.325.5 works only when a game starts.
 Experience: ECONOMY.md 9.6.
+
+### 20.8 Sized to who plays there (bead bzc.325.5)
+
+In a played game the Candy Kingdom lost nobody to 35 Goblins on day 1 and to 19
+Men-at-Arms on day 4. Equal guards were not equal fights: the same three cost
+the undead 15% of an army on average and the Goblins 3%. Now each start's three are
+sized for the faction that plays there, so that its full day 1 army (the
+hero's own, the militia, one dwelling built, all it can hire; about 5200 fight
+value) loses about a tenth: least to the first, most to the third.
+
+- **The counts** are a table, `src/data/firstFights.ts`: faction, creature,
+  fight. It was worked out beforehand with the quick battle (6912 battles: nine
+  strengths, both classes, four heroes each): the count whose mean loss is 8, 11
+  and 14%, or fewer where the dearest quarter of the battles would pass 20%.
+- **Who plays there:** a map is made without knowing, at the strengths of 20.2,
+  and each first guard carries its start's town (`data.firstOf`). A new game
+  knows every seat, one set by hand and one drawn for "Random" alike, and sizes
+  them then (`sizeFirstFights`, called by `newGame`). A start nobody plays
+  keeps the map's strengths.
+- **Every other guard** stays as it was.
+
+```text
+node tests/sim/run.mjs ./tests/sim/first-fight-counts.ts               # one field, about a minute
+node tests/sim/run.mjs ./tests/sim/first-fight-counts.ts --mode fit    # the counts anew, about ten
+```
+
+Six battles for each faction, fight and creature, on six fields, both classes
+(`--fields 6`, 1044 battles before and 1044 now). Mean share of the army's fight
+value lost, and the least and most; no fight was lost:
+
+| Faction    | First: before, now | Second: before, now | Third: before, now |
+| ---------- | ------------------ | ------------------- | ------------------ |
+| Lost World | 1%, 8% (0-30)      | 3%, 10% (0-29)      | 4%, 10% (0-33)     |
+| Realm      | 1%, 7% (0-20)      | 4%, 10% (0-25)      | 4%, 12% (0-49)     |
+| Undead     | 6%, 9% (4-16)      | 15%, 11% (4-16)     | 21%, 14% (2-26)    |
+| Goblins    | 1%, 8% (0-21)      | 2%, 11% (0-25)      | 5%, 12% (0-26)     |
+| Candy      | 1%, 9% (0-22)      | 3%, 11% (0-35)      | 4%, 12% (0-28)     |
+| Deepforge  | 1%, 8% (0-22)      | 4%, 12% (3-32)      | 9%, 13% (0-28)     |
+| All        | 2%, 8%             | 5%, 11%             | 8%, 12%            |
+
+- Of the 1044 fights 746 now cost 5 to 20%, 312 before. The rest is the field:
+  the same two armies lose a few more or fewer on another one.
+- The starts with three fair fights in first sight, each fight rated by the
+  quick battle for who plays there, stay as many as in 20.6: 278 of 409, and 11
+  with none.
+- **What a hero has for nothing** (its own army and the militia) wins 39 of 48
+  first fights and loses half of itself on average (6% before): the user's
+  "barely beat the weakest guardians while taking losses".
+- All three in a row with nothing bought between: 5 of 72 runs lose one, and the
+  others keep about 60% of the army.
+- Counts are higher than before (97 Goblins rather than 35 for the Candy
+  Kingdom's first fight) but for the undead, whose third is lighter.
 
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template

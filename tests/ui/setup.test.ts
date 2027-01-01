@@ -7,7 +7,9 @@
 import { describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../timeouts.ts";
 import { DEFAULT_GEN_CONFIG, MAP_SIZES } from "../../src/core/map/generate.ts";
+import { firstOf } from "../../src/core/map/first-fight-size.ts";
 import { NAMED_MAPS, buildNamedMap } from "../../src/core/map/named.ts";
+import type { GameMap } from "../../src/core/map/types.ts";
 import { hasHeroArt, hasUnitArt } from "../../src/assets/unit-art.ts";
 import { endTurn, humanPlayer, mapStarts } from "../../src/core/game/index.ts";
 import { settleOutcome } from "../../src/core/game/players.ts";
@@ -33,6 +35,17 @@ import { readSave, saveGame } from "../../src/ui/save.ts";
 import { factionShowcase } from "../../src/ui/seat-row.ts";
 import { WATER_MODES } from "../../src/core/map/generate.ts";
 import { HARBOUR_SHIPYARD } from "../../src/data/naval.ts";
+
+/** A map but for its first fights' sizes, which a game sets (bzc.325.5). */
+const unsized = (map: GameMap): string =>
+  JSON.stringify({
+    ...map,
+    objects: map.objects.map((o) =>
+      firstOf(o) === undefined
+        ? o
+        : { ...o, data: { ...o.data, count: 0, fv: 0 } },
+    ),
+  });
 
 describe("map sizes like Heroes (bead bzc.147)", () => {
   it("offers Small 36, Medium 72 (the default) and Large 108", () => {
@@ -184,7 +197,7 @@ describe(
     ] as const)("is the map the game makes: %o", (choice) => {
       const picture = randomMapPicture(choice);
       const game = createGame({ ...choice, faction: "humans" });
-      expect(JSON.stringify(randomMap(choice))).toBe(JSON.stringify(game.map));
+      expect(unsized(randomMap(choice))).toBe(unsized(game.map));
       const { width, height } = game.map;
       expect([picture.width, picture.height]).toEqual([width, height]);
       expect(picture.pixels).toHaveLength(width * height * 4);
@@ -370,9 +383,9 @@ describe("named maps in new-game setup", { timeout: HEAVY_TIMEOUT }, () => {
     expect(places(c.map)).toBe(places(preview));
     expect(JSON.stringify(c.monsters)).not.toBe(JSON.stringify(a.monsters));
     // The definition's own seed is the setup preview's roll.
-    expect(
-      JSON.stringify(createGame({ ...base, seed: preview.seed }).map),
-    ).toBe(JSON.stringify(preview));
+    expect(unsized(createGame({ ...base, seed: preview.seed }).map)).toBe(
+      unsized(preview),
+    );
     expect(a.status).toBe("playing");
     expect(a.scenario).toBeNull();
     expect(a.players.map((p) => [p.kind, p.faction])).toEqual([

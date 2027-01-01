@@ -895,7 +895,8 @@ export interface GenConfig {
     /**
      * Each start's first fights (beads bzc.321.5 and bzc.325.4), one an
      * entry, weakest first: small guards in sight of its gate over one
-     * good thing each, the same for every start.
+     * good thing each, the same for every start until a new game sizes them
+     * to who plays there (bead bzc.325.5).
      */
     firstFights: ReadonlyArray<{
       /** Strength in recruit weeks (guardClasses.ts recruitWeek). */
@@ -1433,7 +1434,8 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     // About 2080, 3120 and 3810 fight value, by measured battles
     // (MAP_COMPOSITION section 20.5): the first a starting army wins alone,
     // losing about a fifth; the others ask for the town's first recruits,
-    // who win losing about a tenth and a seventh.
+    // who win losing about a tenth and a seventh. A new game sizes them anew
+    // for the faction at each start (first-fight-size.ts, section 20.8).
     firstFights: [
       { weeks: 0.6, tiers: [1], holds: "gold", from: 400 },
       { weeks: 0.9, tiers: [2, 3], holds: "chest", from: 500 },

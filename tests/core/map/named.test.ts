@@ -272,11 +272,13 @@ const SNAPSHOT: Record<
   // three first fights by each start in sight of its gate, over gold, a
   // chest and a trinket, a few planted trees at some prizes' backs, and the
   // loose things after them (4-8 objects more a map).
+  // Bead bzc.325.5: again those maps, only in a field: each first fight's
+  // guard names its start's town (`firstOf`; without it the old pins hold).
   "keepers-toll": {
     base: "63d88418",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "d87fff0e",
+    built: "1a5754f9",
     objects: 392,
     towns: [
       ["town-1", 7, 7, null],
@@ -290,7 +292,7 @@ const SNAPSHOT: Record<
     base: "76d091fd",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.249: fourteen
     // site guards by the two northern starts (the fill makes room).
-    built: "c4785910",
+    built: "797d1631",
     objects: 796,
     towns: [
       ["town-1", 30, 60, null],
@@ -312,7 +314,7 @@ const SNAPSHOT: Record<
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly). Bead
     // bzc.249: seventeen site guards by the Realm and the Restless.
-    built: "09f6460f",
+    built: "cb8aa6e2",
     objects: 935,
     towns: [
       ["town-1", 62, 59, null],
@@ -330,7 +332,7 @@ const SNAPSHOT: Record<
   "cartographers-folly": {
     base: "88d44d1d",
     // Bead bzc.312: its one derived bag now names the teapot it always held.
-    built: "bfb01b33",
+    built: "a3b7228c",
     objects: 843,
     towns: [
       ["town-1", 59, 8, null],
@@ -353,7 +355,7 @@ const SNAPSHOT: Record<
   // objects more).
   "saltglass-isles": {
     base: "6fc66243",
-    built: "ef8de352",
+    built: "49962639",
     objects: 532,
     towns: [
       ["town-1", 16, 18, null],
@@ -373,7 +375,7 @@ const SNAPSHOT: Record<
   // guards by the Realm and the Candy Kingdom.
   "tenfold-shore": {
     base: "4fa4f978",
-    built: "1796462e",
+    built: "6a788f49",
     objects: 1312,
     towns: [
       ["town-1", 20, 33, null],
@@ -392,7 +394,7 @@ const SNAPSHOT: Record<
   // Bead bzc.249: twelve site guards, nine by the western start.
   "quartered-crown": {
     base: "8c9d0451",
-    built: "1b1cb25b",
+    built: "67d597e1",
     objects: 1186,
     towns: [
       ["town-1", 53, 21, null],

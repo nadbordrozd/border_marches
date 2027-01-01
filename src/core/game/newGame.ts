@@ -40,6 +40,7 @@ import { KEYSTONE_ITEM } from "../../data/factionTowns.ts";
 import { HOLD_GARRISON, HOLD_NAME } from "../../data/neutrals.ts";
 import { findHeroDef, playerColour, rosterFor } from "../../data/players.ts";
 import type { CreatureId, FactionId, ResourceId } from "../../data/types.ts";
+import { sizeFirstFights } from "../map/first-fight-size.ts";
 import { rollGuards } from "../map/guard-roll.ts";
 import type { GameMap, MapObject } from "../map/types.ts";
 import { createRng, deriveSeed } from "../rng.ts";
@@ -294,13 +295,13 @@ export function newGame(
   const seed = (opts.seed ?? sourceMap.seed) >>> 0;
   // Stated guards (a named map's, bead bzc.184) take their creatures from
   // this game's seed.
-  const map = rollGuards(
+  const rolled = rollGuards(
     opts.players === undefined
       ? sourceMap
       : prepareStarts(sourceMap, opts.players.length),
     seed,
   );
-  const ids = mapPlayers(map);
+  const ids = mapPlayers(rolled);
   const given =
     opts.players === undefined
       ? undefined
@@ -309,7 +310,7 @@ export function newGame(
   ids.forEach((id) => {
     setups.set(id, {
       kind: id === 0 ? "human" : "ai",
-      faction: mapFaction(map, id) ?? DEFAULT_FACTION,
+      faction: mapFaction(rolled, id) ?? DEFAULT_FACTION,
       ...given?.[id],
     });
   });
@@ -318,6 +319,14 @@ export function newGame(
       throw new Error(`player ${id}: faction ${setup.faction} is not playable`);
     }
   }
+
+  // Every seat's faction is known now, a drawn one too: each start's first
+  // fights take the size its own army pays about a tenth for (bzc.325.5).
+  const map = sizeFirstFights(rolled, (townId) => {
+    const town = rolled.objects.find((o) => o.id === townId);
+    const owner = town === undefined ? null : townOwner(town);
+    return owner === null ? undefined : setups.get(owner)?.faction;
+  });
 
   const players: PlayerState[] = ids.map((id) => {
     const setup = setups.get(id) as PlayerSetup;

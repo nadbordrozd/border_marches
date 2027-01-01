@@ -34,6 +34,7 @@ import {
   classFightValue,
   recruitWeek,
 } from "../../../src/data/guardClasses.ts";
+import { firstOf } from "../../../src/core/map/first-fight-size.ts";
 import { buildNamedMap, mapFingerprint } from "../../../src/core/map/named.ts";
 import { startTownsOf, travelCosts } from "../../../src/core/map/fairness.ts";
 import type { GameMap, MapObject } from "../../../src/core/map/types.ts";
@@ -504,7 +505,13 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
     expect(creatures(rollGuards(keepers, keepers.seed))).toBe(
       creatures(keepers),
     );
-    expect(creatures(newGame(keepers).map)).toBe(creatures(keepers));
+    // A game sizes the first fights to who plays there (bead bzc.325.5).
+    const others = (map: GameMap): string =>
+      creatures({
+        ...map,
+        objects: map.objects.filter((o) => firstOf(o) === undefined),
+      });
+    expect(others(newGame(keepers).map)).toBe(others(keepers));
   });
 
   it("rolls new creatures for each new game, from the game's seed", () => {
@@ -535,6 +542,8 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
       const spec = o.data["roll"] as GuardSpec | undefined;
       if (spec === undefined) continue;
       expect(getCreature(creatureOf(o)).tier, o.id).toBe(spec.tier);
+      // A first fight's count is its start's faction's (bead bzc.325.5).
+      if (firstOf(o) !== undefined) continue;
       const ratio = strengthOf(o) / (spec.count * tierFightValue(spec.tier));
       expect(ratio, o.id).toBeGreaterThan(0.7);
       expect(ratio, o.id).toBeLessThan(1.3);

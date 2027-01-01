@@ -129,14 +129,16 @@ const startTowns = (map: GameMap): MapObject[] =>
 // with the loose things placed after them.
 // Bead bzc.323.5: nobody can strike back at Gingerbread Men after a run-up, so
 // they no longer guard start areas (with them in that pool main's pins hold).
+// Bead bzc.325.5: each first fight's guard names its start's town
+// (`firstOf`; without that field the pins before hold).
 const DRY: Record<string, string> = {
-  "S:1": "92cdd062",
-  "S:2": "0455bd5c",
-  "S:3": "3d8a84c4",
-  "M:1": "1d7aafcc",
-  "M:2": "f18bd539",
-  "M:3": "f4224e90",
-  "L:1": "86b5ed37",
+  "S:1": "4822639f",
+  "S:2": "b7749c67",
+  "S:3": "cdfad41b",
+  "M:1": "1ddc91a9",
+  "M:2": "1695e613",
+  "M:3": "6f5efbd6",
+  "L:1": "13c1bf73",
 };
 
 describe(

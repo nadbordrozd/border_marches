@@ -14,7 +14,10 @@
  * player sees from the start town's gate before the first step (bead
  * bzc.325.4): the fair fights (at least "An even fight" for every class
  * with its first recruits) in first sight that are reached past no harder
- * guard, how far they are, and what they hold.
+ * guard, how far they are, and what they hold. The marked first fights stand
+ * at the counts of a game (bead bzc.325.5): the factions take turns at the
+ * starts, and each start's own are rated by the quick battle for both its
+ * classes with their whole first day's army (day-one.ts).
  *
  *   node tests/sim/run.mjs ./tests/start-fights.ts [--seeds 8] [--only S,M] [--players 2,3,4] [--sight 1] [--json file]
  *
@@ -35,16 +38,24 @@ import {
   travelCosts,
   zonesOfControl,
 } from "../src/core/map/fairness.ts";
+import { firstOf, sizeFirstFights } from "../src/core/map/first-fight-size.ts";
 import type { GameMap, MapObject } from "../src/core/map/types.ts";
+import type { CreatureId, FactionId } from "../src/data/types.ts";
+import { dayOne, priceAgainst } from "./day-one.ts";
 import { newHeroState } from "../src/core/game/players.ts";
 import { newFactionTown, startingMilitia } from "../src/core/game/newGame.ts";
-import type { HeroState } from "../src/core/game/index.ts";
+import type { GameState, HeroState } from "../src/core/game/index.ts";
+import { createBattleResolver } from "../src/core/battle/index.ts";
+import { registerSpells } from "../src/core/magic/index.ts";
 import { HERO_ROSTER } from "../src/data/players.ts";
 import { getHeroClass } from "../src/data/classes.ts";
 import { inSight } from "../src/core/game/state.ts";
 import { HERO_SIGHT, TOWN_SIGHT } from "../src/data/hero.ts";
+import { priceOdds } from "../src/ui/fight-odds.ts";
 import { battleOdds } from "../src/ui/hints.ts";
 import type { ArmyLike, Odds } from "../src/ui/hints.ts";
+
+registerSpells();
 
 export function main(): number {
   const args = process.argv.slice(2);
@@ -78,6 +89,8 @@ export function main(): number {
     faction: string;
     start: HeroState;
     bought: HeroState;
+    /** With a dwelling built too: the whole first day (day-one.ts). */
+    day: GameState;
   }
 
   /** One hero of every class, with its two armies. */
@@ -98,8 +111,30 @@ export function main(): number {
       faction,
       start,
       bought: { ...start, army: [...start.army, ...more] as HeroState["army"] },
+      day: dayOne(def),
     });
   }
+  const resolver = createBattleResolver({ ai: "full" });
+  const prices = new Map<string, Odds>();
+  /** The word for a guard by its price, the worse of a faction's classes. */
+  const priced = (faction: string, creature: string, count: number): Odds => {
+    const key = `${faction} ${creature} ${count}`;
+    let odds = prices.get(key);
+    if (odds === undefined) {
+      const words = sides
+        .filter((s) => s.faction === faction)
+        .map((s) =>
+          ODDS.indexOf(
+            priceOdds(
+              priceAgainst(s.day, creature as CreatureId, count, 1, resolver),
+            ),
+          ),
+        );
+      odds = ODDS[Math.max(...words)] as Odds;
+      prices.set(key, odds);
+    }
+    return odds;
+  };
 
   const cheb = (a: MapObject, b: MapObject): number =>
     Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -149,7 +184,18 @@ export function main(): number {
     hutTwins: number;
   }> = [];
 
-  function measure(label: string, map: GameMap): void {
+  const factions = [...new Set(sides.map((s) => s.faction))];
+  let games = 0;
+  function measure(label: string, source: GameMap): void {
+    // Every start is played, the factions taking turns (bead bzc.325.5).
+    const first = games++;
+    const seats = new Map(
+      startTownsOf(source).map((t, k) => [
+        t.id,
+        factions[(first + k) % factions.length] as FactionId,
+      ]),
+    );
+    const map = sizeFirstFights(source, (id) => seats.get(id));
     const w = map.width;
     const guards = map.objects.filter((o) => o.kind === "monster");
     const huts = map.objects.filter((o) =>
@@ -182,6 +228,10 @@ export function main(): number {
         const foe = [
           { creature: creatureOf(g), count: Number(g.data["count"]) },
         ];
+        // A first fight is meant for the whole first day of who plays there.
+        const home = seats.get(firstOf(g)?.start ?? "");
+        if (home !== undefined)
+          return ODDS.indexOf(priced(home, creatureOf(g), foe[0]!.count)) <= 2;
         return sides.every(
           (s) => ODDS.indexOf(battleOdds(s.bought, foe).odds) <= 2,
         );

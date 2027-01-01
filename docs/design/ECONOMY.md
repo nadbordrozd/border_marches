@@ -612,6 +612,12 @@ Decision (bead bzc.321.20): the later weeks' XP stays as it is. The only
 median level this costs is one at week 4, a fair price for a first week of
 fights that can be won.
 
+Bead bzc.325.5 sizes the three to the faction that plays there
+(MAP_COMPOSITION.md 20.8), when a game starts, so the tables above, measured on
+maps, do not show it. The three together pay about 2000 XP, 1300 before (median
+of 20 starts of Small+ games); for the undead about 1100. Level 2 (1000 XP)
+comes with the second fight.
+
 ## 10. Changes
 
 | Change                                                                                                                                       | Why                                                                                                     |
