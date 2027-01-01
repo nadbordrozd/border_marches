@@ -94,7 +94,7 @@ async function main() {
   await pressContinue();
   await idle();
 
-  // The coastal town: the harbour on the plan and the Shipyard's scroll.
+  // The coastal town: the harbour on the board and the Shipyard's scroll.
   await evaluate("window.__bmGame.openTown('town-0')");
   await waitFor("document.querySelector('.gm-town')", "town screen");
   await shot("coastal-top");
@@ -113,7 +113,7 @@ async function main() {
   );
   check(
     await clickSel('.gm-build-main[data-building="shipyard"]'),
-    "the Royal Docks on the plan",
+    "the Royal Docks on the board",
   );
   const act = await evaluate(
     "(() => { const b = document.querySelector('.gm-build-act'); return b.textContent + (b.disabled ? ' (off)' : ''); })()",
@@ -148,7 +148,7 @@ async function main() {
   await press("Escape");
   await waitFor("!document.querySelector('.gm-town')", "town closed");
 
-  // The landlocked town: no harbour on the plan, no ship to buy.
+  // The landlocked town: no harbour on the board, no ship to buy.
   await evaluate("window.__bmGame.openTown('town-1')");
   await waitFor("document.querySelector('.gm-town')", "landlocked town");
   check(

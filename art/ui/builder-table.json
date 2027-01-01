@@ -1,47 +1,69 @@
 [
  {
-  "size": [968, 392],
+  "size": [968, 438],
   "shades": 4,
-  "output": "public/assets/ui/builder/plan.webp",
+  "output": "public/assets/ui/builder/board.webp",
   "pieces": {
-   "left": {
-    "from": "builder-table/left-a#0",
-    "cols": [[22, 294], [232, 294], [294, 484]],
-    "rows": [[30, 257], [196, 257], [257, 361]]
+   "boards": {
+    "from": "market-screen/counter-a#0",
+    "cols": [[46, 718, 968]],
+    "rows": [[42, 196, 438]],
+    "tone": [0.95, 0.95, 0.95]
    },
-   "plank": {
-    "from": "builder-table/left-a#0",
-    "cols": [[22, 106]],
-    "rows": [[203, 229]]
-   },
-   "paper": {
-    "from": "builder-table/left-a#0",
-    "cols": [[107, 122]],
-    "rows": [[203, 229]]
-   },
-   "right": {
-    "from": "builder-table/right-a#0",
-    "cols": [[40, 484]],
-    "rows": [[0, 204], [212, 400]],
-    "tone": [0.953, 0.926, 0.872]
+   "rail": {
+    "from": "hero-screen/left-a#0",
+    "cols": [[20, 120], [120, 380, 868]],
+    "rows": [[0, 16]]
    }
   },
   "layers": [
    {
-    "piece": "left",
+    "piece": "boards",
     "at": [0, 0]
    },
    {
-    "piece": "plank",
-    "at": [0, 201]
+    "piece": "rail",
+    "at": [0, 112]
    },
    {
-    "piece": "paper",
-    "at": [85, 201]
-   },
+    "piece": "rail",
+    "at": [0, 299]
+   }
+  ]
+ },
+ {
+  "size": [472, 104],
+  "shades": 4,
+  "output": "public/assets/ui/builder/panel.webp",
+  "pieces": {
+   "oak": {
+    "from": "battle-rail/rail-b#0",
+    "cols": [[126, 598]],
+    "rows": [[4, 16], [20, 112]],
+    "tone": [0.66, 0.62, 0.62]
+   }
+  },
+  "layers": [
    {
-    "piece": "right",
-    "at": [524, 0]
+    "piece": "oak",
+    "at": [0, 0]
+   }
+  ]
+ },
+ {
+  "size": [154, 70],
+  "output": "public/assets/ui/builder/card.webp",
+  "pieces": {
+   "all": {
+    "from": "war-table/scrap-a#0",
+    "cols": [[15, 40], [40, 56, 103], [56, 82]],
+    "rows": [[15, 40], [40, 56, 45]]
+   }
+  },
+  "layers": [
+   {
+    "piece": "all",
+    "at": [0, 0]
    }
   ]
  },
@@ -54,10 +76,7 @@
     "from": "hero-screen/cornice-a#0",
     "cols": [[18, 300], [300, 362, 310], [362, 766]],
     "rows": [[4, 10], [16, 26], [30, 74]],
-    "clear": [
-     "#2d1f2c",
-     "#2a1c2d"
-    ],
+    "clear": ["#2d1f2c", "#2a1c2d"],
     "within": [[0, 0, 30, 60], [966, 0, 30, 60]]
    },
    "rail": {
@@ -83,7 +102,7 @@
    "plank": {
     "from": "hero-screen/left-a#0",
     "cols": [[206, 389, 968]],
-    "rows": [[17, 42, 250]],
+    "rows": [[17, 42, 216]],
     "tone": [0.72, 0.68, 0.7]
    }
   },
@@ -94,11 +113,11 @@
    },
    {
     "piece": "rail",
-    "at": [14, 466]
+    "at": [14, 502]
    },
    {
     "piece": "plank",
-    "at": [14, 482]
+    "at": [14, 518]
    },
    {
     "piece": "postL",
@@ -119,16 +138,14 @@
   ]
  },
  {
-  "size": [656, 236],
+  "size": [656, 208],
   "output": "public/assets/ui/builder/sheet.webp",
   "pieces": {
    "p": {
     "from": "hero-screen/parchment-a#0",
     "cols": [[60, 130], [90, 130, 534], [170, 222]],
-    "rows": [[16, 120], [100, 120, 34], [120, 218]],
-    "clear": [
-     "#020202"
-    ],
+    "rows": [[16, 120], [100, 120, 6], [120, 218]],
+    "clear": ["#020202"],
     "tone": [1, 0.965, 0.86]
    }
   },
@@ -140,7 +157,7 @@
   ],
   "page": [
    {
-    "paper": [60, 60, 530, 120],
+    "paper": [60, 60, 530, 92],
     "edge": 3
    }
   ]

@@ -1,13 +1,14 @@
 /**
- * The Build window (beads border_marches-bzc.275, bzc.322.12): the builder's
- * table, a painted scene (docs/art/classes/ui.md). On it lies the plan of the
- * town (town-plan.ts), every building at its place: in colour what stands, in
- * ink what does not, with a hammer sign on what can go up today. Under it a
- * scroll tells the chosen building: what it does, what it needs and opens;
- * beside it stand its price against the treasury and the one red plaque. The
- * plaque builds, or says why it cannot, or opens what the building is for
- * (Recruit, the Tavern ...). Enter and a double click build; the arrow keys
- * move over the plan.
+ * The Build window (beads border_marches-bzc.275, bzc.322.14): the builder's
+ * table, a painted scene (docs/art/classes/ui.md). On it stands the board
+ * (town-board.ts) with a tile for every building of the town, in groups:
+ * its name, its price and whether it can go up today. Under it a scroll
+ * tells the chosen building: what it does, all that has to be built before
+ * it with the price of the whole, and what it opens; beside it stand its
+ * price against the treasury and the one red plaque. The plaque builds, or
+ * says why it cannot, or opens what the building is for (Recruit, the
+ * Tavern ...). Enter and a double click build; the arrow keys move over the
+ * board.
  *
  * The window changes nothing itself: it answers with what the player chose
  * and the town screen does it.
@@ -30,23 +31,25 @@ import { RESOURCE_IDS, RESOURCE_NAMES } from "../data/economy.ts";
 import { buildingDef } from "../data/factions.ts";
 import type { BuildingDef, BuildingId, CreatureId } from "../data/types.ts";
 import { siegeWorksText } from "../core/battle/siege.ts";
-import { button, el, img, modal, resourceIcon } from "./dom.ts";
+import { button, costView, el, img, modal, resourceIcon } from "./dom.ts";
 import { guildView } from "./guild-learning.ts";
 import { creatureTip, unlockedBy } from "./info-tips.ts";
 import { fitTitle } from "./painted-book.ts";
-import { enterScene, flicker, painted } from "./painted-scene.ts";
+import { enterScene, painted } from "./painted-scene.ts";
 import { hideTip, setTip, tipCard } from "./tooltip.ts";
 import { growthLine } from "./town-dwellings.ts";
+import { boardView } from "./town-board.ts";
 import { guildDialog, guildLevelPane } from "./town-guild.ts";
 import {
   buildLine,
   cardOf,
   firstChoice,
+  roadCost,
+  roadTo,
   shortfall,
   townBuildGroups,
 } from "./town-hall.ts";
 import type { BuildCard } from "./town-hall.ts";
-import { planView } from "./town-plan.ts";
 import "./muster.css";
 import "./town-build.css";
 
@@ -150,6 +153,30 @@ function links(label: string, ...names: HTMLElement[]): HTMLElement {
   return el("p.tb-links", el("b", label), ...names);
 }
 
+/**
+ * What a building still waits for: every step in the order it can go up,
+ * with the numbers the board shows; null when nothing is in the way.
+ */
+function roadLine(
+  before: readonly BuildingId[],
+  def: BuildingDef,
+  link: (b: BuildingId, cls: string) => HTMLButtonElement,
+): HTMLElement | null {
+  const key = def.needsKeystone === true;
+  if (before.length === 0 && !key) return null;
+  const line = links(
+    "Needs",
+    ...before.map((b, i) => {
+      const step = link(b, "gm-build-missing");
+      step.prepend(el("i.bb-seal", String(i + 1)));
+      return step;
+    }),
+    ...(key ? [el("span.tb-key", "the Keystone")] : []),
+  );
+  line.classList.add("tb-road");
+  return line;
+}
+
 /** The chosen building on the scroll: what it is, needs and opens. */
 function detailView(
   state: GameState,
@@ -175,15 +202,14 @@ function detailView(
 
   const stages = card?.stages ?? [];
   if (stages.length > 1 && stages.includes(id)) {
-    const row = el("div.gm-build-levels");
+    const row = el(
+      "div.gm-build-levels",
+      // The guild's name has its number.
+      def.guildLevel === undefined ? el("span", "Level") : null,
+    );
     stages.forEach((s, i) => {
       const up = town.buildings.includes(s);
-      const b = button(
-        // The guild's five: the numbers are enough.
-        stages.length > 3 ? String(i + 1) : `Level ${i + 1}`,
-        () => pick(s),
-        "gm-build-level",
-      );
+      const b = button(String(i + 1), () => pick(s), "gm-build-level");
       if (up) b.classList.add("gm-build-level-built");
       if (s === id) b.classList.add("gm-selected");
       b.setAttribute("aria-label", `${name(s)}${up ? ", built" : ""}`);
@@ -212,8 +238,12 @@ function detailView(
         : [` · for ${view.hero.name}`]),
     ),
   );
-  if (def.fortLevel !== undefined)
-    words.append(el("p.gm-build-note", siegeWorksText(def.fortLevel)));
+  // How its walls work in a siege is a card of its own.
+  if (def.fortLevel !== undefined) {
+    const effect = words.querySelector<HTMLElement>(".gm-build-effect");
+    effect?.classList.add("tb-more");
+    if (effect !== null) setTip(effect, siegeWorksText(def.fortLevel));
+  }
   if (def.dwelling !== undefined) {
     const c = getCreature(def.dwelling);
     // "Recruits Squires": their line says that and more.
@@ -239,40 +269,43 @@ function detailView(
     // The sentence over them says it.
     spells.querySelector(".gm-guild-pane-head")?.remove();
     words.append(spells);
-    head.append(
-      button(
-        "See the whole guild",
-        () => void guildDialog(town, view),
-        "gm-build-link gm-build-guild",
-      ),
-    );
+    words
+      .querySelector(".gm-build-effect")
+      ?.append(
+        button(
+          "See the whole guild",
+          () => void guildDialog(town, view),
+          "gm-build-link gm-build-guild",
+        ),
+      );
   }
   pane.append(words);
-  // Its own levels stand beside the name: only one still missing is a need.
-  const needs = def.requires.filter(
-    (r) => !stages.includes(r) || !town.buildings.includes(r),
-  );
-  if (!built && (needs.length > 0 || def.needsKeystone === true))
-    words.append(
-      links(
-        "Needs",
-        ...(def.needsKeystone === true
-          ? [el("span.tb-key", "the Keystone")]
-          : []),
-        ...needs.map((r) =>
-          link(
-            r,
-            town.buildings.includes(r) ? "gm-build-met" : "gm-build-missing",
-          ),
+  const road = roadTo(town, id);
+  const needs = built ? null : roadLine(road.slice(0, -1), def, link);
+  if (needs !== null) words.append(needs);
+  // The whole road's price, beside the name.
+  if (road.length > 1)
+    head.append(
+      el(
+        "span.tb-total",
+        // Beside the levels there is room for the short words only.
+        el("b", `All ${road.length}${stages.length > 1 ? "" : " together"}:`),
+        costView(
+          roadCost(town.faction, road),
+          state.players.find((p) => p.id === town.owner)?.resources,
         ),
       ),
     );
-  const opens = unlockedBy(town.faction, id).filter(
-    (u) =>
-      !stages.includes(u) &&
-      !town.buildings.includes(u) &&
-      buildingShown(state.map, town.faction, u),
-  );
+  // Further off than the next step, what it opens can wait.
+  const opens =
+    needs !== null
+      ? []
+      : unlockedBy(town.faction, id).filter(
+          (u) =>
+            !stages.includes(u) &&
+            !town.buildings.includes(u) &&
+            buildingShown(state.map, town.faction, u),
+        );
   if (opens.length > 0)
     words.append(links("Opens", ...opens.map((u) => link(u, ""))));
   return pane;
@@ -284,15 +317,10 @@ export interface BuildBody {
   /** Where the red plaque goes. */
   readonly foot: HTMLElement;
   chosen(): BuildingId | null;
-  /** The parts that move are at rest. */
-  close(): void;
 }
 
-/** The candle's flame, in pixels of the plan's picture. */
-const FLAME = { x: 30, y: 0, w: 26, h: 24 } as const;
-
 /**
- * The plan over the chosen building. `onChoose` hears every selection (the
+ * The board over the chosen building. `onChoose` hears every selection (the
  * plaque follows it); `onBuild` a double click on a building that can go up
  * now.
  */
@@ -313,7 +341,7 @@ export function buildBody(
   const pick = (id: BuildingId): void => {
     if (id === chosen) return;
     chosen = id;
-    plan.choose(id);
+    board.choose(id);
     const def = buildingDef(town.faction, id);
     told.replaceChildren(
       painted(BUILDER.sheet),
@@ -324,7 +352,7 @@ export function buildBody(
     );
     onChoose(id);
   };
-  const plan = planView(state, town, {
+  const board = boardView(state, town, {
     tip: (id) => {
       const def = buildingDef(town.faction, id);
       return def === undefined
@@ -339,13 +367,13 @@ export function buildBody(
       if (buildStatus(state, town.id, id) === "ok") onBuild(id);
     },
   });
-  plan.root.addEventListener("keydown", (e) => {
+  board.root.addEventListener("keydown", (e) => {
     const next = arrowTarget(
-      plan.buttons.map((b) => b.getBoundingClientRect()),
-      plan.buttons.indexOf(document.activeElement as HTMLButtonElement),
+      board.buttons.map((b) => b.getBoundingClientRect()),
+      board.buttons.indexOf(document.activeElement as HTMLButtonElement),
       e.key,
     );
-    const to = next === null ? undefined : plan.buttons[next];
+    const to = next === null ? undefined : board.buttons[next];
     if (to === undefined) return;
     e.preventDefault();
     to.focus();
@@ -355,16 +383,11 @@ export function buildBody(
 
   const first = start ?? firstChoice(state, town, groups);
   if (first !== null) pick(first);
-  const flame = flicker(BUILDER.plan, FLAME, { still: 4, reach: 1.4 });
-  flame.root.classList.add("tb-flame");
   return {
     body: el(
       "div.gm-build.tb",
-      painted(BUILDER.plan, "tb-table"),
-      flame.root,
-      el("i.tb-candle"),
-      plan.root,
       painted(BUILDER.desk, "tb-desk"),
+      board.root,
       told,
       price,
       foot,
@@ -372,7 +395,6 @@ export function buildBody(
     ),
     foot,
     chosen: () => chosen,
-    close: flame.close,
   };
 }
 
@@ -422,10 +444,9 @@ export function arrowTarget(
 
 /** How much this town can still build today, in one sentence. */
 export function buildRule(state: GameState, town: TownState): string {
-  if (isDemo(state))
-    return "A demo map: this town can put up any number of buildings a day.";
+  if (isDemo(state)) return "A demo map: build as much as you like.";
   return town.builtToday
-    ? "This town has built today. The next building can go up tomorrow."
+    ? "Built today. The next one tomorrow."
     : "Each town can raise one building a day.";
 }
 
@@ -478,7 +499,7 @@ export async function openBuildDialog(
       leave = enterScene(parts.body, close, BUILDER.desk, town.faction);
       fitTitle(parts.body.closest(".ps-stage"));
       main.disabled = answer.choice === null;
-      // The chosen place has the focus: the arrows move on from it.
+      // The chosen tile has the focus: the arrows move on from it.
       const chosen = parts.body.querySelector<HTMLElement>(
         ".gm-build-main.gm-selected",
       );
@@ -486,7 +507,6 @@ export async function openBuildDialog(
       onOpen(() => close.click());
     },
   });
-  parts.close();
   leave();
   hideTip();
   return result?.choice ?? null;

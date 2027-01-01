@@ -1,5 +1,5 @@
 /*
- * The builder's table (src/ui/town-build.ts, town-plan.ts,
+ * The builder's table (src/ui/town-build.ts, town-board.ts,
  * docs/art/classes/ui.md): everything stands on
  * public/assets/ui/builder/desk.webp, 996 x 744, at pixel positions of that
  * picture (art/ui/builder-table.json). The red plaque is the recruiting
@@ -42,25 +42,22 @@
   filter: drop-shadow(0 18px 18px rgb(0 0 0 / 70%));
 }
 
-.tb-table,
 .tb-desk,
-.tb-flame,
-.tb-candle,
 .tb-sheet,
 .tb-sheet > .ps-img,
 .tb-till,
 .tb-act,
 .tb-rule,
-.tp,
-.tp > *,
-.tp-drawing,
-.tp-foot {
+.bb,
+.bb-group,
+.bb-group > h4,
+.bb-place,
+.bb-panel,
+.bb-card,
+.bb-card > *,
+.bb-plate,
+.bb-seals {
   position: absolute;
-}
-
-.tb-table {
-  left: 14px;
-  top: 76px;
 }
 
 .tb-desk {
@@ -68,232 +65,391 @@
   pointer-events: none;
 }
 
-.tb-flame {
-  left: 44px;
-  top: 76px;
-}
+/* ----------------------------------------------------------- the board */
 
-/* The candle's light on the plan. */
-.tb-candle {
-  left: -4px;
-  top: 76px;
-  width: 210px;
-  height: 160px;
-  background: radial-gradient(
-    ellipse at 60px 10px,
-    rgb(255 196 96 / 38%),
-    transparent 68%
-  );
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-  animation: tb-candle 2.9s steps(5) infinite;
-}
-
-@keyframes tb-candle {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-
-  40% {
-    opacity: 1;
-  }
-
-  55% {
-    opacity: 0.8;
-  }
-}
-
-/* ------------------------------------------------------------ the plan */
-
-.tp {
-  left: 50%;
-  top: 272px;
-  margin-left: -11px;
-  translate: -50% -50%;
-}
-
-.tp-land {
-  left: 0;
-  top: 0;
-  image-rendering: pixelated;
-}
-
-.tp .gm-build-main {
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  pointer-events: none;
-}
-
-/* Under the pointer: its click, its card. */
-.tp .gm-build-main.tp-hot {
-  pointer-events: auto;
-}
-
-.tp .gm-build-main:focus-visible {
-  outline: 0;
-}
-
-.tp-drawing {
-  left: -2px;
-  top: -2px;
-  image-rendering: pixelated;
-}
-
-/* What can go up today glows. */
-.gm-build-main[data-tone="can"] .tp-drawing {
-  filter: drop-shadow(0 0 3px #ffb52e) drop-shadow(0 0 5px #ffd36a);
-  animation: tp-glow 2.4s ease-in-out infinite;
-}
-
-.gm-build-main[data-tone="can"][data-stands] .tp-drawing {
-  filter: none;
-  animation: none;
-}
-
-@keyframes tp-glow {
-  50% {
-    filter: drop-shadow(0 0 1px #ffb52e) drop-shadow(0 0 2px #ffd36a);
-  }
-}
-
-/* What a place says at its foot. */
-.tp-foot {
+.bb {
   z-index: 1;
+  left: 14px;
+  top: 76px;
+  width: 968px;
+  height: 426px;
+}
+
+.bb > .ps-img {
+  clip-path: inset(0 0 12px);
+}
+
+.bb-panel {
+  left: 490px;
+  top: 319px;
+}
+
+/* A group's name on the beam its tiles hang from. */
+.bb-group > h4 {
   left: 50%;
-  top: calc(100% - 11px);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  align-items: center;
-  translate: -50% 0;
-}
-
-.tp-sign,
-.tp-lock,
-.tp-short img {
-  display: block;
-  image-rendering: pixelated;
-}
-
-[data-tone="wait"] .tp-sign {
-  filter: grayscale(0.8) brightness(0.75);
-}
-
-.tp-short {
-  display: flex;
-  gap: 1px;
-  padding: 1px 3px;
-  background: #f3e6c0;
-  border: 1px solid #a01c10;
-  border-radius: 9px;
-  box-shadow: 0 1px 2px rgb(40 20 8 / 60%);
-}
-
-.tp-short img {
-  width: 16px;
-  height: 16px;
-}
-
-.tp-pips {
-  display: flex;
-  gap: 2px;
-}
-
-.tp-pips i {
-  box-sizing: border-box;
-  width: 7px;
-  height: 7px;
-  background: #cbb283;
-  border: 1px solid #3a2212;
-  rotate: 45deg;
-}
-
-.tp-pips .tp-pip-on {
-  background: #ffc93c;
-}
-
-.tp-pencil {
-  left: 0;
-  top: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.tp-pencil > * {
-  fill: none;
-  stroke: #b3200f;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.tp-pencil .tp-way {
-  stroke-dasharray: 9 7;
-}
-
-.tp-pencil .tp-way-edge,
-.tp-pencil .tp-ring-edge {
-  stroke: rgb(246 232 196 / 75%);
-  stroke-width: 7;
-}
-
-.tp-plate {
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3px 12px 4px;
-  font: 14px/18px var(--mu-font);
-  color: #f3e6c8;
-  white-space: nowrap;
-  pointer-events: none;
+  top: -24px;
+  min-width: 96px;
+  margin: 0;
+  padding: 0 16px;
+  font: bold 15px/20px var(--mu-font);
+  color: var(--mu-gold);
+  text-align: center;
   background: #24140c;
   border: 1px solid #0d0603;
   border-radius: 4px;
   box-shadow:
     inset 0 0 0 1px #8a6530,
-    0 3px 4px rgb(0 0 0 / 55%);
-  translate: -50% -100%;
+    0 2px 3px rgb(0 0 0 / 55%);
+  translate: -50% 0;
 }
 
-.tp-plate[hidden] {
+.bb-group {
+  left: 6px;
+  top: 7px;
+  width: 472px;
+  height: 100px;
+}
+
+.bb-economy,
+.bb-harbour {
+  left: 490px;
+}
+
+.bb-dwellings {
+  top: 134px;
+  width: 956px;
+  height: 160px;
+}
+
+.bb-specials,
+.bb-harbour {
+  top: 321px;
+}
+
+.bb-place {
+  top: 0;
+  width: 154px;
+}
+
+.bb-place:nth-of-type(2) {
+  left: 159px;
+}
+
+.bb-place:nth-of-type(3) {
+  left: 318px;
+}
+
+.bb-place:nth-of-type(4) {
+  left: 484px;
+}
+
+.bb-place:nth-of-type(5) {
+  left: 643px;
+}
+
+.bb-place:nth-of-type(6) {
+  left: 802px;
+}
+
+.bb-tile {
+  position: relative;
+  display: block;
+  width: 154px;
+  height: 100px;
+  padding: 0;
+  font: 14px/17px var(--mu-font);
+  color: #fff3cf;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.bb-drill {
+  height: 58px;
+  margin-top: 2px;
+}
+
+.bb-card {
+  inset: 0 0 35px;
+  overflow: hidden;
+}
+
+.bb-picture {
+  left: 3px;
+  top: 1px;
+  image-rendering: pixelated;
+}
+
+/* The price, in ink. */
+.bb-price {
+  left: 74px;
+  right: 6px;
+  top: 2px;
+  bottom: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--mu-paper-ink);
+}
+
+.bb-cost {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  line-height: 16px;
+}
+
+.bb-cost img {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+/* Four lines stand close. */
+.bb-tile:not(.bb-drill) .bb-price .bb-cost {
+  height: 15px;
+}
+
+.bb-lack b {
+  color: #8f1409;
+  text-decoration: underline;
+}
+
+.bb-drill .bb-price {
+  left: 6px;
+  flex-direction: row;
+  gap: 5px;
+  justify-content: flex-start;
+}
+
+.bb-drill .bb-cost,
+.bb-state .bb-cost {
+  gap: 2px;
+}
+
+.bb-hammer {
+  right: 4px;
+  bottom: 1px;
+  image-rendering: pixelated;
+}
+
+.bb-drill .bb-hammer {
+  right: 0;
+}
+
+.bb-pips {
+  left: 8px;
+  bottom: 3px;
+  display: flex;
+  gap: 2px;
+}
+
+.bb-pips i {
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  background: #e9dcb4;
+  border: 1px solid #1c0f08;
+  rotate: 45deg;
+}
+
+.bb-pips .bb-pip-on {
+  background: #ffb52e;
+}
+
+/* The plate: the name, and under it how the building stands. */
+.bb-plate {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 1px 3px 0;
+  text-align: center;
+  white-space: nowrap;
+  background: #24140c;
+  border: 1px solid #0d0603;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px #8a6530,
+    0 2px 3px rgb(0 0 0 / 55%);
+}
+
+.bb-name {
+  display: block;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.1px;
+}
+
+.bb-name.bb-long {
+  font-size: 13px;
+}
+
+.bb-state {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.bb-state canvas {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* Today: the brightest slip and a green plate. */
+[data-tone="can"] .bb-plate {
+  background: #2c6a15;
+  box-shadow:
+    inset 0 0 0 1px #c9e07a,
+    0 2px 3px rgb(0 0 0 / 55%);
+}
+
+[data-tone="can"] .bb-state {
+  font-weight: bold;
+  color: #fff3cf;
+}
+
+[data-tone="wait"] .bb-plate {
+  background: #3a4526;
+}
+
+[data-tone="wait"] .bb-hammer {
+  filter: grayscale(0.9) brightness(0.8);
+}
+
+/* Too dear: what is short, in red. */
+[data-tone="short"] .bb-card > .ps-img,
+[data-tone="wait"] .bb-card > .ps-img {
+  filter: brightness(0.9);
+}
+
+[data-tone="short"] .bb-plate {
+  background: #4a1a10;
+}
+
+[data-tone="short"] .bb-state {
+  color: #ffb39e;
+}
+
+/* Another building first: a slip in the shade. */
+[data-tone="locked"] .bb-card > .ps-img {
+  filter: saturate(0.8) brightness(0.77);
+}
+
+[data-tone="locked"] .bb-picture {
+  filter: grayscale(0.85);
+  opacity: 0.55;
+}
+
+[data-tone="locked"] .bb-plate {
+  background: #2e2723;
+  box-shadow:
+    inset 0 0 0 1px #6a5a48,
+    0 2px 3px rgb(0 0 0 / 55%);
+}
+
+[data-tone="locked"] :is(.bb-name, .bb-state) {
+  color: #d8c9a8;
+}
+
+/* It stands: no slip any more, the building itself on the board. */
+[data-tone="built"] .bb-picture {
+  left: 45px;
+}
+
+[data-tone="built"] .bb-state {
+  color: #dccca4;
+}
+
+[data-tone="built"] .bb-pips {
+  left: 50%;
+  translate: -50% 0;
+}
+
+.bb-drill[data-tone="built"] .bb-card {
   display: none;
 }
 
-/* The card says the name too. */
-body:has(.gm-tip-on) .tp-plate {
-  visibility: hidden;
+/* A Drill hangs under its dwelling. */
+.bb-drill::before {
+  position: absolute;
+  inset: -4px 20px auto;
+  height: 5px;
+  border: solid #b9822f;
+  border-width: 0 3px;
+  content: "";
 }
 
-.tp-plate b {
-  font-size: 15px;
-  color: var(--mu-gold);
+.bb-drill[data-tone="built"]::before {
+  height: 25px;
 }
 
-.tp-plate[data-tone="can"] span {
-  color: #a8e07a;
+.bb-tile:hover .bb-plate {
+  filter: brightness(1.2);
 }
 
-.tp-plate[data-tone="short"] span {
-  color: #ff9d86;
+.bb-tile:focus-visible {
+  outline: 0;
+}
+
+.bb-tile.gm-selected {
+  z-index: 1;
+  outline: 3px solid #ffd36a;
+  outline-offset: 0;
+}
+
+/* What the chosen one waits for, numbered in order. */
+.bb-tile.bb-needed {
+  outline: 3px solid #e2452c;
+  outline-offset: 0;
+}
+
+.bb-tile.bb-needed.gm-selected {
+  outline-color: #ffd36a;
+}
+
+.bb-seals {
+  z-index: 2;
+  left: -4px;
+  top: -5px;
+  display: flex;
+  gap: 1px;
+}
+
+.bb-seal {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  font: bold 14px/20px var(--mu-font);
+  color: #fff3cf;
+  text-align: center;
+  background: #a01c10;
+  border: 1px solid #3a0a05;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #e0785a;
 }
 
 /* ------------------------------------------------------------ the scroll */
 
 .tb-sheet {
   left: 20px;
-  top: 490px;
+  top: 521px;
   width: 656px;
-  height: 236px;
+  height: 208px;
   color: var(--mu-paper-ink);
   filter: drop-shadow(0 4px 3px rgb(0 0 0 / 60%));
 }
 
 .tb-told {
   position: absolute;
-  inset: 38px 28px 30px;
+  inset: 27px 26px 17px;
   display: grid;
   grid-template:
     "head head" 30px
@@ -342,9 +498,15 @@ body:has(.gm-tip-on) .tp-plate {
   grid-area: words;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   justify-content: center;
   min-height: 0;
+}
+
+.tb-more {
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 4px;
+  cursor: help;
 }
 
 .tb .gm-build-note {
@@ -404,21 +566,65 @@ body:has(.gm-tip-on) .tp-plate {
   color: #a01c10;
 }
 
-.tb .gm-build-guild {
+.tb-road {
+  gap: 0 10px;
+}
+
+.tb-road .gm-build-link {
+  font-weight: normal;
+  text-decoration: none;
+}
+
+.tb-road .bb-seal {
+  width: 19px;
+  height: 19px;
+  margin-right: 4px;
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.tb-total {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
   margin-left: auto;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.tb-total .gm-cost {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.tb-total .gm-cost-part {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.tb-total .gm-short {
+  color: #a01c10;
+}
+
+.tb .gm-build-guild {
+  float: right;
   font-size: 15px;
   white-space: nowrap;
 }
 
 .gm-build-levels {
   display: flex;
-  gap: 6px;
+  gap: 5px;
+  align-items: center;
+  font-size: 15px;
 }
 
 .gm-build-level {
   height: 26px;
   min-width: 28px;
-  padding: 0 10px;
+  padding: 0 8px;
   font: 14px/24px var(--mu-font);
   white-space: nowrap;
   color: #4a2a14;
@@ -445,7 +651,7 @@ body:has(.gm-tip-on) .tp-plate {
 
 .tb-till {
   left: 692px;
-  top: 492px;
+  top: 522px;
 }
 
 .tb-price {
@@ -499,7 +705,7 @@ body:has(.gm-tip-on) .tp-plate {
 
 .tb-act {
   left: 694px;
-  top: 584px;
+  top: 608px;
   width: 272px;
   height: 88px;
 }
@@ -522,7 +728,7 @@ body:has(.gm-tip-on) .tp-plate {
 
 .tb-rule {
   left: 692px;
-  top: 680px;
+  top: 700px;
   box-sizing: border-box;
   width: 276px;
   margin: 0;
@@ -579,12 +785,25 @@ body:has(.gm-tip-on) .tp-plate {
   gap: 1px 12px;
 }
 
-/* A finger's targets are 40 px high; the scroll keeps its lines. */
+/*
+ * A finger's targets are 40 px high; the scroll keeps its lines. The steps
+ * of a road are lower: the same numbers stand on the large tiles above.
+ */
 @media (pointer: coarse) {
   .tb .gm-build-link {
     min-height: 40px;
     margin-block: -1px;
     padding: 0 4px;
+  }
+
+  /* Under a road. */
+  .tb .tb-road ~ .tb-links .gm-build-link {
+    margin-block: -7px;
+  }
+
+  .tb .tb-road .gm-build-link {
+    min-height: 24px;
+    margin: 0;
   }
 
   .tb-words {
@@ -596,9 +815,30 @@ body:has(.gm-tip-on) .tp-plate {
     font-size: 15px;
   }
 
-  /* Under a walled town's long note. */
-  .tb .gm-build-note:not(.gm-build-creature-line) ~ .tb-links .gm-build-link {
-    margin-block: -7px;
+  /* The levels' targets touch; they and the whole price share one line. */
+  .tb-head {
+    gap: 8px;
+  }
+
+  .gm-build-levels {
+    gap: 0;
+  }
+
+  .gm-build-levels > span {
+    display: none;
+  }
+
+  .tb-total,
+  .tb-total .gm-cost {
+    gap: 5px;
+  }
+
+  .tb-total {
+    font-size: 15px;
+  }
+
+  .tb .gm-build-guild {
+    margin-block: -9px;
   }
 
   .gm-build-level {
@@ -608,8 +848,8 @@ body:has(.gm-tip-on) .tp-plate {
     line-height: 26px;
     background-clip: padding-box;
     border: solid transparent;
-    border-width: 7px 0;
-    border-radius: 13px / 20px;
+    border-width: 7px 2px;
+    border-radius: 15px / 20px;
     box-shadow: inset 0 0 0 1px #7a5420;
   }
 }

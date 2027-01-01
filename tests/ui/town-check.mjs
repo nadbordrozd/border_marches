@@ -326,7 +326,7 @@ const typed = (name) =>
   );
 
 /**
- * Every building of the plan and each of its levels, chosen in turn: its
+ * Every building of the board and each of its levels, chosen in turn: its
  * words stay on the scroll, its price and the plaque's words in their boxes.
  */
 async function everyBuilding(name) {
@@ -345,7 +345,7 @@ async function everyBuilding(name) {
       n++;
       const told = document.querySelector('.tb-told');
       const head = told.querySelector('.tb-head').getBoundingClientRect();
-      inside(id, told.querySelectorAll('.tb-words > *:not(.tb-links), .tb-links > b, .tb-picture, .tb-head > *:not(.gm-build-levels, .gm-build-guild)'), told);
+      inside(id, told.querySelectorAll('.tb-words > *:not(.tb-links), .tb-links > b, .tb-picture, .tb-head > *:not(.gm-build-levels)'), told);
       for (const w of told.querySelectorAll('.tb-words > *:not(.tb-links)'))
         if (w.getBoundingClientRect().top < head.top + 26) bad.push(id + ': over its name');
       const names = [...told.querySelectorAll('.gm-build-link')].map((l) => l.getBoundingClientRect());
@@ -357,6 +357,15 @@ async function everyBuilding(name) {
       inside(id, document.querySelectorAll('.gm-build-cost > *'), document.querySelector('.tb-price'));
     };
     for (const site of document.querySelectorAll('.gm-build-main')) {
+      const label = site.querySelector('.bb-name');
+      if (label.scrollWidth > label.clientWidth) bad.push(site.dataset.building + ': its name is wider than its tile');
+      inside(site.dataset.building + ' tile', site.querySelectorAll('.bb-name, .bb-state > *'), site.querySelector('.bb-plate'));
+      inside(site.dataset.building + ' price', site.querySelectorAll('.bb-cost b, .bb-price > b'), site.querySelector('.bb-card'));
+      const sign = site.querySelector('.bb-hammer')?.getBoundingClientRect();
+      for (const b of sign ? site.querySelectorAll('.bb-price b') : []) {
+        const r = b.getBoundingClientRect();
+        if (r.right > sign.left && r.bottom > sign.top + 2 && r.top < sign.bottom) bad.push(site.dataset.building + ': the sign covers ' + b.textContent);
+      }
       site.click();
       look(site.dataset.building);
       for (let i = 0; i < document.querySelectorAll('.gm-build-level').length; i++) {
@@ -451,8 +460,22 @@ async function builderTable(f, rich) {
   check(stands >= 2 && can >= 3, `${f}: ${stands} stand, ${can} can go up`);
   check(
     !(await has('.gm-build-main[data-building="shipyard"]')),
-    `${f}: no harbour on the plan of a dry map`,
+    `${f}: no harbour on the board of a dry map`,
   );
+  // Each tile says what the rules say, and no building is missing.
+  const wrong = await evaluate(`(async () => {
+    const g = await import('/src/core/game/index.ts');
+    const { townTree } = await import('/src/data/factions.ts');
+    const s = window.__bmGame.state();
+    const tree = townTree(${JSON.stringify(f)});
+    const tiles = [...document.querySelectorAll('.gm-build-main')];
+    const words = (t) => t.querySelector('.bb-state').textContent;
+    return [
+      ...tiles.filter((t) => (g.buildStatus(s, ${JSON.stringify(f)}, t.dataset.building) === 'ok') !== (words(t) === 'Build today')).map((t) => t.dataset.building),
+      ...tree.order.filter((b) => !tree.buildings[b].harbour && !/^(village-hall|(fort|magic-guild)-\\d|(town|city)-hall)$/.test(b) && !tiles.some((t) => t.dataset.building === b)).map((b) => b + ' missing'),
+    ];
+  })()`);
+  check(wrong.length === 0, `${f}: wrong on the board: ${wrong.join(", ")}`);
   const first = await text(".gm-build-title");
   for (const way of ["ArrowRight", "ArrowLeft"]) await typed(way);
   check((await has(".gm-build-title")) && first !== null, `${f}: ${first}`);
@@ -468,25 +491,29 @@ async function builderTable(f, rich) {
   );
   await key("b");
   const short = await evaluate(
-    "document.querySelectorAll('.gm-build-main[data-tone=\"short\"] .tp-short img').length",
+    "document.querySelectorAll('.gm-build-main[data-tone=\"short\"] .bb-state img').length",
   );
-  check(short > 0, `${f}: the plan shows what is short`);
+  check(short > 0, `${f}: the board shows what is short`);
   await evaluate(`(() => {
     for (const b of document.querySelectorAll('.gm-build-main[data-tone="locked"]')) {
       b.click();
-      if (document.querySelector('.tp-way') !== null) return;
+      if (document.querySelector('.bb-needed') !== null) return;
     }
   })()`);
+  const road = await evaluate(`(() => {
+    const numbers = (sel) => [...document.querySelectorAll(sel)].map((n) => n.textContent).sort().join();
+    return { board: numbers('.bb-needed .bb-seal'), scroll: numbers('.tb-road .bb-seal') };
+  })()`);
   check(
-    (await has(".tp-way")) && (await has(".tb-told .gm-build-missing")),
-    `${f}: red pencil leads to what is missing`,
+    road.board !== "" && road.board === road.scroll,
+    `${f}: the board numbers what the scroll lists: ${JSON.stringify(road)}`,
   );
   await see(`build-${f}-poor`);
   await legible(`build-${f}-poor`);
   await everyBuilding(`build-${f}-poor`);
   // The guild's page: spells, whose they are, what the hero still needs.
   await click('.gm-build-main[data-building^="magic-guild"]');
-  await click(".gm-build-level:nth-child(2)");
+  await click(".gm-build-level:nth-of-type(2)");
   await legible(`build-${f}-guild`);
   await key("Escape");
 }
@@ -1015,11 +1042,11 @@ async function navalTowns() {
     !(await has(
       '.gm-build-main:is([data-building="shipyard"], [data-building="lighthouse"], [data-building="admiralty"])',
     )),
-    "no harbour on the plan of a landlocked town",
+    "no harbour on the board of a landlocked town",
   );
   await see("landlocked-build");
   await key("b");
-  // On the coast the harbour stands on every people's plan.
+  // On the coast the harbour stands on every people's board.
   for (const f of FACTIONS) {
     await open(f, "p.resources = { gold: 900, wood: 4, ore: 4, essence: 0 };");
     await key("b");

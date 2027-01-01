@@ -357,9 +357,13 @@ function builder(name: string, w: number, h: number): PaintedPicture {
 /** Where a town plans its buildings: the plan, the desk under it, a scroll. */
 export const BUILDER = {
   desk: builder("desk", 996, 744),
-  /** The table top with the blank plan, a candle and the builder's tools. */
-  plan: builder("plan", 968, 392),
-  sheet: builder("sheet", 656, 236),
+  /** The boards the buildings' tiles hang on, in three rows. */
+  board: builder("board", 968, 438),
+  /** Closes the harbour's places in a town without a sea. */
+  panel: builder("panel", 472, 104),
+  /** The slip with a building's picture and price. */
+  card: builder("card", 154, 70),
+  sheet: builder("sheet", 656, 208),
 } as const;
 
 export const BUILDER_PICTURES: readonly PaintedPicture[] = [

@@ -600,9 +600,8 @@ faction's first sprites:
   dock (`townDock`).
 - **Colour**: a style image's roofs win over the hex in the prompt; take one
   without the colour you do not want.
-- **Build window**: its plan is this panorama in ink, with the same sprites at
-  the same places (`src/ui/town-plan.ts`, [ui.md](ui.md#the-builders-table));
-  nothing is painted for it.
+- **Build window**: its tiles carry the 64 px sprites and its scroll these
+  ones ([ui.md](ui.md#the-builders-table)); nothing is painted for it.
 
 ### Adding a faction's panorama (data only)
 

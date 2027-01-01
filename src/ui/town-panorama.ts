@@ -138,7 +138,7 @@ const PLOT_WORDS: Readonly<Record<PlotState, string>> = {
 };
 
 /** Reads an image's alpha into a mask; null where canvas is unavailable. */
-export function alphaMask(
+function alphaMask(
   image: HTMLImageElement,
   w: number,
   h: number,
@@ -168,7 +168,7 @@ export function sheet(w: number, h: number): HTMLCanvasElement | null {
 }
 
 /** Runs `then` once the image can be drawn. */
-export function whenLoaded(image: HTMLImageElement, then: () => void): void {
+function whenLoaded(image: HTMLImageElement, then: () => void): void {
   if (image.complete && image.naturalWidth > 0) then();
   else image.addEventListener("load", then, { once: true });
 }
@@ -195,7 +195,7 @@ function silhouette(
  * Draws a sprite at `scale` on its rimmed canvas, outlined when hot; `source`
  * is its image, or a frame of it.
  */
-export function paintSprite(
+function paintSprite(
   node: HTMLCanvasElement,
   sprite: Sprite,
   scale: number,

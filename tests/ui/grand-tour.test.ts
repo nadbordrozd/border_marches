@@ -212,7 +212,7 @@ describe("The Grand Tour", { timeout: HEAVY_TIMEOUT }, () => {
     const t = homes(read.state)[0]!;
     let s = ok(build(read.state, t.id, "town-hall")).state;
     s = ok(build(s, t.id, "marketplace")).state;
-    expect(buildRule(s, s.towns[t.id]!)).toMatch(/any number/);
+    expect(buildRule(s, s.towns[t.id]!)).toMatch(/as much as you like/);
     expect(ok(finishTown(s, t.id)).state.towns[t.id]!.buildings).toContain(
       "city-hall",
     );

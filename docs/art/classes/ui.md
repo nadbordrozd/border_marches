@@ -399,35 +399,42 @@ repeated for the eight shelves.
 
 ## The builder's table
 
-`src/ui/town-build.ts` (the window) and `src/ui/town-plan.ts` (the plan), set
-`art/sets/builder-table`, layout `art/ui/builder-table.json`. A sheet of
-parchment between candle and mallet; what is drawn on it is **no new
-picture**: the town's own panorama and its buildings, at one picture pixel to
-a screen pixel and at the places they have in the town, turned into ink by
-`src/ui/ink-map.ts`. A new faction or building needs nothing here.
+`src/ui/town-build.ts` (the window) and `src/ui/town-board.ts` (the board),
+layout `art/ui/builder-table.json`, put together from the masters of the
+other screens (bead `border_marches-bzc.322.14`; the sepia plan of the town
+that lay here before was the town's picture a second time and named nothing;
+its set is in git). The question it
+answers in two seconds: what can I raise today, what does it cost, what am I
+saving for? Every building has a tile in a fixed place on three rows of
+boards: Town (hall, fort, guild) and Economy; the Creatures by tier, each
+Drill hanging under its dwelling; Special and Harbour. Nothing is sorted by
+state, nothing scrolls, and no pointing is needed for a name, a price or a
+state.
 
-| Thing | Means |
+| A tile | Means |
 | --- | --- |
-| In full colour, with its shadow | stands |
-| Half coloured, glowing, a hammer sign | can go up today; the sign is grey once the town has built |
-| A pen drawing with small icons on a slip | short of these |
-| A faint drawing with a padlock | needs another building (or the Keystone) |
-| Small lozenges | the levels of one place: full ones stand |
-| Red pencil | from the chosen building to each one it waits for |
-| The scroll | the chosen one: its levels, what it does, needs (met or missing, a press goes there), opens; a dwelling says how many come with it, a guild level its spells |
-| The four resources | the price, under it the treasury, or in red what is short |
-| The red plaque | Build, or why not, or what a finished building is for |
+| A bright slip, a hammer sign, a green plate "Build today" | can go up now; after the day's building the sign is grey and it says "Tomorrow" |
+| A duller slip, a red plate with "4300 (gold) 8 (wood) short" | too dear; the same resources are underlined in red in the price |
+| A slip in the shade, a grey picture, a padlock with the building's name | needs that one first ("Needs 2 buildings" where two are missing) |
+| No slip, the building itself on the boards, a tick, "Built" | stands |
+| Small lozenges | the levels of one place, full ones stand; the tile offers the next |
 
-- The pointer goes by drawn pixels, as in the town; beside a drawing the
-  nearest foot counts, further away for a finger. Each place is a button for
-  the keys and for readers.
-- A mark at a foot that another building covers goes up its own drawing until
-  it is clear (`clearMarks`): it must never seem to be the neighbour's.
-- The harbour has places on the plan only in a town with a dock.
-- The candle burns on a canvas (`flicker` in `painted-scene.ts`, which the
-  tavern's hearth uses too).
+- **The chosen one** has a gold frame and the scroll: what it is for, its
+  levels, and, if locked, every building still missing in the order it can go
+  up, with the price of all of it together (`roadTo`, `roadCost` in
+  `town-hall.ts`). The same numbers stand on red seals on the tiles
+  themselves: the mark is on the needed tile, which carries its own name.
+- Beside the scroll the price against the treasury and the red plaque:
+  Build, or why not, or what a finished building is for.
+- The 64 px town sprites stand on the tiles, the picture of the town's
+  panorama on the scroll, both at 1:1. A new faction or building needs
+  nothing here but fits only three tiles to a half row and six creatures
+  (`tests/ui/town-board.test.ts`).
+- Without a dock the harbour's places are closed by a carved panel.
+- By touch the steps on the scroll are lower than 40 px: the same numbers
+  are on the large tiles.
 
 `node tests/ui/town-check.mjs --part=rooms` opens both in every faction's
-colours, chooses every building at every level (no word may leave the
+colours, chooses every building at every level (no word may leave its tile, the
 scroll, the plaque or the price) and measures the contrast of every word with
 the picture under it (at least 4.5).

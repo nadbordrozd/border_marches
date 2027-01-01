@@ -355,7 +355,8 @@ function nextBuildings(
 
 /**
  * The building the dialog opens on: the first that can go up today, else
- * the first waiting for resources, else the first not built.
+ * the first waiting for resources, else the first not built; in a finished
+ * town the highest hall.
  */
 export function firstChoice(
   state: GameState,
@@ -369,9 +370,43 @@ export function firstChoice(
     next.find((id) => look(id) === "can") ??
     next.find((id) => look(id) === "resources") ??
     next[0] ??
-    groups[0]?.cards[0]?.stages[0] ??
+    groups[0]?.cards[0]?.stages.at(-1) ??
     null
   );
+}
+
+// ------------------------------------------------- the road to a building
+
+/**
+ * What has still to go up for `id`, in an order that works, `id` itself
+ * last; empty when it stands.
+ */
+export function roadTo(
+  town: Pick<TownState, "faction" | "buildings">,
+  id: BuildingId,
+): BuildingId[] {
+  const road: BuildingId[] = [];
+  const walk = (b: BuildingId): void => {
+    if (town.buildings.includes(b) || road.includes(b)) return;
+    for (const r of buildingDef(town.faction, b)?.requires ?? []) walk(r);
+    road.push(b);
+  };
+  walk(id);
+  return road;
+}
+
+/** The price of several buildings together. */
+export function roadCost(
+  faction: string,
+  road: readonly BuildingId[],
+): ResourceAmounts {
+  const sum: Partial<Record<ResourceId, number>> = {};
+  for (const id of road)
+    for (const r of RESOURCE_IDS) {
+      const n = buildingDef(faction, id)?.cost[r] ?? 0;
+      if (n > 0) sum[r] = (sum[r] ?? 0) + n;
+    }
+  return sum;
 }
 
 // ------------------------------------------------------- plain words

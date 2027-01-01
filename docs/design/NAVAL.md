@@ -1179,7 +1179,7 @@ Numbers live in `src/data/naval.ts`.
 | `deckGunBonus(specials)`, `playerDeckGunBonus`           | `src/core/game/harbour.ts`        | Bead 5: add to the deck gun's Harm from the side's `specials` (battle setups already carry `playerSpecials`)                                                                                                                |
 | `buildingShown(map, faction, id)`                        | `src/core/game/harbour.ts`        | False for a harbour building on a dry map: the town screen (`shownTree`) and its "Opens" lists hide them, so a dry town looks as before                                                                                     |
 | Game action `{ type: "buy-ship", townId }`               | `src/core/game/controller.ts`     | For the naval AI (bead 8); event `ship-bought` (townId, shipId, player, x, y)                                                                                                                                               |
-| Town screen                                              | `src/ui/town.ts`, `town-build.ts` | Harbour places on the Build window's plan (coastal towns only), "Buy a ship" on the town's bar (coastal towns only) and on the built Shipyard's scroll; the harbour sprites are art bead 9c's (`docs/art/classes/towns.md`) |
+| Town screen                                              | `src/ui/town.ts`, `town-build.ts` | Harbour tiles on the Build window's board (coastal towns only), "Buy a ship" on the town's bar (coastal towns only) and on the built Shipyard's scroll; the harbour sprites are art bead 9c's (`docs/art/classes/towns.md`) |
 
 Calls made in bead 2:
 
