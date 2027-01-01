@@ -1,7 +1,8 @@
 /**
  * Where something is, in the words of somebody who has been there (bead
- * bzc.325.2): "just south of Oathmere, by the lake". Rumours and messages
- * in bottles speak like this instead of in map coordinates.
+ * bzc.325.2): "just south of Oathmere, by the lake". Rumours, messages in
+ * bottles, quests and waystones speak like this instead of in map
+ * coordinates.
  *
  * Only what the player has seen is named: the towns it knows, and the land
  * and buildings it has uncovered. A rumour uncovers the land it speaks of
@@ -19,6 +20,17 @@ export interface MapArea {
   readonly y: number;
   readonly w: number;
   readonly h: number;
+}
+
+/** The smallest area that holds the cells (at least one). */
+export function boxOf(
+  cells: ReadonlyArray<readonly [number, number]>,
+): MapArea {
+  const xs = cells.map((c) => c[0]);
+  const ys = cells.map((c) => c[1]);
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  return { x, y, w: Math.max(...xs) - x + 1, h: Math.max(...ys) - y + 1 };
 }
 
 /** East first, then by eighths of a turn; y grows to the south. */
@@ -159,12 +171,16 @@ export function isLandmark(o: MapObject): boolean {
   );
 }
 
-/** What lies in the area or right beside it, the clearest thing first. */
+/**
+ * What lies in the area or right beside it, the clearest thing first; null
+ * where the player has seen nothing. `self`: the thing the words are about.
+ */
 function feature(
   state: GameState,
   seen: (x: number, y: number) => boolean,
   area: MapArea,
-): string {
+  self?: MapObject,
+): string | null {
   const { map } = state;
   const at = middleOf(area);
   const near: Array<{ x: number; y: number; cell: MapCell; d: number }> = [];
@@ -175,6 +191,7 @@ function feature(
       if (cell === undefined || !seen(x, y)) continue;
       near.push({ x, y, cell, d: Math.hypot(x - at.x, y - at.y) });
     }
+  if (near.length === 0) return null;
   near.sort((a, b) => a.d - b.d);
   const water = near.find((c) => c.cell.terrain === "water");
   if (water !== undefined)
@@ -182,7 +199,7 @@ function feature(
   const beside = new Map(near.map((c) => [`${c.x},${c.y}`, c.d]));
   let landmark: { name: string; d: number } | null = null;
   for (const o of map.objects) {
-    if (!isLandmark(o) || isGone(state, o)) continue;
+    if (o === self || !isLandmark(o) || isGone(state, o)) continue;
     const t = objectTypeOf(o);
     if (t === null) continue;
     for (const [x, y] of [[o.x, o.y] as const, ...o.blocked]) {
@@ -211,16 +228,29 @@ function feature(
 /**
  * Where `area` is, as `player` would be told: from the nearest town it
  * knows, and by what lies there. Uncover the area first if the telling
- * does. "just south of Oathmere, by the lake".
+ * does. "just south of Oathmere, by the lake"; land it has not seen is only
+ * placed: "far to the north of Oathmere".
  */
 export function placeWords(
   state: GameState,
   player: number,
   area: MapArea,
+  self?: MapObject,
 ): string {
   const explored = findPlayer(state, player)?.explored;
   const seen = (x: number, y: number): boolean =>
     explored?.[y * state.map.width + x] === true;
   const at = middleOf(area);
-  return `${fromTown(state, seen, player, at) ?? fromMap(state, at)}, ${feature(state, seen, area)}`;
+  const where = fromTown(state, seen, player, at) ?? fromMap(state, at);
+  const what = feature(state, seen, area, self);
+  return what === null ? where : `${where}, ${what}`;
+}
+
+/** Where a map object is, in the same words (bead bzc.325.3). */
+export function whereIs(
+  state: GameState,
+  player: number,
+  obj: MapObject,
+): string {
+  return placeWords(state, player, { x: obj.x, y: obj.y, w: 1, h: 1 }, obj);
 }

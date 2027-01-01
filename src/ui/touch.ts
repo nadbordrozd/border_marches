@@ -142,12 +142,33 @@ function onKeyDown(e: KeyboardEvent): void {
   document.documentElement.classList.add("bm-keyboard");
 }
 
-function fire(): void {
-  pressTimer = 0;
+/** A timer this late (ms) says that the page was busy. */
+const LATE_MS = 30;
+/** What waited behind a busy page is heard within this time (ms). */
+const CATCH_UP_MS = 120;
+
+/**
+ * The time of a hold is over. If the page was busy, the finger may have
+ * lifted or moved meanwhile, and those events wait behind this timer: they
+ * get a moment to come in, and end the press if there are any.
+ */
+function onPressTime(dueAt: number): void {
+  const now = performance.now();
+  pressTimer = window.setTimeout(
+    () => {
+      pressTimer = 0;
+      fire(performance.now());
+    },
+    now - dueAt > LATE_MS ? CATCH_UP_MS : 0,
+  );
+}
+
+/** Opens the card of the press if it was held long enough by `now`. */
+function fire(now: number): void {
   const at = press.origin();
   const target = pressTarget;
   if (at === null || target === null || !target.isConnected) return;
-  if (!press.due(performance.now())) return;
+  if (!press.due(now)) return;
   // A canvas holding the finger (a map drag) lets go of it: the press is
   // a look, not a pan.
   for (const id of capturedBy(target)) target.releasePointerCapture(id);
@@ -191,9 +212,13 @@ function onDown(e: PointerEvent): void {
   if (editable(e.target)) return;
   pressTarget = e.target instanceof Element ? e.target : null;
   pressPointer = e.pointerId;
-  press.down(e.pointerId, e.clientX, e.clientY, performance.now());
+  press.down(e.pointerId, e.clientX, e.clientY, e.timeStamp);
   window.clearTimeout(pressTimer);
-  pressTimer = window.setTimeout(fire, LONG_PRESS_MS);
+  const dueAt = e.timeStamp + LONG_PRESS_MS;
+  pressTimer = window.setTimeout(
+    () => onPressTime(dueAt),
+    Math.max(0, dueAt - performance.now()),
+  );
 }
 
 function onMove(e: PointerEvent): void {
@@ -209,6 +234,8 @@ function onUp(e: PointerEvent): void {
   if (e.pointerType !== "touch") return;
   window.clearTimeout(pressTimer);
   pressTimer = 0;
+  // Held long enough, on a page too busy to open the card meanwhile.
+  fire(e.timeStamp);
   if (press.up(e.pointerId) || eating) {
     eating = true;
     e.preventDefault();
@@ -243,7 +270,7 @@ function onNativeMenu(e: MouseEvent): void {
 /** Two taps in one place: a double-click, sent by us on every browser. */
 function onTapClick(e: MouseEvent): void {
   if (!e.isTrusted || !isTouch(e)) return;
-  if (!taps.tap(null, e.clientX, e.clientY, performance.now())) return;
+  if (!taps.tap(null, e.clientX, e.clientY, e.timeStamp)) return;
   const target = e.target;
   const { clientX, clientY } = e;
   // After this click has run its course, as a mouse's dblclick comes.

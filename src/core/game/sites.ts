@@ -117,8 +117,8 @@ import {
   shipAt,
   shipOfHero,
 } from "./naval.ts";
-import { addLead, digInVain } from "./leads.ts";
-import { placeWords, type MapArea } from "./places.ts";
+import { addLead, digInVain, digUp, taleArea } from "./leads.ts";
+import { compassWord, placeWords, whereIs, type MapArea } from "./places.ts";
 import { heroByDef, newHeroState, startingArmy } from "./players.ts";
 import { canAfford, subtractResources } from "./resources.ts";
 import { watchersAt } from "./pathfinding.ts";
@@ -376,7 +376,7 @@ export function grantPrize(
 // Quests
 
 /** One line describing a quest. */
-export function questText(state: GameState, q: Quest): string {
+export function questText(state: GameState, player: number, q: Quest): string {
   switch (q.kind) {
     case "artifact":
       return `Bring the ${findArtifact(q.artifact)?.name ?? q.artifact}`;
@@ -393,17 +393,25 @@ export function questText(state: GameState, q: Quest): string {
       const obj = findObject(state.map, q.monster);
       const name =
         m !== undefined ? getCreature(m.creature).plural : "the marked guard";
-      const at = obj !== undefined ? ` at (${obj.x}, ${obj.y})` : "";
+      const at = obj === undefined ? "" : ` ${whereIs(state, player, obj)}`;
       return `Defeat the ${name}${at}`;
     }
     case "visit": {
       const obj = findObject(state.map, q.object);
       const t = obj === undefined ? null : objectTypeOf(obj);
       const name = t === null ? "the named site" : OBJECT_TYPES[t].name;
-      const at = obj !== undefined ? ` at (${obj.x}, ${obj.y})` : "";
-      return `Visit the ${name}${at}, then return`;
+      const at = obj === undefined ? "" : ` ${whereIs(state, player, obj)}`;
+      return `Visit the ${name}${at}, and come back`;
     }
   }
+}
+
+/** The cell a quest sends the hero to, for "Show on map". */
+function questSpot(state: GameState, q: Quest): MapArea | undefined {
+  const id =
+    q.kind === "guard" ? q.monster : q.kind === "visit" ? q.object : null;
+  const o = id === null ? undefined : findObject(state.map, id);
+  return o === undefined ? undefined : { x: o.x, y: o.y, w: 1, h: 1 };
 }
 
 /** Why the hero has not completed the quest yet (null: it has). */
@@ -979,6 +987,11 @@ export function shipwrightRefusal(
   return null;
 }
 
+/** The way from a Shipwright to its dock: "south-west". */
+function dockWay(obj: MapObject, dock: { x: number; y: number }): string {
+  return compassWord(dock.x - obj.x, dock.y - obj.y);
+}
+
 /** A Castaway's strays (data.creature and data.count), or null. */
 export function castawayStack(
   obj: MapObject,
@@ -986,6 +999,24 @@ export function castawayStack(
   const c = obj.data["creature"];
   const n = num(obj, "count", 0);
   return isCreatureId(c) && n > 0 ? { creature: c, count: n } : null;
+}
+
+/** What a rumour costs at a Roadside Inn. */
+const RUMOUR_PRICE = 250;
+/** Why the innkeeper sells none. */
+const NO_NEWS = "no news of buried treasure";
+
+/** Caches still in the ground of which nobody has told `player` yet. */
+function untoldCaches(state: GameState, player: number): MapObject[] {
+  const told = findPlayer(state, player)?.leads ?? [];
+  const marks = state.magic?.marks?.[String(player)] ?? [];
+  return state.map.objects.filter(
+    (o) =>
+      o.data["type"] === "buried-cache" &&
+      !isGone(state, o) &&
+      !told.some((l) => l.objectId === o.id) &&
+      !marks.some(([x, y]) => x === o.x && y === o.y),
+  );
 }
 
 /** What a Message in a Bottle points at (NAVAL 5.6). */
@@ -999,7 +1030,7 @@ export type BottleTarget =
 
 /**
  * What a Message in a Bottle points at, seeded by the game and the bottle
- * (the Roadside Inn's rumour, free): the 5x5 area round one buried cache
+ * (the Roadside Inn's rumour, free): the 5x5 area that holds a buried cache
  * still in the ground; with none left, the cell of a loose Marvel piece
  * still on the map; null when there is neither.
  */
@@ -1013,9 +1044,7 @@ export function bottleTarget(
   );
   if (caches.length > 0) {
     const c = rng.pick(caches);
-    const x0 = c.x - 2 + rng.int(0, 2) - 1;
-    const y0 = c.y - 2 + rng.int(0, 2) - 1;
-    return { kind: "cache", id: c.id, area: { x: x0, y: y0, w: 5, h: 5 } };
+    return { kind: "cache", id: c.id, area: taleArea(rng, c) };
   }
   const pieces = state.map.objects.filter((o) => {
     if (o.data["type"] !== "loose-artifact" || isGone(state, o)) return false;
@@ -1317,12 +1346,14 @@ export function siteOptions(
         siteOf(state, obj.id).rumours?.[String(weekOf(state.day))] ?? [];
       out.push({
         id: "rumour",
-        label: "Buy a rumour for 250 gold",
+        label: `Buy a rumour for ${RUMOUR_PRICE} gold`,
         ...(bought.includes(hero.owner)
           ? { disabled: "already bought this week" }
-          : gold < 250
-            ? { disabled: "not enough gold" }
-            : {}),
+          : untoldCaches(state, hero.owner).length === 0
+            ? { disabled: NO_NEWS }
+            : gold < RUMOUR_PRICE
+              ? { disabled: "not enough gold" }
+              : {}),
       });
       break;
     }
@@ -1428,7 +1459,7 @@ export function visitSite(
             events,
             hero,
             obj,
-            `The lodge is locked. Errand: ${questText(state, q)} (${missing}).`,
+            `The lodge is locked. Errand: ${questText(state, hero.owner, q)} (${missing}).`,
           );
           return null;
         }
@@ -1878,7 +1909,9 @@ export function visitSite(
           events,
           hero,
           obj,
-          `${def.name}: ${questText(state, q)} (${missing}).${pay}`,
+          `${def.name}: ${questText(state, hero.owner, q)} (${missing}).${pay}`,
+          undefined,
+          questSpot(state, q),
         );
         return null;
       }
@@ -1986,7 +2019,7 @@ export function visitSite(
         `Shipwright${flagged ? " flagged" : ""}: ${
           dock === null
             ? "it has no dock to build at."
-            : `a ship for ${prizeText(SHIP_PRICE)}, built at the dock (${dock.x}, ${dock.y}).`
+            : `a ship for ${prizeText(SHIP_PRICE)}, built at its dock to the ${dockWay(obj, dock)}.`
         }`,
       );
       return null;
@@ -2292,16 +2325,14 @@ function teleport(
  * The twin of a paired teleport (a two-way waystone, a Ferry Landing or a
  * Whirlpool): the other object of its type with the same `data.pair`.
  */
-export function twinOf(
-  state: GameState,
-  obj: MapObject,
-): { x: number; y: number } | null {
+export function twinOf(state: GameState, obj: MapObject): MapObject | null {
   const t = objectTypeOf(obj);
   const pair = str(obj, "pair");
-  const twin = state.map.objects.find(
-    (o) => o.id !== obj.id && o.data["type"] === t && o.data["pair"] === pair,
+  return (
+    state.map.objects.find(
+      (o) => o.id !== obj.id && o.data["type"] === t && o.data["pair"] === pair,
+    ) ?? null
   );
-  return twin === undefined ? null : { x: twin.x, y: twin.y };
 }
 
 function freePrisoner(
@@ -2650,27 +2681,19 @@ export function useSite(
       break;
     }
     case "rumour": {
-      player.resources.gold -= 250;
+      const caches = untoldCaches(next, hero.owner);
+      if (caches.length === 0) return fail("bad-choice", NO_NEWS);
+      player.resources.gold -= RUMOUR_PRICE;
       const week = String(weekOf(next.day));
       s.rumours = {
         ...(s.rumours ?? {}),
         [week]: [...(s.rumours?.[week] ?? []), hero.owner],
       };
-      const caches = next.map.objects.filter(
-        (o) =>
-          o.data["type"] === "buried-cache" && !next.collected.includes(o.id),
-      );
-      if (caches.length === 0) {
-        say(events, hero, obj, "The innkeeper knows of no buried cache.");
-        break;
-      }
       const rng = weekRng(next, obj, "rumour");
       const c = rng.pick(caches);
-      const x0 = c.x - 2 + rng.int(0, 2) - 1;
-      const y0 = c.y - 2 + rng.int(0, 2) - 1;
-      const area = { x: x0, y: y0, w: 5, h: 5 };
+      const area = taleArea(rng, c);
       // Round the area's middle: round the cache it would give it away.
-      revealDisc(next.map, player.explored, x0 + 2, y0 + 2, 3);
+      revealDisc(next.map, player.explored, area.x + 2, area.y + 2, 3);
       addLead(next, hero.owner, c.id, area);
       say(
         events,
@@ -2812,12 +2835,12 @@ export function useSite(
     case "ship": {
       const dock = must(shipwrightDock(next, obj), "dock");
       player.resources = subtractResources(player.resources, SHIP_PRICE);
-      const ship = addShip(next, dock.x, dock.y, hero.owner);
+      addShip(next, dock.x, dock.y, hero.owner);
       say(
         events,
         hero,
         obj,
-        `Shipwright: a new ship (${ship.id}) is moored at the dock (${dock.x}, ${dock.y}).`,
+        `Shipwright: a new ship is moored at the dock to the ${dockWay(obj, dock)}.`,
       );
       break;
     }
@@ -2849,7 +2872,8 @@ function hasShovel(hero: HeroState): boolean {
 /**
  * Digs on the hero's cell (CONTENT_MAP_OBJECTS section 4): needs the full
  * day's movement points (a shovel: 300) and a cell with no object; finds
- * whatever is buried there, or nothing.
+ * whatever is buried there, or nothing. A hole in vain in the land a tale
+ * speaks of tells how near the thing is (leads.ts).
  */
 export function digHere(state: GameState, heroId: string): CommandResult {
   const hero = findHero(state, heroId);
@@ -2885,11 +2909,17 @@ export function digHere(state: GameState, heroId: string): CommandResult {
   h.mp = shovel ? h.mp - SHOVEL_DIG_MP : 0;
   const events: GameEvent[] = [];
   if (buried === undefined) {
-    digInVain(next, hero.owner, hero.x, hero.y);
-    events.push({ type: "dug", heroId, found: null });
+    const told = digInVain(next, hero.owner, hero.x, hero.y);
+    events.push({
+      type: "dug",
+      heroId,
+      found: null,
+      ...(told ?? {}),
+    });
     return success(next, events);
   }
   next.collected.push(buried.id);
+  digUp(next, hero.owner, buried.id, hero.x, hero.y);
   if (buried.data["type"] === "buried-keystone") {
     giveArtifact(h, KEYSTONE.id);
     events.push({ type: "dug", heroId, found: KEYSTONE.name });
@@ -3262,7 +3292,7 @@ export function describeSite(
       }
       if (t === "caretaker-lodge" && !lodgeOpen(state, obj, player)) {
         const q = questOf(obj);
-        if (q !== null) what += ` Errand: ${questText(state, q)}.`;
+        if (q !== null) what += ` Errand: ${questText(state, player, q)}.`;
       }
       if (s.owner !== undefined && s.owner !== null) {
         what +=
@@ -3274,7 +3304,7 @@ export function describeSite(
     case "quest-gate": {
       const q = questOf(obj);
       if (q !== null) {
-        what = `Quest: ${questText(state, q)}.`;
+        what = `Quest: ${questText(state, player, q)}.`;
         if (t === "seer-hut")
           what += ` Reward: ${prizeText(prizeOf(obj, "reward"))}.`;
         else what += " Done: your heroes may pass.";
@@ -3357,7 +3387,7 @@ export function describeSite(
     case "one-way-waystone": {
       const exit = obj.data["exit"];
       if (Array.isArray(exit))
-        what = `${def.text} Its exit is at (${String(exit[0])}, ${String(exit[1])}).`;
+        what = `${def.text} Its exit is ${placeWords(state, player, { x: Number(exit[0]), y: Number(exit[1]), w: 1, h: 1 })}.`;
       break;
     }
     // Sea and coastal objects (bead bzc.151).
@@ -3366,7 +3396,7 @@ export function describeSite(
       what =
         dock === null
           ? `${def.text} It has no dock.`
-          : `${def.text} Its dock: (${dock.x}, ${dock.y}).`;
+          : `${def.text} Its dock is to the ${dockWay(obj, dock)}.`;
       if (s.owner !== undefined && s.owner !== null)
         what +=
           s.owner === player ? " Your flag." : " Flagged by another player.";
@@ -3396,7 +3426,7 @@ export function describeSite(
     case "ferry-landing":
     case "whirlpool": {
       const twin = twinOf(state, obj);
-      what = `${def.text}${twin === null ? "" : ` Its twin is at (${twin.x}, ${twin.y}).`}`;
+      what = `${def.text}${twin === null ? "" : ` Its twin is ${whereIs(state, player, twin)}.`}`;
       if (t === "whirlpool" && hero !== undefined) {
         const loss = whirlpoolLoss(hero);
         what +=

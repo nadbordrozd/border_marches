@@ -71,8 +71,11 @@ export interface LeadState {
   y: number;
   w: number;
   h: number;
-  /** Cells the player dug up in vain. */
-  holes?: Array<[number, number]>;
+  /**
+   * Cells the player dug up: x, y and how near the thing is (nearness in
+   * leads.ts; missing for the pit it lay in and in older saves).
+   */
+  holes?: Array<[number, number, number?]>;
 }
 
 export interface HeroSkill {
@@ -442,8 +445,18 @@ export type GameEvent =
       /** What carried the hero (absent: a waystone). */
       via?: "tow-line" | "whirlpool" | "ferry-landing" | "town-bell";
     }
-  /** A dig: what was found (null: nothing). */
-  | { type: "dug"; heroId: string; found: string | null }
+  /**
+   * A dig: what was found (null: nothing). `near`: how near the thing a
+   * tale speaks of is (nearness in leads.ts); `left`: in how many places it
+   * can still be.
+   */
+  | {
+      type: "dug";
+      heroId: string;
+      found: string | null;
+      near?: number;
+      left?: number;
+    }
   /** A hero stepped aboard a ship (NAVAL 2.3); `from` its last owner. */
   | {
       type: "ship-boarded";

@@ -29,6 +29,7 @@ import {
   setSize,
   shot,
   waitFor,
+  tap,
 } from "./harness.mjs";
 
 const FIND = ".gm-find";
@@ -41,11 +42,7 @@ const words = (selector) =>
 async function cell({ x, y }, click = true) {
   const p = await game(`cellToClient(${x}, ${y})`);
   if (TOUCH) {
-    for (const [type, touchPoints] of [
-      ["touchStart", [p]],
-      ["touchEnd", []],
-    ])
-      await send("Input.dispatchTouchEvent", { type, touchPoints });
+    await tap(p.x, p.y);
     return;
   }
   await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...p });

@@ -5,6 +5,8 @@
 import { describe, expect, it } from "vitest";
 import { newGame, watchersAt } from "../../src/core/game/index.ts";
 import type { GameState } from "../../src/core/game/index.ts";
+import { addLead, digInVain } from "../../src/core/game/leads.ts";
+import { nextActionHint } from "../../src/ui/hints.ts";
 import { cloneState } from "../../src/core/game/state.ts";
 import { generateMap } from "../../src/core/map/generate.ts";
 import { propAt } from "../../src/core/map/types.ts";
@@ -453,5 +455,36 @@ describe("meetLineTo", () => {
     const card = mapCard(s, 0, 8, 2, me.id);
     expect(card?.lines.some((l) => l.kind === "path")).toBe(true);
     expect(card!.lines.length).toBeLessThanOrEqual(MAX_CARD_LINES);
+  });
+});
+
+describe("a treasure hunt on the map (bead bzc.325.3)", () => {
+  it("says where to dig, what a hole told, and nothing elsewhere", () => {
+    const s = gameOn(field(9, 9), [
+      site("bc", "buried-cache", 6, 6, { buried: true }),
+    ]);
+    addLead(s, 0, "bc", { x: 3, y: 3, w: 5, h: 5 });
+    const text = (x: number, y: number): string =>
+      JSON.stringify(card(s, x, y).lines);
+    expect(text(5, 5)).toMatch(/may be buried here/);
+    digInVain(s, 0, 4, 6);
+    expect(text(4, 6)).toMatch(/the ground was warm/);
+    // Two cells beside it, not one: no place for the treasure any more.
+    expect(text(5, 6)).not.toMatch(/buried/);
+    expect(text(6, 6)).toMatch(/may be buried here/);
+    expect(text(1, 1)).not.toMatch(/buried/);
+  });
+
+  it("tells a hero on such a place to dig", () => {
+    const s = gameOn(field(9, 9), [
+      site("bc", "buried-cache", 6, 6, { buried: true }),
+    ]);
+    addLead(s, 0, "bc", { x: 3, y: 3, w: 5, h: 5 });
+    const h = s.heroes[0]!;
+    h.x = 5;
+    h.y = 5;
+    expect(nextActionHint(s, 0, h, null)).toMatch(/may lie .*Press G/);
+    h.mp = 100;
+    expect(nextActionHint(s, 0, h, null)).toMatch(/dig tomorrow/);
   });
 });

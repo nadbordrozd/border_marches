@@ -32,6 +32,7 @@ import {
   shot,
   sleep,
   waitFor,
+  tap as tapFor,
 } from "./harness.mjs";
 
 /** Two ranks of three against each other, every hex touching the next. */
@@ -116,14 +117,7 @@ async function mouse(p, press = false) {
       });
   await sleep(350);
 }
-async function tap(p) {
-  await send("Input.dispatchTouchEvent", {
-    type: "touchStart",
-    touchPoints: [{ x: p.x, y: p.y }],
-  });
-  await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-  await sleep(500);
-}
+const tap = (p) => tapFor(p.x, p.y, 500);
 
 const battle = (expression) => evaluate(`window.__bmBattle.${expression}`);
 const centre = (selector) =>

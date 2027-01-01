@@ -27,6 +27,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { tapAt } from "./touch.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const flags = {};
@@ -291,16 +292,8 @@ async function press(sel, touch) {
   })()`);
   check(at !== null, `${sel} can be pressed`);
   if (at === null) return;
-  if (touch) {
-    await send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [at],
-    });
-    await send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    });
-  } else {
+  if (touch) await tapAt(send, at.x, at.y);
+  else {
     const left = { ...at, button: "left", clickCount: 1 };
     await send("Input.dispatchMouseEvent", { type: "mousePressed", ...left });
     await send("Input.dispatchMouseEvent", { type: "mouseReleased", ...left });

@@ -47,7 +47,8 @@ the most urgent action, in this order:
 4. **Ferry**: a secondary hero next to the main hero hands over every
    stack that fits, keeping one creature.
 5. **Dowse and dig**: Dowse early in the week; a hero on a marked cell
-   with full movement digs.
+   with full movement digs. So does one where the hunt for a rumour's
+   treasure goes on best (`digTargets`, CONTENT_MAP_OBJECTS 4).
 6. **Movement**. The strongest hero ("main") plans first, then the
    others, each skipping targets already taken. A target's score is its
    net value per day of travel (`value / (cost / maxMp + 0.35)`) within

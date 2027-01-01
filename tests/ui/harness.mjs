@@ -39,6 +39,7 @@ import { awakeTimeout } from "./awake-timer.mjs";
 import { auditScreen } from "./screen-audit.mjs";
 import { lookAtPictures, watchCanvases } from "./screen-pictures.mjs";
 import { startServer } from "./server.mjs";
+import { tapAt, touchEvent } from "./touch.mjs";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -348,6 +349,14 @@ export function send(method, params = {}, ms = 30000) {
   });
   ws.send(JSON.stringify({ id, method, params }));
   return within(answer, ms, method).finally(() => pending.delete(id));
+}
+
+/** A touch event with these fingers down, [x, y] each. */
+export const touchAt = (type, points) => touchEvent(send, type, points);
+/** A tap, short however busy the computer is; then `ms` of rest. */
+export async function tap(x, y, ms = 0) {
+  await tapAt(send, x, y);
+  if (ms > 0) await sleep(ms);
 }
 
 export async function evaluate(expression) {

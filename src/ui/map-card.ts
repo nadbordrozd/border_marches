@@ -22,7 +22,9 @@ import {
   fortLevel,
   heroStats,
   readsHeroes,
-  inLead,
+  DIG_WORDS,
+  dugHoles,
+  leadCells,
   markedCells,
   openLeads,
   maxMana,
@@ -948,14 +950,18 @@ function buriedWords(
 ): string | null {
   if (markedCells(state, player).some((c) => c[0] === x && c[1] === y))
     return "Something is buried here: stand on this cell and dig.";
-  // A tale of one cell is of a thing that lies there for all to see.
-  const lead = openLeads(state, player).find(
-    (l) => l.w * l.h > 1 && inLead(l, x, y),
+  const hole = dugHoles(state, player).find((c) => c[0] === x && c[1] === y);
+  if (hole !== undefined)
+    return hole[2] === undefined
+      ? "You dug here."
+      : `You dug here: the ground was ${DIG_WORDS[hole[2]]}.`;
+  const lead = openLeads(state, player).find((l) =>
+    leadCells(state, l).some((c) => c[0] === x && c[1] === y),
   );
-  if (lead === undefined) return null;
-  return lead.holes?.some((c) => c[0] === x && c[1] === y) === true
-    ? "You dug here and found nothing."
-    : "Something is buried somewhere in this ring.";
+  // A tale of one cell is of a thing that lies there for all to see.
+  return lead === undefined || lead.w * lead.h === 1
+    ? null
+    : "A treasure may be buried here: dig, and the hole tells how near it is.";
 }
 
 function cellCard(

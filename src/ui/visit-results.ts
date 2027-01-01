@@ -24,6 +24,7 @@ import { MAP_SPELLS } from "../data/map-spells.ts";
 import { OBJECT_TYPES, type Prize } from "../data/objectTypes.ts";
 import { SKILL_IDS, findSkill } from "../data/skills.ts";
 import { listWords } from "./format.ts";
+import { DIG_WORDS } from "../core/game/leads.ts";
 import { rankForTier } from "./guild-learning.ts";
 import { objectPictureKey } from "./map-card.ts";
 
@@ -461,12 +462,19 @@ export function siteResult(
   const auroraRank = /rank (\d)/.exec(text)?.[1];
   if (note === null && aurora !== undefined && auroraRank !== undefined)
     note = aurora.ranks[Number(auroraRank) - 1]?.text ?? null;
-  if (area !== null)
+  // A quest's target can be shown on the map too, and needs no more words.
+  const tale = /^(roadside-inn|message-in-a-bottle)$/.test(
+    objectTypeOf(obj) ?? "",
+  );
+  const shovel = [...(hero?.backpack ?? []), ...(hero?.worn ?? [])].includes(
+    "collapsible-shovel",
+  );
+  if (area !== null && tale)
     note =
       // A Message in a Bottle may point at a Marvel piece's cell (bzc.151).
       area.w === 1 && area.h === 1
         ? "It is ringed on your map: walk up next to it to take the piece."
-        : "The place is ringed on your map until somebody digs it up. Digging takes a hero's whole day.";
+        : `${shovel ? "Digging" : "A day's digging"} in the red ring finds it, or tells how near it is.`;
   return {
     show,
     title,
@@ -512,12 +520,37 @@ export function areaCells(a: VisitArea): Array<{ x: number; y: number }> {
   return out;
 }
 
-/** A dig's result: plain finds float; nothing, the Keystone or an artifact is a dialog. */
-export function digResult(found: string | null): VisitResult {
+/**
+ * What a hole in vain says of the treasure a tale speaks of. `left`: in how
+ * many places it can still be; the last one is marked with a cross.
+ */
+export function groundWords(near: number, left?: number): string {
+  return left === 1
+    ? "Nothing here, but now you know the place!"
+    : `Nothing here, ${near < 3 ? "but" : "and"} the ground is ${DIG_WORDS[near]}.`;
+}
+
+/**
+ * A dig's result: plain finds float, and so does a hole that tells how near
+ * the treasure is (`near`), to leave the map in sight; nothing at all, the
+ * Keystone or an artifact is a dialog.
+ */
+export function digResult(
+  found: string | null,
+  near?: number,
+  left?: number,
+): VisitResult {
   const text =
-    found === null ? "You dig, and find nothing." : `Dug up: ${found}!`;
-  const show: VisitShow =
-    found !== null && isPlainPrize(found) ? "float" : "dialog";
+    found !== null
+      ? `Dug up: ${found}!`
+      : near === undefined
+        ? "You dig, and find nothing."
+        : groundWords(near, left);
+  const show: VisitShow = (
+    found === null ? near !== undefined : isPlainPrize(found)
+  )
+    ? "float"
+    : "dialog";
   return {
     show,
     title: "Digging",

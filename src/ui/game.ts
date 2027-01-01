@@ -21,6 +21,7 @@ import {
   applyBattleResult,
   voidPendingBattle,
   digHere,
+  dugHoles,
   equip,
   objectTypeOf,
   useSite,
@@ -37,7 +38,9 @@ import {
   inSight,
   levelUpOffer,
   markedCells,
+  leadCells,
   openLeads,
+  solvedCells,
   treasureSpot,
   maxMana,
   moveHeroAlong,
@@ -1340,7 +1343,16 @@ class GameScreen {
   private syncMarks(): void {
     const cells = markedCells(this.state, this.human);
     this.view.setMarks(cells.map(([x, y]) => ({ x, y })));
-    this.view.setLeads(openLeads(this.state, this.human));
+    this.view.setLeads(
+      openLeads(this.state, this.human).map((l) => ({
+        id: l.objectId,
+        cells: leadCells(this.state, l),
+        // One cell told is of a thing that lies there for all to see.
+        sure: l.w * l.h === 1,
+      })),
+      dugHoles(this.state, this.human),
+      reducedMotion(),
+    );
     const known = this.knownMarks;
     this.knownMarks = new Set(cells.map(([x, y]) => `${x},${y}`));
     if (known === null) return;
@@ -1349,6 +1361,13 @@ class GameScreen {
     // The treasure map says it itself, and shows the way.
     const key = treasureSpot(this.state, this.human);
     if (key?.[0] === fresh[0] && key[1] === fresh[1]) return;
+    // So does the last hole of a hunt, or the tale that ends it.
+    if (
+      solvedCells(this.state, this.human).some(
+        ([x, y]) => x === fresh[0] && y === fresh[1],
+      )
+    )
+      return;
     toast("A buried cache is marked with a red cross. Dig there to find it.");
     void this.view.glideTo(fresh[0], fresh[1], reducedMotion());
   }
@@ -2198,7 +2217,7 @@ class GameScreen {
             // What turns up opens after the spade.
             if (e.found !== null) playSound("site.treasure", { delay: 0.3 });
           }
-          this.present(digResult(e.found), e.heroId);
+          this.present(digResult(e.found, e.near, e.left), e.heroId);
           break;
         case "hero-freed":
           // The prison's own line says who joins, in a dialog.

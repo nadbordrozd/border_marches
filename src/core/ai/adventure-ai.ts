@@ -143,6 +143,7 @@ import {
   waystoneExits,
 } from "./reach.ts";
 import { harbourPlan, shipsToScuttle } from "./naval-ai.ts";
+import { digTargets } from "../game/leads.ts";
 import { gateOpen, inSanctuary, playerListed } from "../game/site-state.ts";
 import { slotFor } from "../game/state.ts";
 import {
@@ -4766,7 +4767,8 @@ export class AdventureAi implements PlayerController {
 
   /**
    * Cells where this player knows something is buried: its Dowse marks
-   * and, once every obelisk is seen, the Keystone's cell.
+   * and, once every obelisk is seen, the Keystone's cell; and where a good
+   * digger digs next in the land a tale speaks of (bead bzc.325.3).
    */
   private digSpots(state: GameState, player: number): Array<[number, number]> {
     const spots: Array<[number, number]> = [
@@ -4778,7 +4780,10 @@ export class AdventureAi implements PlayerController {
       const key = cells[cells.length - 1];
       if (key !== undefined) spots.push(key);
     }
-    return spots.filter(([x, y]) => diggable(state, x, y));
+    return [
+      ...spots.filter(([x, y]) => diggable(state, x, y)),
+      ...digTargets(state, player),
+    ];
   }
 
   /**

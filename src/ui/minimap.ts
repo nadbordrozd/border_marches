@@ -10,8 +10,8 @@
  * pure (unit-tested); {@link Minimap} draws them.
  */
 import { markedCells } from "../core/game/artifacts.ts";
-import { openLeads } from "../core/game/leads.ts";
-import type { MapArea } from "../core/game/places.ts";
+import { leadCells, openLeads } from "../core/game/leads.ts";
+import { boxOf, type MapArea } from "../core/game/places.ts";
 import type { GameState } from "../core/game/types.ts";
 import type { Terrain } from "../core/map/types.ts";
 import { reefCells } from "../render/map/reefs.ts";
@@ -323,7 +323,7 @@ export class Minimap {
         w: 1,
         h: 1,
       })),
-      leads: openLeads(state, player),
+      leads: openLeads(state, player).map((l) => boxOf(leadCells(state, l))),
     };
     this.fitBacking();
     this.draw();

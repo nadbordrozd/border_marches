@@ -176,14 +176,14 @@ with the artifact's icon. A hero with a full backpack leaves it sealed.
 
 ### 3.8 Services (6)
 
-| Object                           | Footprint | Visit rule                                                                                                                                        | Reset                               | Reward         | Value | Terrain   | Weight                                                |
-| -------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | -------------- | ----- | --------- | ----------------------------------------------------- |
-| **Trading Post**                 | 2x2       | Trades resources at the marketplace rates of ECONOMY 7.                                                                                           | Each visit                          | Trade          | 0     | Any       | 2                                                     |
-| **Tollhouse**                    | 2x2       | Sells 3 seeded artifacts, consumables or scrolls at value; buys artifacts and scrolls at half value and creatures at half their hire cost.        | Stock redrawn on day 1 of each week | Trade          | 0     | Any       | 3                                                     |
-| **Drill Yard**                   | 2x2       | Sells the Drill of a creature in the hero's army, as its player's flag, for twice the Drill building's gold (ECONOMY 6.3).                        | Each visit                          | Drills         | 0     | Any       | 3 in middle and town zones; 1 per map (S, M), 1-2 (L) |
-| **Curse-Lifter's Shrine**        | 1x1       | Lifts one worn cursed artifact for 1000 gold and 2 essence (RULES_V2 4.3).                                                                        | Each visit                          | A curse lifted | 0     | Any       | 2                                                     |
-| **Roadside Inn** (stretch)       | 2x2       | Sells one seeded rumour for 250 gold: the 5x5 area of a buried cache, the contents of a named sealed box or vault, or the cell of a Marvel piece. | A new rumour on day 1 of each week  | A rumour       | 0     | Any       | 2                                                     |
-| **Altar of Sacrifice** (stretch) | 1x1       | The hero gives up creatures for XP equal to their total HP, or an artifact for XP equal to half its value.                                        | Each visit                          | XP             | 0     | Wasteland | 1                                                     |
+| Object                           | Footprint | Visit rule                                                                                                                                 | Reset                               | Reward         | Value | Terrain   | Weight                                                |
+| -------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- | -------------- | ----- | --------- | ----------------------------------------------------- |
+| **Trading Post**                 | 2x2       | Trades resources at the marketplace rates of ECONOMY 7.                                                                                    | Each visit                          | Trade          | 0     | Any       | 2                                                     |
+| **Tollhouse**                    | 2x2       | Sells 3 seeded artifacts, consumables or scrolls at value; buys artifacts and scrolls at half value and creatures at half their hire cost. | Stock redrawn on day 1 of each week | Trade          | 0     | Any       | 3                                                     |
+| **Drill Yard**                   | 2x2       | Sells the Drill of a creature in the hero's army, as its player's flag, for twice the Drill building's gold (ECONOMY 6.3).                 | Each visit                          | Drills         | 0     | Any       | 3 in middle and town zones; 1 per map (S, M), 1-2 (L) |
+| **Curse-Lifter's Shrine**        | 1x1       | Lifts one worn cursed artifact for 1000 gold and 2 essence (RULES_V2 4.3).                                                                 | Each visit                          | A curse lifted | 0     | Any       | 2                                                     |
+| **Roadside Inn** (stretch)       | 2x2       | Sells one seeded rumour for 250 gold: the 5x5 area of a buried cache the player has not heard of. With none left it sells nothing.         | A new rumour on day 1 of each week  | A rumour       | 0     | Any       | 2                                                     |
+| **Altar of Sacrifice** (stretch) | 1x1       | The hero gives up creatures for XP equal to their total HP, or an artifact for XP equal to half its value.                                 | Each visit                          | XP             | 0     | Wasteland | 1                                                     |
 
 ### 3.9 Teleports (3)
 
@@ -354,9 +354,34 @@ places, not coordinates: "just south of Oathmere, by the lake"
 (`src/core/game/places.ts`). They name only towns the player knows and land
 it has seen or the tale itself uncovers, and every word is true of the map.
 What was told stays on the map and the minimap as a dashed red ring
-(`src/core/game/leads.ts`) until the thing is dug up; holes dug there in
-vain show, and a second tale of the same thing narrows the ring to the land
-both speak of.
+(`src/core/game/leads.ts`) until the thing is dug up; a second tale of the
+same thing narrows the ring to the land both speak of. Quests, waystones and
+docks speak of places in the same words.
+
+**The hunt** (bead bzc.325.3). The treasure may lie anywhere in the 5x5 area,
+every cell as likely as another. A hole dug there in vain says how near it is,
+and the ring shrinks to the cells that still fit: ground that can be dug, at
+the distance every hole told of. With one cell left a red cross marks it. The
+holes stay on the map, with flames or frost in them.
+
+| Ground      | In the hole    | Squared distance | That is                           |
+| ----------- | -------------- | ---------------- | --------------------------------- |
+| Burning hot | three flames   | 1                | beside it                         |
+| Hot         | two flames     | 2                | corner to corner                  |
+| Warm        | one flame      | up to 5          | two cells off, or a knight's move |
+| Cool        | one crystal    | up to 10         | about three cells                 |
+| Cold        | two crystals   | up to 16         | about four cells                  |
+| Ice cold    | three crystals | more             | farther                           |
+
+Three digs at most find it with good play, always digging inside the ring.
+Three words could not do that: they tell at most 13 cells apart in three digs,
+and there are 25. The six bands do it for all 2^25 - 1 ways in which water,
+things and the map's edge can take cells away
+(`tests/core/game/digging.test.ts`). On open ground, digging at random inside the ring takes
+2.8 digs on average and never more than five. The first dig matters most:
+the middle of the ring is a poor one, the middle of a side a good one.
+Computer players get the same answers and dig where three are enough
+(`digTargets`).
 
 ## 5. Quests and rewards
 

@@ -203,6 +203,33 @@ describe("areas and digs", () => {
     expect(digResult(null).note).toMatch(/whole day/);
     expect(digResult("The Keystone").show).toBe("dialog");
   });
+
+  it("a hole on a hunt says how near the treasure is, over the map", () => {
+    const said = [0, 1, 2, 3, 4, 5].map((near) => digResult(null, near, 4));
+    expect(said.map((r) => r.show)).toEqual(Array(6).fill("float"));
+    expect(said.map((r) => r.text)).toEqual([
+      "Nothing here, but the ground is burning hot.",
+      "Nothing here, but the ground is hot.",
+      "Nothing here, but the ground is warm.",
+      "Nothing here, and the ground is cool.",
+      "Nothing here, and the ground is cold.",
+      "Nothing here, and the ground is ice cold.",
+    ]);
+    expect(digResult(null, 1, 1).text).toMatch(/now you know the place/);
+  });
+
+  it("a quest's target can be shown on the map, without a tale's note", () => {
+    const seer = site("seer", "seer-hut", 1, 1, {
+      quest: { kind: "visit", object: "mill" },
+      reward: { gold: 1000 },
+    });
+    const s = beside(seer, [site("mill", "windmill", 4, 1)]);
+    const { state, events } = ok(moveHeroAlong(s, "hero-0", [{ x: 1, y: 1 }]));
+    const r = presented(state, seer, events);
+    expect(r.area).toEqual({ x: 4, y: 1, w: 1, h: 1 });
+    expect(r.note).toBeNull();
+    expect(r.sentence).not.toMatch(/\(\d/);
+  });
 });
 
 describe("artifacts taken in a battle", () => {

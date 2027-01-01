@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  describeObject,
   digHere,
   markedCells,
   moveHeroAlong,
@@ -13,6 +14,7 @@ import {
   puzzleCells,
   treasureSpot,
   useSite,
+  whereIs,
   type GameState,
   type MapArea,
 } from "../../../src/core/game/index.ts";
@@ -31,7 +33,16 @@ const MAPS = [
   "saltglass-isles",
 ];
 
+const built = new Map<string, GameState>();
+
+/** A new game on a named map; each test gets a copy of its own. */
 function gameNamed(id: string): GameState {
+  const game = built.get(id) ?? newNamedGame(id);
+  built.set(id, game);
+  return structuredClone(game);
+}
+
+function newNamedGame(id: string): GameState {
   const def = NAMED_MAPS.find((d) => d.id === id);
   if (def === undefined) throw new Error(`no map ${id}`);
   return newGame(buildNamedMap(def), {
@@ -215,6 +226,59 @@ describe.each(MAPS)("a rumour on %s", (id) => {
   });
 });
 
+describe.each(MAPS)("the words of %s", (id) => {
+  it("name no map coordinates, and quests tell the truth", () => {
+    const s = gameNamed(id);
+    const told = (state: GameState): string[] =>
+      state.map.objects
+        .filter((o) => o.data["type"] !== undefined)
+        .flatMap((o) => describeObject(state, 0, o));
+    const all = structuredClone(s);
+    all.players[0]!.explored.fill(true);
+    for (const text of [...told(s), ...told(all)])
+      expect(text).not.toMatch(/\(\d+, ?\d+\)/);
+    let asked = 0;
+    for (const o of all.map.objects) {
+      const q = o.data["quest"] as Record<string, unknown> | undefined;
+      const goal = all.map.objects.find(
+        (t) => t.id === (q?.["monster"] ?? q?.["object"]),
+      );
+      if (goal === undefined) continue;
+      asked++;
+      const where = whereIs(all, 0, goal);
+      expect(describeObject(all, 0, o).join(" ")).toContain(where);
+      expectTrue(all, { x: goal.x, y: goal.y, w: 1, h: 1 }, where);
+    }
+    if (id === "hourglass-marches") expect(asked).toBeGreaterThan(0);
+  });
+});
+
+describe("land nobody has seen", () => {
+  it("is placed, but nothing is said of what lies there", () => {
+    const s = gameOn(field(30, 9), []);
+    s.players[0]!.explored.fill(false);
+    expect(placeWords(s, 0, { x: 28, y: 4, w: 1, h: 1 })).toMatch(
+      /^[a-z -]+(of [A-Z]\w+)?$/,
+    );
+  });
+
+  it("a thing is not told to be near itself", () => {
+    const mill = {
+      id: "mill",
+      kind: "site" as const,
+      x: 5,
+      y: 4,
+      footprint: { w: 1, h: 1 },
+      blocked: [],
+      data: { type: "windmill" },
+    };
+    const s = gameOn(field(12, 9), [mill]);
+    s.players[0]!.explored.fill(true);
+    expect(whereIs(s, 0, mill)).not.toMatch(/Windmill/);
+    expect(placeWords(s, 0, { x: 5, y: 4, w: 1, h: 1 })).toMatch(/Windmill/);
+  });
+});
+
 describe("leads", () => {
   const buried = (x: number, y: number): MapObject => ({
     id: "cache",
@@ -241,7 +305,8 @@ describe("leads", () => {
     digInVain(s, 0, 4, 4);
     digInVain(s, 0, 4, 4);
     digInVain(s, 0, 0, 0);
-    expect(openLeads(s, 0)[0]!.holes).toEqual([[4, 4]]);
+    // Beside the thing: burning hot (digging.test.ts).
+    expect(openLeads(s, 0)[0]!.holes).toEqual([[4, 4, 0]]);
   });
 
   it("goes away once the thing is dug up", () => {

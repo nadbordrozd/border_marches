@@ -78,7 +78,9 @@ interface Press {
 /**
  * A long press: down, then `due(now)` once LONG_PRESS_MS have passed with
  * the finger still (moves within TOUCH_SLOP_PX). It fires once; the caller
- * then opens the card and eats the release.
+ * then opens the card and eats the release. The times are those of the touch
+ * events themselves (`timeStamp`), not of their handlers: a slow page hears
+ * of a finger late, and a tap must stay a tap there (bead bzc.325.3).
  */
 export class LongPress {
   private press: Press | null = null;

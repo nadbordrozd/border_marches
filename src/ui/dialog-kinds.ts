@@ -802,7 +802,9 @@ export function resultDialog(result: VisitResult): Promise<ResultChoice> {
     picture: key === null ? null : pictureView(dialogPicture(key)),
     // A place told in words: "by the sea" is no game term.
     sentence:
-      result.area === null ? rulesText(result.sentence) : result.sentence,
+      result.area === null || result.note === null
+        ? rulesText(result.sentence)
+        : result.sentence,
     ...(icons !== null ? { body: icons } : {}),
     consequence: result.note,
     buttons,

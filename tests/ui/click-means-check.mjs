@@ -31,6 +31,7 @@ import {
   setSize,
   shot,
   sleep,
+  tap,
   waitFor,
 } from "./harness.mjs";
 
@@ -57,16 +58,8 @@ async function point(p) {
   await sleep(120);
 }
 async function press({ x, y }) {
-  if (TOUCH) {
-    await send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [{ x, y }],
-    });
-    await send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    });
-  } else
+  if (TOUCH) await tap(x, y);
+  else
     for (const type of ["mousePressed", "mouseReleased"])
       await send("Input.dispatchMouseEvent", {
         type,

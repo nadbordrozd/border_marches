@@ -10,9 +10,12 @@
 //  - the first obelisk opens the map with one piece; P opens it again with
 //    half of them, and the last obelisk makes it whole, with its cross;
 //  - "Show on map" goes to the cross on the adventure map;
-//  - a rumour names a place, not coordinates, and leaves a ring.
+//  - a rumour names a place, not coordinates, and leaves a ring;
+//  - a hunt (bead bzc.325.3): each hole says how near the treasure is and
+//    the ring shrinks, and the third dig at most finds it.
 //
-// The words themselves: tests/core/game/places.test.ts.
+// The words themselves: tests/core/game/places.test.ts; that three digs are
+// always enough: tests/core/game/digging.test.ts.
 import {
   TOUCH,
   check as fails,
@@ -24,6 +27,7 @@ import {
   note,
   openMenu,
   pressContinue,
+  quiet,
   run,
   setSize,
   shot,
@@ -39,9 +43,10 @@ const words = (selector) =>
 
 /**
  * A new game on `map`: `seen` obelisks visited, the hero beside the next
- * one (or an inn, `inn`; `holes`: beside land dug in vain), no guards. Returns where that stands.
+ * one (or an inn, `inn`), no guards. `hunt`: told of a treasure in the
+ * openest land near the hero, who has a shovel. Returns where that stands.
  */
-const fixture = (map, seen, inn = false, holes = false) => `(async () => {
+const fixture = (map, seen, inn = false, hunt = false) => `(async () => {
   const { newGame } = await import('/src/core/game/index.ts');
   const { buildNamedMap, NAMED_MAPS } = await import('/src/core/map/named.ts');
   const { saveGame } = await import('/src/ui/save.ts');
@@ -68,25 +73,43 @@ const fixture = (map, seen, inn = false, holes = false) => `(async () => {
     const at = [1, 2, 3].flatMap((r) => [[r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, r]]).map(([dx, dy]) => [h.x + dx, h.y + dy]).find(([x, y]) => open(x, y));
     goal = { id: 't-inn', kind: 'site', x: at[0], y: at[1], footprint: { w: 1, h: 1 }, blocked: [], data: { type: 'roadside-inn' } };
     s.map.objects.push(goal);
-    // An older tale of the land beside the hero, with two holes dug there.
-    const cache = s.map.objects.find((o) => o.data.type === 'buried-cache');
-    const holes = [];
-    for (let y = h.y + 2; y < h.y + 7; y++)
-      for (let x = h.x - 2; x < h.x + 3; x++)
-        if (holes.length < 2 && open(x, y) && (x + y) % 3 === 0) holes.push([x, y]);
-    if (${holes}) s.players[0].leads = [{ objectId: cache.id, x: h.x - 2, y: h.y + 2, w: 5, h: 5, holes }];
   } else if (goal !== null) {
     const at = [[0, 1], [1, 1], [-1, 1], [1, 0], [-1, 0], [0, -1]].map(([dx, dy]) => [goal.x + dx, goal.y + dy]).find(([x, y]) => open(x, y));
     h.x = at[0]; h.y = at[1];
   }
   const { revealDisc } = await import('/src/core/game/state.ts');
   revealDisc(s.map, s.players[0].explored, h.x, h.y, 7);
+  if (${hunt}) {
+    const { bestDig, leadCells } = await import('/src/core/game/leads.ts');
+    const cache = s.map.objects.find((o) => o.data.type === 'buried-cache');
+    let best = null;
+    for (let y = h.y - 6; y <= h.y + 3; y++)
+      for (let x = h.x - 7; x <= h.x + 3; x++) {
+        const lead = { objectId: cache.id, x, y, w: 5, h: 5 };
+        const cells = leadCells(s, lead);
+        if (cells.length > (best?.cells.length ?? 0)) best = { lead, cells };
+      }
+    // Where the good digger needs all three digs.
+    const digs = ([x, y]) => {
+      cache.x = x; cache.y = y;
+      const holes = [];
+      for (;;) {
+        const { at } = bestDig(leadCells(s, { ...best.lead, holes }));
+        if (at[0] === x && at[1] === y) return holes.length + 1;
+        const d = (at[0] - x) ** 2 + (at[1] - y) ** 2;
+        holes.push([at[0], at[1], [1, 2, 5, 10, 16].filter((far) => d > far).length]);
+      }
+    };
+    [cache.x, cache.y] = best.cells.find((c) => digs(c) === 3);
+    s.players[0].leads = [best.lead];
+    h.backpack.push('collapsible-shovel');
+  }
   return saveGame(localStorage, s) ? { x: goal?.x, y: goal?.y, of: obelisks.length } : null;
 })()`;
 
-async function begin(map, seen, inn, holes) {
+async function begin(map, seen, inn, hunt) {
   await openMenu();
-  const at = await evaluate(fixture(map, seen, inn, holes));
+  const at = await evaluate(fixture(map, seen, inn, hunt));
   if (at === null) throw new Error("the game could not be saved");
   await openMenu();
   await pressContinue();
@@ -179,7 +202,49 @@ await run("treasure-check", async (sizes) => {
     await new Promise((r) => setTimeout(r, 7000));
     await idle();
     await shot("rumour-map");
-    await begin("keepers-toll", 0, true, true);
-    await shot("rumour-holes");
+
+    // The hunt: dig where the holes point to, three times at most.
+    await begin("keepers-toll", 0, false, true);
+    await quiet();
+    await shot("hunt-0-told");
+    let digs = 0;
+    let places = Infinity;
+    for (;;) {
+      const [x, y] = await evaluate(
+        `(async () => (await import('/src/core/game/index.ts')).digTargets(window.__bmGame.state(), 0)[0])()`,
+      );
+      await stepOn({ x, y });
+      await waitFor(
+        `(() => { const h = window.__bmGame.state().heroes.find((h) => h.id === window.__bmGame.selectedHero()); return h.x === ${x} && h.y === ${y}; })()`,
+        "the hero to get there",
+      );
+      await idle();
+      digs++;
+      await shot(`hunt-${digs}-before`);
+      if (TOUCH) await clickText(".gm-side button", "Dig");
+      else await key("g");
+      await new Promise((r) => setTimeout(r, 350));
+      const said = await words(".gm-float");
+      await shot(`hunt-${digs}-dug`, { audit: false });
+      const left = await evaluate(
+        `(async () => { const { leadCells } = await import('/src/core/game/index.ts'); const s = window.__bmGame.state(); const l = s.players[0].leads[0]; return s.collected.includes(l.objectId) ? 0 : leadCells(s, l).length; })()`,
+      );
+      note(`dig ${digs}: ${said} (${left} places left)`);
+      check(left < places, `dig ${digs}: the ring shrinks`);
+      places = left;
+      if (left === 0) break;
+      check(
+        /^Nothing here, /.test(said) && !/\d/.test(said),
+        `dig ${digs}: the hole says how near`,
+      );
+      await quiet();
+      await shot(`hunt-${digs}-after`);
+      if (digs === 3) break;
+    }
+    check(places === 0 && digs <= 3, `the treasure after ${digs} digs`);
+    // The find's window stays open: its opening is over in a second.
+    await waitFor("window.__bmGame.busy()", "the find's window");
+    await new Promise((r) => setTimeout(r, 1000));
+    await shot("hunt-found", { audit: false });
   }
 });

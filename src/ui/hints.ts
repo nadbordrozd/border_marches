@@ -8,7 +8,9 @@ import {
   buildStatus,
   dailyMaxOf,
   digHere,
+  leadCells,
   markedCells,
+  openLeads,
   townIncome,
 } from "../core/game/index.ts";
 import type { GameState, HeroState, Path } from "../core/game/index.ts";
@@ -324,20 +326,29 @@ export function endTurnWarnings(
   return out;
 }
 
-/** What to do for a hero who stands on a cross of the map, else null. */
+/**
+ * What to do for a hero who stands on a cross of the map, or where the
+ * treasure of a tale may lie, else null.
+ */
 function digHint(
   state: GameState,
   player: number,
   hero: HeroState,
 ): string | null {
-  if (
-    !markedCells(state, player).some(([x, y]) => x === hero.x && y === hero.y)
-  )
-    return null;
+  const here = (c: readonly [number, number]): boolean =>
+    c[0] === hero.x && c[1] === hero.y;
+  const what = markedCells(state, player).some(here)
+    ? "Something lies buried right here."
+    : openLeads(state, player).some(
+          (l) => l.w * l.h > 1 && leadCells(state, l).some(here),
+        )
+      ? "The treasure may lie right here."
+      : null;
+  if (what === null) return null;
   return digHere(state, hero.id).ok
-    ? "Something lies buried right here. Press G to dig."
+    ? `${what} Press G to dig.`
     : hero.mp < hero.maxMp
-      ? "Something lies buried right here. Rest, and dig tomorrow (G)."
+      ? `${what} Rest, and dig tomorrow (G).`
       : null;
 }
 

@@ -19,6 +19,7 @@ import type { MapObject } from "../map/types.ts";
 import { mutableStore } from "../magic/hero.ts";
 import { backpackSize, scrollCaseSize } from "./effects.ts";
 import { fightValue } from "./progression.ts";
+import { solvedCells } from "./leads.ts";
 import { digHere, treasureSpot } from "./sites.ts";
 import { slotBarred } from "./hero.ts";
 import { holdsUnspentPage, unspentPageChoices } from "./battle-profile.ts";
@@ -423,7 +424,8 @@ function stillBuried(state: GameState, o: MapObject): boolean {
 
 /**
  * The cells a player has marked (Dowse, the Dog-Eared Map, a whole treasure
- * map) where something still lies buried: the map draws a cross on each.
+ * map, a rumour's hunt with one place left) where something still lies
+ * buried: the map draws a cross on each.
  */
 export function markedCells(
   state: GameState,
@@ -435,9 +437,13 @@ export function markedCells(
     ),
   );
   const key = treasureSpot(state, player);
-  return key === null || marks.some(([x, y]) => x === key[0] && y === key[1])
-    ? marks
-    : [...marks, key];
+  const out = [...marks];
+  for (const c of [
+    ...(key === null ? [] : [key]),
+    ...solvedCells(state, player),
+  ])
+    if (!out.some(([x, y]) => x === c[0] && y === c[1])) out.push(c);
+  return out;
 }
 
 /**

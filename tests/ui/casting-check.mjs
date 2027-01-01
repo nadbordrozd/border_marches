@@ -47,6 +47,7 @@ import {
   shot as look,
   skip as skipped,
   sleep,
+  tap as tapFor,
   waitFor,
 } from "./harness.mjs";
 
@@ -93,24 +94,7 @@ const go = async (search) => {
 };
 
 // ------------------------------------------------------------- input
-const touchAt = (type, points) =>
-  send("Input.dispatchTouchEvent", {
-    type,
-    touchPoints: points.map(([x, y], i) => ({
-      x: Math.round(x),
-      y: Math.round(y),
-      id: i + 1,
-      radiusX: 4,
-      radiusY: 4,
-      force: 1,
-    })),
-  });
-async function tap(x, y, ms = 450) {
-  await touchAt("touchStart", [[x, y]]);
-  await sleep(60);
-  await touchAt("touchEnd", []);
-  await sleep(ms);
-}
+const tap = (x, y, ms = 450) => tapFor(x, y, ms);
 async function mouseMove(x, y, ms = 350) {
   await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
   await sleep(ms);

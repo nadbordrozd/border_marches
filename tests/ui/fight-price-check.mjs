@@ -27,6 +27,7 @@ import {
   shot,
   skip,
   waitFor,
+  tap,
 } from "./harness.mjs";
 
 const CARD = "#gm-tip.gm-tip-on .gm-fight, #gm-tip-pin.gm-tip-on .gm-fight";
@@ -88,14 +89,8 @@ const FIXTURE = `(async () => {
 /** Moves the mouse to a cell (a finger taps it). */
 async function point(at) {
   const p = await game(`cellToClient(${at.x}, ${at.y})`);
-  if (TOUCH) {
-    const touchPoints = [{ x: p.x, y: p.y }];
-    await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints });
-    await send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    });
-  } else
+  if (TOUCH) await tap(p.x, p.y);
+  else
     await send("Input.dispatchMouseEvent", {
       type: "mouseMoved",
       x: p.x,

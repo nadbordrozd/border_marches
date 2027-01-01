@@ -716,7 +716,7 @@ describe("services and teleports", () => {
     ]);
     const ow = s.map.objects.find((o) => o.id === "ow")!;
     expect(objectValueFor(s, 0, ow)).toBe(0);
-    expect(describeObject(s, 0, ow)[1]).toMatch(/exit is at \(6, 1\)/);
+    expect(describeObject(s, 0, ow)[1]).toMatch(/Its exit is in the far east/);
     const a = step(s, 1, 0);
     expect([hero(a.state).x, hero(a.state).y]).toEqual([6, 1]);
     expect(a.events).toContainEqual({

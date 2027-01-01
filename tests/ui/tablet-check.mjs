@@ -70,6 +70,8 @@ import {
   setSize,
   shot,
   sleep,
+  tap as tapFor,
+  touchAt,
   waitFor,
 } from "./harness.mjs";
 
@@ -90,24 +92,7 @@ async function emulate(w, h, touch) {
 }
 
 // ------------------------------------------------------------- input
-const touchAt = (type, points) =>
-  send("Input.dispatchTouchEvent", {
-    type,
-    touchPoints: points.map(([x, y], i) => ({
-      x: Math.round(x),
-      y: Math.round(y),
-      id: i + 1,
-      radiusX: 4,
-      radiusY: 4,
-      force: 1,
-    })),
-  });
-async function tap(x, y, ms = 350) {
-  await touchAt("touchStart", [[x, y]]);
-  await sleep(60);
-  await touchAt("touchEnd", []);
-  await sleep(ms);
-}
+const tap = (x, y, ms = 350) => tapFor(x, y, ms);
 async function longPress(x, y, ms = 400) {
   await touchAt("touchStart", [[x, y]]);
   await sleep(750);

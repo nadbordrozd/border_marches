@@ -168,8 +168,14 @@ import {
   shipLook,
   type ShipSprite,
 } from "./ship-art";
-import { drawLeads } from "./lead-marks";
-import type { LeadMark } from "./lead-marks";
+import {
+  LEAD_FADE_MS,
+  drawHoles,
+  drawLeadFade,
+  drawLeads,
+  ruledOut,
+} from "./lead-marks";
+import type { HoleMark, LeadFade, LeadMark } from "./lead-marks";
 import type { FightTone, PathMarker } from "./path-markers";
 import { planTerrain } from "./terrain-plan";
 import type { WorldRect } from "./terrain-plan";
@@ -315,13 +321,24 @@ export interface MapView {
   setTargetCells(cells: readonly Cell[] | null): void;
   /** Marked cells (buried caches): a red cross on each, over the fog too. */
   setMarks(cells: readonly Cell[]): void;
-  /** Land that a tale of buried things speaks of (lead-marks.ts). */
-  setLeads(leads: readonly LeadMark[]): void;
+  /**
+   * Where the things tales speak of can still be, and the holes dug for them
+   * (lead-marks.ts). Places that a new hole rules out fade away, unless
+   * `still`.
+   */
+  setLeads(
+    leads: readonly LeadMark[],
+    holes?: readonly HoleMark[],
+    still?: boolean,
+  ): void;
   /**
    * The land of an area as it is drawn, 80 px to a cell, without fog,
    * heroes or flags and with only these objects on it: for the treasure map.
    */
-  drawLand(area: LeadMark, objects: readonly MapObject[]): Surface;
+  drawLand(
+    area: { x: number; y: number; w: number; h: number },
+    objects: readonly MapObject[],
+  ): Surface;
   setZoom(zoom: number, anchor?: { sx: number; sy: number }): void;
   getZoom(): number;
   /** Centres the view on cell (x, y) at once (stops a glide). */
@@ -850,6 +867,8 @@ export function createMapView(
   let targets: readonly Cell[] | null = null;
   let marks: readonly Cell[] = [];
   let leads: readonly LeadMark[] = [];
+  let holes: readonly HoleMark[] = [];
+  let leadFade: LeadFade | null = null;
   let explored: Uint8Array | null = null;
 
   let layout: GroundLayout | null = null;
@@ -1998,6 +2017,7 @@ export function createMapView(
         flagRaises.size > 0 ||
         heroOffsets.size > 0 ||
         targets !== null ||
+        leadFade !== null ||
         (fadingFog !== null && now - fogFadeStart < FOG_FADE_MS);
       renderFrame();
       if (busy) requestAnimationFrame(loop);
@@ -2426,6 +2446,7 @@ export function createMapView(
     // The currents drift over the water (bead bzc.173).
     const drifting = drawCurrents(ctx, tm, vx0, vy0, vx1, vy1);
     animatedInView ||= drifting;
+    drawHoles(ctx, holes);
     // Foreground in row, column, layer order.
     // Every visible shadow first, then the sprites (bead bzc.97).
     const chipCell = selected ?? hovered;
@@ -2480,6 +2501,10 @@ export function createMapView(
         // What was in sight already stays whole; the rest fades in.
         if (fogFadeFrom !== null) putBack(fogFadeFrom);
       } else fadingFog = null;
+    }
+    if (leadFade !== null) {
+      if (now - leadFade.start > LEAD_FADE_MS) leadFade = null;
+      else drawLeadFade(ctx, leadFade, now);
     }
     drawLeads(ctx, leads);
     drawMarks(ctx);
@@ -2850,9 +2875,19 @@ export function createMapView(
       marks = [...cells];
       requestRender();
     },
-    setLeads(next) {
-      if (next.length === 0 && leads.length === 0) return;
+    setLeads(next, dug = [], still = false) {
+      if (next.length + leads.length + dug.length + holes.length === 0) return;
+      // Only a hole rules places out; another map or player only shows.
+      const fade =
+        still || dug.length !== holes.length + 1
+          ? null
+          : ruledOut(leads, next, dug, performance.now());
       leads = next;
+      holes = dug;
+      if (fade !== null) {
+        leadFade = fade;
+        animate();
+      }
       requestRender();
     },
     drawLand(area, shown) {

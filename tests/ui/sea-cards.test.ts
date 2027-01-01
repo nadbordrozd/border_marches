@@ -124,7 +124,7 @@ describe("sea object cards (bzc.151)", () => {
   it("a Whirlpool names its twin and what the hero would lose", () => {
     const c = card(world(), 8, 3);
     expect(c.title).toBe("Whirlpool");
-    expect(textOf(c)).toMatch(/Its twin is at \(12, 9\)/);
+    expect(textOf(c)).toMatch(/Its twin is in the far south, by the sea/);
     expect(textOf(c)).toMatch(/would lose \d+ /);
   });
 
