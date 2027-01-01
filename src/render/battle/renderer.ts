@@ -992,7 +992,7 @@ function drawMoreCorner(
 }
 
 /**
- * A gauge's size in the badge's lower right corner (Steam 1 to 3): white
+ * A gauge's size in the badge's lower right corner (Steam 1 to 10): white
  * on a dark tab, so it reads over the icon.
  */
 function drawBadgeSize(
@@ -1002,7 +1002,7 @@ function drawBadgeSize(
   size: number,
 ): void {
   const s = BADGE_SIZE;
-  const w = 8;
+  const w = size > 9 ? 14 : 8;
   const h = 10;
   const bx = x + s - w + 1;
   const by = y + s - h + 1;

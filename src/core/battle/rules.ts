@@ -92,6 +92,33 @@ export function adjacentStacks(
   );
 }
 
+/** The living friends of `s` next to it. */
+export function nextTo(
+  stacks: readonly BattleStack[],
+  s: BattleStack,
+): BattleStack[] {
+  return adjacentStacks(
+    stacks,
+    s.hex,
+    (x) => x.side === s.side && x.id !== s.id,
+  );
+}
+
+/**
+ * The living friends `s` stands in one huddle with: those next to it, those
+ * next to them and so on, nearest first.
+ */
+export function huddle(
+  stacks: readonly BattleStack[],
+  s: BattleStack,
+): BattleStack[] {
+  const out: BattleStack[] = [s];
+  for (const at of out)
+    for (const x of nextTo(stacks, at))
+      if (!out.some((o) => o.id === x.id)) out.push(x);
+  return out.slice(1);
+}
+
 /**
  * The nearest living stack to `hex` passing `filter`: hex distance, then
  * field order.

@@ -708,6 +708,8 @@ export interface MultiplierModifier {
   readonly percent: number;
   /** Modifiers with the same key do not stack: only the largest applies. */
   readonly stackKey?: string;
+  /** Raises the cap of the Strike's product to this (Steam past 3). */
+  readonly cap?: number;
 }
 
 /** An exact rational number. */

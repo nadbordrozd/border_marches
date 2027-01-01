@@ -189,16 +189,16 @@ Calls made while building it (bead bzc.309):
 
 ### The Deepforge (sparks, plate, big guns): built
 
-| Level | Spell              | School | What it does                                                                                          |
-| ----: | ------------------ | ------ | ----------------------------------------------------------------------------------------------------- |
-|     1 | Chain Spark        | Storm  | Deals 10 + 10 P damage to one enemy stack and half as much to one enemy stack next to it.             |
-|     1 | Plate Up           | Hush   | One of your stacks gets +4 Defense for 3 rounds.                                                      |
-|     2 | Clockwork Gunners  | Clock  | Calls Rivet Gunners worth 40 + 20 P HP to an empty hex to fight for you this battle.                  |
-|     2 | Overheat           | Storm  | One of your stacks deals 50% more damage for 3 rounds, but takes 6 + 3 P damage at each of its turns. |
-|     3 | Cannon Shot        | Storm  | Deals 60 + 22 P damage to every stack in one row, friend or foe.                                      |
-|     3 | Iron Wall          | Hush   | Puts up a wall on 3 empty hexes in a line for 3 rounds; nobody can walk through it.                   |
-|     4 | Thunderhead        | Storm  | Lightning deals 15 + 8 P damage to each of the four strongest enemy stacks.                           |
-|     5 | The Big Red Button | Storm  | Deals 20 + 14 P damage to every enemy stack and a quarter of that to your own.                        |
+| Level | Spell              | School | What it does                                                                                                          |
+| ----: | ------------------ | ------ | --------------------------------------------------------------------------------------------------------------------- |
+|     1 | Chain Spark        | Storm  | Deals 10 + 10 P damage to one enemy stack and half as much to one enemy stack next to it.                             |
+|     1 | Plate Up           | Hush   | One of your stacks gets +4 Defense for 3 rounds.                                                                      |
+|     2 | Clockwork Gunners  | Clock  | Calls Rivet Gunners worth 40 + 20 P HP to an empty hex to fight for you this battle.                                  |
+|     2 | Overheat           | Storm  | One of your stacks deals 50% more damage for 3 rounds, but takes 6 + 3 P damage at each of its turns.                 |
+|     3 | Cannon Shot        | Storm  | Deals 60 + 22 P damage to every stack in one row, friend or foe.                                                      |
+|     3 | Iron Wall          | Hush   | Puts up a wall on 3 empty hexes in a line for 3 rounds; nobody can walk through it.                                   |
+|     4 | Thunderhead        | Storm  | Lightning deals 15 + 8 P damage to each of the four strongest enemy stacks and soaks them for 3 rounds (Drenched 40). |
+|     5 | The Big Red Button | Storm  | Deals 20 + 14 P damage to every enemy stack and a quarter of that to your own.                                        |
 
 Calls made while building it (bead bzc.309):
 

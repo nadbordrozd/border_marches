@@ -40,6 +40,8 @@ is level 6, the usual one level 9.
 | You Can't Catch Me       | Vanguard 3, Onslaught 2 (Kingdom)          | Every Candy stack runs home after it attacks, and hits harder until it is hurt |
 | One Big Bite             | Onslaught 3, Drill Sergeant 2 (Nutcracker) | One stack strikes every blow of Crack!                                         |
 | While You Were Sleeping  | Horology 3, Ambush 1 (Kingdom)             | Double damage to enemies that are asleep, Dazed or Frozen                      |
+| Over the Red Line        | Bulwark 3, Riposte 2 (Deepforge)           | Steam doubles at each Defend, up to 10, and striking back keeps it             |
+| Everybody Hold Hands     | Stormcalling 3, Deep Wells 1 (Deepforge)   | What hurts a Drenched enemy hurts everyone huddled up with it as much          |
 
 **Long shots.** Beyond 8 hexes a shot does half damage
 ([RULES_V2.md](RULES_V2.md) 1.8). Marksmanship 3 lifts that, and Two at a
@@ -151,20 +153,39 @@ sticks to it; one that has slept is not put to sleep again at once; stand
 where they started and they cannot get home; one arrow and the runners' extra
 Attack is gone; keep many stacks, as Crack! breaks only one.
 
-## The other two
+## The Deepforge
+
+| Build (class)                     | Fantasy                   | Pieces                                                                                                                                              | Together   | Mighty moment                                                                                          | State |
+| --------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------ | ----- |
+| **Full Boiler** (Thane, no magic) | Sit, stoke, whistle, bang | Stoke, Steam Tanks, Ramming Speed; Bulwark, Riposte; Return in Kind, Scalding; Pocket Boiler, the Great Boiler                                      | L6 to 9    | The needle passes the red line: one ram at five times its strength, and the enemy is across the field  | now   |
+| **Bombardment** (Thane, no magic) | Why walk?                 | Mortars, Ironclads, Gyrocopters with Spotter; Marksmanship, Lookout; Red-Hot Rivets, Armour Piercing                                                | L9, week 4 | The Ironclad fires twice a turn, even with the enemy at its gun ports (Two at a Time)                  | now   |
+| **Weather Works** (Artificer)     | A storm with a crank      | Thunderhead, then Jolt, Chain Spark or Cannon Shot; Stormcalling, Deep Wells; Chain Lightning, Soaked Powder; Lightning Rod, Leaky Bucket; Downpour | L6 to 9    | The storm soaks them, and the next small bolt runs through the whole enemy line (Everybody Hold Hands) | now   |
+
+Before bead bzc.323.6 three rounds of steam were the most a boiler held and
+the first blow struck back let it all out, and nothing of the Deepforge's own
+made anyone Drenched.
+
+**A round of Steam doubles** with Over the Red Line: 1, 2, 4, 8 and at most
+10, where a blow is x 150, 200, 300, 500 and 600%. Two rounds are no better
+than before; the third and fourth are what it is for.
+
+**Tricks to find:** a stoked wall with Return in Kind strikes back at
+everyone with all its Steam, and still has it for the ram; Ramming Speed
+takes a full boiler to the enemy, and And Again! a second one; an Artificer
+who learns the red line blows off 10 Steam at once; with Two at a Time the
+Gunners' first rivets light what their second find Red-Hot; the Lightning Rod
+turns the crank every round; Hot Rivets burn what is soaked harder.
+
+**The way out:** shoot the boiler, or go round it: a stack that sits does
+nothing; Set Off blows it up; get next to the Mortars, and keep away from the
+Gyrocopters; stand apart, and the bolt stops at the gap.
+
+## The last one
 
 When they come together: the first pieces work in week 1 or 2; a build without
 magic is whole with its tier 5 creatures and mighty feat, around level 9 in
 week 4; a spell build when its level 4 and 5 spells are learnt (hero levels 6
 and 9, guild levels 4 and 5), in weeks 3 to 5.
-
-### Deepforge
-
-| Build                             | Fantasy                   | Pieces                                                                             | Mighty moment                              | State                                                 |
-| --------------------------------- | ------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------- |
-| **Full Boiler** (Thane, no magic) | Sit, stoke, whistle, bang | Stoke, Bulwark, Return in Kind, Pocket Boiler, Scalding, Ramming Speed             | Three rounds of steam in one ram           | Now; planned: a feat that lifts the Steam limit       |
-| **Bombardment** (Thane, no magic) | Why walk?                 | Mortars, Ironclad, Gyrocopter Spotter, Red-Hot Rivets, Marksmanship, Two at a Time | The Ironclad fires twice, even in melee    | Now                                                   |
-| **Weather Works** (Artificer)     | A storm with a crank      | Chain Spark, Thunderhead, Leaky Bucket, Lightning Rod, Downpour                    | One bolt runs through the whole enemy line | Planned: Chain Lightning for the faction's own spells |
 
 ### Lost World
 
@@ -226,11 +247,20 @@ and 9, guild levels 4 and 5), in weeks 3 to 5.
 | A stack raided every round from out of reach never got to act     | Defend pulls it free, and it stays free for a round |
 | Confectioner's Silver Tongue: nothing in a battle                 | Ambush                                              |
 
+**Fixed for the Deepforge (bead bzc.323.6)**
+
+| Was                                                               | Now                                                                   |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Drenched came from one guest spell, Downpour                      | Thunderhead soaks the four it strikes                                 |
+| Chain Lightning: 15 Harm, whatever the spell                      | Half of what the spell deals; scrolls and the Lightning Rod leap too  |
+| Soaked Powder: nothing the Deepforge made wet its enemies' powder | Thunderhead does                                                      |
+| Scalding: Burning of 5 for each Steam, nothing by week 4          | The same up to 4 Steam, then three and four times as much at 8 and 10 |
+| A Strike's multipliers stop at x 4, which 6 Steam reaches         | x 10 for a Strike with more than 3 Steam                              |
+
 **Still open**
 
 | What                                    | Why nobody picks it                                                             | For               |
 | --------------------------------------- | ------------------------------------------------------------------------------- | ----------------- |
-| Soaked Powder, Chain Lightning          | Only see Drenched, one guest spell                                              | Deepforge         |
 | Burr, Green Thumb                       | Only see Thorned and Mending: guest spells, the Thornmail Vest, the Hot Springs | Lost World        |
 | Mirror Ward                             | True but tiny                                                                   | Realm later       |
 | Quick Study, Wayfinder for might heroes | Pay late or never; fine as fillers                                              | -                 |

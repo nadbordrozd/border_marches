@@ -103,6 +103,10 @@ machine, native or not.
 > **Stoke.** When a native stack Defends, it also gains **Steam** 1, or its
 > Steam grows by 1, to at most 3.
 
+The mighty feat **Over the Red Line** (bead bzc.323.6, CONTENT_HEROES 2)
+doubles it instead, up to 10, and lets a stack strike back without spending
+it.
+
 Attachment: on a native's action choice (RULES_V2 3.8): natives' Defend is
 replaced by Stoke, a Defend with a condition added. The rule it bends:
 GAME_DESIGN 9.3, "Defend: +30% Defense until the stack's next turn".
@@ -248,10 +252,10 @@ Cut by CREATURES_V3: Salvage, Lob and Incendiary Shells.
 
 Steam needs makers and users outside the Deepforge (section 3):
 
-| Kind   | Name              | Slot, value  | Rule                                                                                                              | Kinds                     |
-| ------ | ----------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Wonder | **Pocket Boiler** | Pocket, 4000 | Your stacks that Defend take half damage from attacks until their next turn (bead bzc.307; it made Steam before). | -                         |
-| Feat   | **Scalding**      | -            | When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2.  | uses Steam; makes Burning |
+| Kind   | Name              | Slot, value  | Rule                                                                                                                                                   | Kinds                     |
+| ------ | ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| Wonder | **Pocket Boiler** | Pocket, 4000 | Your stacks that Defend take half damage from attacks until their next turn (bead bzc.307; it made Steam before).                                      | -                         |
+| Feat   | **Scalding**      | -            | When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2 (more past Steam 4: CONTENT_HEROES 2). | uses Steam; makes Burning |
 
 Scalding's tags are Stormcalling and Bulwark (CONTENT_HEROES 2). The
 Pocket Boiler gave any army Stoke until bead bzc.307 made it a shield for
@@ -310,6 +314,13 @@ A Thane's Command (section 7) delivers a stoked Steam Tank (Speed 3) to the
 enemy line in round 1: the Command's Strike spends the Steam (x 200% with
 Steam 2), and Ram throws the target 2 hexes back, so the Tank is not
 retaliated against at all.
+
+### 6.4 The builds
+
+[BUILDS.md](BUILDS.md#the-deepforge) lists the ways to play the Deepforge
+(bead bzc.323.6): Full Boiler (Over the Red Line), Bombardment (Two at a
+Time) and Weather Works (Everybody Hold Hands). Each is played on a
+hand-built battle in `tests/core/battle/builds-deepforge.test.ts`.
 
 ## 7. Hero classes
 

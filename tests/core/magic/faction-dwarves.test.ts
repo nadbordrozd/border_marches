@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import {
   actionError,
   applyAction,
+  getStack,
   battleResult,
   chooseAiAction,
   groundAt,
@@ -67,7 +68,7 @@ describe("the Deepforge's book", () => {
       "One of your stacks deals 50% more damage for 3 rounds, but takes 15 damage at each of its turns.",
       "Deals 126 damage to every stack in one row, friend or foe.",
       "Puts up a wall on 3 empty hexes in a line for 3 rounds; nobody can walk through it.",
-      "Lightning deals 39 damage to each of the four strongest enemy stacks.",
+      "Lightning deals 39 damage to each of the four strongest enemy stacks and soaks them for 3 rounds.",
       "Deals 62 damage to every enemy stack and 15 to each of your own.",
     ]);
   });
@@ -170,6 +171,14 @@ describe("each spell", () => {
     expect(counts.map((_, i) => hpLost(s0, s1, `d${i}`))).toEqual([
       31, 0, 31, 31, 0, 31,
     ]);
+    // Its rain soaks those it strikes.
+    expect(
+      counts.map(
+        (_, i) =>
+          getStack(s1, `d${i}`).conditions.find((c) => c.kind === "drenched")
+            ?.size ?? 0,
+      ),
+    ).toEqual([40, 0, 40, 40, 0, 40]);
   });
 
   it("The Big Red Button: every enemy, and a quarter to your own", () => {

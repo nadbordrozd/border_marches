@@ -170,6 +170,8 @@ export interface Effects {
        */
       readonly fuelFactor?: number;
       readonly area?: AreaRef;
+      /** An artifact's lightning of this side: it leaps as a spell does. */
+      readonly lightningOf?: BattleSide;
     },
   ): number;
   /**

@@ -438,7 +438,7 @@ target's retaliation with its own on-strike rules → everyone else's.
 | Thing                                            | Cap                                                      |
 | ------------------------------------------------ | -------------------------------------------------------- |
 | Attack/Defense multiplier M                      | 3/10 to 4                                                |
-| Product of percentage multipliers, Strike        | 1/4 to 4 (so one Strike is at most 16 x count x Dmg)     |
+| Product of percentage multipliers, Strike        | 1/4 to 4; to 10 with more than 3 Steam (FACTION_DWARVES) |
 | Harm multipliers                                 | 1/4 to 4                                                 |
 | Conditions per stack                             | 6                                                        |
 | Condition size                                   | `maxSize` (3 x the size at creation by default)          |

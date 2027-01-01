@@ -517,7 +517,8 @@ registerEffect(HERO_ROUND_EFFECT, (fx, args, owner) => {
     return;
   }
   const foe = strongestOf(fx.state.stacks, otherSide(owner.side), 1)[0];
-  if (foe !== undefined) fx.harm(foe.id, rule.amount);
+  if (foe !== undefined)
+    fx.harm(foe.id, rule.amount, { lightningOf: owner.side });
 });
 
 /** A hero's round-start rules (`amount` with its level) for the setup. */

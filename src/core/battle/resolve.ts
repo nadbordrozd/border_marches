@@ -42,10 +42,12 @@ import {
   adjacentStacks,
   hasRule,
   heroShootsTwice,
+  huddle,
   isLongShot,
   LONG_SHOT,
   LONG_SHOT_PERCENT,
   nearestStack,
+  nextTo,
   retaliationLimit,
 } from "./rules.ts";
 import {
@@ -54,6 +56,7 @@ import {
   creatureFightValue,
   computeHarm,
   defendedDefense,
+  P_MAX,
   totalHp,
 } from "./damage.ts";
 import {
@@ -737,6 +740,11 @@ function piercing(
   return off > 0 ? { source: best.id, label: best.name, amount: -off } : null;
 }
 
+/** The most the product of these multipliers may be (RULES_V2 1.11). */
+export function percentCapOf(mods: readonly MultiplierModifier[]): number {
+  return Math.max(P_MAX.num, ...mods.map((m) => m.cap ?? 0));
+}
+
 /** The full damage computation for one strike (no state change). */
 export function computeBreakdown(
   ctx: StrikeContext,
@@ -785,6 +793,7 @@ export function computeBreakdown(
     attack,
     defense,
     percents: abilityMultipliers.map((m) => m.percent),
+    percentCap: percentCapOf(abilityMultipliers),
     halved: rangedInMelee,
   });
   return {
@@ -1531,6 +1540,7 @@ export class Resolver implements Effects {
       readonly fuelled?: boolean;
       readonly fuelFactor?: number;
       readonly area?: AreaRef;
+      readonly lightningOf?: BattleSide;
     } = {},
   ): number {
     if (!this.isAlive(targetId)) return 0;
@@ -1542,6 +1552,7 @@ export class Resolver implements Effects {
       options.fuelled ? factor : 1,
       false,
       options.area,
+      options.lightningOf,
     );
   }
 
@@ -1552,6 +1563,7 @@ export class Resolver implements Effects {
     fuel: number,
     viaLink: boolean,
     area?: AreaRef,
+    lightningOf?: BattleSide,
   ): number {
     const d = this.d;
     if (!this.isAlive(targetId)) return 0;
@@ -1584,7 +1596,7 @@ export class Resolver implements Effects {
     const { harm, q } = viaLink
       ? { harm: x, q: { num: 1, den: 1 } }
       : computeHarm(x, percents, fuel > 1);
-    if (!viaLink && x > 0) this.harmReactions(target);
+    if (!viaLink && x > 0) this.leap(target, x, fuel, lightningOf);
     const link = viaLink ? null : redirectLinkOf(target);
     if (harm > 0 && link && link.link !== null && this.isAlive(link.link)) {
       const far = link.link;
@@ -2500,34 +2512,59 @@ export class Resolver implements Effects {
     return { far, near };
   }
 
+  /** Whom the spell now resolving has leapt to already (see {@link leap}). */
+  private leapt: { of: Acting | null; ids: Set<StackId> } = {
+    of: null,
+    ids: new Set(),
+  };
+
   /**
-   * The rule reacting to Harm a stack is about to take: Chain Lightning.
-   * It queues a reaction, so it resolves after the Harm.
+   * Harm `x` of a spell (or a Lightning Rod of `lightningOf`) that a Drenched
+   * enemy is about to take leaps on: with Chain Lightning half of it to every
+   * enemy next to the target, with Everybody Hold Hands all of it to every
+   * enemy in its huddle. A cast leaps to each stack once at most. It queues a
+   * reaction, so it resolves after the Harm.
    */
-  private harmReactions(target: BattleStack): void {
+  private leap(
+    target: BattleStack,
+    x: number,
+    fuel: number,
+    lightningOf?: BattleSide,
+  ): void {
     const d = this.d;
-    const side = target.side;
-    const cause = d.events.length - 1;
-    // Chain Lightning: a page's Harm to a Drenched enemy jumps for 15.
     const a = d.acting;
-    if (
-      a !== null &&
-      a.by === "page" &&
-      side !== a.side &&
-      d.rule !== "chain-lightning" &&
-      hasRule(d, a.side, "chain-lightning") &&
-      target.conditions.some((c) => c.kind === "drenched")
-    ) {
-      const others = adjacentStacks(
-        d.stacks,
-        target.hex,
-        (s) => s.side === side && s.id !== target.id,
-      ).map((s) => s.id);
-      if (others.length > 0)
-        d.trigger(target.id, "chain-lightning", Math.max(0, cause), (fx) => {
-          for (const o of others) fx.harm(o, 15);
-        });
-    }
+    const by =
+      lightningOf ??
+      (a !== null && (a.by === "page" || a.by === "scroll") ? a.side : null);
+    if (by === null || by === target.side) return;
+    if (d.rule === "chain-lightning" || d.rule === "everybody-hold-hands")
+      return;
+    if (!target.conditions.some((c) => c.kind === "drenched")) return;
+    const rule = (["everybody-hold-hands", "chain-lightning"] as const).find(
+      (id) => hasRule(d, by, id),
+    );
+    if (rule === undefined) return;
+    const all = rule === "everybody-hold-hands";
+    if (this.leapt.of !== a || a === null)
+      this.leapt = { of: a, ids: new Set() };
+    const { ids } = this.leapt;
+    const reached = (all ? huddle(d.stacks, target) : nextTo(d.stacks, target))
+      .map((s) => s.id)
+      .filter((id) => !ids.has(id));
+    if (reached.length === 0) return;
+    for (const id of reached) ids.add(id);
+    const each = all ? x : Math.floor(x / 2);
+    d.trigger(
+      target.id,
+      rule,
+      Math.max(0, d.events.length - 1),
+      (fx) => {
+        for (const id of reached)
+          fx.harm(id, each, { fuelled: fuel > 1, fuelFactor: fuel });
+      },
+      // It leaps on from a stack it kills.
+      { onDeath: true },
+    );
   }
 
   // --- Hero rules ---------------------------------------------------------

@@ -27,10 +27,14 @@ import {
   registerConditionKind,
   registerEffect,
 } from "../registry.ts";
-import type { AreaRef } from "../registry.ts";
+import type { AreaRef, StrikeContext } from "../registry.ts";
 import { groundAt, isRangedCreature, shootsPointBlank } from "../resolve.ts";
+import { hasRule } from "../rules.ts";
 import {
+  RED_LINE,
+  RED_LINE_CAP,
   STEAM,
+  STEAM_MAX,
   STEAM_PERCENT_PER_SIZE,
   addSteam,
   steamOf,
@@ -75,8 +79,12 @@ export const INCENDIARY_MAX = 30;
 export const RAMMING_REACH = 4;
 /** Overpressure: Harm 15 x C x the Steam's size. */
 export const OVERPRESSURE_HARM = 15;
-/** Scalding: Burning of 5 x the spent Steam's size, clock 2. */
+/** Scalding: Burning of 5 x the spent Steam's size, clock 2 ... */
 export const SCALDING_PER_SIZE = 5;
+/** ... and past Steam 4 more and more for each: x 3 at 8, x 4 at 10. */
+export function scaldingSize(steam: number): number {
+  return Math.floor(SCALDING_PER_SIZE * steam * Math.max(1, steam / 2 - 1));
+}
 
 /** The scheduled effect of a lobbed shell (FACTION_DWARVES 5, Lob). */
 export const SHELL_EFFECT = "dwarves:shell";
@@ -137,6 +145,11 @@ function steamCondition(s: BattleStack) {
   return s.conditions.find((c) => c.kind === STEAM) ?? null;
 }
 
+/** Over the Red Line: striking back does not use up the Steam. */
+function keepsSteam(ctx: StrikeContext, s: BattleStack): boolean {
+  return ctx.kind === "retaliation" && hasRule(ctx.state, s.side, RED_LINE);
+}
+
 /** A hex and the hexes adjacent to it (a shell's outline). */
 function blastHexes(centre: Hex): Hex[] {
   return [centre, ...neighbors(centre)];
@@ -159,12 +172,13 @@ export function registerDwarves(): void {
         source: STEAM,
         label: `Steam ${c.size}`,
         percent: 100 + STEAM_PERCENT_PER_SIZE * c.size,
+        ...(c.size > STEAM_MAX ? { cap: RED_LINE_CAP } : {}),
       };
     },
     // Spent by the Strike: every Strike of the same action is multiplied
     // before this reaction resolves (a shell's centre and splash alike).
     onStrike(ctx, holder, c) {
-      if (holder.id !== ctx.attacker.id) return null;
+      if (holder.id !== ctx.attacker.id || keepsSteam(ctx, holder)) return null;
       const target = ctx.defender.id;
       const { uid, size } = c;
       return (fx) => {
@@ -173,7 +187,7 @@ export function registerDwarves(): void {
         if (fx.isAlive(target) && fx.hasRule(fx.sideOf(holder.id), "scalding"))
           fx.addCondition(target, {
             kind: "burning",
-            size: SCALDING_PER_SIZE * size,
+            size: scaldingSize(size),
             clock: 2,
             source: "scalding",
           });
@@ -372,6 +386,7 @@ export function registerDwarves(): void {
     aiSteamPush: true,
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id || ctx.kind === "shot") return null;
+      if (keepsSteam(ctx, owner)) return null;
       const size = steamOf(ctx.attacker);
       if (size <= 0 || !isAdjacent(ctx.attacker.hex, ctx.defender.hex))
         return null;

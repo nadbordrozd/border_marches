@@ -39,6 +39,8 @@ export const IRON_WALL = "iron-wall";
 
 /** Thunderhead's bolts. */
 const BOLTS = 4;
+/** ... and its rain: Drenched, as Downpour's. */
+const RAIN = 40;
 
 /**
  * Where Chain Spark leaps: the strongest stack of the target's side next to
@@ -210,16 +212,20 @@ export const DWARVES_BOOK: FactionBook = {
       fuel: (m, p) => harmed(m * n(15, 8, p)),
       scale: { base: 15, per: 8 },
       text: (p) =>
-        `Lightning deals ${n(15, 8, p)} damage to each of the four strongest enemy stacks.`,
-      more: () => "Strongest by the fight value of the whole stack.",
+        `Lightning deals ${n(15, 8, p)} damage to each of the four strongest enemy stacks and soaks them for 3 rounds.`,
+      more: () =>
+        "They are Drenched 40: 40% more damage from spells and fire. Strongest by the fight value of the whole stack.",
       touches: (state, a) =>
         strongestOf(state.stacks, otherSide(casterSide(state, a)), BOLTS).map(
           (s) => s.id,
         ),
       resolve(fx, _a, _t, c) {
         const { stacks } = fx.state;
-        for (const s of strongestOf(stacks, otherSide(c.side), BOLTS))
-          fx.harm(s.id, n(15, 8, c.power), { fuelled: c.fuelled });
+        for (const { id } of strongestOf(stacks, otherSide(c.side), BOLTS)) {
+          fx.harm(id, n(15, 8, c.power), { fuelled: c.fuelled });
+          // The rain comes after the bolt: the next spell gains by it.
+          if (fx.isAlive(id)) addSized(fx, id, "drenched", RAIN, 3);
+        }
       },
     },
     {

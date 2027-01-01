@@ -161,6 +161,7 @@ import {
   retaliationsPerRound,
   risesLeft,
   risingTargets,
+  percentCapOf,
   roundLimitOf,
   roundLimitWinner,
   shootsPointBlank,
@@ -170,13 +171,21 @@ import {
 } from "./resolve.ts";
 import {
   hasRule,
+  huddle,
   isLongShot,
   LONG_SHOT,
   LONG_SHOT_HEXES,
   LONG_SHOT_PERCENT,
   nearestStack,
+  nextTo,
 } from "./rules.ts";
-import { STEAM, STEAM_PERCENT_PER_SIZE } from "./steam.ts";
+import {
+  RED_LINE,
+  STEAM,
+  STEAM_PERCENT_PER_SIZE,
+  steamMax,
+  steamOf,
+} from "./steam.ts";
 import type {
   GroundFeature,
   ActTarget,
@@ -787,10 +796,14 @@ function holdsForSteam(
     return false;
   const enemy = enemySide(self.side);
   const theirs = shootingValue(state, enemy);
-  if (
-    theirs <= 0 ||
-    shootingValue(state, self.side) <= w.steamHoldLead * theirs
-  )
+  const ours = shootingValue(state, self.side);
+  // Over the Red Line every round of waiting doubles the Steam, so it holds
+  // unless it is out-shot, until its boiler is full.
+  const doubles =
+    hasRule(state, self.side, RED_LINE) &&
+    steamOf(self) < steamMax(state, self) &&
+    theirs <= ours;
+  if (!doubles && (theirs <= 0 || ours <= w.steamHoldLead * theirs))
     return false;
   const nearest = (from: Hex): number =>
     Math.min(
@@ -1405,6 +1418,7 @@ class Context {
               m.source !== LONG_SHOT,
           )
           .map((m) => m.percent),
+        percentCap: percentCapOf(bd.abilityMultipliers),
         halved: bd.rangedInMelee,
       }).damage;
     } else
@@ -2280,7 +2294,9 @@ function steamWorth(
     }
     if (gain > best) best = gain;
   }
-  return ctx.w.steam * best;
+  // Over the Red Line it doubles at the next Defend and outlasts every
+  // blow struck back: worth all it adds.
+  return (hasRule(state, s.side, RED_LINE) ? 1 : ctx.w.steam) * best;
 }
 
 /**
@@ -2599,6 +2615,35 @@ function luckFactor(state: BattleState, s: BattleStack, c: Condition): number {
 }
 
 /**
+ * What Drenched costs its bearer besides the Harm it scales, when the enemy
+ * hero's spells leap on from it (Chain Lightning, Everybody Hold Hands) or
+ * its powder is wet (Soaked Powder). 0 for every other condition.
+ */
+function soakedWorth(
+  ctx: Context,
+  state: BattleState,
+  s: BattleStack,
+  value: number,
+  c: Condition,
+): number {
+  if (c.kind !== "drenched") return 0;
+  const foe = enemySide(s.side);
+  const rounds = c.clock === null ? 3 : Math.min(3, c.clock);
+  let v = 0;
+  if (hasRule(state, foe, "soaked-powder") && liveShooter(s))
+    v += ctx.w.tempo * rounds * value;
+  const near = hasRule(state, foe, "everybody-hold-hands")
+    ? huddle(state.stacks, s)
+    : hasRule(state, foe, "chain-lightning")
+      ? nextTo(state.stacks, s)
+      : [];
+  // The next spell on it hurts them too: as Drenched is worth on them.
+  for (const x of near)
+    v += 0.5 * ctx.w.harmShare * ctx.w.tempo * stackValue(x);
+  return v;
+}
+
+/**
  * One Thing Led to Another: what `b` blowing up costs its neighbours, if a
  * strike worth `dmg` destroys it (the fast mode's ranking of targets).
  */
@@ -2671,8 +2716,9 @@ function staticValue(
         alive.some((e) => e.side !== s.side && isAdjacent(e.hex, s.hex));
       v +=
         sign *
-        luckFactor(state, s, c) *
-        conditionWorth(c, s, value, ctx.w, far, acted, pinned);
+        (luckFactor(state, s, c) *
+          conditionWorth(c, s, value, ctx.w, far, acted, pinned) -
+          soakedWorth(ctx, state, s, value, c));
     }
     if (s.getsUp === true)
       v +=

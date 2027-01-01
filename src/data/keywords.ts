@@ -617,7 +617,7 @@ export const KEYWORDS: readonly KeywordDef[] = [
     "steam",
     "Steam",
     "Storm boon",
-    "Every Strike of its next attack, shot or retaliation deals 50% more damage per point of size; then Steam ends. At most 3; it never cools down.",
+    "Every Strike of its next attack, shot or retaliation deals 50% more damage per point of size; then Steam ends. It never cools down.",
     "boon",
   ),
   // The conditions the factions' own spells share (MAGIC_V3.md, bzc.303).
@@ -826,6 +826,7 @@ export const NAMES: readonly string[] = [
   "Border Gate",
   "Drill Sergeant",
   "Drill Yard",
+  "Everybody Hold Hands",
   "Hold the Line",
   "Hot Rock",
   "Hush Now",

@@ -1348,6 +1348,14 @@ Lob's delayed shells was removed with it (bead bzc.189).
   it Defends instead. Strikes, shots, casts and walks away are untouched,
   and so are fights against guards without shooters (holding there cost the
   army more). Duel tool: [CREATURES_V3.md](CREATURES_V3.md) 14.3.
+- **Over the Red Line** (bead bzc.323.6). Steam counts for all it adds, not
+  for the share `steam`, and a stack that would only walk nearer Defends
+  until its boiler is full or round 6 is over, unless the enemy out-shoots
+  the side. Full, it strikes.
+- **Drenched** (bead bzc.323.6; `soakedWorth`). It costs its bearer more
+  when the enemy hero has Soaked Powder (a shooter's shots), Chain Lightning
+  (a share of the stacks next to it) or Everybody Hold Hands (of its whole
+  huddle), so the computer casts Thunderhead or Downpour first.
 - **Shellburst.** Nothing special: shots are rehearsed with the splash, and
   fast mode adds the enemies next to a target when it ranks shots.
 - **Spotter.** Strike rates leave a spotter's multiplier out (it is read

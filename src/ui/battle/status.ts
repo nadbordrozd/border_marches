@@ -9,11 +9,12 @@
  */
 
 import {
-  STEAM_MAX,
+  steamMax,
   activeStack,
   cannotWalk,
   getStack,
   steamOf,
+  stokedSteam,
   stokesOnDefend,
 } from "../../core/battle/index.ts";
 import type { BattleStack, BattleState } from "../../core/battle/index.ts";
@@ -53,7 +54,7 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["W", "Wait: act again later this round"],
   [
     "D",
-    "Defend: +30% Defense until the stack's next turn; a Deepforge native (or a stack with the Pocket Boiler) also Stokes: Steam +1, at most 3",
+    "Defend: +30% Defense until the stack's next turn; a Deepforge native also Stokes: Steam +1, at most 3",
   ],
   ["U", "Take back the last action this round"],
   [
@@ -100,7 +101,7 @@ export const BATTLE_TOUCH_BUTTONS: ReadonlyArray<readonly [string, string]> = [
   ["Wait", "Act again later this round"],
   [
     "Defend",
-    "+30% Defense until the stack's next turn; a Deepforge native (or a stack with the Pocket Boiler) also Stokes: Steam +1, at most 3",
+    "+30% Defense until the stack's next turn; a Deepforge native also Stokes: Steam +1, at most 3",
   ],
   ["Undo", "Take back the last action this round"],
   [
@@ -230,11 +231,13 @@ function stackLabel(state: BattleState, id: string): string {
  * What D does besides Defend for a stack that Stokes (FACTION_DWARVES 3):
  * "; D stokes: Steam 1 to 2", or that its Steam is full; "" for others.
  */
-function stokeHint(a: BattleStack): string {
+function stokeHint(state: BattleState, a: BattleStack): string {
   if (!stokesOnDefend(a)) return "";
   const n = steamOf(a);
-  if (n >= STEAM_MAX) return `; Steam ${n} is full, D only Defends`;
-  return n === 0 ? "; D stokes: Steam 1" : `; D stokes: Steam ${n} to ${n + 1}`;
+  if (n >= steamMax(state, a)) return `; Steam ${n} is full, D only Defends`;
+  return n === 0
+    ? "; D stokes: Steam 1"
+    : `; D stokes: Steam ${n} to ${stokedSteam(state, a)}`;
 }
 
 /** The sentence for the player's turn with nothing chosen. */
@@ -312,11 +315,11 @@ function turnLine(
       // A Stuck stack, or the Dragons' Afters turn, cannot walk.
       if (a !== null && cannotWalk(state, a))
         return {
-          text: `${who}: ${a.aftersRound === state.round ? "Afters, no walking" : "cannot walk this turn"}; click an enemy to attack${stokeHint(a)}`,
+          text: `${who}: ${a.aftersRound === state.round ? "Afters, no walking" : "cannot walk this turn"}; click an enemy to attack${stokeHint(state, a)}`,
           tone: "idle",
         };
       return {
-        text: `${who}: click a lit hex to move or an enemy to attack${mode.swaps ? ", or a ⇄ partner to swap" : ""}${a !== null ? stokeHint(a) : ""}${canHearten(state) ? "; Extra turn lets it act twice" : ""}`,
+        text: `${who}: click a lit hex to move or an enemy to attack${mode.swaps ? ", or a ⇄ partner to swap" : ""}${a !== null ? stokeHint(state, a) : ""}${canHearten(state) ? "; Extra turn lets it act twice" : ""}`,
         tone: "idle",
       };
   }

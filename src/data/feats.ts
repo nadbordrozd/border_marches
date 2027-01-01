@@ -78,6 +78,9 @@ const HORDE = ["warlord", "weatherwitch"] as const;
 /** The same for the Candy Kingdom. */
 const KINGDOM = ["nutcracker", "confectioner"] as const;
 
+/** The same for the Deepforge. */
+const DEEPFORGE = ["thane", "artificer"] as const;
+
 /** A vow: a restriction and its rule. */
 function vow(
   id: string,
@@ -266,7 +269,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "chain-lightning",
     "Chain Lightning",
     ["stormcalling"],
-    "When your page deals Harm to a Drenched stack, every other enemy stack next to it takes 15 Harm.",
+    "When your spell or lightning hurts a Drenched enemy, every enemy next to it takes half as much.",
   ),
   rule(
     "firewalkers",
@@ -286,9 +289,9 @@ export const FEAT_LIST: readonly FeatDef[] = [
       "scalding",
       "Scalding",
       ["stormcalling", "bulwark"],
-      "When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size for 2 rounds.",
+      "What your stacks strike with Steam also burns for 2 rounds, the worse the more Steam it was.",
     ),
-    classes: ["thane", "artificer"],
+    classes: DEEPFORGE,
   },
   // Mighty feats (BUILDS.md): the late pieces of the builds.
   mighty(
@@ -425,6 +428,26 @@ export const FEAT_LIST: readonly FeatDef[] = [
       },
     ),
     classes: KINGDOM,
+  },
+  // Steam comes from the natives' Stoke.
+  {
+    ...mighty(
+      "over-the-red-line",
+      "Over the Red Line",
+      { bulwark: 3, riposte: 2 },
+      "Your stacks' Steam doubles each time they Defend, up to 10, and striking back does not use it up.",
+    ),
+    classes: DEEPFORGE,
+  },
+  // Thunderhead drenches.
+  {
+    ...mighty(
+      "everybody-hold-hands",
+      "Everybody Hold Hands",
+      { stormcalling: 3, "deep-wells": 1 },
+      "When your spell or lightning hurts a Drenched enemy, every enemy huddled up with it takes as much.",
+    ),
+    classes: DEEPFORGE,
   },
   // Vows (12).
   vow(

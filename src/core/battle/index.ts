@@ -101,7 +101,14 @@ export type {
   BreathOptions,
   SplashOptions,
 } from "./creature-abilities.ts";
-export { STEAM, STEAM_MAX, steamOf, stokesOnDefend } from "./steam.ts";
+export {
+  STEAM,
+  STEAM_MAX,
+  steamMax,
+  steamOf,
+  stokedSteam,
+  stokesOnDefend,
+} from "./steam.ts";
 export {
   GET_UP_EFFECT,
   GET_UP_HALF,

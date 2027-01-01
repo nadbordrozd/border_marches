@@ -30,8 +30,9 @@ import {
   isAlive,
   isRangedCreature,
   shootsAnyHex,
-  STEAM_MAX,
+  steamMax,
   steamOf,
+  stokedSteam,
   stokesOnDefend,
 } from "../../core/battle/index.ts";
 import type {
@@ -461,16 +462,21 @@ function heroActions(
  * native) shows it as Stoke, with the
  * Steam it would reach.
  */
-function defendLook(s: BattleStack | null): { label: string; rule: string } {
+function defendLook(
+  state: BattleState,
+  s: BattleStack | null,
+): { label: string; rule: string } {
   const plain = "End the turn: +30% Defense until the stack's next turn.";
   if (s === null || !stokesOnDefend(s)) return { label: "Defend", rule: plain };
   const n = steamOf(s);
+  const max = steamMax(state, s);
+  const next = stokedSteam(state, s);
   return {
     label: "Stoke",
     rule:
-      n >= STEAM_MAX
-        ? `Defend: +30% Defense until the stack's next turn. Its Steam is already ${STEAM_MAX}, the most it holds.`
-        : `Defend and stoke: +30% Defense until the stack's next turn, and Steam ${n === 0 ? "1" : `${n} grows to ${n + 1}`} (at most ${STEAM_MAX}). Its next Strike, a retaliation too, is x${100 + 50 * (n + 1)}%.`,
+      n >= max
+        ? `Defend: +30% Defense until the stack's next turn. Its Steam is already ${max}, the most it holds.`
+        : `Defend and stoke: +30% Defense until the stack's next turn, and Steam ${n === 0 ? "1" : `${n} grows to ${next}`} (at most ${max}). Its next Strike, a retaliation too, is x${100 + 50 * next}%.`,
   };
 }
 
@@ -480,7 +486,7 @@ function turnActions(
   ctx: BarContext,
 ): BarAction[] {
   const not = ctx.notTurnReason ?? "Not your turn";
-  const defend = defendLook(s);
+  const defend = defendLook(state, s);
   let waitReason: string | null = null;
   if (!ctx.playerTurn) waitReason = not;
   else if (s?.waitedThisRound) waitReason = "Already waited this round";

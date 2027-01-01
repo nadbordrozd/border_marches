@@ -704,6 +704,15 @@ export const FEAT_ICON_ALIASES: Readonly<
     name: "You Can't Catch Me",
     from: ["spell", "sugar-rush"],
   },
+  // The Deepforge's builds (bead bzc.323.6).
+  "over-the-red-line": {
+    name: "Over the Red Line",
+    from: ["spell", "overheat"],
+  },
+  "everybody-hold-hands": {
+    name: "Everybody Hold Hands",
+    from: ["spell", "chain-spark"],
+  },
   "one-big-bite": { name: "One Big Bite", from: ["spell", "slice-of-cake"] },
   "while-you-were-sleeping": {
     name: "While You Were Sleeping",

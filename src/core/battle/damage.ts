@@ -41,6 +41,8 @@ export interface DamageInput {
   readonly defense: number;
   /** Percentage multipliers as whole percentages (140 = x 1.40). */
   readonly percents?: readonly number[];
+  /** The most their product may be, when not {@link P_MAX}. */
+  readonly percentCap?: number;
   /** Ranged creature fighting in melee: x 0.5. */
   readonly halved?: boolean;
 }
@@ -91,19 +93,22 @@ function clampProduct(
   return { value: reduce(num, den), capped: false };
 }
 
-/** P for a Strike: product of percentages, clamped to 1/4 .. 4. */
-export function strikePercentProduct(percents: readonly number[]): {
+/** P for a Strike: product of percentages, clamped to 1/4 .. 4 (or `cap`). */
+export function strikePercentProduct(
+  percents: readonly number[],
+  cap = P_MAX.num,
+): {
   value: Rational;
   capped: boolean;
 } {
   const { num, den } = percentProduct(percents);
-  return clampProduct(num, den, P_MIN, P_MAX);
+  return clampProduct(num, den, P_MIN, { num: cap, den: 1 });
 }
 
 /**
  * damage = max(1, floor(count x Dmg x M x P x (0.5 if ranged in melee))),
  * computed exactly, with P = the product of the percentage multipliers
- * clamped to 1/4 .. 4 (RULES_V2 1.8).
+ * clamped to 1/4 .. 4, or to `percentCap` (RULES_V2 1.8, 1.11).
  */
 export function computeDamage(input: DamageInput): {
   damage: number;
@@ -112,7 +117,7 @@ export function computeDamage(input: DamageInput): {
   percentCapped: boolean;
 } {
   const m = attackDefenseMultiplier(input.attack, input.defense);
-  const p = strikePercentProduct(input.percents ?? []);
+  const p = strikePercentProduct(input.percents ?? [], input.percentCap);
   const num =
     BigInt(input.count) *
     BigInt(input.damagePerCreature) *

@@ -3177,6 +3177,15 @@ Tried:
   6 of 8 without Nighty-Night, and lost 7 of 8 before: neither ability is
   what makes it so (for bzc.323.2).
 
+- **The Deepforge, bead bzc.323.6** (its three builds; nothing before hero
+  level 6 changed but the feats Chain Lightning and Soaked Powder, which need
+  a Drenched enemy). 80 battles, seeds 1000-1001, both sides: mid 9 of 20
+  before and after, late 7 of 20 before and after. Each cell's error is 11
+  points, so this only says that nothing went wild. In 100 drafts the
+  computer's Thane holds Over the Red Line in 22 at level 11 and 70 at level
+  18, its Artificer Everybody Hold Hands in 34 and 73. Not measured: early,
+  and what a player who aims for a build gets.
+
 - **The Restless mid 37% and late 35%.** Mid it was 45% on seeds 5000-5039
   and 34% on 4000-4039; late 35 to 41% on every fresh set. The Realm beats
   them 71-83% mid and late. The largest gap left that is not early.

@@ -54,7 +54,7 @@ export interface ConditionPip {
   readonly size?: number;
 }
 
-/** Condition kinds whose badge shows their size (Steam's 1 to 3). */
+/** Condition kinds whose badge shows their size (Steam's 1 to 10). */
 export const SIZED_BADGES: ReadonlySet<string> = new Set(["steam"]);
 
 export function pipOf(c: {

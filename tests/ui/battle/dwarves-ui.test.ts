@@ -28,6 +28,7 @@ import type { QueueEntry } from "../../../src/ui/battle/queue.ts";
 import { statusLine } from "../../../src/ui/battle/status.ts";
 import type { StatusMode } from "../../../src/ui/battle/status.ts";
 import { at, battle, unit } from "../../core/battle/faction-helpers.ts";
+import { cond } from "../../core/battle/helpers.ts";
 
 const T = at(10, 5);
 
@@ -157,6 +158,31 @@ describe("Steam and Stoke on the screen", () => {
     const bar = actionBar(s, ctx).find((a) => a.key === "defend");
     expect(bar).toMatchObject({ label: "Stoke", hotkey: "D" });
     expect(bar?.rule).toMatch(/Steam 1 \(at most 3\).*x150%/);
+    // Over the Red Line it doubles, and holds more.
+    const atk = s.sides.attacker;
+    const red: BattleState = {
+      ...s,
+      sides: {
+        ...s.sides,
+        attacker: { ...atk, rules: ["over-the-red-line"] },
+      },
+      stacks: s.stacks.map((x) =>
+        x.id === "a0"
+          ? {
+              ...x,
+              conditions: [
+                cond("steam", { size: 4, maxSize: 10, clock: null }),
+              ],
+            }
+          : x,
+      ),
+    };
+    expect(statusLine(red, turn({ kind: "none" })).text).toMatch(
+      /D stokes: Steam 4 to 8$/,
+    );
+    expect(actionBar(red, ctx).find((a) => a.key === "defend")?.rule).toMatch(
+      /Steam 4 grows to 8 \(at most 10\).*x500%/,
+    );
     // An enemy that does not stoke keeps the plain Defend.
     const plain = until(play(s, { type: "defend", stackId: "a0" }), "d0");
     const d = actionBar(plain, ctx).find((a) => a.key === "defend");

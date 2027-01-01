@@ -329,7 +329,8 @@ describe("casting rules", () => {
       [{ kind: "drenched", size: 20, clock: 3 }],
     );
     const s1 = cast(s0, "jolt", [S("d0")]).state;
-    expect(hpLost(s0, s1, "d1")).toBe(15);
+    // Half of Jolt's 40.
+    expect(hpLost(s0, s1, "d1")).toBe(20);
   });
 
   rule("spillover", "the first bane spills to an adjacent stack", () => {
@@ -1224,6 +1225,8 @@ describe("mighty feats", () => {
 
 /** Played in builds-candy.test.ts, on whole hand-built battles. */
 for (const id of ["you-cant-catch-me", "one-big-bite"]) covered.add(id);
+/** The same in builds-deepforge.test.ts. */
+for (const id of ["over-the-red-line", "everybody-hold-hands"]) covered.add(id);
 
 describe("profile switches (adventure to battle)", () => {
   // fuel-uses-plus-1 is read by the resolver adapter.

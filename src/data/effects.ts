@@ -144,6 +144,8 @@ export const RULE_SWITCH_IDS = [
   "incoming", // natives strike where they are thrown (resolver.ts)
   "one-thing-led-to-another", // the dead blow up (resolve.ts kill)
   "you-cant-catch-me", // natives run home after attacks (resolver.ts)
+  "over-the-red-line", // Steam doubles, up to 10 (steam.ts)
+  "everybody-hold-hands", // spells run through a huddle (resolve.ts leap)
   "one-big-bite", // the strongest makes all of Crack! (factions/common.ts)
   // Gates, shooting, timeline, the Command
   "gates-double-hp", // Vow of Bare Hands
